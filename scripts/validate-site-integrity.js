@@ -3,6 +3,13 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 
+// Kademeli kurallar: once UYARI olarak basilir, sayfalar duzeltildikten sonra
+// tek satirla HATA'ya cevrilir. (Bkz. asagidaki "Bas metadatasi" ve "SRI".)
+//   STRICT_META: dizinlenebilir sayfa basligi/H1/description/canonical/OG
+//   STRICT_SRI : cdn.jsdelivr.net script'lerinde integrity + crossorigin
+const STRICT_META = false;
+const STRICT_SRI = false;
+
 const ignoredDirs = new Set([
   '.git',
   'node_modules',
@@ -15,7 +22,8 @@ function listFiles(dir, predicate) {
   if (!fs.existsSync(dir)) return [];
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   return entries.flatMap((entry) => {
-    if (ignoredDirs.has(entry.name)) return [];
+    // ._* : macOS/exFAT meta dosyalari (gitignore'da), HTML degil.
+    if (ignoredDirs.has(entry.name) || entry.name.startsWith('._')) return [];
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) return listFiles(fullPath, predicate);
     return predicate(fullPath) ? [fullPath] : [];
@@ -25,6 +33,7 @@ function listFiles(dir, predicate) {
 const htmlFiles = listFiles(root, (file) => file.endsWith('.html'));
 
 const errors = [];
+const warnings = [];
 const versionedAssets = new Map();
 const pinnedSupabaseVersion = '2.110.7';
 const exactSemverPattern = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
@@ -45,6 +54,54 @@ function addError(message) {
   errors.push(message);
 }
 
+function metaIssue(message) {
+  if (STRICT_META) addError(message);
+  else warnings.push(`UYARI [meta] ${message}`);
+}
+
+function sriIssue(message) {
+  if (STRICT_SRI) addError(message);
+  else warnings.push(`UYARI [sri] ${message}`);
+}
+
+function isNoindex(html) {
+  const robots = html.match(/<meta\s+name=["']robots["'][^>]*content=["']([^"']*)["']/i);
+  return Boolean(robots && /noindex/i.test(robots[1]));
+}
+
+function metaContent(html, attrName, value) {
+  const tags = html.match(new RegExp(`<meta\\b[^>]*\\b${attrName}=["']${value}["'][^>]*>`, 'i'));
+  if (!tags) return null;
+  const content = tags[0].match(/\bcontent=["']([^"']*)["']/i);
+  return content ? content[1].trim() : '';
+}
+
+// Bas metadatasi: dizinlenebilir (noindex olmayan) her sayfa arama ve paylasim
+// kartinda duzgun gorunmeli. assets/ altindaki HTML'ler iframe parcasidir.
+// Baslik ayiraci olarak "|" ve "-" (ve uzun tireler) kabul edilir; site
+// ikisini de kullaniyor, standart secilene kadar ikisi de gecerli.
+function checkHeadMetadata(file, html) {
+  const rel = relative(file).split(path.sep).join('/');
+  if (rel.startsWith('assets/') || isNoindex(html)) return;
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1];
+  if (!title || !title.trim()) metaIssue(`${rel} <title> yok`);
+  // Ana sayfa markayla BASLAYABILIR ("Convivium - Ersin Binal").
+  else if (!/[|\-\u2013\u2014]\s*Convivium\s*$/.test(title.trim())
+    && !(rel === 'index.html' && /^Convivium\b/.test(title.trim()))) {
+    metaIssue(`${rel} baslik "| Convivium" ile bitmiyor: "${title.trim()}"`);
+  }
+  const h1Count = (html.match(/<h1\b/gi) || []).length;
+  if (h1Count !== 1) metaIssue(`${rel} tek <h1> olmali (bulunan: ${h1Count})`);
+  if (!metaContent(html, 'name', 'description')) metaIssue(`${rel} meta description yok`);
+  if (!/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["'][^"']+["']/i.test(html)
+    && !/<link\b[^>]*\bhref=["'][^"']+["'][^>]*\brel=["']canonical["']/i.test(html)) {
+    metaIssue(`${rel} canonical yok`);
+  }
+  for (const prop of ['og:title', 'og:description', 'og:image']) {
+    if (!metaContent(html, 'property', prop)) metaIssue(`${rel} ${prop} yok`);
+  }
+}
+
 function recordAsset(asset, file) {
   const match = asset.match(/^([^?]+)\?v=([^&#]+)$/);
   if (!match) return;
@@ -57,6 +114,20 @@ function recordAsset(asset, file) {
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
+  checkHeadMetadata(file, html);
+
+  // Alt kaynak butunlugu: CDN ele gecirilirse integrity olmadan script
+  // oldugu gibi calisir. crossorigin olmadan integrity kontrol edilemez.
+  for (const match of html.matchAll(/<script\b[^>]*\bsrc=["']https:\/\/cdn\.jsdelivr\.net\/[^"']+["'][^>]*>/gi)) {
+    const tag = match[0];
+    const src = tag.match(/\bsrc=["']([^"']+)["']/i)[1];
+    const missing = [
+      !/\bintegrity=["']sha(?:256|384|512)-[^"']+["']/i.test(tag) && 'integrity',
+      !/\bcrossorigin\b/i.test(tag) && 'crossorigin'
+    ].filter(Boolean);
+    if (missing.length) sriIssue(`${relative(file)} ${missing.join(' + ')} yok: ${src}`);
+  }
+
   const csp = html.match(/<meta\s+http-equiv=["']Content-Security-Policy["'][^>]*content="([^"]+)"/i);
 
   if (!csp) {
@@ -293,6 +364,56 @@ if (!homeProtocol.includes('createNavigator')) {
 
 if (!/const\s+CACHE_NAME\s*=\s*'convivium-v\d+'/.test(sw)) {
   addError('service-worker.js CACHE_NAME beklenen version formatinda degil');
+}
+
+// --- Sitemap <-> robots tutarliligi -----------------------------------------
+// noindex sayfa sitemap'te olursa arama motoru "gonderildi ama noindex" der.
+// Dizinlenebilir bir sayfanin sitemap'te olmamasi ise yalniz uyaridir.
+const sitemapPath = path.join(root, 'sitemap.xml');
+if (fs.existsSync(sitemapPath)) {
+  const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  const origin = 'https://ersinbinal.github.io/';
+  const sitemapFiles = new Set();
+  for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (!match[1].startsWith(origin)) {
+      addError(`sitemap.xml yabanci adres iceriyor: ${match[1]}`);
+      continue;
+    }
+    let rel = match[1].slice(origin.length);
+    if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+    sitemapFiles.add(rel);
+    const file = path.join(root, rel);
+    if (!fs.existsSync(file)) {
+      addError(`sitemap.xml olmayan sayfayi listeliyor: ${match[1]}`);
+    } else if (isNoindex(fs.readFileSync(file, 'utf8'))) {
+      metaIssue(`sitemap.xml noindex sayfayi listeliyor: ${match[1]}`);
+    }
+  }
+  for (const file of htmlFiles) {
+    const rel = relative(file).split(path.sep).join('/');
+    if (rel.startsWith('assets/') || sitemapFiles.has(rel)) continue;
+    if (!isNoindex(fs.readFileSync(file, 'utf8'))) metaIssue(`${rel} dizinlenebilir ama sitemap.xml'de yok`);
+  }
+}
+
+// --- RSS lastBuildDate ------------------------------------------------------
+// Okuyucular lastBuildDate'e bakip akisi atlayabilir; en yeni ogeden geri
+// kalmamali. publish-slice.js her ogede bunu ilerletir.
+const signalsPath = path.join(root, 'signals.xml');
+if (fs.existsSync(signalsPath)) {
+  const rss = fs.readFileSync(signalsPath, 'utf8');
+  const built = (rss.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/) || [])[1];
+  const newest = Math.max(...[...rss.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)].map((m) => Date.parse(m[1])));
+  if (!built || Number.isNaN(Date.parse(built))) {
+    addError('signals.xml lastBuildDate okunamadi');
+  } else if (Number.isFinite(newest) && Date.parse(built) < newest) {
+    addError(`signals.xml lastBuildDate (${built}) en yeni ogeden eski`);
+  }
+}
+
+if (warnings.length) {
+  console.warn(`Site integrity uyarilari (${warnings.length}; STRICT_META=${STRICT_META}, STRICT_SRI=${STRICT_SRI}):`);
+  for (const warning of warnings) console.warn(`- ${warning}`);
 }
 
 if (errors.length) {

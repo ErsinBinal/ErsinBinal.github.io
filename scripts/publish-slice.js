@@ -113,6 +113,7 @@ function addRssItem(dateKey, now) {
   const source = fs.readFileSync(file, 'utf8');
   const anchor = source.indexOf('    <item>');
   if (anchor === -1) throw new Error('signals.xml icinde <item> bulunamadi');
+  const pubDate = now.toUTCString().replace('GMT', '+0000');
   const slug = title.toLowerCase()
     .replace(/[çğıöşü]/g, (c) => ({ 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' }[c]))
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
@@ -121,11 +122,20 @@ function addRssItem(dateKey, now) {
     `      <title>${escapeXml(title)}</title>\n` +
     `      <link>https://ersinbinal.github.io${link}</link>\n` +
     `      <guid isPermaLink="false">cvm-signal-${dateKey}-${slug}</guid>\n` +
-    `      <pubDate>${now.toUTCString().replace('GMT', '+0000')}</pubDate>\n` +
+    `      <pubDate>${pubDate}</pubDate>\n` +
     `      <description>${escapeXml(summary)}</description>\n` +
     `    </item>\n`;
-  const next = source.slice(0, anchor) + item + source.slice(anchor);
+  // lastBuildDate her yeni ogeyle ilerler; yoksa okuyucular akisi
+  // "degismedi" sanip yeni ogeyi atlayabilir.
+  const withItem = source.slice(0, anchor) + item + source.slice(anchor);
+  const next = setLastBuildDate(withItem, pubDate);
   if (!dry) fs.writeFileSync(file, next);
+}
+
+function setLastBuildDate(source, pubDate) {
+  const tag = /<lastBuildDate>[^<]*<\/lastBuildDate>/;
+  if (!tag.test(source)) throw new Error('signals.xml icinde <lastBuildDate> bulunamadi');
+  return source.replace(tag, `<lastBuildDate>${pubDate}</lastBuildDate>`);
 }
 
 function escapeHtml(text) {
@@ -149,7 +159,7 @@ else console.log('  (surumlu HTML referansi olan degisen asset yok)');
 
 addChangelogEntry(dateKey);
 addRssItem(dateKey, now);
-console.log(dry ? '  changelog + signals.xml girdisi eklenecek' : '  changelog + signals.xml girdisi eklendi');
+console.log(dry ? '  changelog + signals.xml girdisi (+ lastBuildDate) eklenecek' : '  changelog + signals.xml girdisi (+ lastBuildDate) eklendi');
 
 if (dry) {
   console.log('\n--dry: hicbir dosya yazilmadi.');
