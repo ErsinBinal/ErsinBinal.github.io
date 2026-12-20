@@ -52,6 +52,7 @@ test.describe('Sizmis sifre kontrolu', () => {
     });
     await page.goto('/account/auth.html');
     await page.locator('#signUpForm input[name="password"]').fill(TEMIZ);
+    await page.locator('#signUpForm input[name="password"]').blur();
     await page.waitForTimeout(1200);
 
     expect(istekler.length).toBeGreaterThan(0);
@@ -67,6 +68,7 @@ test.describe('Sizmis sifre kontrolu', () => {
     await workerKarsila(page);
     await page.goto('/account/auth.html');
     await page.locator('#signUpForm input[name="password"]').fill(TEMIZ);
+    await page.locator('#signUpForm input[name="password"]').blur();
     await expect(page.locator('#signUpSizinti')).toContainText('gorunmuyor', { timeout: 5000 });
   });
 
@@ -74,6 +76,7 @@ test.describe('Sizmis sifre kontrolu', () => {
     await page.goto('/account/auth.html');
     await sizmisKovaKur(page, SIZMIS, 52372427);
     await page.locator('#signUpForm input[name="password"]').fill(SIZMIS);
+    await page.locator('#signUpForm input[name="password"]').blur();
     await expect(page.locator('#signUpSizinti')).toContainText('52.372.427 kez', { timeout: 5000 });
     await expect(page.locator('#signUpSizinti')).toHaveAttribute('data-durum', 'kotu');
   });
@@ -86,14 +89,33 @@ test.describe('Sizmis sifre kontrolu', () => {
     });
     await page.goto('/account/auth.html');
     await page.locator('#signUpForm input[name="password"]').fill('kisa');  // politikayi gecmez
+    await page.locator('#signUpForm input[name="password"]').blur();
     await page.waitForTimeout(1200);
     expect(istekler).toHaveLength(0);
+  });
+
+  test('yazarken ag istegi ATILMAZ; alandan cikinca tek sorgu', async ({ page }) => {
+    const istekler = [];
+    await page.route('**/pwned*', (route) => {
+      istekler.push(route.request().url());
+      return route.fulfill({ status: 200, contentType: 'text/plain', body: '' });
+    });
+    await page.goto('/account/auth.html');
+    const alan = page.locator('#signUpForm input[name="password"]');
+    await alan.pressSequentially(TEMIZ, { delay: 20 });
+    await page.waitForTimeout(1200);
+    expect(istekler).toHaveLength(0);              // yazarken onek gitmez
+
+    await alan.blur();
+    await expect(page.locator('#signUpSizinti')).toContainText('gorunmuyor', { timeout: 5000 });
+    expect(istekler).toHaveLength(1);              // tek sifre, tek onek
   });
 
   test('servis kapaliyken kayit ENGELLENMEZ (arizada acik)', async ({ page }) => {
     await workerKarsila(page, { durum: 503 });
     await page.goto('/account/auth.html');
     await page.locator('#signUpForm input[name="password"]').fill(TEMIZ);
+    await page.locator('#signUpForm input[name="password"]').blur();
     await page.waitForTimeout(1200);
     // Uyari kutusu sessiz kalir: kullanicinin yapabilecegi bir sey yok.
     await expect(page.locator('#signUpSizinti')).toBeHidden();
