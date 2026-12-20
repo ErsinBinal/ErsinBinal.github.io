@@ -167,7 +167,8 @@ language sql security definer set search_path = public stable as $$
     c.id,
     c.body,
     c.created_at,
-    coalesce(nullif(p.display_name, ''), p.handle) as author_name,
+    -- Gercek ad (display_name) donmez; yalniz takma ad. Bkz. 2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql
+    coalesce('@' || nullif(p.handle, ''), 'gezgin') as author_name,
     p.handle as author_handle,
     (c.user_id = auth.uid()) as is_mine
   from public.article_comments c

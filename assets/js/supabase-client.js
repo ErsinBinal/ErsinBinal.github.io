@@ -499,6 +499,48 @@
     if (error) throw new Error(toMessage(error));
   }
 
+  // Skor kapisi (docs/database/2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql):
+  // yazma submit_score(), herkese acik okuma game_leaderboard() ile yapilir.
+  // Migration henuz uygulanmamissa PostgREST fonksiyonu bulamaz (PGRST202 /
+  // 404); o zaman eski dogrudan tablo yolu kullanilir. Boylece istemci
+  // migration'dan once de sonra da calisir.
+  function isMissingRpc(error, status) {
+    if (!error) return false;
+    const code = String(error.code || '');
+    if (code === 'PGRST202' || code === '42883') return true;
+    return status === 404;
+  }
+
+  // Eksik oldugu goruldu mu? Sayfa omru boyunca her cagrida bos yere 404
+  // almamak icin hatirlanir.
+  const missingRpcs = new Set();
+
+  async function tryRpc(client, name, params) {
+    if (missingRpcs.has(name)) return { missing: true };
+    const result = await client.rpc(name, params);
+    if (result.error && isMissingRpc(result.error, result.status)) {
+      missingRpcs.add(name);
+      return { missing: true };
+    }
+    return result;
+  }
+
+  const SCORE_ERROR_TR = {
+    login_required: 'Global skor icin once giris yapmalisiniz.',
+    unknown_game: 'Bu oyun skor tablosunda tanimli degil.',
+    score_out_of_range: 'Skor gecerli aralikta degil; kaydedilmedi.',
+    rate_limit: 'Cok hizli: bir dakika bekle, sonra tekrar kaydet.',
+    daily_limit: 'Bugunluk skor siniri doldu. Yarin yine gel.'
+  };
+
+  function scoreErrorMessage(error) {
+    const raw = String(error?.message || '');
+    const key = Object.keys(SCORE_ERROR_TR).find((name) => raw.includes(name));
+    return key ? SCORE_ERROR_TR[key] : toMessage(error);
+  }
+
+  const toInt = (value) => Math.trunc(Number(value) || 0);
+
   async function saveGameScore(score) {
     const client = await requireClient();
     const user = await getUser();
@@ -526,12 +568,26 @@
       game_key: score.game_key || 'cyberpunk-logic',
       user_id: user.id,
       initials: fallbackInitials,
-      score: Number(score.score) || 0,
-      duration_seconds: Math.max(0, Number(score.duration_seconds) || 0),
-      trace: Math.max(0, Math.min(100, Number(score.trace) || 0)),
-      best_streak: Math.max(0, Number(score.best_streak) || 0)
+      score: toInt(score.score),
+      duration_seconds: Math.max(0, toInt(score.duration_seconds)),
+      trace: Math.max(0, Math.min(100, toInt(score.trace))),
+      best_streak: Math.max(0, toInt(score.best_streak))
     };
 
+    const rpc = await tryRpc(client, 'submit_score', {
+      p_game_key: payload.game_key,
+      p_score: payload.score,
+      p_duration_seconds: payload.duration_seconds,
+      p_trace: payload.trace,
+      p_best_streak: payload.best_streak,
+      p_initials: payload.initials
+    });
+    if (!rpc.missing) {
+      if (rpc.error) throw new Error(scoreErrorMessage(rpc.error));
+      return Array.isArray(rpc.data) ? rpc.data[0] : rpc.data;
+    }
+
+    // Eski yol: migration uygulanana kadar.
     const { data, error } = await client
       .from('game_scores')
       .insert(payload)
@@ -544,6 +600,16 @@
 
   async function fetchGameLeaderboard(gameKey = 'cyberpunk-logic', limit = 10) {
     const client = await requireClient();
+    const rpc = await tryRpc(client, 'game_leaderboard', {
+      p_game_key: gameKey,
+      p_limit: Math.max(1, toInt(limit) || 10)
+    });
+    if (!rpc.missing) {
+      if (rpc.error) throw new Error(toMessage(rpc.error));
+      return Array.isArray(rpc.data) ? rpc.data : [];
+    }
+
+    // Eski yol: migration uygulanana kadar.
     const { data, error } = await client
       .from('game_scores')
       .select('id, initials, score, duration_seconds, trace, best_streak, created_at')
