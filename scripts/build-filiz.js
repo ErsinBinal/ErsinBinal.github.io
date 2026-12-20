@@ -120,9 +120,9 @@ const classify = (candidates, baslangic) => {
     if (islenen >= CLASSIFY_BUDGET) break;
     const c = candidates[i];
     islenen += 1;
-    const t0 = Date.now();
+    // Sure (ms) DOSYAYA YAZILMAZ: ayni girdi her gece ayni filiz.json'u
+    // uretmeli. Duvar saati her kosuda oynar ve "degisiklik yok"u bozar.
     const r = okkam._search(c.target, VISITOR);
-    const ms = Date.now() - t0;
     const dataBits = okkam._dataBits(c.target);
     if (r.found) {
       solved.push({
@@ -132,7 +132,6 @@ const classify = (candidates, baslangic) => {
         bits: r.bits,
         gain: Math.round(((dataBits - r.bits) / dataBits) * 100),
         tried: r.tried,
-        ms,
         phase: r.phase
       });
     } else {
@@ -145,8 +144,7 @@ const classify = (candidates, baslangic) => {
         bits: ruleBits,
         gain: Math.round(((dataBits - ruleBits) / dataBits) * 100),
         seal: seal(c.program),
-        tried: r.tried,
-        ms
+        tried: r.tried
       });
     }
   }
@@ -208,7 +206,9 @@ const birlestir = (eski, yeni) => {
     const key = item.target.join(',');
     if (gorulen.has(key)) continue;
     gorulen.add(key);
-    out.push(item);
+    // Eski kosulardan kalan `ms` alani da atilir (deterministik cikti).
+    const { ms: _ms, ...temiz } = item;
+    out.push(temiz);
   }
   return out;
 };
@@ -235,8 +235,8 @@ const payload = {
     tarandi: scanned,
     uzunluk: MAX_DISCOVER_LENGTH,
     dizi: found.size,
-    terim: TERMS,
-    ms: discoverMs
+    terim: TERMS
+    // ms yok: cikti deterministik kalmali (yalniz konsola yazilir).
   },
   elek: {
     aday: found.size,

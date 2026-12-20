@@ -115,16 +115,18 @@ jobs:
             require('fs').writeFileSync('/tmp/filiz-pr.md', gövde);
           "
 
-      # PR ACILAMAZSA IS DUSMEZ.
-      # 2026-09-05..08 arasi dort gece ust uste burada dustu; hata:
-      # "Resource not accessible by integration" — yani deponun
-      # "Allow GitHub Actions to create and approve pull requests" ayari
-      # kapali. Dal ITILEBILIYORDU (contents: write calisiyor), sadece PR
-      # acilamiyordu. Sessizce dusmek yerine: dal hazir kalir, ozete
-      # tek tiklik karsilastirma bagi yazilir, is YESIL biter.
+      # PR ACILAMAZSA IS DUSER (KIRMIZI).
+      # 2026-09-05..12-19 arasi her gece burada "Resource not accessible by
+      # integration" ile dustu ama continue-on-error yuzunden is YESIL
+      # gorundu; uretim uc ay main'e inmedi. Token'da PullRequests: write
+      # vardi; asil sebep depoda Pull requests ozelliginin KAPALI olmasi
+      # (Settings -> General -> Features -> Pull requests). Ayrica
+      # Settings -> Actions -> General -> "Allow GitHub Actions to create
+      # and approve pull requests" acik olmali. Artik sessiz basari yok:
+      # PR acilamazsa is kirmizi biter, dal hazir kalir, ozete tek tiklik
+      # karsilastirma bagi yazilir.
       - name: PR ac (main'e ASLA push etme)
         id: pr
-        continue-on-error: true
         if: steps.zar.outputs.degisiklik != 'hayir'
         uses: peter-evans/create-pull-request@v7
         with:
@@ -137,16 +139,18 @@ jobs:
           delete-branch: true
 
       - name: PR acilamadiysa yolu goster
-        if: steps.pr.outcome == 'failure'
+        if: failure() && steps.pr.outcome == 'failure'
         run: |
           {
-            echo "### PR acilamadi — is yine de basarili"
+            echo "### PR acilamadi — is KIRMIZI"
             echo ""
-            echo "Uretim tamamlandi ve **dal itildi**; kaybolan bir sey yok."
+            echo "Uretim tamamlandi ve dal itildi; kaybolan bir sey yok."
+            echo "Ama main'e inmedi: site bu gecenin uretimini gormuyor."
             echo ""
-            echo "Sebep genellikle tek bir depo ayaridir:"
-            echo "Settings → Actions → General → Workflow permissions →"
-            echo "**Allow GitHub Actions to create and approve pull requests**"
+            echo "Kontrol edilecek iki depo ayari:"
+            echo "1. Settings → General → Features → **Pull requests** acik mi"
+            echo "2. Settings → Actions → General → Workflow permissions →"
+            echo "   **Allow GitHub Actions to create and approve pull requests**"
             echo ""
             echo "Simdi tek tikla acabilirsin:"
             echo "https://github.com/$GITHUB_REPOSITORY/compare/main...filiz/gece-uretimi?expand=1"
