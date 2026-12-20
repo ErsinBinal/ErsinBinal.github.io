@@ -3,12 +3,12 @@
 Son güncelleme: 18 Temmuz 2026 (Home Protocol Faz 3A eş güdümü)
 Durum: **KAPANDI — A0/A1/A2/A3/B1/B2 tamamlandı ve canlı doğrulandı. Aktif
 geliştirme hattı yeniden Home Protocol modülerleştirmesidir.**
-Aktif hat: [Home Protocol Modülerleştirme](home-protocol-modularization-handoff.md).
+Aktif hat: [Home Protocol Modülerleştirme](../home-protocol-modularization-handoff.md).
 
 Bu belge P0/P1 üretim güvenliği çalışmalarının tek yaşayan takip noktasıdır.
 Oturum yarıda kalırsa önce buradaki “Güncel durum” ve “Sonraki kesin adım”
 bölümleri okunmalıdır. Teknik bulguların başlangıç kanıtı
-[Site Teknik Değerlendirmesi](site-teknik-degerlendirme-2026-07-17.md) içindedir.
+[Site Teknik Değerlendirmesi](../site-teknik-degerlendirme-2026-07-17.md) içindedir.
 
 ## Öncelik kilidi
 
@@ -336,7 +336,7 @@ kapısı yapılmadı, production dry-run paketlemesi başarılı.
 ## Sonraki kesin adım
 
 Üretim sertleştirme hattı kapalıdır. Yeni aktif iş
-[Home Protocol Modülerleştirme Handoff](home-protocol-modularization-handoff.md)
+[Home Protocol Modülerleştirme Handoff](../home-protocol-modularization-handoff.md)
 içindeki Faz 3A'dır. Faz 2D canlı kabulü tamamlandı; shard ekonomi çekirdeği
 yerelde hazırlandı ve inceleme/yayın sırası o belgede tutulur.
 

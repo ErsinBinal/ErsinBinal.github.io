@@ -11,13 +11,13 @@ Nokta-zaman teknik incelemesi ve öncelikli geliştirme kuyruğu:
 Ana terminal ayrıştırmasının yaşayan uygulama kaydı:
 [Home Protocol Modülerleştirme Handoff](../home-protocol-modularization-handoff.md).
 Canlı terminal ürünü ve `/ruins` extension sınırı:
-[Sinyal Arkeolojisi Handoff](../sinyal-arkeolojisi-handoff.md).
+[Sinyal Arkeolojisi Handoff](../archive/sinyal-arkeolojisi-handoff.md).
 Terminal yön bulma, tamamlama ve Yaşayan Atlas fazları:
 [Terminal Navigasyonu — Sinyal Pusulası Handoff](../terminal-navigation-handoff.md).
 Üye özel mesajı, engelleme ve SMS dönemi sembol rafı:
 [Sosyal Sohbet UX Handoff](../chat-social-ux-handoff.md).
 P0/P1 güvenlik ve dağıtım kapanış kaydı:
-[Üretim Sertleştirme Handoff](../production-hardening-handoff.md).
+[Üretim Sertleştirme Handoff](../archive/production-hardening-handoff.md).
 Gerçek HTTP güvenlik header'ları ve hosting sınırı:
 [ADR-001 — HTTP Güvenlik Header'ları ve Hosting](adr-001-http-security-headers.md).
 
@@ -332,7 +332,10 @@ Kurulu (bkz. [tests/README.md](../../tests/README.md)):
   Supabase erişimi. `npm run test:smoke`.
 - `tests/e2e/` — Playwright (sayfa yüklemeleri, üyelik onay akışı, hukuki
   bağlantılar; tam kayıt `RUN_SIGNUP=1` ile opsiyonel).
-- `.github/workflows/flow-check.yml` — `workflow_dispatch` ile **elle tetikle**.
+- `tests/e2e/sayfa-hatalari.spec.mjs` — sitemap'teki her sayfa, yakalanmamış
+  JS hatası olmadan açılmalı.
+- `.github/workflows/flow-check.yml` — her main push'unda check + smoke + e2e,
+  push edilen commit'e karşı (yerel sunucu); Pages deploy'undan sonra canlı smoke.
 
 > Mimariyi güncel tutmak için: yeni sayfa/akış eklediğinde ilgili Mermaid
 > bloğuna düğüm + durum tablosuna satır ekle.

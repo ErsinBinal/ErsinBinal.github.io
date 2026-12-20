@@ -90,7 +90,7 @@ main'e push edildi (GitHub Pages otomatik yayinlar).
 > Faz 3B shop satın alma sınırı da canlı kabul edildi; terminal
 > modülerleştirmesi burada park edildi. Kart/collect mimari işi ayrı bekliyor.
 >
-> Son tamamlanan ürün: [Sinyal Arkeolojisi Handoff](sinyal-arkeolojisi-handoff.md).
+> Son tamamlanan ürün: [Sinyal Arkeolojisi Handoff](archive/sinyal-arkeolojisi-handoff.md).
 > Park edilen mimari hat: [Home Protocol Modülerleştirme Handoff](home-protocol-modularization-handoff.md).
 > Terminal navigasyon programı: [Sinyal Pusulası Handoff](terminal-navigation-handoff.md)
 > (N1 ve N1.1 canlı; N2 sıradaki ayrı dilim).

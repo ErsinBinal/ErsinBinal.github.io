@@ -1,18 +1,45 @@
-NOT — Convivium gelistirme gunlugu (aktif)
-===========================================
-Tam gecmis: docs/gunluk-arsiv.txt (2026-06-24 .. 2026-07-02 arasi tum
-turlarin ayrintili kayitlari oraya tasindi). Bu dosya sadece ACIK isleri
-ve son turun ozetini tutar.
+NOT — Convivium gelistirme gunlugu
+==================================
+Bu dosya yayinlanmaz (_config.yml exclude). Ust kisim: guncel calisma
+sekli + dogrulanmis ACIK ISLER. Alttaki TUR OZETI bolumleri 2026-07 tarihli
+GECMIS kayittir; o gunun durumunu anlatir, bugunu degil.
+Tam eski gecmis: docs/gunluk-arsiv.txt. Kapanmis devir belgeleri:
+docs/archive/. Canli surum kaydi: pages/changelog.html + signals.xml.
 
-CALISMA SEKLI (baska bilgisayardan acan icin)
----------------------------------------------
-* Node yerelde YOK -> npm run check calismaz. Dogrulama: git push ->
-  GitHub Actions "Flow Check" smoke otomatik kosar (2026-07-02'den beri
-  her main push'unda) -> GitHub Pages canli -> tarayicida test.
-* Her asset/HTML degisiminde service-worker.js CACHE_NAME bump et.
-  Artik kosulsuz skipWaiting YOK: yeni surum "waiting"te bekler, acik
-  sekmelerde "yeni surum hazir — yenile" cipi cikar (sag alt).
-* Worker degisikligi: cd workers/oracle && npx wrangler deploy
+CALISMA SEKLI (2026-12-20 itibariyla)
+-------------------------------------
+* Node yerelde VAR: npm run check (sozdizimi + satir ici <script>, sync,
+  unit, worker, uretim kapilari, site butunlugu) push'tan ONCE kosar.
+* Yayin ritueli tek komut: npm run publish:slice -- --title ".." --summary ".."
+  (?v= bump, sync, CACHE_NAME, changelog, RSS ogesi + lastBuildDate, check).
+* CI "Flow Check": her main push'unda check + smoke + e2e, CANLIYA DEGIL
+  push edilen commit'e karsi (tests/smoke/serve-static.mjs). Pages deploy'u
+  bitince ayri bir is canliya smoke kosar.
+* Yerelde ayni: node tests/smoke/serve-static.mjs 8080 &
+  SITE_BASE=http://127.0.0.1:8080 npm run test:smoke / npx playwright test
+* Worker degisikligi: npm run deploy:oracle
+
+==========================================================================
+ACIK ISLER (dogrulandi: 2026-12-20)
+==========================================================================
+  [ ] FILIZ gece isi PR acamiyor -> uretim 2026-09-08'den beri main'e
+      inmedi. Sebep depo ayari: Settings -> General -> Features ->
+      Pull requests KAPALI (API: has_pull_requests=false). Ac, ya da gece
+      isinin schedule'unu kaldir. (Is artik bu durumda KIRMIZI biter.)
+  [ ] Kul Hatti II devami: yaya jetpack/katman (W ziplama), modul agacina
+      2. dal, muzik loop'u, denge/kolay mod, gemi hasar gorselleri.
+      (games/ash-runner-2.html'de jetpack yok.)
+  [ ] ACIK KARAR: yaya bombasi K fallback'te; ayri tusa alinsin mi?
+  [ ] PO-10. Klavye & ekran-okuyucu gecisi: aria-live var, focus-trap yok.
+  [ ] PO-11. Sinematik/canvas dusuk-guc "lite mode" + pil/saveData
+      (kodda saveData kullanimi yok).
+  [ ] Bekleyen devir belgeleri (durumlari belgelerin basinda):
+      terminal-navigation (N2 baslamadi), home-protocol-modularization
+      (park), chat-social-ux (girisli backend kabulu), kolektif-rituel
+      (SQL uygulandi mi dogrulanmadi), crude-buster-remake (2 tarayici
+      canli test).
+  [x] PO-6 KAPANDI: site_events tablosu Supabase'de var (REST 200,
+      2026-12-20). site-events.sql tekrar calistirilmaz.
 
 ==========================================================================
 TUR OZETI (2026-07-07) — EKOL AYNASI (stratejik dusunce ekolleri matrisi)
@@ -159,15 +186,9 @@ TUR OZETI (2026-07-02 / 3. tur) — ACIK ISLER TOPLU KAPANIS
   404 yeni echo'lari.
 
 ==========================================================================
-ACIK ISLER (kalan)
+(Eski "ACIK ISLER (kalan)" listesi 2026-12-20'de en uste tasindi ve
+dogrulandi.)
 ==========================================================================
-  [ ] Kul Hatti II devami: yaya jetpack/katman (W ziplama), modul agacina
-      2. dal, muzik loop'u, denge/kolay mod, gemi hasar gorselleri.
-  [ ] ACIK KARAR: yaya bombasi K fallback'te; ayri tusa alinsin mi?
-  [ ] PO-10. Klavye & ekran-okuyucu gecisi (focus-trap, aria-live teyidi).
-  [ ] PO-11. Sinematik/canvas dusuk-guc "lite mode" + pil/saveData.
-  [ ] PO-6 tamamlama: site-events.sql'i Supabase'de calistir (kullanici).
-
 Bugy sonraki adaylar (arsivdeki oneri havuzundan):
   surukle-birak besleme, tur bazli tema paleti, sayfa baglamina gore
   replik, evrim/canavarlasma sfx, 2. evrim dali (branch evolution).
