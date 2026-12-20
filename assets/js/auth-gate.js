@@ -16,6 +16,23 @@
   let sessionUser = null;
   let lastSessionWrite = 0;
 
+  // Oturum hazir sinyali: acik sayfalar "kayit teklif edeyim mi?" diye
+  // buna bakar. Ilk kontrol bitince BIR KEZ cozulur (session ya da null);
+  // ayni anda window'a 'convivium:auth' olayi da atilir. Gec gelen kod
+  // olayi kacirabilir, bu yuzden ready tercih edilmeli.
+  let resolveReady;
+  const ready = new Promise((resolve) => { resolveReady = resolve; });
+  function announce(session) {
+    resolveReady(session || null);
+    try {
+      window.dispatchEvent(new CustomEvent('convivium:auth', {
+        detail: { session: session || null, user: session?.user || null, open: openMode }
+      }));
+    } catch (error) {
+      // CustomEvent yoksa ready yine calisir.
+    }
+  }
+
   function lockPage() {
     document.documentElement.classList.add('auth-locking');
     if (!document.getElementById('auth-lock-style')) {
@@ -66,13 +83,21 @@
 
     document.body.style.visibility = 'visible';
     document.body.style.pointerEvents = 'auto';
-    gate.innerHTML = [
-      '<div style="max-width:520px;border:1px solid #00ff00;padding:22px;background:#050505;box-shadow:0 0 18px rgba(0,255,0,.22)">',
-      '<strong style="display:block;color:#00ff00;font-size:1.1rem;margin-bottom:8px">Uyelik gerekli</strong>',
-      `<p style="margin:0 0 16px">${message}</p>`,
-      `<a href="${loginUrl()}" style="color:#000;background:#00ff00;padding:10px 14px;text-decoration:none;font-weight:700">Giris Yap</a>`,
-      '</div>'
-    ].join('');
+    // Mesaj hata metninden gelebilir: innerHTML degil textContent.
+    const card = document.createElement('div');
+    card.style.cssText = 'max-width:520px;border:1px solid #00ff00;padding:22px;background:#050505;box-shadow:0 0 18px rgba(0,255,0,.22)';
+    const title = document.createElement('strong');
+    title.style.cssText = 'display:block;color:#00ff00;font-size:1.1rem;margin-bottom:8px';
+    title.textContent = 'Üyelik gerekli';
+    const text = document.createElement('p');
+    text.style.cssText = 'margin:0 0 16px';
+    text.textContent = message;
+    const link = document.createElement('a');
+    link.href = loginUrl();
+    link.style.cssText = 'color:#000;background:#00ff00;padding:10px 14px;text-decoration:none;font-weight:700';
+    link.textContent = 'Giriş Yap';
+    card.append(title, text, link);
+    gate.replaceChildren(card);
   }
 
   async function requireSession() {
@@ -82,7 +107,7 @@
         sessionChecked = true;
         return null;
       }
-      setGateMessage('Bu alan Supabase oturumu ile acilir. Once Supabase ayarlarini tamamlayin.');
+      setGateMessage('Bu alan Supabase oturumu ile açılır. Önce Supabase ayarlarını tamamlayın.');
       return null;
     }
 
@@ -114,7 +139,7 @@
         sessionChecked = true;
         return null;
       }
-      setGateMessage(error.message || 'Oturum kontrolu yapilamadi.');
+      setGateMessage(error.message || 'Oturum kontrolü yapılamadı.');
       return null;
     }
   }
@@ -179,6 +204,12 @@
     recordSession,
     recordRecommendation,
     recordGameScore,
+    // Promise<session|null>: ilk oturum kontrolu bitince cozulur.
+    ready,
+    // Senkron bakis: kontrol bitmediyse ya da oturum yoksa null.
+    getUser() {
+      return sessionUser;
+    },
     getElapsedSeconds() {
       return Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
     }
@@ -191,7 +222,8 @@
   });
   window.addEventListener('pagehide', () => recordSession(true));
   function initGate() {
-    requireSession().then((session) => {
+    requireSession().catch(() => null).then((session) => {
+      announce(session);
       if (session) recordSession();
     });
   }
