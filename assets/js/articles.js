@@ -1,6 +1,10 @@
 (function() {
   'use strict';
 
+  // Yerlesik kilavuzlar: terminal haritasi. Makale degil, kendi turleri var
+  // ('kilavuz'); okuma odasinin sayimini sisirmesinler diye ayri sekmede durur.
+  // (Eskiden burada dort yer tutucu makale de vardi — gercek yazilar geldi,
+  // onlar cikti.)
   const fallbackArticles = [
     {
       id: 'guide-terminal',
@@ -204,89 +208,6 @@
         </ul>
         <blockquote>Use <code>score guide</code> for the terminal summary and <code>read score guide</code> when you need this map again.</blockquote>
       `
-    },
-    {
-      id: 'stat-1',
-      slug: 'abonelik-modelinin-yukselisi',
-      title: 'Abonelik Modelinin Yukselisi',
-      date: '2025-03-02',
-      summary: 'Dijital icerik platformlarinin buyumesiyle abonelik modelleri isletmelerin oncelikli stratejisi oldu.',
-      content: `
-        <figure class="article-image">
-          <img class="responsive" src="/assets/icons/og-image.png" alt="Convivium terminal arayuzu" width="1200" height="630" loading="lazy" decoding="async">
-          <figcaption>Surekli gelir modelleri, urun kadar ritim tasarimi da ister.</figcaption>
-        </figure>
-        <h2>Abonelik Ekonomisinin Evrimi</h2>
-        <p>Son yillarda dijital icerik platformlarinin buyumesiyle abonelik modeli isletmelerin oncelikli stratejisi haline geldi. Netflix, Spotify ve benzeri sirketler, kullanicilara surekli icerik sunarak gelir modelini donusturdu.</p>
-        <h3>Neden Abonelik?</h3>
-        <p>Abonelik modelleri sirketlere tahmin edilebilir gelir akisi saglar. Musteri yasam boyu degeri artarken, kazanim maliyetleri daha kontrollu yonetilir. Bu model ozellikle SaaS sirketleri icin guclu bir standarttir.</p>
-        <blockquote>Abonelik modeli, musteri iliskisini bir kerelik satistan surekli deger yaratma surecine tasir.</blockquote>
-        <h3>Basari Faktorleri</h3>
-        <ul>
-          <li>Surekli deger sunumu ve icerik guncellemeleri</li>
-          <li>Musteri sadakati programlari ve kisisellestirme</li>
-          <li>Esnek paketler ve net fiyatlandirma</li>
-          <li>Dusuk giris engelleri ve deneme sureleri</li>
-        </ul>
-      `
-    },
-    {
-      id: 'stat-2',
-      slug: 'dijital-donusumde-yapay-zeka',
-      title: 'Dijital Donusumde Yapay Zeka',
-      date: '2025-02-15',
-      summary: 'Yapay zeka musteri hizmetleri, veri analizi ve otomasyonda buyuk etkiler yaratiyor.',
-      content: `
-        <h2>YZ'nin Is Dunyasindaki Yeri</h2>
-        <p>Yapay zeka, is dunyasinda karar verme hizini ve operasyonel verimliligi degistiriyor. Musteri hizmetleri, veri analizi ve otomasyon alanlarinda etkisi daha gorunur hale geliyor.</p>
-        <h3>Temel Uygulama Alanlari</h3>
-        <ol>
-          <li><strong>Musteri hizmetleri:</strong> Chatbotlar ve sanal asistanlar 7/24 destek sagliyor.</li>
-          <li><strong>Veri analizi:</strong> Buyuk veri setlerinden kullanilabilir icgoruler uretiliyor.</li>
-          <li><strong>Otomasyon:</strong> Rutin isler daha tutarli ve izlenebilir hale geliyor.</li>
-          <li><strong>Kisisellestirme:</strong> Deneyim bireysel ihtiyaclara gore uyarlaniyor.</li>
-        </ol>
-        <p>YZ entegrasyonu artik sadece teknoloji karari degil; organizasyonun nasil ogrendigini belirleyen stratejik bir tercih.</p>
-      `
-    },
-    {
-      id: 'stat-3',
-      slug: 'gelir-modelleri-nasil-evrimlesti',
-      title: 'Gelir Modelleri Nasil Evrimlesti?',
-      date: '2025-01-28',
-      summary: 'Barter ekonomisinden SaaS donemine kadar gelir modellerindeki kirilma noktalari.',
-      content: `
-        <h2>Tarihin Sayfalarinda Gelir Modelleri</h2>
-        <p>Gelir modelleri tarih boyunca teknoloji, guven ve dagitim kanallarinin degisimiyle donustu. Her yeni kanal, degerin nasil paketlenecegine dair yeni bir dil uretti.</p>
-        <h3>Evrim Asamalari</h3>
-        <p><strong>1. Barter ekonomisi:</strong> Mal ve hizmet takasi<br>
-        <strong>2. Para ekonomisi:</strong> Standart degisim araci<br>
-        <strong>3. Perakende:</strong> Fiziksel magaza satislari<br>
-        <strong>4. E-ticaret:</strong> Online satis platformlari<br>
-        <strong>5. Abonelik:</strong> Surekli gelir modelleri<br>
-        <strong>6. Platform ekonomisi:</strong> Cok tarafli pazaryerleri</p>
-        <p>Her asama, teknolojinin actigi yeni firsatlarla ve musteri davranisindaki yeni beklentilerle sekillendi.</p>
-      `
-    },
-    {
-      id: 'stat-4',
-      slug: 'gelir-yonetiminin-gizli-dili',
-      title: 'Fiyatin Otesinde: Gelir Yonetiminin Gizli Dili',
-      date: '2025-03-05',
-      summary: 'Veri temelli fiyatlandirma ve cift tarafli gelir modellerinin avantajlari.',
-      content: `
-        <h2>Modern Fiyatlandirma Stratejileri</h2>
-        <p>Veri temelli fiyatlandirma hem uyelik ucretlerini hem de veri istihbarati gelirlerini kapsayabilir. Cift tarafli gelir modelleri sirketlere daha dayanikli bir gelir mimarisi kurma sansi verir.</p>
-        <h3>Veri Temelli Yaklasim</h3>
-        <p>Sirketler musteri davranislarini analiz ederek dinamik fiyatlandirma yapabiliyor. Boylece talep dalgalanmalarina daha hizli tepki veriliyor ve teklif daha iyi baglama oturuyor.</p>
-        <ul>
-          <li>Talep dalgalanmalarina hizli tepki</li>
-          <li>Kisisellestirilmis fiyat teklifleri</li>
-          <li>Gelir maksimizasyonu</li>
-          <li>Musteri segmentasyonu optimizasyonu</li>
-        </ul>
-        <blockquote>Fiyat sadece bir sayi degil, musteri algisinin ve deger onerisinin bir yansimasidir.</blockquote>
-      `
     }
   ];
 
@@ -302,14 +223,14 @@
   const topicRules = [
     // Kullanim Kilavuzu kendi klasoru olarak durur. EN BASTA olmali: asagidaki
     // 'rehber' kurali da 'kilavuz' kelimesini yakaliyor ve ilk eslesen kazaniyor.
-    { key: 'kilavuz', label: 'Kullanim Kilavuzu', pattern: /kullanim kilavuzu/i },
+    { key: 'kilavuz', label: 'Kullanım Kılavuzu', pattern: /kullanim kilavuzu/i },
     { key: 'rehber', label: 'Rehber', pattern: /rehber|guide|how to play|kullanim|kilavuz|terminal|score|dashboard|oturum/i },
     { key: 'oyun', label: 'Oyun', pattern: /oyun|game|play|arcade|runner|serpent|river|pipe|outrun|logic|signal/i },
     { key: 'uygulama', label: 'Uygulama', pattern: /uygulama|app|oracle|barista|bartender|paradox|ekol|tool/i },
     { key: 'gelir', label: 'Gelir', pattern: /gelir|fiyat|abonelik|pricing|saas|model/i },
     { key: 'yapay-zeka', label: 'Yapay Zeka', pattern: /yapay zeka|ai|yz|otomasyon|veri analizi/i },
     { key: 'platform', label: 'Platform', pattern: /platform|pazaryeri|ekosistem|e-ticaret/i },
-    { key: 'donusum', label: 'Donusum', pattern: /donusum|strateji|operasyon|musteri/i }
+    { key: 'donusum', label: 'Dönüşüm', pattern: /donusum|strateji|operasyon|musteri/i }
   ];
 
   const allowedTags = new Set([
@@ -329,10 +250,12 @@
     return document.querySelector(selector);
   }
 
+  // Duz metin cikarimi ETKISIZ bir belgede yapilir. Canli belgede bir div'e
+  // innerHTML vermek, div bagli olmasa bile <img onerror> calistirir; ham
+  // veritabani icerigi buraya sanitizeHtml'den ONCE geliyor.
   function stripHtml(value) {
-    const box = document.createElement('div');
-    box.innerHTML = String(value || '');
-    return box.textContent.replace(/\s+/g, ' ').trim();
+    const doc = new DOMParser().parseFromString(String(value || ''), 'text/html');
+    return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
   function escapeHtml(value) {
@@ -412,18 +335,52 @@
 
   function slugify(value) {
     if (window.ConviviumBackend?.slugify) return window.ConviviumBackend.slugify(value);
-    return String(value || '')
-      .trim()
+    return kaliciSlug(value);
+  }
+
+  // scripts/build-icerik.js guvenliSlug'in BIREBIR ikizi: /y/<slug>.html dosya
+  // adi bununla uretilir. Biri degisirse oteki de degismeli.
+  const TR_HARF = { 'ı': 'i', 'İ': 'i', 'ş': 's', 'Ş': 's', 'ğ': 'g', 'Ğ': 'g' };
+  function kaliciSlug(ham) {
+    const cevrili = String(ham || '')
+      .replace(/[ıİşŞğĞ]/g, (c) => TR_HARF[c])
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
-      .replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u')
-      .replace(/ş/g, 's')
-      .replace(/ı/g, 'i')
-      .replace(/ö/g, 'o')
-      .replace(/ç/g, 'c')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 96);
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    if (cevrili.length <= 80) return cevrili;
+    const kesik = cevrili.slice(0, 80);
+    const son = kesik.lastIndexOf('-');
+    return (son > 40 ? kesik.slice(0, son) : kesik).replace(/-+$/, '');
+  }
+
+  // --- Kalici adresler: omurgadan (assets/data/icerik.json) ------------------
+  // Hangi kaydin /y/ sayfasi GERCEKTEN var, onu derleme bilir; tahmin etmiyoruz.
+  // Eslesme once veritabani kimligiyle, sonra derlemenin slug kuralıyla.
+  const kaliciAdresler = { id: new Map(), slug: new Map() };
+
+  async function kaliciAdresleriYukle() {
+    try {
+      const cevap = await withTimeout(
+        fetch('/assets/data/icerik.json', { cache: 'no-cache' }), 3000, 'icerik.json zaman asimi');
+      if (!cevap.ok) return;
+      const omurga = await cevap.json();
+      (Array.isArray(omurga?.kayitlar) ? omurga.kayitlar : []).forEach((k) => {
+        if (!k || typeof k.yol !== 'string' || !/^\/y\/[a-z0-9-]+\.html$/.test(k.yol)) return;
+        if (k.id) kaliciAdresler.id.set(String(k.id), k.yol);
+        if (k.slug) kaliciAdresler.slug.set(String(k.slug), k.yol);
+      });
+    } catch (error) {
+      console.warn('[Convivium] icerik.json okunamadi; kalici adresler gizli:', error);
+    }
+  }
+
+  function kaliciYol(article, slug) {
+    if (article.id && kaliciAdresler.id.has(String(article.id))) {
+      return kaliciAdresler.id.get(String(article.id));
+    }
+    return kaliciAdresler.slug.get(kaliciSlug(article.slug || slug)) || '';
   }
 
   function readTime(html) {
@@ -436,11 +393,13 @@
   // 'sira' ile isaretli olan kronolojik akis ister (karalama), digerleri
   // baslik listesi.
   const KINDS = [
-    { anahtar: 'all',    ad: 'Tumu' },
-    { anahtar: 'makale', ad: 'Makaleler' },
-    { anahtar: 'kitap',  ad: 'Kitaplar' },
-    { anahtar: 'film',   ad: 'Filmler' },
-    { anahtar: 'not',    ad: 'Karalamalar', akis: true }
+    { anahtar: 'all',     ad: 'Tümü' },
+    { anahtar: 'makale',  ad: 'Makaleler' },
+    { anahtar: 'kitap',   ad: 'Kitaplar' },
+    { anahtar: 'film',    ad: 'Filmler' },
+    { anahtar: 'not',     ad: 'Karalamalar', akis: true },
+    // Kilavuz veritabaninda degil, sitenin icinde: terminal rehberleri.
+    { anahtar: 'kilavuz', ad: 'Kılavuz' }
   ];
   const KIND_KEYS = new Set(KINDS.map((k) => k.anahtar).filter((k) => k !== 'all'));
 
@@ -468,8 +427,11 @@
       content,
       topic,
       readTime: readTime(content),
-      // Kalici adres: omurganin urettigi statik sayfa.
-      yol: `/y/${slug}.html`
+      // Kalici adres YALNIZ omurgada (icerik.json) sayfasi olan kayitta var.
+      // Digerleri (kilavuz, yerel taslak, henuz derlenmemis yazi) okuma
+      // odasindaki capaya duser: 404'e giden "kalici" adres vermiyoruz.
+      yol: kaliciYol(article, slug),
+      capa: `/pages/makaleler.html#${encodeURIComponent(slug)}`
     };
   }
 
@@ -480,7 +442,7 @@
   }
 
   function topicLabel(key) {
-    if (key === 'all') return 'Tum Kayitlar';
+    if (key === 'all') return 'Tüm Kayıtlar';
     const rule = topicRules.find((item) => item.key === key);
     return rule ? rule.label : 'Notlar';
   }
@@ -534,7 +496,7 @@
   //   Durum  = arsiv kaynagi + son yayin tarihi
   //   Yazi   = gorunen / toplam (filtre degisince guncellenir)
   //   Okuma  = acik makalenin okuma ilerlemesi
-  const panel = { source: 'Hazirlaniyor', latest: '' };
+  const panel = { source: 'Hazırlanıyor', latest: '' };
 
   function renderPanel() {
     setText('articleSource', panel.latest ? `${panel.source} · ${panel.latest}` : panel.source);
@@ -546,7 +508,7 @@
   function updateReadingState() {
     const el = document.getElementById('readingState');
     if (!el) return;
-    if (!state.activeSlug) { el.textContent = 'hazir'; return; }
+    if (!state.activeSlug) { el.textContent = 'hazır'; return; }
     // Okuyucu paneli overflow:hidden; sayfa kayiyor — ilerleme cubuguyla ayni olcu.
     const doc = document.documentElement;
     const span = doc.scrollHeight - window.innerHeight;
@@ -592,7 +554,7 @@
       return `<li class="${heading.tagName === 'H3' ? 'toc-child' : ''}"><a href="#${id}">${escapeHtml(heading.textContent)}</a></li>`;
     }).join('');
 
-    return `<nav class="toc" aria-label="Makale icindekiler"><h4 class="toc-title">Icindekiler</h4><ul>${links}</ul></nav>${box.innerHTML}`;
+    return `<nav class="toc" aria-label="Yazının içindekileri"><h4 class="toc-title">İçindekiler</h4><ul>${links}</ul></nav>${box.innerHTML}`;
   }
 
   function removeCoverMedia(html, media) {
@@ -702,7 +664,7 @@
     if (!state.filtered.length) {
       const empty = document.createElement('p');
       empty.className = 'article-empty-state';
-      empty.textContent = 'Aramanizla eslesen makale yok.';
+      empty.textContent = 'Aramanızla eşleşen yazı yok.';
       container.appendChild(empty);
       return;
     }
@@ -756,7 +718,7 @@
 
     const govde = document.createElement('div');
     govde.className = 'not-govde';
-    govde.innerHTML = sanitizeHtml(article.content);
+    govde.innerHTML = okumaDuzeni(sanitizeHtml(article.content));
 
     const alt = document.createElement('div');
     alt.className = 'not-alt';
@@ -776,9 +738,11 @@
     // Kalici adres: notun da kendi sayfasi var, paylasilabilir.
     const bag = document.createElement('a');
     bag.className = 'not-bag';
-    bag.href = article.yol;
-    bag.textContent = 'bag';
-    bag.setAttribute('aria-label', 'Bu karalamanin kalici adresi');
+    bag.href = article.yol || article.capa;
+    bag.textContent = 'bağ';
+    bag.setAttribute('aria-label', article.yol
+      ? 'Bu karalamanın kalıcı adresi'
+      : 'Bu karalamanın okuma odasındaki adresi');
     alt.appendChild(bag);
 
     kart.appendChild(govde);
@@ -796,7 +760,7 @@
       reader.innerHTML = `
         <div class="reader-empty">
           <span class="reader-empty-mark">_</span>
-          <p>Bu filtrede okunacak makale bulunamadi.</p>
+          <p>Bu filtrede okunacak yazı bulunamadı.</p>
         </div>`;
       renderList();
       return;
@@ -805,7 +769,7 @@
     state.activeSlug = article.slug;
     updateReadingState();
     const media = mediaFromContent(article.content);
-    const safeContent = generateToc(removeCoverMedia(sanitizeHtml(article.content), media));
+    const safeContent = generateToc(removeCoverMedia(okumaDuzeni(sanitizeHtml(article.content)), media));
     const currentIndex = state.filtered.findIndex((item) => item.slug === article.slug);
     const previous = state.filtered[currentIndex - 1];
     const next = state.filtered[currentIndex + 1];
@@ -832,9 +796,9 @@
         ${article.kind === 'not' ? '' : `<p class="reader-summary">${escapeHtml(article.summary)}</p>`}
         ${okuyucuKunyesi(article)}
         <div class="reader-actions">
-          <button class="btn" type="button" data-reader-jump="prev" ${previous ? '' : 'disabled'}>Onceki</button>
+          <button class="btn" type="button" data-reader-jump="prev" ${previous ? '' : 'disabled'}>Önceki</button>
           <button class="btn btn-primary" type="button" data-reader-jump="next" ${next ? '' : 'disabled'}>Sonraki</button>
-          <a class="btn" href="${escapeHtml(article.yol)}">Kalici adres</a>
+          ${article.yol ? `<a class="btn" href="${escapeHtml(article.yol)}">Kalıcı adres</a>` : ''}
           <button class="btn" type="button" data-reader-copy>Link</button>
         </div>
       </header>
@@ -845,13 +809,15 @@
     reader.querySelector('[data-reader-jump="prev"]')?.addEventListener('click', () => renderReader(previous));
     reader.querySelector('[data-reader-jump="next"]')?.addEventListener('click', () => renderReader(next));
     reader.querySelector('[data-reader-copy]')?.addEventListener('click', async (event) => {
-      // Paylasilan sey artik sayfa-ici capa degil, yazinin kendi adresi.
-      const url = `${window.location.origin}${article.yol}`;
+      // Paylasilan sey: sayfasi varsa yazinin kendi adresi, yoksa okuma
+      // odasindaki capasi. Asla var olmayan bir /y/ adresi.
+      const url = `${window.location.origin}${article.yol || article.capa}`;
+      const button = event.currentTarget;
       try {
         await navigator.clipboard.writeText(url);
-        event.currentTarget.textContent = 'Kopyalandi';
+        button.textContent = 'Kopyalandı';
         window.setTimeout(() => {
-          event.currentTarget.textContent = 'Link';
+          button.textContent = 'Link';
         }, 1200);
       } catch (error) {
         window.prompt('Makale linki', url);
@@ -880,7 +846,7 @@
   // JSON, </script> kacisiyla (<) yazilir; icerik enjeksiyonuna kapali.
   function updateArticleSeo(article) {
     document.title = `${article.title} | Convivium Makaleler`;
-    const url = `https://ersinbinal.github.io/pages/makaleler.html#${encodeURIComponent(article.slug)}`;
+    const url = `https://ersinbinal.github.io${article.yol || article.capa}`;
     const data = {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -905,8 +871,8 @@
 
   // Kitap/film okuyucusunda kunye: eserin kendisi hakkinda ne biliyoruz.
   const OKUYUCU_META = {
-    yazar: 'Yazar', cevirmen: 'Ceviri', yonetmen: 'Yonetmen',
-    yil: 'Yil', sayfa: 'Sayfa', sure: 'Sure', ulke: 'Ulke'
+    yazar: 'Yazar', cevirmen: 'Çeviri', yonetmen: 'Yönetmen',
+    yil: 'Yıl', sayfa: 'Sayfa', sure: 'Süre', ulke: 'Ülke'
   };
 
   function okuyucuKunyesi(article) {
@@ -942,7 +908,7 @@
     const links = related
       .map((item) => `<button type="button" data-related-slug="${escapeHtml(item.slug)}">${escapeHtml(item.title)}</button>`)
       .join('');
-    return `<section class="related-strip"><h3>Devam rotalari</h3><div class="related-links">${links}</div></section>`;
+    return `<section class="related-strip"><h3>Devam rotaları</h3><div class="related-links">${links}</div></section>`;
   }
 
   async function bootReader() {
@@ -953,36 +919,43 @@
     backend?.recordSiteEvent?.('articles.view', '/pages/makaleler.html');
     const localArticles = loadLocalArticles();
     let remoteArticles = [];
+    // Kalici adres haritasi canli arsivle AYNI ANDA iner; merge'den once hazir.
+    const adresler = kaliciAdresleriYukle();
+    oturumBaglantilari(backend);
 
     if (backend?.isConfigured?.()) {
-      panel.source = 'Hazirlaniyor'; renderPanel();
-      setStatus('Yayin arsivi guncelleniyor...');
+      panel.source = 'Hazırlanıyor'; renderPanel();
+      setStatus('Yayın arşivi güncelleniyor…');
       try {
         remoteArticles = await withTimeout(
           backend.fetchPublishedArticles(),
           3500,
-          'Veritabani yaniti zaman asimina ugradi.'
+          'Veritabanı yanıtı zaman aşımına uğradı.'
         );
-        panel.source = remoteArticles.length ? 'Canli arsiv' : 'Yerel arsiv';
+        panel.source = remoteArticles.length ? 'Canlı arşiv' : 'Yerel arşiv';
         setStatus(remoteArticles.length
-          ? `${remoteArticles.length} yayin okuma odasina alindi.`
-          : 'Henuz yayinlanmis yeni makale yok; secili arsiv gosteriliyor.');
+          ? `${remoteArticles.length} yayın okuma odasına alındı.`
+          : 'Henüz yayımlanmış yazı yok; kılavuzlar gösteriliyor.');
       } catch (error) {
         console.warn('[Convivium] Remote article load failed:', error);
-        panel.source = 'Yerel arsiv';
-        setStatus('Canli arsive ulasilamadi; kayitli arsiv gosteriliyor.');
+        panel.source = 'Yerel arşiv';
+        setStatus('Canlı arşive ulaşılamadı; kayıtlı arşiv gösteriliyor.');
       }
     } else {
-      panel.source = 'Yerel arsiv';
-      setStatus('Kayitli arsiv gosteriliyor.');
+      panel.source = 'Yerel arşiv';
+      setStatus('Kayıtlı arşiv gösteriliyor.');
     }
+    await adresler;
 
     // Kilavuz ayri bir modulden gelir (assets/js/guide-kilavuz.js).
-    // Yuklenmediyse okuma odasi eskisi gibi calisir.
+    // Yuklenmediyse okuma odasi eskisi gibi calisir. Iki kaynak da 'kilavuz'
+    // turune girer: makale sayimini sisirmez, kendi sekmesinde durur.
     const guideArticles = Array.isArray(window.ConviviumGuideArticles)
       ? window.ConviviumGuideArticles
       : [];
-    state.all = mergeArticles(remoteArticles, guideArticles, fallbackArticles, localArticles);
+    const kilavuz = (liste) => liste.map((item) => ({ ...item, kind: 'kilavuz' }));
+    state.all = mergeArticles(
+      remoteArticles, kilavuz(guideArticles), kilavuz(fallbackArticles), localArticles);
     state.filtered = [...state.all];
     panel.latest = latestDate(state.all) || '';
     renderPanel();
@@ -1009,6 +982,83 @@
     const hashSlug = decodeURIComponent(window.location.hash.replace(/^#/, ''));
     const initial = state.all.find((article) => article.slug === hashSlug) || state.all[0];
     renderReader(initial, { updateHash: Boolean(hashSlug) });
+
+    // Statik dizin (build-icerik yazar) JS'siz ziyaretci ve tarayici icindi;
+    // oda kurulduysa ayni baglantilar okuyucuda var, tekrar gostermiyoruz.
+    const dizin = document.getElementById('icerikDizin');
+    if (dizin && state.all.length) dizin.hidden = true;
+  }
+
+  // Dashboard/Yonetim baglantilari herkese acik gezinmede durmaz: oturum
+  // varsa Dashboard, rol admin ise Yonetim gorunur. Hata sessizce gizli birakir.
+  async function oturumBaglantilari(backend) {
+    if (!backend?.isConfigured?.() || !backend.getSession) return;
+    try {
+      const session = await backend.getSession();
+      if (!session) return;
+      document.querySelectorAll('[data-oturum="uye"]').forEach((el) => { el.hidden = false; });
+      if (backend.isAdmin && await backend.isAdmin()) {
+        document.querySelectorAll('[data-oturum="admin"]').forEach((el) => { el.hidden = false; });
+      }
+    } catch (error) {
+      console.warn('[Convivium] Oturum okunamadi:', error);
+    }
+  }
+
+  // --- Okuma duzeni: yapistirma izleri -------------------------------------
+  // Pages/Notes'tan yapistirilan yazilar build-icerik'te /y/ sayfasi icin
+  // duzeltiliyor; okuma odasi ham veritabani govdesini gosterdigi icin ayni
+  // kurallar burada da gecerli (sanitizeHtml'den SONRA, yalniz gosterimde —
+  // admin'in kaydettigi metne dokunulmaz):
+  //   src'siz <img> atilir; yalniz kalan figur de.
+  //   <p><b>Kisa baslik</b></p> -> <h2>; paragraf icindeki kalin giris kalir.
+  //   Bos <p>, <p><br></p> ve bos <b></b> atilir.
+  function baslikMetni(ham) {
+    const metin = String(ham || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!metin || metin.length > 120) return null;
+    if (/[.,;]$/.test(metin)) return null;
+    if (/[.!?\u2026]\s+\S/.test(metin)) return null;
+    return metin.replace(/\s*:$/, '');
+  }
+
+  function okumaDuzeni(html) {
+    const template = document.createElement('template');
+    template.innerHTML = String(html || '');
+    const kok = template.content;
+
+    kok.querySelectorAll('img').forEach((img) => {
+      if ((img.getAttribute('src') || '').trim()) return;
+      const figur = img.closest('figure');
+      img.remove();
+      if (figur && !figur.querySelector('img, video, iframe, picture, source')) figur.remove();
+    });
+
+    kok.querySelectorAll('b, strong').forEach((el) => {
+      if (!el.textContent.trim() && !el.querySelector('img, br')) el.remove();
+    });
+
+    kok.querySelectorAll('p').forEach((p) => {
+      if (p.closest('blockquote')) return;
+      const anlamli = [...p.childNodes].filter((n) =>
+        !(n.nodeType === Node.TEXT_NODE && !n.textContent.replace(/\u00a0/g, ' ').trim())
+        && !(n.nodeType === Node.ELEMENT_NODE && n.tagName === 'BR'));
+      if (anlamli.length !== 1) return;
+      const tek = anlamli[0];
+      if (tek.nodeType !== Node.ELEMENT_NODE || !/^(B|STRONG)$/.test(tek.tagName)) return;
+      if (tek.children.length) return;
+      const metin = baslikMetni(tek.textContent);
+      if (!metin) return;
+      const h2 = document.createElement('h2');
+      h2.textContent = metin;
+      p.replaceWith(h2);
+    });
+
+    kok.querySelectorAll('p').forEach((p) => {
+      if (p.querySelector('img, video, iframe, picture')) return;
+      if (!p.textContent.replace(/\u00a0/g, ' ').trim()) p.remove();
+    });
+
+    return template.innerHTML;
   }
 
   function markdownToHtml(markdown) {

@@ -46,8 +46,24 @@ const ORNEK = [
   }
 ];
 
+// Omurga (assets/data/icerik.json): hangi kaydin /y/ sayfasi GERCEKTEN var.
+// Kitap ve karalama derlenmis; makale ve film henuz derlenmemis sayilir.
+const OMURGA = {
+  v: 1,
+  kayitlar: [
+    { tur: 'kitap', slug: 'yalnizlik-paylasilmaz', id: ORNEK[1].id, yol: '/y/yalnizlik-paylasilmaz.html' },
+    { tur: 'not', slug: 'not-2026-09-04-1200', id: ORNEK[3].id, yol: '/y/not-2026-09-04-1200.html' }
+  ]
+};
+
 test.describe('Okuma odasi — dort tur', () => {
   test.beforeEach(async ({ page }) => {
+    await page.route('**/assets/data/icerik.json*', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(OMURGA)
+      }));
     await page.route('**/rest/v1/articles*', (route) =>
       route.fulfill({
         status: 200,
@@ -61,8 +77,11 @@ test.describe('Okuma odasi — dort tur', () => {
 
   test('kategori menusu dolu turleri sayiyla listeler', async ({ page }) => {
     const sekmeler = page.locator('#kindMenu .kind-tab');
-    await expect(sekmeler).toHaveCount(5);          // Tumu + 4 tur
-    await expect(sekmeler.nth(0)).toContainText('Tumu');
+    await expect(sekmeler).toHaveCount(6);          // Tümü + 4 tur + Kılavuz
+    await expect(sekmeler.nth(0)).toContainText('Tümü');
+    await expect(sekmeler.nth(1)).toContainText('Makaleler');
+    await expect(sekmeler.nth(1)).toContainText('1');   // kilavuzlar makale sayilmaz
+    await expect(sekmeler.nth(5)).toContainText('Kılavuz');
     await expect(sekmeler.nth(2)).toContainText('Kitaplar');
     await expect(sekmeler.nth(2)).toContainText('1');
   });
@@ -107,7 +126,53 @@ test.describe('Okuma odasi — dort tur', () => {
     await page.locator('#articles .article-row').first().click();
     await expect(page.locator('#reader .yazi-kunye')).toBeVisible();
     await expect(page.locator('#reader .yazi-puan-sayi')).toHaveText('9');
-    await expect(page.locator('#reader a.btn', { hasText: 'Kalici adres' }))
+    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' }))
       .toHaveAttribute('href', '/y/yalnizlik-paylasilmaz.html');
+  });
+
+  test('sayfasi derlenmemis kayitta kalici adres yok, link capaya duser', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.getByRole('button', { name: /Makaleler/ }).click();
+    await page.locator('#articles .article-row').first().click();
+    await expect(page.locator('#reader .reader-title')).toHaveText('Gelir Modelleri');
+    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' })).toHaveCount(0);
+    await page.locator('#reader [data-reader-copy]').click();
+    const kopya = await page.evaluate(() => navigator.clipboard.readText());
+    expect(kopya).toMatch(/\/pages\/makaleler\.html#gelir-modelleri$/);
+  });
+
+  test('kilavuzlar kendi sekmesinde; yer tutucu makaleler yok', async ({ page }) => {
+    await page.locator('#kindMenu .kind-tab', { hasText: 'Kılavuz' }).click();
+    const satirlar = page.locator('#articles .article-row');
+    expect(await satirlar.count()).toBeGreaterThanOrEqual(5);
+    await expect(page.locator('#articles')).toContainText('Convivium Terminal Rehberi');
+    await page.locator('#kindMenu .kind-tab', { hasText: 'Tümü' }).click();
+    await expect(page.locator('#articles')).not.toContainText('Abonelik Modelinin');
+    await expect(page.locator('#articles')).not.toContainText('Dijital Donusumde');
+    // Kilavuzun /y/ sayfasi yok: kalici adres dugmesi cikmaz.
+    await page.locator('#kindMenu .kind-tab', { hasText: 'Kılavuz' }).click();
+    await satirlar.first().click();
+    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' })).toHaveCount(0);
+  });
+
+  test('statik dizin oda kurulunca gizlenir; oturumsuz yonetim baglantisi yok', async ({ page }) => {
+    await expect(page.locator('#icerikDizin')).toBeHidden();
+    await expect(page.locator('.articles-nav a[href="/admin/"]')).toBeHidden();
+    await expect(page.locator('.articles-nav a[href="/account/dashboard.html"]')).toBeHidden();
+  });
+});
+
+test.describe('Okuma odasi — JavaScript olmadan', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('statik dizin derlenmis yazilara baglanir', async ({ page }) => {
+    await page.goto('/pages/makaleler.html');
+    const baglantilar = page.locator('#icerikDizin .icerik-dizin-liste a');
+    expect(await baglantilar.count()).toBeGreaterThan(0);
+    for (const href of await baglantilar.evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
+      expect(href).toMatch(/^\/y\/[a-z0-9-]+\.html$/);
+    }
+    await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]'))
+      .toHaveAttribute('href', '/y/feed.xml');
   });
 });
