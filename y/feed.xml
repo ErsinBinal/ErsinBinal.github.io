@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Uretilir: scripts/build-icerik.js — elle duzenleme. (c) 2026 Ersin Binal -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Convivium — Okuma Odası</title>
+    <link>https://ersinbinal.github.io/pages/makaleler.html</link>
+    <description>Ersin Binal'ın yazıları: makaleler, kitap ve film notları, karalamalar.</description>
+    <language>tr</language>
+    <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
+    <lastBuildDate>Fri, 12 Jun 2026 15:41:00 GMT</lastBuildDate>
+    <atom:link href="https://ersinbinal.github.io/y/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fiyatın Ötesinde: Gelir Yönetiminin Gizli Diliyle Stratejiyi Öğren, Hatırla ve Uygula (2. Kısım)</title>
+      <link>https://ersinbinal.github.io/y/fiyatin-otesinde-gelir-yonetiminin-gizli-diliyle-stratejiyi-ogren-hatirla-ve.html</link>
+      <guid isPermaLink="true">https://ersinbinal.github.io/y/fiyatin-otesinde-gelir-yonetiminin-gizli-diliyle-stratejiyi-ogren-hatirla-ve.html</guid>
+      <pubDate>Fri, 12 Jun 2026 15:41:00 GMT</pubDate>
+      <category>Makale</category>
+      <description>Fiyatın Ötesinde: Gelir Yönetiminin Gizli Diliyle Stratejiyi Öğren, Hatırla ve Uygula (2. Kısım) Meşhur Olaylar Işığında Pazarlamada Fiyatlandırmanın Gelişimi Pazarlamada fiyatlandırma kavramı, ticaretin başlangıcından bu yana işletmelerin ve ekonomilerin merk</description>
+    </item>
+    <item>
+      <title>Fiyatın Ötesinde: Gelir Yönetiminin Gizli Diliyle Stratejiyi Öğren, Hatırla ve Uygula (Giriş)</title>
+      <link>https://ersinbinal.github.io/y/fiyatin-o-tesinde-gelir-yo-netiminin-gizli-diliyle-stratejiyi-o-g-ren-hatirla.html</link>
+      <guid isPermaLink="true">https://ersinbinal.github.io/y/fiyatin-o-tesinde-gelir-yo-netiminin-gizli-diliyle-stratejiyi-o-g-ren-hatirla.html</guid>
+      <pubDate>Thu, 11 Jun 2026 15:38:00 GMT</pubDate>
+      <category>Makale</category>
+      <description>Fiyatlandırmanın takas çağlarından yapay zekâya uzanan evrimini ele alan bu yazı dizisi, profesyonellere iş modellerinde fark yaratacak yenilikçi gelir stratejileri kurgulamaları için ilham vermeyi amaçlıyor.</description>
+    </item>
+  </channel>
+</rss>

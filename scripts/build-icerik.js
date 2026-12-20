@@ -41,6 +41,16 @@
 //   npm run build:icerik              # Supabase'ten cek, json + sayfalar yaz
 //   npm run build:icerik -- --check   # yazma, repo ici suruklenmeyi bildir
 //   npm run build:icerik -- --offline # agi hic deneme, mevcut json'dan uret
+//                                     # (makale govdesi mevcut /y/ sayfasindan
+//                                     #  okunur; sablon degisikligi agsiz da
+//                                     #  uygulanabilir)
+//
+// UC EK CIKTI (hepsi ayni kayitlardan, hepsi --check ile denetlenir)
+//   y/feed.xml                 — yazi akisi (RSS 2.0). signals.xml degisiklik
+//                                gunlugu olarak kalir; okur yaziya abone olur.
+//   sitemap.xml ICERIK bolgesi — kalici adresler.
+//   pages/makaleler.html ICERIK-LISTE bolgesi — JS'siz ziyaretci ve tarayici
+//                                icin duz <ul> baglanti listesi.
 
 const fs = require('fs');
 const path = require('path');
@@ -49,6 +59,14 @@ const root = path.resolve(__dirname, '..');
 const OUT_JSON = path.join(root, 'assets', 'data', 'icerik.json');
 const OUT_DIR = path.join(root, 'y');
 const SITE = 'https://ersinbinal.github.io';
+const OUT_FEED = path.join(OUT_DIR, 'feed.xml');
+const FEED_YOL = '/y/feed.xml';
+const FEED_BASLIK = 'Convivium — Okuma Odası';
+const OKUMA_ODASI = path.join(root, 'pages', 'makaleler.html');
+
+// Govde sinirlari: agsiz modda govde mevcut sayfadan BU isaretlerle okunur.
+const GOVDE_BAS = '<!-- GOVDE:BASLANGIC -->';
+const GOVDE_BIT = '<!-- GOVDE:BITIS -->';
 
 const kontrol = process.argv.includes('--check');
 const agsiz = process.argv.includes('--offline');
@@ -116,13 +134,89 @@ function kacis(s) {
 
 // Govde admin yazisi, yani yari-guvenilir. Yine de script/iframe/on* atilir:
 // script-src 'none' zaten calistirmaz, bu ikinci kilit. Ucuz, geri donusu yok.
-function govdeTemizle(html) {
-  return String(html || '')
+//
+// Ardindan YAPISTIRMA IZLERI duzeltilir (Pages/Notes'tan kopyalanan metin):
+//   - src'siz <img>     : bos kutu olarak gorunuyordu. Atilir, uyarilir.
+//   - <p><b>X</b></p>   : bolum basligi olarak yazilmis ama baslik degil.
+//                         Ekran okuyucu H ile atlayamiyordu. <h2> olur.
+//   - <p><br></p>, <b></b> : bos satir/bos kalin. Atilir.
+//   - ("")("")("")      : yapistirma artigi. Atilir.
+// Hepsi IDEMPOTENT: temiz govdeye tekrar uygulanirsa hicbir sey degismez.
+// Bu sayede agsiz modda mevcut sayfadan okunan govde de guvenle yeniden
+// islenebilir.
+function govdeTemizle(html, uyarilar) {
+  const guvenli = String(html || '')
     .replace(/<script\b[\s\S]*?<\/script\s*>/gi, '')
     .replace(/<iframe\b[\s\S]*?<\/iframe\s*>/gi, '')
     .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, '')
     .replace(/\son[a-z]+\s*=\s*'[^']*'/gi, '')
     .replace(/javascript:/gi, '');
+  return yapistirmaIzleriniTemizle(guvenli, uyarilar);
+}
+
+function srcVarMi(etiket) {
+  const m = etiket.match(/\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+  return Boolean(m && String(m[1] || m[2] || m[3] || '').trim());
+}
+
+function altOku(etiket) {
+  const m = etiket.match(/\salt\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+  return m ? (m[1] || m[2] || '') : '';
+}
+
+// Baslik adayi: paragrafin TEK icerigi tek bir kalin parca. Kisa, cumle degil.
+// Paragraf icindeki kalin giris ("<b>Apple</b>, urunlerinde ...") DOKUNULMAZ:
+// kalin parcanin disinda metin varsa desen zaten eslesmez.
+function baslikMetni(ham) {
+  const metin = ham.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!metin || metin.length > 120) return null;
+  if (/[.,;]$/.test(metin)) return null;              // cumle gibi biten
+  if (/[.!?\u2026]\s+\S/.test(metin)) return null;   // birden cok cumle
+  return metin.replace(/\s*:$/, '');
+}
+
+function yapistirmaIzleriniTemizle(html, uyarilar) {
+  let cikti = html;
+
+  // 1) src'siz gorsel. Figur icindeyse figur de gider: altyazi ("Bu cizim...")
+  //    gorsel olmadan bosluga isaret eder.
+  const srcsiz = [];
+  cikti = cikti.replace(/<figure\b[^>]*>[\s\S]*?<\/figure\s*>/gi, (figur) => {
+    const gorseller = figur.match(/<img\b[^>]*>/gi) || [];
+    if (!gorseller.length || gorseller.some(srcVarMi)) return figur;
+    if (/<(?:video|iframe|picture|source)\b/i.test(figur)) return figur;
+    gorseller.forEach((g) => srcsiz.push(altOku(g)));
+    return '';
+  });
+  cikti = cikti.replace(/<img\b[^>]*>/gi, (etiket) => {
+    if (srcVarMi(etiket)) return etiket;
+    srcsiz.push(altOku(etiket));
+    return '';
+  });
+  if (uyarilar && srcsiz.length) {
+    uyarilar.push(`src'siz gorsel atildi (${srcsiz.length}): `
+      + srcsiz.map((a) => a || '(alt yok)').join(', '));
+  }
+
+  // 2) Yapistirma artigi: ("")("")("") — duz ya da kivrik tirnakla.
+  cikti = cikti.replace(/\s*(?:\((?:""|\u201c\u201d)\)){2,}/g, '');
+
+  // 3) Bos kalin parca.
+  cikti = cikti.replace(/<(b|strong)(?:\s[^>]*)?><\/\1>/gi, '');
+
+  // 4) Sahte baslik -> <h2>. Alinti icindeki kalin paragraf baslik degildir.
+  cikti = cikti.replace(
+    /(<blockquote\b[^>]*>\s*)?<p(?:\s[^>]*)?>\s*<(b|strong)(?:\s[^>]*)?>([^<]*)<\/\2>\s*(?:<br\s*\/?>\s*)*<\/p>/gi,
+    (tum, alinti, _etiket, ic) => {
+      if (alinti) return tum;
+      const metin = baslikMetni(ic);
+      return metin ? `<h2>${metin}</h2>` : tum;
+    });
+
+  // 5) Bos paragraf: <p></p>, <p><br></p>, <p>&nbsp;</p>.
+  cikti = cikti.replace(/<p(?:\s[^>]*)?>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>\s*/gi, '');
+
+  return cikti;
 }
 
 function duzMetin(html) {
@@ -170,8 +264,8 @@ function metaTemizle(tur, ham) {
   return cikti;
 }
 
-const AY = ['Ocak', 'Subat', 'Mart', 'Nisan', 'Mayis', 'Haziran',
-  'Temmuz', 'Agustos', 'Eylul', 'Ekim', 'Kasim', 'Aralik'];
+const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+  'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 function tarihYaz(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
@@ -235,7 +329,7 @@ function mevcutJson() {
 }
 
 // --- Normalizasyon ----------------------------------------------------------
-function normalize(satirlar) {
+function normalize(satirlar, uyarilar) {
   const gorulen = new Set();
   const kayitlar = [];
   const atlanan = [];
@@ -247,7 +341,9 @@ function normalize(satirlar) {
     gorulen.add(slug);
 
     const tur = TURLER[satir.kind] ? satir.kind : 'makale';
-    const govde = govdeTemizle(satir.content_html);
+    const govdeUyari = [];
+    const govde = govdeTemizle(satir.content_html, govdeUyari);
+    govdeUyari.forEach((u) => uyarilar.push(`${slug}: ${u}`));
     const baslik = String(satir.title || '').trim();
     if (!TURLER[tur].basliksiz && !baslik) {
       atlanan.push(`${tur} bassiz: ${slug}`); continue;
@@ -285,8 +381,8 @@ function normalize(satirlar) {
 // Kitap/film kunyesi: degerlendirmenin KONUSU. Makalede boyle bir sey yok —
 // makalenin konusu kendisidir. Bu yuzden kunye yalniz meta tasiyan turde cikar.
 const META_ETIKET = {
-  yazar: 'Yazar', cevirmen: 'Ceviri', yil: 'Yil', sayfa: 'Sayfa',
-  yonetmen: 'Yonetmen', sure: 'Sure', ulke: 'Ulke'
+  yazar: 'Yazar', cevirmen: 'Çeviri', yil: 'Yıl', sayfa: 'Sayfa',
+  yonetmen: 'Yönetmen', sure: 'Süre', ulke: 'Ülke'
 };
 
 function kunyeUret(kayit) {
@@ -344,11 +440,12 @@ function sayfaUret(kayit) {
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${kacis(baslik)} - Convivium</title>
+  <title>${kacis(baslik)} | Convivium</title>
   <meta name="description" content="${kacis(kayit.ozet.slice(0, 200))}">
   <link rel="canonical" href="${kacis(kanonik)}">
+  <link rel="alternate" type="application/rss+xml" title="${kacis(FEED_BASLIK)}" href="${FEED_YOL}">
   <meta name="robots" content="index, follow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'; frame-ancestors 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
 
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="${kacis(baslik)}">
@@ -370,12 +467,12 @@ function sayfaUret(kayit) {
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="yazi-page">
-  <a class="skip-link" href="#content">Icerigi atla</a>
+  <a class="skip-link" href="#content">İçeriği atla</a>
 
   <div class="site yazi-site">
     <nav class="yazi-nav" aria-label="Site navigasyonu">
       <a href="/" class="btn">&#8592; Ana Sayfa</a>
-      <a href="/pages/makaleler.html" class="btn">Okuma Odasi</a>
+      <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
     </nav>
 
     <main id="content" role="main">
@@ -386,7 +483,9 @@ function sayfaUret(kayit) {
         </header>
         ${kunye}
         <div class="yazi-govde">
+${GOVDE_BAS}
 ${kayit._govde}
+${GOVDE_BIT}
         </div>
         ${etiket}
       </article>
@@ -394,12 +493,14 @@ ${kayit._govde}
 
     ${kayit.id ? `<section class="yorumlar" id="yorumlar" data-makale="${kacis(kayit.id)}" aria-label="Yorumlar">
       <h2 class="yorumlar-baslik">Yorumlar</h2>
-      <p class="yorumlar-durum" id="yorumlarDurum">Yorumlar yukleniyor...</p>
+      <p class="yorumlar-durum">Yorumun takma adınla görünür.</p>
+      <p class="yorumlar-durum" id="yorumlarDurum" aria-live="polite">Yorumlar yükleniyor…</p>
+      <noscript><p class="yorumlar-durum">Yorumlar için JavaScript gerekir; yazının kendisi onsuz da okunur.</p></noscript>
     </section>` : ''}
 
     <footer class="yazi-alt">
-      <a href="/pages/makaleler.html" class="btn">Tum yazilar</a>
-      <a href="/signals.xml" class="btn">RSS</a>
+      <a href="/pages/makaleler.html" class="btn">Tüm yazılar</a>
+      <a href="${FEED_YOL}" class="btn">RSS</a>
     </footer>
   </div>
 
@@ -471,6 +572,122 @@ function sitemapYaz(kayitlar, yalnizDogrula) {
   return { durum: 'yazildi', adet: kayitlar.length };
 }
 
+// --- Okuma odasi: tarayicinin ve JS'siz ziyaretcinin gordugu liste -----------
+// Okuma odasi JS ile kuruluyor; JS'siz bakan (tarayici, okuyucu modu, yavas
+// baglanti) eskiden "Kayit 0" goruyordu ve tek bir yaziya baglanti yoktu.
+// Sitemap'teki gibi: dosyanin yalniz isaretli BOLGESI bizim, gerisi elle.
+const LISTE_BAS = '<!-- ICERIK-LISTE:BASLANGIC (uretilir — scripts/build-icerik.js) -->';
+const LISTE_BIT = '<!-- ICERIK-LISTE:BITIS -->';
+const LISTE_GIRINTI = '        ';
+
+function kayitBasligi(k) {
+  return k.baslik || `Karalama — ${tarihYaz(k.tarih)}`;
+}
+
+function okumaOdasiBolgesi(kayitlar) {
+  const satirlar = kayitlar.length
+    ? kayitlar.map((k) => {
+      const tur = (TURLER[k.tur] || TURLER.makale).ad;
+      const tarih = tarihYaz(k.tarih);
+      return `  <li><a href="${kacis(k.yol)}">${kacis(kayitBasligi(k))}</a>`
+        + ` <span>· ${kacis(tur)}${tarih ? ` · ${kacis(tarih)}` : ''}</span></li>`;
+    })
+    : ['  <li>Henüz yayımlanmış yazı yok.</li>'];
+  return [LISTE_BAS, '<ul class="icerik-dizin-liste">', ...satirlar, '</ul>', LISTE_BIT]
+    .join(`\n${LISTE_GIRINTI}`);
+}
+
+function okumaOdasiYaz(kayitlar, yalnizDogrula) {
+  let html;
+  try { html = fs.readFileSync(OKUMA_ODASI, 'utf8'); }
+  catch { return { durum: 'yok' }; }
+  const basIdx = html.indexOf(LISTE_BAS);
+  const bitIdx = html.indexOf(LISTE_BIT);
+  if (basIdx === -1 || bitIdx === -1 || bitIdx < basIdx) return { durum: 'bolge-yok' };
+  const yeni = html.slice(0, basIdx) + okumaOdasiBolgesi(kayitlar)
+    + html.slice(bitIdx + LISTE_BIT.length);
+  if (yeni === html) return { durum: 'guncel' };
+  if (yalnizDogrula) return { durum: 'suruklendi' };
+  fs.writeFileSync(OKUMA_ODASI, yeni);
+  return { durum: 'yazildi', adet: kayitlar.length };
+}
+
+// --- Yazi akisi: y/feed.xml --------------------------------------------------
+// lastBuildDate EN YENI kaydin tarihi, "simdi" degil: ayni veri ayni dosyayi
+// uretmeli, yoksa --check her kosuda suruklenme gorurdu.
+function rfc822(iso) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : d.toUTCString();
+}
+
+function feedUret(kayitlar) {
+  const tarihli = kayitlar.filter((k) => rfc822(k.tarih));
+  const enYeni = tarihli
+    .map((k) => new Date(k.tarih))
+    .sort((a, b) => b - a)[0];
+  const ogeler = kayitlar.map((k) => {
+    const adres = `${SITE}${k.yol}`;
+    const tarih = rfc822(k.tarih);
+    return [
+      '    <item>',
+      `      <title>${kacis(kayitBasligi(k))}</title>`,
+      `      <link>${kacis(adres)}</link>`,
+      `      <guid isPermaLink="true">${kacis(adres)}</guid>`,
+      tarih ? `      <pubDate>${tarih}</pubDate>` : null,
+      `      <category>${kacis((TURLER[k.tur] || TURLER.makale).ad)}</category>`,
+      `      <description>${kacis(String(k.ozet || '').slice(0, 300))}</description>`,
+      '    </item>'
+    ].filter(Boolean).join('\n');
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!-- Uretilir: scripts/build-icerik.js — elle duzenleme. (c) 2026 Ersin Binal -->',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    `    <title>${kacis(FEED_BASLIK)}</title>`,
+    `    <link>${SITE}/pages/makaleler.html</link>`,
+    '    <description>Ersin Binal\'ın yazıları: makaleler, kitap ve film notları, karalamalar.</description>',
+    '    <language>tr</language>',
+    '    <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>',
+    enYeni ? `    <lastBuildDate>${enYeni.toUTCString()}</lastBuildDate>` : null,
+    `    <atom:link href="${SITE}${FEED_YOL}" rel="self" type="application/rss+xml"/>`,
+    ...ogeler,
+    '  </channel>',
+    '</rss>',
+    ''
+  ].filter((satir) => satir !== null).join('\n');
+}
+
+// --- Agsiz mod: makale govdesini mevcut sayfadan oku -------------------------
+// Makale govdesi json'da yok (bilincli; yuk). Agsiz modda sablon degisikligini
+// uygulayabilmek icin govde, daha once uretilmis sayfanin isaretli bolgesinden
+// okunur. Isaretsiz (eski sablon) sayfada govde, </article> oncesindeki son
+// govde kapanisina kadardir.
+function govdeSayfadanOku(slug) {
+  let html;
+  try { html = fs.readFileSync(path.join(OUT_DIR, `${slug}.html`), 'utf8'); }
+  catch { return null; }
+  const bas = html.indexOf(GOVDE_BAS);
+  const bit = html.indexOf(GOVDE_BIT);
+  if (bas !== -1 && bit > bas) {
+    return html.slice(bas + GOVDE_BAS.length, bit).replace(/^\n/, '').replace(/\n$/, '');
+  }
+  const ac = '<div class="yazi-govde">\n';
+  const acIdx = html.indexOf(ac);
+  const makaleSonu = html.lastIndexOf('</article>');
+  if (acIdx === -1 || makaleSonu === -1) return null;
+  const kapanis = html.lastIndexOf('\n        </div>', makaleSonu);
+  if (kapanis <= acIdx) return null;
+  return html.slice(acIdx + ac.length, kapanis);
+}
+
+// /y/ altindaki uretilmis sayfa mi? Nokta ile baslayan dosyalar (macOS'un
+// exFAT/ag diskinde biraktigi ._ meta dosyalari) bizim degil: sayilmaz,
+// silinmez.
+function sayfaDosyasiMi(dosya) {
+  return dosya.endsWith('.html') && !dosya.startsWith('.');
+}
+
 // --- Cikti paketi -----------------------------------------------------------
 function paketle(kayitlar, kaynak) {
   const etiketler = [...new Set(kayitlar.flatMap((k) => k.etiketler))].sort();
@@ -489,22 +706,34 @@ function paketle(kayitlar, kaynak) {
   };
 }
 
-(async () => {
+// Birim testleri saf yardimcilari dogrudan cagirir (tests/unit/icerik.test.mjs);
+// betik yalniz komut satirindan calistirildiginda yazar/denetler.
+module.exports = { guvenliSlug, govdeTemizle, feedUret, okumaOdasiBolgesi };
+if (require.main === module) (async () => {
   const { kaynak, satirlar } = await kayitlariGetir();
 
   let kayitlar, atlanan = [], kaynakAdi = kaynak;
+  const uyarilar = [];
   if (satirlar) {
-    ({ kayitlar, atlanan } = normalize(satirlar));
+    ({ kayitlar, atlanan } = normalize(satirlar, uyarilar));
   } else {
-    // Ag yok: mevcut omurgadan uret. Govde notlarda var, makalelerde sayfada —
-    // bu yuzden makale sayfalari agsiz modda YENIDEN uretilemez, korunur.
+    // Ag yok: mevcut omurgadan uret. Govde notlarda json'da, makalelerde
+    // sayfada. Sayfa okunamazsa o sayfa yeniden uretilemez, korunur.
     const eski = mevcutJson();
     if (!eski) {
       console.error('icerik.json yok ve Supabase okunamadi. Once agli calistir:');
       console.error('  npm run build:icerik');
       process.exit(kontrol ? 0 : 1);
     }
-    kayitlar = eski.kayitlar.map((k) => ({ ...k, _govde: k.govde || null }));
+    kayitlar = eski.kayitlar.map((k) => {
+      if (kontrol) return { ...k, _govde: null };
+      const ham = k.tur === 'not' ? (k.govde || null) : govdeSayfadanOku(k.slug);
+      if (ham == null) return { ...k, _govde: null };
+      const govdeUyari = [];
+      const govde = govdeTemizle(ham, govdeUyari);
+      govdeUyari.forEach((u) => uyarilar.push(`${k.slug}: ${u}`));
+      return k.tur === 'not' ? { ...k, govde, _govde: govde } : { ...k, _govde: govde };
+    });
     kaynakAdi = eski.kaynak || 'yerel';
   }
 
@@ -520,7 +749,7 @@ function paketle(kayitlar, kaynak) {
     }
     const hatalar = [];
     const diskte = fs.existsSync(OUT_DIR)
-      ? new Set(fs.readdirSync(OUT_DIR).filter((f) => f.endsWith('.html')))
+      ? new Set(fs.readdirSync(OUT_DIR).filter(sayfaDosyasiMi))
       : new Set();
     const beklenen = new Set(eski.kayitlar.map((k) => `${k.slug}.html`));
 
@@ -532,8 +761,27 @@ function paketle(kayitlar, kaynak) {
       hatalar.push(`sayim tutmuyor: ${eski.sayim.toplam} yazili, ${sayim} kayit var`);
     }
 
+    // Her kalici adres GERCEK bir dosyaya cozulmeli: okuma odasi "Kalici
+    // adres" dugmesini yalniz json'daki yol icin gosteriyor.
+    for (const k of eski.kayitlar) {
+      if (k.yol !== `/y/${k.slug}.html`) {
+        hatalar.push(`yol slug ile tutmuyor: ${k.yol} (slug: ${k.slug})`);
+      } else if (!fs.existsSync(path.join(root, k.yol))) {
+        hatalar.push(`yol dosyaya cozulmuyor: ${k.yol}`);
+      }
+    }
+
     const sm = sitemapYaz(eski.kayitlar, true);
     if (sm.durum === 'suruklendi') hatalar.push('sitemap.xml icerik bolgesi guncel degil');
+
+    const oda = okumaOdasiYaz(eski.kayitlar, true);
+    if (oda.durum === 'suruklendi') hatalar.push('pages/makaleler.html ICERIK-LISTE bolgesi guncel degil');
+    if (oda.durum === 'bolge-yok') hatalar.push('pages/makaleler.html ICERIK-LISTE isaretleri yok');
+
+    let feed = null;
+    try { feed = fs.readFileSync(OUT_FEED, 'utf8'); } catch { /* asagida */ }
+    if (feed === null) hatalar.push(`akis eksik: ${FEED_YOL}`);
+    else if (feed !== feedUret(eski.kayitlar)) hatalar.push(`akis guncel degil: ${FEED_YOL}`);
 
     if (hatalar.length) {
       console.error('icerik omurgasi surukleniyor:');
@@ -556,7 +804,7 @@ function paketle(kayitlar, kaynak) {
   // Silinen/arsivlenen yazinin sayfasi kalmamali: once sahipsizleri temizle.
   const beklenen = new Set(kayitlar.map((k) => `${k.slug}.html`));
   let silinen = 0;
-  for (const dosya of fs.readdirSync(OUT_DIR).filter((f) => f.endsWith('.html'))) {
+  for (const dosya of fs.readdirSync(OUT_DIR).filter(sayfaDosyasiMi)) {
     if (!beklenen.has(dosya)) { fs.unlinkSync(path.join(OUT_DIR, dosya)); silinen += 1; }
   }
 
@@ -569,6 +817,11 @@ function paketle(kayitlar, kaynak) {
 
   fs.writeFileSync(OUT_JSON, metin);
   const sm = sitemapYaz(paket.kayitlar, false);
+  const oda = okumaOdasiYaz(paket.kayitlar, false);
+  const feedMetni = feedUret(paket.kayitlar);
+  let eskiFeed = null;
+  try { eskiFeed = fs.readFileSync(OUT_FEED, 'utf8'); } catch { /* ilk kurulum */ }
+  if (eskiFeed !== feedMetni) fs.writeFileSync(OUT_FEED, feedMetni);
 
   console.log(`icerik omurgasi yazildi (kaynak: ${kaynakAdi})`);
   const dokum = Object.keys(TURLER)
@@ -579,9 +832,18 @@ function paketle(kayitlar, kaynak) {
     + (silinen ? `, ${silinen} sahipsiz silindi` : ''));
   console.log(`  etiket: ${paket.etiketler.length ? paket.etiketler.join(', ') : '-'}`);
   console.log(`  sitemap: ${sm.durum}${sm.adet ? ` (${sm.adet} url)` : ''}`);
+  console.log(`  okuma odasi listesi: ${oda.durum}`);
+  console.log(`  akis  : ${FEED_YOL} ${eskiFeed === feedMetni ? 'guncel' : 'yazildi'}`);
   console.log(`  boyut : ${(fs.statSync(OUT_JSON).size / 1024).toFixed(1)} KB`);
   if (atlanan.length) {
     console.log(`  atlanan (${atlanan.length}):`);
     atlanan.slice(0, 10).forEach((a) => console.log(`    ${a}`));
+  }
+  if (uyarilar.length) {
+    console.warn(`  UYARI (${uyarilar.length}) — kaynak metni duzeltmek gerekir:`);
+    uyarilar.forEach((u) => console.warn(`    ${u}`));
+  }
+  if (oda.durum === 'bolge-yok') {
+    console.warn('  UYARI: pages/makaleler.html icinde ICERIK-LISTE isaretleri yok; liste yazilmadi.');
   }
 })();
