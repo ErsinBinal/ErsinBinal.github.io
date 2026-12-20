@@ -40,10 +40,20 @@ SKIP_WORKER=1 npm run test:smoke
 SITE_BASE=http://localhost:8000 npm run test:smoke
 ```
 
+Yerel hedef icin `tests/smoke/serve-static.mjs` (GitHub Pages taklidi:
+`/dizin/` -> `index.html`, `_config.yml` exclude listesi -> 404):
+
+```bash
+node tests/smoke/serve-static.mjs 8080 &
+SITE_BASE=http://127.0.0.1:8080 npm run test:smoke
+SITE_BASE=http://127.0.0.1:8080 npm run test:e2e
+```
+
 ## 4. E2E (Playwright, gerçek tarayıcı)
 
 Sayfa yuklemeleri, uyelik onay akisi (zorunlu/opsiyonel kutular), hukuki
-baglantilar.
+baglantilar. `sayfa-hatalari.spec.mjs` sitemap.xml'deki her sayfayi acar ve
+yakalanmamis JS hatasinda (pageerror) duser.
 
 ```bash
 npm ci
@@ -59,7 +69,10 @@ RUN_SIGNUP=1 TEST_EMAIL=ornek@example.com TEST_PASSWORD=GucluSifre123 npm run te
 
 ## 5. CI ve deploy kapısı
 
-GitHub -> Actions -> **Flow Check (smoke + e2e)** -> Run workflow.
+**Flow Check (smoke + e2e)** her main push'unda kosar: `npm run check`, sonra
+smoke + e2e push edilen commit'e karsi (yerel `serve-static.mjs`, canliya
+degil). Pages deploy'u bitince ayri `canli` isi canliya smoke kosar ve
+gelistirme dosyalarinin 404 oldugunu dogrular. Elle: Actions -> Run workflow.
 E2E raporu calisma sonunda `playwright-report` artifact'i olarak indirilebilir.
 Oracle deploy workflow'u `npm ci`, `npm run check` ve Wrangler dry-run
 geçmeden production deploy yapmaz; ardından `/health` version ID'yi loglar.
