@@ -40,14 +40,23 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-item-key="crude-buster" data-item-type="game" data-item-title="Crude Buster"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="crude-buster" data-item-type="game" data-item-title="Crude Buster"></script>
   <link rel="stylesheet" href="/assets/css/crude-buster.css?v=2">
+  <style>
+    .cb-card a { color: var(--cb-gold); }
+    .cb-card [hidden] { display: none; }
+    .cb-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: 0 1px 0 #a9741c; }
+    /* Eve donus: ust sag kose; dokunmatik pad sol altta, cakismaz. */
+    a.cb-home { display: inline-flex; align-items: center; text-decoration: none; text-transform: none; }
+    .cb-login-note { margin-top: 0 !important; color: var(--cb-gold) !important; }
+  </style>
 </head>
 <body>
-  <div id="cb-shell">
+  <noscript><p style="padding:24px;text-align:center;color:#ffce4a">Bu oyun JavaScript gerektirir.</p></noscript>
+  <main id="cb-shell" aria-label="Crude Buster oyun alanı">
     <canvas id="cb-canvas" width="480" height="270" aria-label="Crude Buster oyun alanı" role="img"></canvas>
 
     <!-- HUD -->
@@ -76,6 +85,7 @@
     <div id="cb-continue" style="position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#ffce4a;font-size:0.8rem;text-shadow:1px 1px 0 #000;pointer-events:none;z-index:5"></div>
 
     <div id="cb-topbtns">
+      <a class="cb-btn small cb-home" href="/" aria-label="Convivium ana sayfası">&larr; Convivium</a>
       <button class="cb-btn small" id="cb-pause-btn" type="button" aria-label="Duraklat">II</button>
       <button class="cb-btn small" id="cb-mute-btn" type="button" aria-label="Ses">🔊</button>
     </div>
@@ -113,6 +123,7 @@
         </div>
 
         <div id="cb-online-box" class="cb-online-box hidden">
+          <p class="cb-hint cb-login-note" id="cb-online-login" hidden></p>
           <div class="cb-btnrow">
             <button class="cb-btn small" id="cb-host-btn" type="button">ODA KUR</button>
             <span class="cb-code" id="cb-code-show">-----</span>
@@ -120,10 +131,10 @@
           </div>
           <p class="cb-hint">Kodu partnerine ilet; o "KATIL"a girsin. Partner bağlanınca BAŞLAT açılır.</p>
           <div class="cb-btnrow">
-            <input class="cb-code-input" id="cb-code-input" maxlength="5" placeholder="KOD" autocomplete="off" spellcheck="false">
+            <input class="cb-code-input" id="cb-code-input" maxlength="5" placeholder="KOD" aria-label="Oda kodu" autocomplete="off" spellcheck="false">
             <button class="cb-btn small" id="cb-join-btn" type="button">KATIL</button>
           </div>
-          <p class="cb-status" id="cb-net-status"><span class="cb-dot" id="cb-net-dot"></span></p>
+          <p class="cb-status" id="cb-net-status" aria-live="polite"><span class="cb-dot" id="cb-net-dot"></span></p>
         </div>
 
         <p class="cb-hint">
@@ -171,19 +182,42 @@
           <button class="cb-btn" id="cb-again" type="button">Tekrar</button>
           <button class="cb-btn ghost" id="cb-over-lobby" type="button">Lobi</button>
         </div>
-        <p class="cb-hint">Skor Convivium tablosuna kaydedildi (giriş yapan her oyuncu kendi kaydını tutar).</p>
+        <p class="cb-hint" id="cb-save-hint" aria-live="polite">Skor Convivium tablosuna kaydedildi (giriş yapan her oyuncu kendi kaydını tutar).</p>
       </div>
     </div>
-  </div>
+  </main>
 
   <script src="/assets/js/crude-buster-net.js?v=2"></script>
   <script src="/assets/js/crude-buster.js?v=11"></script>
   <script>
     (function () {
       'use strict';
+      // Giris yalnizca kaliciligi acar: solo ve yerel co-op girissiz oynanir.
+      function loginLink(text) {
+        var a = document.createElement('a');
+        a.href = '/account/auth.html?returnTo=' + encodeURIComponent(location.pathname + location.search);
+        a.textContent = text;
+        return a;
+      }
+      function markGuest() {
+        var hint = document.getElementById('cb-save-hint');
+        if (hint) hint.replaceChildren(loginLink('Skoru kaydetmek için giriş yap'));
+        // Online co-op iki giris yapmis kullaniciyla calisir.
+        var note = document.getElementById('cb-online-login');
+        if (note) {
+          note.replaceChildren(loginLink('Online co-op için giriş yap'));
+          note.hidden = false;
+        }
+        ['cb-host-btn', 'cb-join-btn', 'cb-host-start', 'cb-code-input'].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) b.disabled = true;
+        });
+      }
       function launch() {
         var name = 'Oyuncu';
+        var signedIn = false;
         function go() {
+          if (!signedIn) markGuest();
           window.CrudeBuster.boot({
             selfName: name,
             saveScore: function (p) {
@@ -200,7 +234,10 @@
         // Oyuncu adını (best-effort) al, sonra motoru başlat.
         if (window.ConviviumBackend && window.ConviviumBackend.getUser) {
           window.ConviviumBackend.getUser().then(function (u) {
-            if (u) name = (u.user_metadata && u.user_metadata.display_name) || (u.email ? u.email.split('@')[0] : 'Oyuncu');
+            if (u) {
+              signedIn = true;
+              name = (u.user_metadata && u.user_metadata.display_name) || (u.email ? u.email.split('@')[0] : 'Oyuncu');
+            }
           }).catch(function () {}).then(go);
         } else { go(); }
       }

@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cyberpunk Logic Game | Convivium</title>
-    <meta name="description" content="Kisa mantik sorulari ve retro terminal estetiginde interaktif bulmaca deneyimi.">
+    <meta name="description" content="Kısa mantık soruları ve retro terminal estetiğinde interaktif bulmaca deneyimi.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/games/cyberpunk-logic-game.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="Cyberpunk Logic Game | Convivium">
-    <meta property="og:description" content="Interaktif mantik bulmacalari.">
+    <meta property="og:description" content="İnteraktif mantık bulmacaları.">
     <meta property="og:type" content="game">
     <meta property="og:url" content="https://ersinbinal.github.io/games/cyberpunk-logic-game.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cyberpunk Logic Game | Convivium">
-    <meta name="twitter:description" content="Interaktif mantik bulmacalari.">
+    <meta name="twitter:description" content="İnteraktif mantık bulmacaları.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
@@ -440,12 +440,19 @@
             80% { transform: rotate(-8deg); }
             100% { transform: rotate(0deg); }
         }
+        .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+        .cl-big { font-size: 2em; margin-block: 0.67em; }
+        .cvm-home { margin-top: 12px; font-size: 0.8rem; color: var(--terminal-green); opacity: 0.72; text-decoration: none; }
+        .cvm-home:hover, .cvm-home:focus-visible { opacity: 1; text-decoration: underline; }
+        #score-login-note a { color: var(--terminal-green); }
         .skip-link:focus { position: static; left: 12px; top: 12px; background: #00ff00; color: #000; padding: 8px 12px; z-index:9999; border-radius:4px; }
     </style>
 </head>
 <body>
   <script type="application/ld+json">{ "@context":"https://schema.org","@type":"WebSite","name":"Convivium - Ersin Binal","url":"https://ersinbinal.github.io/" }</script>
+    <noscript><p style="padding:24px;text-align:center">Bu oyun JavaScript gerektirir.</p></noscript>
     <div id="terminal" role="main" aria-label="Cyberpunk Logic Terminal">
+        <h1 class="sr-only">Cyberpunk Logic</h1>
         <a class="skip-link" href="#terminal" style="position:absolute;left:-999px;top:auto;overflow:hidden;">İçeriğe atla</a>
         <div class="scan-line"></div>
         
@@ -454,7 +461,7 @@
         <div id="run-meta"><span id="trace">TRACE: 00%</span><span id="streak">STREAK: 0</span></div>
         
         <div id="intro-animation">
-            <h1>SİSTEM BAŞLATILIYOR...</h1>
+            <h2 class="cl-big">SİSTEM BAŞLATILIYOR...</h2>
             <div id="loading-bar-container">
                 <div id="loading-bar"></div>
             </div>
@@ -468,7 +475,7 @@
         </div>
         
         <div id="results">
-            <h1>TEST TAMAMLANDI</h1>
+            <h2 class="cl-big">TEST TAMAMLANDI</h2>
             <h2>TOPLAM PUANINIZ:</h2>
             <div id="final-score">0</div>
             <div id="result-summary"></div>
@@ -504,12 +511,14 @@
                     <tbody id="scoreboard-body"></tbody>
                 </table>
             </div>
+            <p id="score-login-note" style="margin-top:16px;color:#08f;" aria-live="polite" hidden></p>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
+    <a class="cvm-home" href="/">&larr; Convivium</a>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous"></script>
     <script src="/assets/js/supabase-config.js"></script>
   <script src="/assets/js/supabase-client.js?v=45"></script>
-    <script src="/assets/js/auth-gate.js?v=23" data-item-key="cyberpunk-logic" data-item-type="game" data-item-title="Cyberpunk Logic"></script>
+    <script src="/assets/js/auth-gate.js?v=23" data-auth-mode="open" data-item-key="cyberpunk-logic" data-item-type="game" data-item-title="Cyberpunk Logic"></script>
 
     <script>
         const QUESTION_TIME = 90;
@@ -957,10 +966,27 @@ function showNextLoadingMessage() {
             document.getElementById('scoreboard-entry').style.display = 'block';
             document.getElementById('scoreboard').style.display = 'none';
             document.getElementById('player-initials').value = '';
-            scoreSaveStatusElement.textContent = window.ConviviumBackend && window.ConviviumBackend.isConfigured()
-                ? 'Global skor icin oturum gerekli. Giris yoksa skor bu cihazda saklanir.'
-                : 'Veritabani baglantisi yok; skor bu cihazda saklanir.';
+            document.getElementById('score-login-note').hidden = true;
+            if (!window.ConviviumBackend || !window.ConviviumBackend.isConfigured()) {
+                scoreSaveStatusElement.textContent = 'Veritabanı bağlantısı yok; skor bu cihazda saklanır.';
+            } else if (isSignedIn()) {
+                scoreSaveStatusElement.textContent = 'Kaydet: skor global tabloya yazılır.';
+            } else {
+                scoreSaveStatusElement.replaceChildren('Skor bu cihazda saklanır. ', loginLink());
+            }
             document.getElementById('player-initials').focus();
+        }
+
+        // Girissiz oynanir; global skor yalnizca oturum varsa yazilir.
+        function isSignedIn() {
+            return document.body.classList.contains('auth-granted');
+        }
+
+        function loginLink() {
+            const link = document.createElement('a');
+            link.href = '/account/auth.html?returnTo=' + encodeURIComponent(location.pathname + location.search);
+            link.textContent = 'Skoru kaydetmek için giriş yap';
+            return link;
         }
 
         function getLocalScores() {
@@ -1079,6 +1105,14 @@ function showNextLoadingMessage() {
                 return;
             }
 
+            if (!isSignedIn()) {
+                renderScoreboard(localScores, 'LOCAL SCOREBOARD');
+                const note = document.getElementById('score-login-note');
+                note.replaceChildren('Skor bu cihazda saklandı. ', loginLink());
+                note.hidden = false;
+                return;
+            }
+
             try {
                 scoreSaveStatusElement.textContent = 'Global skor kaydediliyor...';
                 await window.ConviviumBackend.saveGameScore({
@@ -1092,7 +1126,7 @@ function showNextLoadingMessage() {
                 const remoteScores = await loadRemoteLeaderboard();
                 renderScoreboard(remoteScores || localScores, 'GLOBAL SCOREBOARD');
             } catch (error) {
-                scoreSaveStatusElement.textContent = `${error.message} Yerel skor tablosu gosteriliyor.`;
+                scoreSaveStatusElement.textContent = `${error.message} Yerel skor tablosu gösteriliyor.`;
                 renderScoreboard(localScores, 'LOCAL SCOREBOARD');
             }
         };
@@ -1111,6 +1145,7 @@ function showNextLoadingMessage() {
             resultsElement.style.display = 'none';
             document.getElementById('scoreboard-entry').style.display = 'none';
             document.getElementById('scoreboard').style.display = 'none';
+            document.getElementById('score-login-note').hidden = true;
             updateScore();
             showQuestion();
         }

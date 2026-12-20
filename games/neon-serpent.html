@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Neon Serpent | Convivium</title>
-  <meta name="description" content="Neon izgarada klasik yilan: sinyalleri topla, gridi asma, skorunu Convivium tablosuna yaz.">
+  <meta name="description" content="Neon ızgarada klasik yılan: sinyalleri topla, ızgarayı aşma, skorunu Convivium tablosuna yaz.">
   <meta name="author" content="Ersin Binal">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ersinbinal.github.io/games/neon-serpent.html">
@@ -25,7 +25,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Neon Serpent | Convivium">
-  <meta property="og:description" content="Neon izgarada klasik yilan; skor tablosu Supabase'te.">
+  <meta property="og:description" content="Neon ızgarada klasik yılan; skor tablosu Supabase'te.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/games/neon-serpent.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -40,10 +40,10 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-item-key="neon-serpent" data-item-type="game" data-item-title="Neon Serpent"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="neon-serpent" data-item-type="game" data-item-title="Neon Serpent"></script>
 
   <style>
     :root {
@@ -130,6 +130,7 @@
     }
     button.neo:hover, button.neo:focus-visible { background: rgba(0, 255, 204, 0.18); }
     .hint { font-size: 0.66rem; color: var(--muted); margin-top: 10px; }
+    .hint a { color: var(--accent); }
     @media (prefers-reduced-motion: no-preference) {
       .card h1 { animation: pulseGlow 2.4s ease-in-out infinite; }
       @keyframes pulseGlow { 50% { text-shadow: 0 0 18px var(--accent); } }
@@ -138,13 +139,14 @@
 </head>
 <body>
   <header class="bar">
-    <a href="/">&larr; index</a>
+    <a href="/">&larr; Convivium</a>
     <span class="score" id="score" aria-live="polite">SKOR 0</span>
     <span class="best" id="best">EN İYİ 0</span>
     <button class="neo" id="mute" type="button" style="padding:4px 10px;min-height:30px;font-size:0.66rem" aria-pressed="false">ses açık</button>
   </header>
+  <noscript><p class="hint" style="text-align:center">Bu oyun JavaScript gerektirir.</p></noscript>
 
-  <div id="stage">
+  <main id="stage" aria-label="Neon Serpent oyun alanı">
     <canvas id="game" width="576" height="576" aria-label="Neon Serpent oyun alanı" role="img"></canvas>
 
     <div class="card" id="intro">
@@ -164,14 +166,14 @@
         <p id="over-copy">Yılan kendi izine bastı.</p>
         <div class="lb" id="lb"></div>
         <button class="neo" id="again" type="button">Tekrar</button>
-        <p class="hint" id="save-note"></p>
+        <p class="hint" id="save-note" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="card is-hidden" id="paused">
       <div><h2>Duraklatıldı</h2><p>Devam etmek için P ya da dokun.</p></div>
     </div>
-  </div>
+  </main>
 
   <script>
   (() => {
@@ -329,6 +331,14 @@
     // --- Skor kaydı + tablo (best-effort; backend yoksa sessiz) ---
     function saveScore() {
       const note = document.getElementById("save-note");
+      // Girissiz oynanir; skor yalnizca oturum varsa tabloya yazilir.
+      if (!document.body.classList.contains("auth-granted")) {
+        const link = document.createElement("a");
+        link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
+        link.textContent = "Skoru kaydetmek için giriş yap";
+        note.replaceChildren(link);
+        return;
+      }
       try {
         if (window.ConviviumActivity?.recordGameScore) {
           window.ConviviumActivity.recordGameScore({

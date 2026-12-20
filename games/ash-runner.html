@@ -246,6 +246,14 @@
       font-size: 0.74rem;
     }
 
+    .level-card .level-save-note a {
+      color: #ffde7a;
+    }
+
+    .level-card .level-save-note[hidden] {
+      display: none;
+    }
+
     .boot-actions {
       display: flex;
       gap: 8px;
@@ -521,13 +529,14 @@
       }
     }
   </style>
-  <script src="/assets/js/phaser.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-item-key="ash-runner" data-item-type="game" data-item-title="Kul Hatti"></script>
+  <script src="/assets/js/phaser.min.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="ash-runner" data-item-type="game" data-item-title="Kul Hatti"></script>
 </head>
 <body>
+  <noscript><p style="padding:24px;text-align:center;color:#ffde7a">Bu oyun JavaScript gerektirir.</p></noscript>
   <main id="game-shell" aria-label="Kül Hattı arcade oyun alanı">
     <div id="game-container"></div>
   </main>
@@ -552,7 +561,7 @@
     <div class="boot-actions">
       <button id="start-run" type="button">Oyuna Başla</button>
       <button id="mute-toggle" type="button" aria-pressed="false">Ses Açık</button>
-      <a href="/">Index</a>
+      <a href="/">&larr; Convivium</a>
     </div>
   </section>
 
@@ -568,6 +577,7 @@
       <div><span>En iyi zincir</span><strong id="level-chain">x1</strong></div>
     </div>
     <p class="level-achievements" id="level-achievements">Başarılar: değerlendirme bekleniyor.</p>
+    <p class="level-save-note" id="level-save-note" hidden></p>
     <button id="next-level" type="button">Devam Et</button>
   </section>
 
@@ -3212,6 +3222,18 @@
             duration_seconds: window.ConviviumActivity.getElapsedSeconds(),
             best_streak: Math.max(1, this.maxChain)
           });
+        }
+        // Girissiz oynanir; skor yalnizca oturum varsa tabloya yazilir.
+        const saveNote = document.getElementById("level-save-note");
+        if (saveNote) {
+          const guest = this.level >= 2 && !document.body.classList.contains("auth-granted");
+          if (guest) {
+            const link = document.createElement("a");
+            link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
+            link.textContent = "Skoru kaydetmek için giriş yap";
+            saveNote.replaceChildren(link);
+          }
+          saveNote.hidden = !guest;
         }
         const achievementText = this.level >= 3
           ? `Başarılar: ${defeated} faz bekçisi devre dışı, ${this.storyClues}/${this.clueGoal} yörünge izi toplandı, en iyi zincir x${Math.max(1, this.maxChain)}, rift çekirdeği kapatıldı.`
