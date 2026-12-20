@@ -13,12 +13,12 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-F499945B">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard - Convivium</title>
-  <meta name="description" content="Convivium kullanici dashboard'u: oyun skorları, oynama suresi ve uygulama onerileri.">
+  <title>Dashboard | Convivium</title>
+  <meta name="description" content="Convivium kullanıcı dashboard'u: oyun skorları, oynama süresi ve uygulama önerileri.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/account/dashboard.html">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://*.supabase.co wss://*.supabase.co;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://convivium-oracle.convivium.workers.dev https://*.supabase.co wss://*.supabase.co;">
   <meta name="theme-color" content="#00ff00">
   <meta name="convivium-oracle-endpoint" content="https://convivium-oracle.convivium.workers.dev">
   <link rel="manifest" href="/manifest.json">
@@ -33,7 +33,8 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="dashboard-page">
-  <a class="skip-link" href="#content">Icerigi atla</a>
+  <a class="skip-link" href="#content">İçeriği atla</a>
+  <noscript><p>Dashboard için JavaScript gerekli.</p></noscript>
 
   <div class="site site-wide">
     <header class="site-header dashboard-header deck-topbar" role="banner">
@@ -51,34 +52,34 @@
     <main id="content" class="dashboard-layout" role="main">
       <div class="deck-headline">
         <h1 class="deck-title">dashboard</h1>
-        <p class="deck-status" id="dashboardStatus" aria-live="polite">Yukleniyor...</p>
+        <p class="deck-status" id="dashboardStatus" aria-live="polite">Yükleniyor...</p>
       </div>
 
       <!-- Stat seridi: sayfayi acar acmaz "ben neredeyim" -->
-      <section id="dashboardStats" class="deck-stat-strip" aria-label="Ozet sayilar"></section>
+      <section id="dashboardStats" class="deck-stat-strip" aria-label="Özet sayılar"></section>
 
       <section class="dashboard-grid deck-grid">
         <article class="dashboard-panel deck-panel deck-social col-5" aria-label="Gezgin kimligi">
-          <h2>Gezgin Kimligi</h2>
+          <h2>Gezgin Kimliği</h2>
           <div id="dashboardSocial" class="deck-social-body"></div>
         </article>
 
         <article class="dashboard-panel deck-panel col-7">
-          <h2>Iz Raporu</h2>
+          <h2>İz Raporu</h2>
           <div id="dashboardWrapped" class="dashboard-list dashboard-wrapped">
-            <canvas id="wrappedCanvas" width="640" height="800" style="display:none; max-width: 100%; height: auto; border: 1px solid rgba(0, 255, 102, 0.35);" aria-label="Convivium iz raporu karti"></canvas>
-            <p id="wrappedEmpty" style="display:none;">Henuz yeterli iz yok. Oyun oyna, oracle'a sor, dart at — rapor kendini yazar.</p>
-            <button id="wrappedDownload" class="btn" type="button" style="display:none;">Karti indir (PNG)</button>
+            <canvas id="wrappedCanvas" width="640" height="800" style="display:none; max-width: 100%; height: auto; border: 1px solid rgba(0, 255, 102, 0.35);" aria-label="Convivium iz raporu kartı"></canvas>
+            <p id="wrappedEmpty" style="display:none;">Henüz yeterli iz yok. Oyun oyna, oracle'a sor, dart at — rapor kendini yazar.</p>
+            <button id="wrappedDownload" class="btn" type="button" style="display:none;">Kartı indir (PNG)</button>
           </div>
         </article>
 
         <article class="dashboard-panel deck-panel col-7">
-          <h2>Oyun Gecmisi</h2>
+          <h2>Oyun Geçmişi</h2>
           <div id="dashboardGames" class="dashboard-list"></div>
         </article>
 
         <article class="dashboard-panel deck-panel col-5">
-          <h2>Dart Istatistikleri</h2>
+          <h2>Dart İstatistikleri</h2>
           <div id="dashboardDartStats" class="dashboard-list"></div>
         </article>
 
@@ -88,12 +89,12 @@
         </article>
 
         <article class="dashboard-panel deck-panel col-6">
-          <h2>Son Oneriler</h2>
+          <h2>Son Öneriler</h2>
           <div id="dashboardRecommendations" class="dashboard-list"></div>
         </article>
 
         <article class="dashboard-panel deck-panel col-7">
-          <h2>Dart Siralamasi</h2>
+          <h2>Dart Sıralaması</h2>
           <div id="dashboardDartLeaderboard" class="dashboard-list"></div>
         </article>
 
@@ -103,14 +104,14 @@
         </article>
 
         <article class="dashboard-panel deck-panel deck-profile col-12">
-          <h2>Profil Detayi</h2>
+          <h2>Profil Detayı</h2>
           <div id="dashboardProfile" class="dashboard-profile-lines"></div>
         </article>
       </section>
     </main>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=45" defer></script>
   <script src="/assets/js/dart-board-svg.js?v=3" defer></script>

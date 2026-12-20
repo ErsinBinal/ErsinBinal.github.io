@@ -13,12 +13,12 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-EA6F2EE7">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uyelik - Convivium</title>
-  <meta name="description" content="Convivium uyelik ve oturum sayfasi.">
+  <title>Üyelik | Convivium</title>
+  <meta name="description" content="Convivium üyelik ve oturum sayfası.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/account/auth.html">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.workers.dev;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://convivium-oracle.convivium.workers.dev;">
   <meta name="theme-color" content="#00ff00">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
@@ -28,7 +28,8 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="auth-page">
-  <a class="skip-link" href="#content">Icerigi atla</a>
+  <a class="skip-link" href="#content">İçeriği atla</a>
+  <noscript><p>Giriş ve üyelik için JavaScript gerekli.</p></noscript>
 
   <div class="auth-atmosphere" aria-hidden="true">
     <span class="auth-gridline auth-gridline-a"></span>
@@ -40,8 +41,8 @@
     <header class="site-header auth-hero" role="banner">
       <div>
         <p class="auth-kicker">CONVIVIUM ACCESS</p>
-        <h1>Uyelik</h1>
-        <p>Hesap girisi, profil oturumu ve yetki gecidi.</p>
+        <h1>Üyelik</h1>
+        <p>Hesap girişi, profil oturumu ve yetki geçidi.</p>
       </div>
       <nav class="auth-nav" role="navigation" aria-label="Site navigasyonu">
         <a href="/" class="btn">&#8592; Ana Sayfa</a>
@@ -56,7 +57,7 @@
           <span class="auth-status-pulse" aria-hidden="true"></span>
           <div>
             <strong>Durum</strong>
-            <p id="authStatus">Yukleniyor...</p>
+            <p id="authStatus">Yükleniyor...</p>
           </div>
         </div>
 
@@ -70,22 +71,22 @@
       <div class="auth-grid">
         <form id="signInForm" class="form-panel">
           <span class="auth-panel-tag">01</span>
-          <h2>Giris</h2>
+          <h2>Giriş</h2>
           <label>
             E-posta
             <input name="email" type="email" autocomplete="email" required>
           </label>
           <label>
-            Sifre
+            Şifre
             <input name="password" type="password" autocomplete="current-password" required minlength="6">
           </label>
-          <button class="btn btn-primary" type="submit">Giris Yap</button>
+          <button class="btn btn-primary" type="submit">Giriş Yap</button>
           <button class="auth-linkish" id="forgotPassword" type="button">Şifremi unuttum</button>
         </form>
 
         <form id="signUpForm" class="form-panel">
           <span class="auth-panel-tag">02</span>
-          <h2>Yeni Uyelik</h2>
+          <h2>Yeni Üyelik</h2>
           <label>
             Ad
             <input name="first_name" type="text" autocomplete="given-name" required maxlength="40">
@@ -99,19 +100,19 @@
             <input name="email" type="email" autocomplete="email" required>
           </label>
           <label>
-            Sifre
+            Şifre
             <input name="password" type="password" autocomplete="new-password" required minlength="10"
               aria-describedby="passwordHint">
           </label>
           <div class="auth-strength" aria-hidden="true">
             <span></span>
           </div>
-          <ul class="auth-hint auth-rules" id="passwordHint" aria-label="Sifre kurallari">
+          <ul class="auth-hint auth-rules" id="passwordHint" aria-label="Şifre kuralları">
             <li data-rule="length">En az 10 karakter</li>
-            <li data-rule="lower">En az bir kucuk harf (a-z)</li>
-            <li data-rule="upper">En az bir buyuk harf (A-Z)</li>
+            <li data-rule="lower">En az bir küçük harf (a-z)</li>
+            <li data-rule="upper">En az bir büyük harf (A-Z)</li>
             <li data-rule="digit">En az bir rakam (0-9)</li>
-            <li data-rule="symbol">En az bir ozel karakter (! ? - . gibi)</li>
+            <li data-rule="symbol">En az bir özel karakter (! ? - . gibi)</li>
           </ul>
           <p class="auth-sizinti" id="signUpSizinti" hidden role="status" aria-live="polite"></p>
 
@@ -119,18 +120,18 @@
             <legend>Onaylar</legend>
             <label class="auth-consent-item">
               <input name="terms_accepted" type="checkbox" required>
-              <span><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener">Kullanim Kosullari</a>
-              ve <a href="/legal/kvkk-aydinlatma.html" target="_blank" rel="noopener">KVKK Aydinlatma Metni</a>'ni
+              <span><a href="/legal/kullanim-kosullari.html" target="_blank" rel="noopener">Kullanım Koşulları</a>
+              ve <a href="/legal/kvkk-aydinlatma.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni
               okudum, kabul ediyorum. <em>(zorunlu)</em></span>
             </label>
             <label class="auth-consent-item">
               <input name="ai_consent" type="checkbox">
-              <span>Profilimin yapay zeka ile internette arastirilip doldurulmasina
-              <strong>acik riza</strong> veriyorum. <em>(istege bagli)</em></span>
+              <span>Profilimin yapay zekâ ile internette araştırılıp doldurulmasına
+              <strong>açık rıza</strong> veriyorum. <em>(isteğe bağlı)</em></span>
             </label>
           </fieldset>
 
-          <button class="btn btn-primary" type="submit">Uyelik Olustur</button>
+          <button class="btn btn-primary" type="submit">Üyelik Oluştur</button>
         </form>
       </div>
     </main>
@@ -160,7 +161,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=45" defer></script>
   <script src="/assets/js/sifre-sizinti.js" defer></script>
