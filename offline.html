@@ -13,9 +13,9 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-EEC3F5B3">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Offline Node - Convivium</title>
+  <title>Offline Node | Convivium</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://convivium-oracle.convivium.workers.dev; media-src 'self' data: blob:;">
   <style>
     :root {
       --bg: #020302;
@@ -385,8 +385,9 @@
     <div class="node-body">
       <h1 id="node-title">OFFLINE NODE</h1>
       <div class="intro">
-        <p>Bu sayfa hata ekrani degil. Baglanti kesildiginde acilan kucuk bir oda.</p>
-        <p>Node anahtarini bulursan, baglanti geri geldiginde ana terminal sana bir paket teslim edecek.</p>
+        <p>Bu sayfa hata ekranı değil. Bağlantı kesildiğinde açılan küçük bir oda.</p>
+        <p>Node anahtarını bulursan, bağlantı geri geldiğinde ana terminal sana bir paket teslim edecek.</p>
+        <noscript><p>Kasa için JavaScript gerekli. Bağlantı dönünce <a href="/">ana sinyale</a> geç.</p></noscript>
       </div>
 
       <div class="vault-scene" aria-hidden="true">
@@ -434,17 +435,17 @@
       </form>
 
       <div class="online-lock">
-        Isik varken bu node yalnizca bir yanki — izlenir, dokunulmaz.
-        Asil kapi, sinyal sustugunda kendini aralar.
+        Işık varken bu node yalnızca bir yankı — izlenir, dokunulmaz.
+        Asıl kapı, sinyal sustuğunda kendini aralar.
       </div>
 
       <div class="reconnect" id="reconnect">
-        Sandiktan duseni gordun. O artik sana ait —
-        sinyal geri dondugunde, gittigin yerde seni bulacak.
+        Sandıktan düşeni gördün. O artık sana ait —
+        sinyal geri döndüğünde, gittiğin yerde seni bulacak.
         <br><br>
-        Eski bir terminal de onu hatirlar: <em>karanlik cokunce geri cagir</em>.
+        Eski bir terminal de onu hatırlar: <em>karanlık çökünce geri çağır</em>.
         <br><br>
-        <a class="return-link" href="/">Ana sinyale don</a>
+        <a class="return-link" href="/">Ana sinyale dön</a>
       </div>
     </div>
   </main>
@@ -565,13 +566,13 @@
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         if (online) {
-          setStatus('Node su an cevrimici gorunuyor. Sinyal gercekten kesilince tekrar dene.', 'error');
+          setStatus('Node şu an çevrimiçi görünüyor. Sinyal gerçekten kesilince tekrar dene.', 'error');
           return;
         }
 
         const answer = input.value.trim().toLowerCase();
         if (answer !== 'offline') {
-          setStatus('Yanlis anahtar. Paketlerin ilk harflerini oku.', 'error');
+          setStatus('Yanlış anahtar. Paketlerin ilk harflerini oku.', 'error');
           return;
         }
 
@@ -583,7 +584,7 @@
         });
         document.body.classList.add('is-solved');
         try { localStorage.setItem('convivium.bugy.unlocked', '1'); } catch (e) { /* yok say */ }
-        setStatus('Kulucka muhru kirildi. Baglanti gelince yaratik hakkin teslim edilecek.', 'info');
+        setStatus('Kuluçka mührü kırıldı. Bağlantı gelince yaratık hakkın teslim edilecek.', 'info');
       });
 
       window.addEventListener('online', syncNetworkState);
