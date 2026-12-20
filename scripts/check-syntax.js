@@ -73,22 +73,40 @@ function attr(attrs, name) {
   return m ? (m[1] ?? m[2] ?? m[3] ?? '') : null;
 }
 
+// Tarayici gibi SIRAYLA tara. Regex tek basina yetmiyor: bir HTML yorumunun
+// icinde gecen `<script>` kelimesi (index.html'de tembel modul notu boyle
+// anlatiliyor) sahte blok acip arkasindaki turkce metni JS sanıyordu.
+// Bu yuzden once hangisi geliyorsa onu tuket: yorum mu, betik mi.
 function inlineScripts(file) {
   const html = fs.readFileSync(file, 'utf8');
   const blocks = [];
-  // Tarayici da satir ici betigi ilk </script>'te bitirir; ayni kural.
-  const re = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
-  let m;
-  while ((m = re.exec(html))) {
-    const attrs = m[1];
+  let i = 0;
+  while (i < html.length) {
+    const comment = html.indexOf('<!--', i);
+    const open = html.slice(i).search(/<script\b/i);
+    const script = open === -1 ? -1 : i + open;
+    if (script === -1 && comment === -1) break;
+    // Once gelen kazanir; yorum betikten onceyse betik tagi yorumun icindedir.
+    if (comment !== -1 && (script === -1 || comment < script)) {
+      const end = html.indexOf('-->', comment + 4);
+      i = end === -1 ? html.length : end + 3;
+      continue;
+    }
+    const gt = html.indexOf('>', script);
+    if (gt === -1) break;
+    const attrs = html.slice(script + 7, gt);
+    // Tarayici da satir ici betigi ilk </script>'te bitirir; ayni kural.
+    const closeRe = /<\/script\s*>/gi;
+    closeRe.lastIndex = gt + 1;
+    const close = closeRe.exec(html);
+    const bodyEnd = close ? close.index : html.length;
+    i = close ? close.index + close[0].length : html.length;
     if (attr(attrs, 'src') !== null) continue;
     const type = (attr(attrs, 'type') || '').trim().toLowerCase();
     if (!JS_TYPES.has(type)) continue; // ld+json, importmap, sablonlar
-    const code = m[2];
+    const code = html.slice(gt + 1, bodyEnd);
     if (!code.trim()) continue;
-    const bodyStart = m.index + m[0].indexOf('>') + 1;
-    const line = html.slice(0, bodyStart).split('\n').length;
-    blocks.push({ file, line, code, module: type === 'module' });
+    blocks.push({ file, line: html.slice(0, gt + 1).split('\n').length, code, module: type === 'module' });
   }
   return blocks;
 }
