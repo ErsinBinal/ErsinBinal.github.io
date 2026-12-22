@@ -64,7 +64,7 @@ import test from 'node:test';
 //     index.html satir ici betigine (oturumda bir kez, DOMContentLoaded).
 //     Eklenen tel: assets/js/home/lazy.js (createLazyLoader) + pipe/outrun/
 //     koruyucu/radyo/deb icin make*() ve lazyMod(); ~12 satir.
-//     Olcu 4853; +20 pay birakildi. Yeni dilimde once TASI, sonra yaz.
+//     Olcu 4854; +19 pay birakildi. Yeni dilimde once TASI, sonra yaz.
 //
 // Bu test kirildiginda iki mesru cevap vardir:
 //   1. Yeni karar mantigini assets/js/home/<ad>.js altina saf bir factory

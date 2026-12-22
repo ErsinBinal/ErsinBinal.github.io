@@ -41,7 +41,6 @@ Ana bilesenler:
 - Supabase: auth, profil, makale, skor ve oturum verileri.
 - Cloudflare Worker: public Oracle/command AI proxy.
 - Service Worker + Manifest: PWA, offline destek ve cache yonetimi.
-- Native/WASM helper alani: `src/native/bugy-v3`.
 
 Public AI tarafinda browser dogrudan model veya gelistirici araclarina baglanmaz. Browser sadece Cloudflare Worker endpoint'ine istek atar; Worker sirayla Cloudflare Workers AI, Pollinations fallback ve lokal cevap zincirini kullanir.
 
@@ -113,8 +112,7 @@ belgesine bakin.
 │   └── icons/
 ├── workers/oracle/
 ├── docs/database/
-├── scripts/
-└── src/native/bugy-v3/
+└── scripts/
 ```
 
 ## Not

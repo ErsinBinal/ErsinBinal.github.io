@@ -89,10 +89,18 @@ test.describe('Ana sayfa UX sozlesmesi', () => {
   });
 
   test('acilis perdesi tiklamayi yutmaz ve ayni sekmede bir kez oynar', async ({ page }) => {
-    const loader = page.locator('#page-loader');
-    if (await loader.count()) {
-      expect(await loader.evaluate((node) => getComputedStyle(node).pointerEvents)).toBe('none');
-    }
+    // Perde DOM'dan cabuk kalkiyor; kural kendi eklenen bir ogede olculur ki
+    // iddia zamanlamaya bagli olarak sessizce atlanmasin.
+    const pointerEvents = await page.evaluate(() => {
+      document.getElementById('page-loader')?.remove();
+      const node = document.createElement('div');
+      node.className = 'page-loader';
+      document.body.append(node);
+      const value = getComputedStyle(node).pointerEvents;
+      node.remove();
+      return value;
+    });
+    expect(pointerEvents).toBe('none');
     await page.reload();
     await expect(page.locator('#page-loader')).toHaveCount(0);
   });

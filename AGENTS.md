@@ -16,7 +16,7 @@ Important areas:
 - `workers/oracle/src/index.js`: Cloudflare Worker AI proxy for public command/oracle answers.
 - `workers/oracle/README.md`: deploy notes for the Worker.
 - `assets/js/*.js` and `assets/css/*.css`: shared frontend behavior and styling.
-- `src/native/bugy-v3` and `scripts/`: native/game build helpers.
+- `scripts/`: build, sync, validation, and release helpers.
 
 ## Public AI Architecture
 
