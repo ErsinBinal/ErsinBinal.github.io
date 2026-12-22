@@ -479,7 +479,9 @@
         if (r.proc) {
           obj = PROC_BUILDERS[r.proc]();
         } else {
-          const gltf = await gltfLoader.loadAsync('/assets/models/holo/' + r.file + '.glb');
+          // ?v=: modeller KHR_mesh_quantization ile sikistirildi (GLTFLoader yerlesik
+          // destekler, decoder gerekmez). Model degisirse surumu ilerlet.
+          const gltf = await gltfLoader.loadAsync('/assets/models/holo/' + r.file + '.glb?v=2');
           obj = gltf.scene;
         }
         obj.traverse((o) => {
