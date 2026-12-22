@@ -204,7 +204,7 @@ flowchart TD
   dash[dashboard.html] --> petData[(bugy_pets okur)]
 
   v2[bugy-v2.js]
-  v3[bugy-v3-loader.js\n+ wasm]
+  v3[bugy-v3-loader.js]
   v4[bugy-v4.js]
   v4c[bugy-v4-cinema.js]
   deb[deb-companion.js]

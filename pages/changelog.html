@@ -160,6 +160,11 @@
         </header>
 
         <article class="entry">
+            <time datetime="2026-12-22">2026-12-22</time><span class="tag">uygulama</span>
+            <h2>Kapılar açıldı</h2>
+            <p>Oyunlar ve ritüel araçları artık girişsiz açılıyor; giriş yalnızca skorunu ve geçmişini saklar. Yazıların kalıcı adresleri onarıldı, yazılar için ayrı bir akış açıldı: /y/feed.xml. Yorumlar artık gerçek adınla değil, takma adınla görünür. Ana sayfa daha hafif açılıyor; açılış sekansı oturumda bir kez oynar.</p>
+        </article>
+        <article class="entry">
             <time datetime="2026-09-27">2026-09-27</time><span class="tag">sistem</span>
             <h2>Sizmis sifre kontrolu</h2>
             <p>Supabase'in leaked-password korumasi Pro plana kilitli. Ayni isi HaveIBeenPwned'in ucretsiz Pwned Passwords API'siyle kendimiz yapiyoruz. Sifre hicbir yere gitmiyor: tarayici SHA-1 ozetini KENDI hesapliyor ve yalnizca ilk 5 hex karakterini gonderiyor. Bes karakter 1.048.576 kovadan biri demek; icinde yaklasik 800 ozet var, hangisi oldugu anlasilmiyor. Eslestirme yine tarayicida yapiliyor. Ne sifre ne tam ozet disari cikiyor — bir test bunu dogruluyor: giden her istekte yalniz bes hex karakter var. Istek HIBP'ye DOGRUDAN degil Cloudflare Worker uzerinden gidiyor; boylece ziyaretcinin IP'si ucuncu tarafa ulasmiyor ve tarayicinin CSP'sine ucuncu bir host eklemek gerekmiyor. Worker yaniti Add-Padding ile istiyor: padding olmadan yanit BOYUTU tek basina bilgi sizdirir. Kontrol arizada ACIK kalir — Worker kapaliysa, baglanti yoksa veya zaman asimina ugrarsa kayit ENGELLENMEZ; bu bir ek katman, kapinin kendisi degil. Yazarken 700 ms sessizlikten sonra uyariyor, gonderirken engelliyor; politika kurallari saglanmadan ag istegi hic atilmiyor. Ilginc olan su: bes politika kurali da yesil olan bir sifre yine de milyonlarca kez sizmis olabiliyor — kurallarin yakalayamadigi sey tam olarak bu.</p>

@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v287';
+const CACHE_NAME = 'convivium-v288';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -55,7 +55,7 @@ const PRECACHE_ASSETS = [
   '/assets/css/bugy-cinema.css?v=3',
   '/assets/css/bugy-pet.css?v=8',
   '/assets/css/deb-companion.css?v=2',
-  '/assets/css/home.css?v=49',
+  '/assets/css/home.css?v=50',
   '/assets/css/bugy-studio.css?v=3',
   '/assets/css/demir-at.css?v=1',
   '/assets/js/lazy-load.js',
@@ -64,9 +64,9 @@ const PRECACHE_ASSETS = [
   '/assets/js/arcade-kit.js?v=32',
   '/assets/js/neon-sheep.js?v=29',
   '/assets/js/bugy-v2.js?v=2',
-  '/assets/js/bugy-v3-loader.js?v=7',
+  '/assets/js/bugy-v3-loader.js?v=8',
   '/assets/js/bugy-v4.js?v=13',
-  '/assets/js/bugy-v4-cinema.js?v=4',
+  '/assets/js/bugy-v4-cinema.js?v=5',
   '/assets/js/bugy-pet.js?v=16',
   '/assets/js/deb-companion.js?v=4',
   '/assets/js/home/routes.js?v=8',
@@ -108,33 +108,33 @@ const PRECACHE_ASSETS = [
   '/assets/js/home/chat-symbols.js?v=1',
   '/assets/js/home/chat-deck.js?v=8',
   '/assets/js/sfx.js?v=19',
-  '/assets/js/home-protocol.js?v=112',
+  '/assets/js/home-protocol.js?v=113',
   '/assets/js/bugy-studio.js?v=6',
   '/assets/js/service-worker-register.js?v=4',
   '/assets/js/origin-beacon.js?v=1',
   '/assets/vendor/kenney/roguelike-characters/roguelikeChar_transparent.png?v=1',
-  '/assets/js/supabase-client.js?v=45',
-  '/assets/js/articles.js?v=10',
+  '/assets/js/supabase-client.js?v=46',
+  '/assets/js/articles.js?v=11',
   '/assets/js/guide-kilavuz.js?v=1',
   '/assets/img/guides/apps-guide.svg',
   '/assets/img/guides/games-guide.svg',
   '/assets/img/guides/score-guide.svg',
   '/assets/img/guides/terminal-games-guide.svg',
   '/assets/img/guides/terminal-guide.svg',
-  '/assets/js/auth-gate.js?v=23',
+  '/assets/js/auth-gate.js?v=24',
   '/assets/css/crude-buster.css?v=2',
   '/assets/js/crude-buster-net.js?v=2',
-  '/assets/js/crude-buster.js?v=11',
+  '/assets/js/crude-buster.js?v=12',
   '/assets/js/dart-board-svg.js?v=3',
   '/assets/js/dart-online.js?v=2',
-  '/assets/js/dart-atc.js?v=4',
-  '/assets/js/dart-cricket.js?v=3',
-  '/assets/js/dart-skorbord.js?v=10',
+  '/assets/js/dart-atc.js?v=5',
+  '/assets/js/dart-cricket.js?v=4',
+  '/assets/js/dart-skorbord.js?v=11',
   '/assets/js/moto-data.js?v=1',
   '/assets/js/moto-metrics.js?v=1',
   '/assets/js/demir-at.js?v=1',
-  '/assets/js/auth.js?v=7',
-  '/assets/js/admin.js?v=38',
+  '/assets/js/auth.js?v=8',
+  '/assets/js/admin.js?v=39',
   '/assets/js/dashboard.js?v=37',
   '/manifest.json'
 ];
