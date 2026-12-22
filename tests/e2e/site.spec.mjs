@@ -4,8 +4,8 @@ test.describe('Sayfa yuklemeleri', () => {
   const pages = [
     ['/', 'Ana sayfa'],
     ['/account/auth.html', 'Uyelik'],
-    ['/legal/kvkk-aydinlatma.html', 'KVKK Aydinlatma'],
-    ['/legal/kullanim-kosullari.html', 'Kullanim Kosullari']
+    ['/legal/kvkk-aydinlatma.html', 'KVKK Aydınlatma'],
+    ['/legal/kullanim-kosullari.html', 'Kullanım Koşulları']
   ];
   for (const [path, label] of pages) {
     test(`${label} (${path}) yuklenir`, async ({ page }) => {
