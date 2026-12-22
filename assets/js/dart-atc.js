@@ -98,7 +98,7 @@
           state.winner = slot;
           render();
           host.audioCue('game.win');
-          host.showOverlay('Tamamlandi', display(slot) + ' tum hedefleri bitirdi.', true);
+          host.showOverlay('Tamamlandı', display(slot) + ' tüm hedefleri bitirdi.', true);
           if (host.onComplete) host.onComplete(slot);
           return;
         }
@@ -174,14 +174,14 @@
     }
 
     function turnText() {
-      if (state.isComplete) return display(state.winner) + ' kazandi';
+      if (state.isComplete) return display(state.winner) + ' kazandı';
       var slot = state.currentTurn;
       var tgt = 'Hedef ' + labelOf(currentTarget(slot));
       if (isOnline()) {
-        return slot === host.localSlot() ? ('Sira sende — ' + tgt) : ('Rakip oynuyor — ' + tgt);
+        return slot === host.localSlot() ? ('Sıra sende — ' + tgt) : ('Rakip oynuyor — ' + tgt);
       }
-      if (cpuFor(slot)) return display(slot) + ' dusunuyor... (' + tgt + ')';
-      return 'Siradaki: ' + display(slot) + ' — ' + tgt;
+      if (cpuFor(slot)) return display(slot) + ' düşünüyor... (' + tgt + ')';
+      return 'Sıradaki: ' + display(slot) + ' — ' + tgt;
     }
 
     function render() {

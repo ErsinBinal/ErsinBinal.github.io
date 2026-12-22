@@ -42,10 +42,10 @@
   // Supabase sifre politikasi: en az 10 karakter + kucuk/buyuk harf + rakam + ozel karakter.
   const PASSWORD_RULES = {
     length: { test: (v) => v.length >= 10, label: 'en az 10 karakter' },
-    lower: { test: (v) => /[a-z]/.test(v), label: 'kucuk harf' },
-    upper: { test: (v) => /[A-Z]/.test(v), label: 'buyuk harf' },
+    lower: { test: (v) => /[a-z]/.test(v), label: 'küçük harf' },
+    upper: { test: (v) => /[A-Z]/.test(v), label: 'büyük harf' },
     digit: { test: (v) => /\d/.test(v), label: 'rakam' },
-    symbol: { test: (v) => /[^A-Za-z0-9]/.test(v), label: 'ozel karakter (!, ?, - gibi)' }
+    symbol: { test: (v) => /[^A-Za-z0-9]/.test(v), label: 'özel karakter (!, ?, - gibi)' }
   };
 
   // --- Sizmis sifre kontrolu -------------------------------------------------
@@ -92,12 +92,12 @@
       return { engelle: false };
     }
     if (sayi === 0) {
-      sizintiYaz(form, 'iyi', 'Ek kontrol: bu sifre bilinen veri sizintilarinda gorunmuyor.');
+      sizintiYaz(form, 'iyi', 'Ek kontrol: bu şifre bilinen veri sızıntılarında görünmüyor.');
       return { engelle: false };
     }
     sizintiYaz(form, 'kotu',
-      `Ek kontrol: bu sifre bilinen veri sizintilarinda ${modul.sayiYaz(sayi)} kez gorulmus. `
-      + 'Baska bir sifre sec.');
+      `Ek kontrol: bu şifre bilinen veri sızıntılarında ${modul.sayiYaz(sayi)} kez görülmüş. `
+      + 'Başka bir şifre seç.');
     return { engelle: true, sayi };
   }
 
@@ -106,7 +106,7 @@
       .filter((rule) => !rule.test(value))
       .map((rule) => rule.label);
     if (!missing.length) return '';
-    return `Sifre su kosullari da saglamali: ${missing.join(', ')}.`;
+    return `Şifre şu koşulları da sağlamalı: ${missing.join(', ')}.`;
   }
 
   function updateRuleList(form, value) {
@@ -147,7 +147,7 @@
 
   async function refreshSession() {
     if (!backend || !backend.isConfigured()) {
-      setStatus('Supabase baglantisi henuz yapilandirilmadi. Once assets/js/supabase-config.js dosyasini doldurun.', 'warn');
+      setStatus('Supabase bağlantısı henüz yapılandırılmadı. Önce assets/js/supabase-config.js dosyasını doldurun.', 'warn');
       sessionPanel.hidden = true;
       return;
     }
@@ -156,7 +156,7 @@
       const session = await backend.getSession();
       if (!session) {
         sessionPanel.hidden = true;
-        setStatus('Oturum acabilir veya yeni uyelik olusturabilirsiniz.', 'info');
+        setStatus('Oturum açabilir veya yeni üyelik oluşturabilirsiniz.', 'info');
         return;
       }
 
@@ -173,7 +173,7 @@
   signInForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = formData(signInForm);
-    setStatus('Giris yapiliyor...', 'info');
+    setStatus('Giriş yapılıyor...', 'info');
     setFormBusy(signInForm, true);
 
     try {
@@ -194,7 +194,7 @@
     const data = formData(signUpForm);
 
     if (data.terms_accepted !== 'on') {
-      setStatus('Devam etmek icin Kullanim Kosullari ve KVKK Aydinlatma Metni onayi gereklidir.', 'error');
+      setStatus('Devam etmek için Kullanım Koşulları ve KVKK Aydınlatma Metni onayı gereklidir.', 'error');
       return;
     }
 
@@ -204,14 +204,14 @@
       return;
     }
 
-    setStatus('Sifre kontrol ediliyor...', 'info');
+    setStatus('Şifre kontrol ediliyor...', 'info');
     const sizintiSonuc = await sizintiDenetle(signUpForm, data.password || '');
     if (sizintiSonuc.engelle) {
-      setStatus('Bu sifre bilinen veri sizintilarinda yer aliyor. Baska bir sifre sec.', 'error');
+      setStatus('Bu şifre bilinen veri sızıntılarında yer alıyor. Başka bir şifre seç.', 'error');
       return;
     }
 
-    setStatus('Uyelik olusturuluyor...', 'info');
+    setStatus('Üyelik oluşturuluyor...', 'info');
     setFormBusy(signUpForm, true);
 
     try {
@@ -222,7 +222,7 @@
       signUpForm.reset();
       updatePasswordStrength();
       await refreshSession();
-      setStatus('Uyelik istegi alindi. E-posta dogrulamasi aciksa gelen kutunuzu kontrol edin.', 'success');
+      setStatus('Üyelik isteği alındı. E-posta doğrulaması açıksa gelen kutunuzu kontrol edin.', 'success');
     } catch (error) {
       setStatus(error.message, 'error');
     } finally {
@@ -231,7 +231,7 @@
   });
 
   signOutButton.addEventListener('click', async () => {
-    setStatus('Oturum kapatiliyor...', 'info');
+    setStatus('Oturum kapatılıyor...', 'info');
     try {
       await backend.signOut();
       await refreshSession();
@@ -244,14 +244,14 @@
   forgotButton.addEventListener('click', async () => {
     const email = (signInForm.elements.email.value || '').trim();
     if (!email) {
-      setStatus('Sifre sifirlama icin once Giris bolumune e-posta adresinizi yazin.', 'error');
+      setStatus('Şifre sıfırlama için önce Giriş bölümüne e-posta adresinizi yazın.', 'error');
       signInForm.elements.email.focus();
       return;
     }
-    setStatus('Sifirlama baglantisi gonderiliyor...', 'info');
+    setStatus('Sıfırlama bağlantısı gönderiliyor...', 'info');
     try {
       await backend.requestPasswordReset(email);
-      setStatus('Sifre sifirlama baglantisi gonderildi. Gelen kutunuzu ve istenmeyen (spam) klasorunu kontrol edin.', 'success');
+      setStatus('Şifre sıfırlama bağlantısı gönderildi. Gelen kutunuzu ve istenmeyen (spam) klasörünü kontrol edin.', 'success');
     } catch (error) {
       setStatus(error.message, 'error');
     }
@@ -272,13 +272,13 @@
       setStatus(policyError, 'error');
       return;
     }
-    setStatus('Sifre kontrol ediliyor...', 'info');
+    setStatus('Şifre kontrol ediliyor...', 'info');
     const yenileSizinti = await sizintiDenetle(recoveryForm, password);
     if (yenileSizinti.engelle) {
-      setStatus('Bu sifre bilinen veri sizintilarinda yer aliyor. Baska bir sifre sec.', 'error');
+      setStatus('Bu şifre bilinen veri sızıntılarında yer alıyor. Başka bir şifre seç.', 'error');
       return;
     }
-    setStatus('Sifre guncelleniyor...', 'info');
+    setStatus('Şifre güncelleniyor...', 'info');
     setFormBusy(recoveryForm, true);
     try {
       await backend.updatePassword(password);
@@ -311,7 +311,7 @@
   // Suresi dolmus / gecersiz baglantiyla donus: hash'teki hatayi Turkce goster.
   const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
   if (hashParams.get('error_code') === 'otp_expired') {
-    setStatus('Baglantinin suresi dolmus. "Sifremi unuttum" ile yeni bir baglanti isteyin.', 'error');
+    setStatus('Bağlantının süresi dolmuş. "Şifremi unuttum" ile yeni bir bağlantı isteyin.', 'error');
   } else if (hashParams.get('error_description')) {
     setStatus(decodeURIComponent(hashParams.get('error_description').replace(/\+/g, ' ')), 'error');
   }

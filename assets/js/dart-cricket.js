@@ -83,7 +83,7 @@
       render();
       host.audioCue('game.win');
       var msg = winnerSlot
-        ? display(winnerSlot) + ' kazandi (' + state.scores[winnerSlot] + ' puan).'
+        ? display(winnerSlot) + ' kazandı (' + state.scores[winnerSlot] + ' puan).'
         : 'Berabere.';
       host.showOverlay('Cricket bitti', msg, true);
       if (host.onComplete) host.onComplete(winnerSlot);
@@ -236,11 +236,11 @@
     }
 
     function turnText() {
-      if (state.isComplete) return state.winner ? (display(state.winner) + ' kazandi') : 'Berabere';
+      if (state.isComplete) return state.winner ? (display(state.winner) + ' kazandı') : 'Berabere';
       var slot = state.currentTurn;
-      if (isOnline()) return slot === host.localSlot() ? 'Sira sende' : ('Rakip oynuyor: ' + display(slot));
-      if (cpuFor(slot)) return display(slot) + ' dusunuyor...';
-      return 'Siradaki: ' + display(slot);
+      if (isOnline()) return slot === host.localSlot() ? 'Sıra sende' : ('Rakip oynuyor: ' + display(slot));
+      if (cpuFor(slot)) return display(slot) + ' düşünüyor...';
+      return 'Sıradaki: ' + display(slot);
     }
 
     function render() {

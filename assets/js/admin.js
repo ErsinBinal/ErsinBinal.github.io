@@ -108,7 +108,7 @@
 
   function setDirty(isDirty) {
     state.dirty = Boolean(isDirty);
-    dirtyState.textContent = state.dirty ? 'Kaydedilmemis degisiklik var' : 'Degisiklik yok';
+    dirtyState.textContent = state.dirty ? 'Kaydedilmemiş değişiklik var' : 'Değişiklik yok';
     dirtyState.dataset.dirty = String(state.dirty);
   }
 
@@ -128,7 +128,7 @@
 
   function updatePreview() {
     const html = sanitizeHtml(visualEditor.innerHTML || contentInput.value || '');
-    preview.innerHTML = html || '<p>Onizleme burada gorunur.</p>';
+    preview.innerHTML = html || '<p>Önizleme burada görünür.</p>';
   }
 
   function updateStats() {
@@ -166,8 +166,8 @@
   }
 
   function statusLabel(value) {
-    if (value === 'published') return 'Yayinda';
-    if (value === 'archived') return 'Arsiv';
+    if (value === 'published') return 'Yayında';
+    if (value === 'archived') return 'Arşiv';
     return 'Taslak';
   }
 
@@ -208,7 +208,7 @@
       button.type = 'button';
       button.className = 'studio-list-button';
       button.classList.toggle('is-active', article.id === state.activeId);
-      title.textContent = article.title || 'Basliksiz';
+      title.textContent = article.title || 'Başlıksız';
       summary.textContent = article.summary || article.slug;
       meta.textContent = `${statusLabel(article.status)} / ${rowDate(article)}`;
       button.append(title, summary, meta);
@@ -222,10 +222,10 @@
   // Form dort turu de tasiyor ama hepsini ayni anda GOSTERMIYOR: kitap
   // kunyesi film yazarken gurultu. Tur degisince yalniz ilgili alanlar acilir.
   const KIND_UI = {
-    makale: { baslik: 'Basliksiz makale',  ozet: true,  kunye: null },
-    kitap:  { baslik: 'Kitabin adi',        ozet: true,  kunye: 'kunyeKitap' },
-    film:   { baslik: 'Filmin adi',         ozet: true,  kunye: 'kunyeFilm' },
-    not:    { baslik: 'Baslik istege bagli', ozet: false, kunye: null }
+    makale: { baslik: 'Başlıksız makale',  ozet: true,  kunye: null },
+    kitap:  { baslik: 'Kitabın adı',        ozet: true,  kunye: 'kunyeKitap' },
+    film:   { baslik: 'Filmin adı',         ozet: true,  kunye: 'kunyeFilm' },
+    not:    { baslik: 'Başlık isteğe bağlı', ozet: false, kunye: null }
   };
 
   // Backend'deki autoSlug ile AYNI bicim; burada da lazim cunku form
@@ -258,7 +258,7 @@
 
     // Notun slug'i sunucuda tarihten uretilir; elle doldurma baskisi kalkar.
     form.elements.slug.placeholder = kind === 'not'
-      ? 'otomatik (tarihten uretilir)'
+      ? 'otomatik (tarihten üretilir)'
       : 'otomatik-olusturulur';
   }
 
@@ -326,21 +326,21 @@
     applyKindUi();
 
     deleteButton.disabled = !hasArticle;
-    submitButton.textContent = hasArticle ? 'Guncelle' : 'Kaydet';
+    submitButton.textContent = hasArticle ? 'Güncelle' : 'Kaydet';
     setDirty(false);
     renderList();
   }
 
   function validateArticle(data) {
     const kisa = data.kind === 'not';
-    if (!kisa && !String(data.title || '').trim()) throw new Error('Baslik gerekli.');
+    if (!kisa && !String(data.title || '').trim()) throw new Error('Başlık gerekli.');
     if (!String(data.slug || '').trim()) throw new Error('Slug gerekli.');
-    if (!kisa && !String(data.summary || '').trim()) throw new Error('Ozet gerekli.');
-    if (!stripHtml(data.content_html).trim()) throw new Error('Icerik bos olamaz.');
+    if (!kisa && !String(data.summary || '').trim()) throw new Error('Özet gerekli.');
+    if (!stripHtml(data.content_html).trim()) throw new Error('İçerik boş olamaz.');
   }
 
   async function loadArticles(selectId = state.activeId) {
-    setStatus('Icerikler yukleniyor...', 'info');
+    setStatus('İçerikler yükleniyor...', 'info');
     state.articles = await backend.fetchManagedArticles();
     state.filtered = [...state.articles];
     filterArticles();
@@ -350,7 +350,7 @@
     else if (!state.activeId && state.articles[0]) fillForm(state.articles[0]);
     else setDirty(false);
 
-    setStatus('Icerik listesi guncel.', 'success');
+    setStatus('İçerik listesi güncel.', 'success');
   }
 
   async function saveArticle(forceStatus) {
@@ -373,7 +373,7 @@
 
     validateArticle(data);
 
-    setStatus(data.status === 'published' ? 'Makale yayina hazirlaniyor...' : 'Makale kaydediliyor...', 'info');
+    setStatus(data.status === 'published' ? 'Makale yayına hazırlanıyor...' : 'Makale kaydediliyor...', 'info');
     const saved = await backend.saveArticle({
       id: data.id,
       title: data.title,
@@ -389,7 +389,7 @@
 
     clearAutosave();
     await loadArticles(saved.id);
-    setStatus(data.status === 'published' ? 'Makale yayinda.' : 'Makale kaydedildi.', 'success');
+    setStatus(data.status === 'published' ? 'Makale yayında.' : 'Makale kaydedildi.', 'success');
   }
 
   function insertHtml(html) {
@@ -430,10 +430,10 @@
     }
 
     if (type === 'image') {
-      const src = window.prompt('Gorsel URL');
+      const src = window.prompt('Görsel URL');
       if (!src) return;
-      const alt = window.prompt('Gorsel aciklamasi', 'Makale gorseli') || 'Makale gorseli';
-      const caption = window.prompt('Altyazi', '') || '';
+      const alt = window.prompt('Görsel açıklaması', 'Makale görseli') || 'Makale görseli';
+      const caption = window.prompt('Altyazı', '') || '';
       insertHtml(`<figure class="article-image">
   <img class="responsive" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
   ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}
@@ -451,14 +451,14 @@
   }
 
   async function importDocx(file) {
-    if (!window.mammoth) throw new Error('DOCX aktarim kutuphanesi yuklenemedi.');
+    if (!window.mammoth) throw new Error('DOCX aktarım kütüphanesi yüklenemedi.');
     const arrayBuffer = await file.arrayBuffer();
     const result = await window.mammoth.convertToHtml({ arrayBuffer });
     return result.value || '';
   }
 
   async function importPdf(file) {
-    if (!window.pdfjsLib) throw new Error('PDF aktarim kutuphanesi yuklenemedi.');
+    if (!window.pdfjsLib) throw new Error('PDF aktarım kütüphanesi yüklenemedi.');
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
     const data = new Uint8Array(await file.arrayBuffer());
     const pdf = await window.pdfjsLib.getDocument({ data }).promise;
@@ -491,12 +491,12 @@
   function applyImportedHtml(html, sourceName) {
     const clean = sanitizeHtml(html);
     if (!stripHtml(clean)) {
-      setImportStatus('Dosyadan aktarilacak metin bulunamadi.', 'error');
+      setImportStatus('Dosyadan aktarılacak metin bulunamadı.', 'error');
       return;
     }
 
     const hasContent = Boolean(stripHtml(visualEditor.innerHTML));
-    const shouldAppend = hasContent && window.confirm('Mevcut icerigin sonuna eklensin mi? Iptal derseniz editor icerigi degisir.');
+    const shouldAppend = hasContent && window.confirm('Mevcut içeriğin sonuna eklensin mi? İptal derseniz editör içeriği değişir.');
     setEditorHtml(shouldAppend ? `${visualEditor.innerHTML}\n${clean}` : clean);
 
     if (!titleInput.value.trim() && sourceName) {
@@ -505,7 +505,7 @@
     }
 
     handleEditorChange();
-    setImportStatus(`${sourceName || 'Dosya'} aktarildi.`, 'success');
+    setImportStatus(`${sourceName || 'Dosya'} aktarıldı.`, 'success');
   }
 
   function handleEditorChange() {
@@ -518,20 +518,20 @@
 
   async function boot() {
     if (!backend || !backend.isConfigured()) {
-      setGate('Supabase baglantisi henuz yok. assets/js/supabase-config.js dosyasini doldurduktan sonra bu panel acilir.');
+      setGate('Supabase bağlantısı henüz yok. assets/js/supabase-config.js dosyasını doldurduktan sonra bu panel açılır.');
       return;
     }
 
     try {
       const session = await backend.getSession();
       if (!session) {
-        setGate('Admin paneli icin once uyelik sayfasindan giris yapin.');
+        setGate('Admin paneli için önce üyelik sayfasından giriş yapın.');
         return;
       }
 
       const admin = await backend.isAdmin();
       if (!admin) {
-        setGate('Bu hesap admin rolune sahip degil. Ilk kurulumda Supabase SQL Editor ile profilinizi admin yapin.');
+        setGate('Bu hesap admin rolüne sahip değil. İlk kurulumda Supabase SQL Editor ile profilinizi admin yapın.');
         return;
       }
 
@@ -585,10 +585,10 @@
   statusFilter.addEventListener('change', filterArticles);
 
   clearButton.addEventListener('click', () => {
-    if (state.dirty && !window.confirm('Kaydedilmemis degisiklikler silinsin mi?')) return;
+    if (state.dirty && !window.confirm('Kaydedilmemiş değişiklikler silinsin mi?')) return;
     fillForm(null);
     clearAutosave();
-    setStatus('Yeni makale hazir.', 'info');
+    setStatus('Yeni makale hazır.', 'info');
   });
 
   form.querySelectorAll('input[name="kind"]').forEach((radio) => {
@@ -606,11 +606,11 @@
   cleanHtml.addEventListener('click', () => {
     setEditorHtml(sanitizeHtml(visualEditor.innerHTML));
     handleEditorChange();
-    setImportStatus('Icerik temizlendi.', 'success');
+    setImportStatus('İçerik temizlendi.', 'success');
   });
 
   pasteAsMarkdown.addEventListener('click', async () => {
-    const text = window.prompt('Markdown metnini yapistirin');
+    const text = window.prompt('Markdown metnini yapıştırın');
     if (!text) return;
     applyImportedHtml(markdownToHtml(text), 'Markdown');
   });
@@ -623,7 +623,7 @@
       const html = await importFileContent(file);
       applyImportedHtml(html, file.name);
     } catch (error) {
-      setImportStatus(error.message || 'Dosya aktarilamadi.', 'error');
+      setImportStatus(error.message || 'Dosya aktarılamadı.', 'error');
     } finally {
       importFile.value = '';
     }
@@ -631,7 +631,7 @@
 
   deleteButton.addEventListener('click', async () => {
     if (!state.activeId) return;
-    if (!window.confirm('Bu makale kalici olarak silinsin mi?')) return;
+    if (!window.confirm('Bu makale kalıcı olarak silinsin mi?')) return;
 
     try {
       setStatus('Makale siliniyor...', 'info');
