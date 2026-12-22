@@ -8,7 +8,7 @@ Yeni bir dis servis eklerken BURAYI da guncelle.
 
 | Origin | Ne icin | Hangi sayfalar |
 |---|---|---|
-| `https://cdn.jsdelivr.net` | supabase-js v2 istemcisi + Phaser (ash-runner-2) | index, account/*, admin, oyunlar, tools/* (supabase kullananlar), makaleler, oracle |
+| `https://cdn.jsdelivr.net` | supabase-js v2 istemcisi, mammoth + pdf.js (admin); Phaser yerelde | index, account/*, admin, oyunlar, tools/* (supabase kullananlar), makaleler, oracle |
 | `https://*.supabase.co` + `wss://*.supabase.co` | Auth, profil, skor, makale, realtime (dart-online) | Supabase kullanan tum sayfalar |
 | `https://*.workers.dev` | Convivium Oracle worker (public AI proxy, /enrich-profile, /beacon) | index, oracle, dashboard |
 | `https://convivium-oracle.convivium.workers.dev` (img-src) | origin-beacon pikseli (canary phone-home) | 404 (acik); diger sayfalarda `img-src https:` genisligi icinden gecer |

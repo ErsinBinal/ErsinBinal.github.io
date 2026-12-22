@@ -183,6 +183,8 @@
 
   async function recordGameScore(payload) {
     if (!window.ConviviumBackend?.saveGameScore) return;
+    // Girissiz oyun normaldir: oturum yoksa sunucuya gidip hata loglama.
+    if (sessionChecked && !sessionUser) return;
     try {
       return await window.ConviviumBackend.saveGameScore({
         game_key: payload.game_key || item.key,
