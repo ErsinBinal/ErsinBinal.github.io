@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+  origin-id: CVM-28386996
+-->
+<meta name="author" content="Ersin Binal">
+<meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kullanım Kılavuzu 2 — Kazı ve arşiv | Convivium</title>
+  <meta name="description" content="kaz, tabaka, damar, taban ve ara: sitenin kendi geçmişini kazmak ve arşivi çevrimdışı taramak.">
+  <link rel="canonical" href="https://ersinbinal.github.io/y/kullanim-kilavuzu-kazi-ve-arsiv.html">
+  <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
+
+  <meta property="og:site_name" content="Convivium">
+  <meta property="og:title" content="Kullanım Kılavuzu 2 — Kazı ve arşiv">
+  <meta property="og:description" content="kaz, tabaka, damar, taban ve ara: sitenin kendi geçmişini kazmak ve arşivi çevrimdışı taramak.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ersinbinal.github.io/y/kullanim-kilavuzu-kazi-ve-arsiv.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kullanım Kılavuzu 2 — Kazı ve arşiv">
+  <meta name="twitter:description" content="kaz, tabaka, damar, taban ve ara: sitenin kendi geçmişini kazmak ve arşivi çevrimdışı taramak.">
+  <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+
+  <meta name="theme-color" content="#00ff00">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="stylesheet" href="/assets/css/common.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=39">
+  <link rel="stylesheet" href="/assets/css/yazi.css">
+  <link rel="stylesheet" href="/assets/css/kenar.css">
+</head>
+<body class="yazi-page">
+  <a class="skip-link" href="#content">İçeriği atla</a>
+
+  <div class="site yazi-site">
+    <nav class="yazi-nav" aria-label="Site navigasyonu">
+      <a href="/" class="btn">&#8592; Ana Sayfa</a>
+      <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
+    </nav>
+
+    <main id="content" role="main">
+      <article class="yazi" data-tur="kilavuz">
+        <header class="yazi-baslik">
+          <p class="yazi-ust">KILAVUZ &middot; 29 Ağustos 2026 &middot; 1 dk okuma</p>
+          <h1>Kullanım Kılavuzu 2 — Kazı ve arşiv</h1>
+        </header>
+        
+        <div class="yazi-govde">
+<!-- GOVDE:BASLANGIC -->
+<p>Convivium eskiden uydurma kalintilar tasiyordu. Artik gercek bir katman var:
+        deponun kendi gecmisi. Bu bolum onu kazan komutlari anlatir.</p>
+
+        <h2><code>kaz</code> — bir tabaka cikar</h2>
+        <p>Sitenin git gecmisinden gercek bir parca cikarir: tarih, commit, dosya ve o gun
+        degisen kod. Uydurma degildir; her karotun altinda hangi commit'ten geldigi yazar.</p>
+        <table class="command-table">
+          <thead><tr><th>Kullanim</th><th>Ne yapar</th></tr></thead>
+          <tbody>
+            <tr><td><code>kaz</code></td><td>Gunun karotu — herkes ayni gun ayni tabakayi kazar</td></tr>
+            <tr><td><code>kaz 42</code></td><td>42. derinlik (1 = en eski)</td></tr>
+            <tr><td><code>kaz cdbbc3f</code></td><td>Belirli bir commit</td></tr>
+          </tbody>
+        </table>
+        
+        <figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/kilavuz/terminal-kaz.webp"
+               alt="kaz komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Kazilan her tabaka kaynagini soyler: <em>bu tabaka uydurulmadi</em>.</figcaption>
+        </figure>
+
+        <h2><code>tabaka</code> — eralar</h2>
+        <p>Deponun gecmisi sekiz eraya ayrilir. Ayrim tarihe gore degil, <strong>neyle
+        ugrasildigina</strong> gore yapilir: her commit'in dosyalari sekiz kategoriye dagilir ve
+        bu dagilimin degistigi noktalar isaretlenir.</p>
+        <p>Eralarin Turkce adlari var — Atolye Katmani, Oyun Katmani, Zemin Katmani gibi.
+        Ad, o donemin ortalamadan en cok sapan kategorisinden uretilir.</p>
+        
+        <figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/kilavuz/terminal-tabaka.webp"
+               alt="tabaka komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Eralar zaman ekseninde degil, ugras ekseninde bulunur.</figcaption>
+        </figure>
+
+        <h2><code>damar</code> — birlikte degisen dosyalar</h2>
+        <p>Iki dosya ayni commit'te sik degisiyorsa aralarinda bir damar vardir. Bu komut o
+        kumeleri gosterir. Ortaya cikanlar bazen sitenin unuttugu seylerdir: <code>/tools/</code>
+        klasorune tasinmadan onceki kok seviye donem, terk edilmis prototipler, silinmis
+        denemeler.</p>
+
+        <h2><code>taban</code> — zemin</h2>
+        <p>Neredeyse her commit'te degisen dosyalar bir damar degildir; sitenin uzerinde durdugu
+        zemindir. <code>taban</code> onlari ayri gosterir — cunku damar listesine karisirlarsa
+        her seyi birbirine baglar ve yapiyi gorunmez kilarlar.</p>
+
+        <h2><code>ara</code> — arsivi tara</h2>
+        <p>Arsiv aramasi tamamen tarayicinda calisir: sunucu yok, ag istegi yok, ucak modunda
+        bile calisir. Ama asil onemli olan bulunan sonuc degil, <strong>neden</strong> bulundugu.
+        Her sonucun altinda hangi kelimenin ne kadar katki verdigi yazar.</p>
+        
+        <figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/kilavuz/terminal-ara.webp"
+               alt="ara komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Her sonucun altindaki <code>neden:</code> satiri skorun nereden geldigini soyler.</figcaption>
+        </figure>
+        <p><code>arsiv indeks</code> ile indeksin neyi kapsadigina bakabilirsin.</p>
+        <p class="article-note"><strong>Not:</strong> <code>/net</code> bulmacasi arama
+        indeksine bilerek dahil edilmemistir. Bir bulmacanin cevabi arama sonucunda cikmamali.</p>
+<!-- GOVDE:BITIS -->
+        </div>
+        
+      </article>
+    </main>
+
+    
+
+    <footer class="yazi-alt">
+      <a href="/pages/makaleler.html" class="btn">Tüm yazılar</a>
+      <a href="/y/feed.xml" class="btn">RSS</a>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kullanım Kılavuzu 2 — Kazı ve arşiv",
+  "description": "kaz, tabaka, damar, taban ve ara: sitenin kendi geçmişini kazmak ve arşivi çevrimdışı taramak.",
+  "url": "https://ersinbinal.github.io/y/kullanim-kilavuzu-kazi-ve-arsiv.html",
+  "datePublished": "2026-08-29",
+  "author": {
+    "@type": "Person",
+    "name": "Ersin Binal"
+  }
+}
+  </script>
+
+</body>
+</html>

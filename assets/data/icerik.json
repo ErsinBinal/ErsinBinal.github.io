@@ -2,11 +2,12 @@
   "v": 1,
   "kaynak": "supabase",
   "sayim": {
-    "toplam": 3,
+    "toplam": 13,
     "makale": 2,
     "kitap": 1,
     "film": 0,
-    "not": 0
+    "not": 0,
+    "kilavuz": 10
   },
   "turler": [
     {
@@ -28,11 +29,19 @@
       "anahtar": "not",
       "ad": "Karalama",
       "coklu": "Karalamalar"
+    },
+    {
+      "anahtar": "kilavuz",
+      "ad": "Kılavuz",
+      "coklu": "Kılavuzlar"
     }
   ],
   "etiketler": [
     "neksus"
   ],
+  "yonlendirme": {
+    "fiyatin-o-tesinde-gelir-yo-netiminin-gizli-diliyle-stratejiyi-o-g-ren-hatirla": "fiyatin-otesinde-gelir-yonetiminin-gizli-dili-giris"
+  },
   "kayitlar": [
     {
       "tur": "kitap",
@@ -66,14 +75,124 @@
     },
     {
       "tur": "makale",
-      "slug": "fiyatin-o-tesinde-gelir-yo-netiminin-gizli-diliyle-stratejiyi-o-g-ren-hatirla",
+      "slug": "fiyatin-otesinde-gelir-yonetiminin-gizli-dili-giris",
       "id": "e6b4c373-3318-42c4-92f3-466df6f63991",
-      "baslik": "Fiyatın Ötesinde: Gelir Yönetiminin Gizli Diliyle Stratejiyi Öğren, Hatırla ve Uygula (Giriş)",
+      "baslik": "Fiyatın Ötesinde: Gelir Yönetiminin Gizli Diliyle Stratejiyi Öğren, Hatırla ve Uygula (Giriş)",
       "ozet": "Fiyatlandırmanın takas çağlarından yapay zekâya uzanan evrimini ele alan bu yazı dizisi, profesyonellere iş modellerinde fark yaratacak yenilikçi gelir stratejileri kurgulamaları için ilham vermeyi amaçlıyor.",
       "tarih": "2026-06-11T15:38:00+00:00",
       "etiketler": [],
-      "yol": "/y/fiyatin-o-tesinde-gelir-yo-netiminin-gizli-diliyle-stratejiyi-o-g-ren-hatirla.html",
+      "yol": "/y/fiyatin-otesinde-gelir-yonetiminin-gizli-dili-giris.html",
       "sure": 6
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "kullanim-kilavuzu-baslangic",
+      "id": "kilavuz-baslangic",
+      "baslik": "Kullanım Kılavuzu 1 — Terminale başlangıç",
+      "ozet": "Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.",
+      "tarih": "2026-08-29",
+      "etiketler": [],
+      "yol": "/y/kullanim-kilavuzu-baslangic.html",
+      "sure": 1
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "kullanim-kilavuzu-kazi-ve-arsiv",
+      "id": "kilavuz-kazi",
+      "baslik": "Kullanım Kılavuzu 2 — Kazı ve arşiv",
+      "ozet": "kaz, tabaka, damar, taban ve ara: sitenin kendi geçmişini kazmak ve arşivi çevrimdışı taramak.",
+      "tarih": "2026-08-29",
+      "etiketler": [],
+      "yol": "/y/kullanim-kilavuzu-kazi-ve-arsiv.html",
+      "sure": 1
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "kullanim-kilavuzu-mekanizma",
+      "id": "kilavuz-mekanizma",
+      "baslik": "Kullanım Kılavuzu 3 — Mekanizmayı görmek",
+      "ozet": "neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.",
+      "tarih": "2026-08-29",
+      "etiketler": [],
+      "yol": "/y/kullanim-kilavuzu-mekanizma.html",
+      "sure": 1
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "kullanim-kilavuzu-uyelik",
+      "id": "kilavuz-uyelik",
+      "baslik": "Kullanım Kılavuzu 4 — Üyelikle açılanlar",
+      "ozet": "Giriş yapınca ne değişir: şişe mesajı, kolektif ritüel, ortak rüya, gezgin kartı, kart hediyesi ve kalıcı sohbet.",
+      "tarih": "2026-08-29",
+      "etiketler": [],
+      "yol": "/y/kullanim-kilavuzu-uyelik.html",
+      "sure": 1
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "kullanim-kilavuzu-ileri",
+      "id": "kilavuz-ileri",
+      "baslik": "Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk",
+      "ozet": "Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.",
+      "tarih": "2026-08-29",
+      "etiketler": [],
+      "yol": "/y/kullanim-kilavuzu-ileri.html",
+      "sure": 2
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "convivium-terminal-rehberi-terminal-guide",
+      "id": "guide-terminal",
+      "baslik": "Convivium Terminal Rehberi / Terminal Guide",
+      "ozet": "Terminalden ulaşılan oyunlar, uygulamalar ve rehber komutları için iki dilli başlangıç haritası.",
+      "tarih": "2026-07-09",
+      "etiketler": [],
+      "yol": "/y/convivium-terminal-rehberi-terminal-guide.html",
+      "sure": 2
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "oyunlar-how-to-play-games-guide",
+      "id": "guide-games",
+      "baslik": "Oyunlar: How to Play / Games Guide",
+      "ozet": "Convivium oyunlarının amacı, kontrolleri, terminal komutları ve ilk deneme taktiği.",
+      "tarih": "2026-07-09",
+      "etiketler": [],
+      "yol": "/y/oyunlar-how-to-play-games-guide.html",
+      "sure": 2
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "uygulamalar-apps-guide",
+      "id": "guide-apps",
+      "baslik": "Uygulamalar: Apps Guide / Kullanım Rehberi",
+      "ozet": "Oracle, Barista, Bartender, Realists Bar, Paradox Terminal ve Ekol Aynası için iki dilli kullanım notları.",
+      "tarih": "2026-07-09",
+      "etiketler": [],
+      "yol": "/y/uygulamalar-apps-guide.html",
+      "sure": 1
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "terminal-oyunlari-pipe-outrun-guide",
+      "id": "guide-terminal-games",
+      "baslik": "Terminal Oyunları: Pipe-90i ve Out Run 86 / Shell Games",
+      "ozet": "Ana terminalin içinde çalışan gizli mini oyunlar için komut, amaç ve hızlı taktik rehberi.",
+      "tarih": "2026-07-09",
+      "etiketler": [],
+      "yol": "/y/terminal-oyunlari-pipe-outrun-guide.html",
+      "sure": 1
+    },
+    {
+      "tur": "kilavuz",
+      "slug": "skor-oturum-dashboard-guide",
+      "id": "guide-score",
+      "baslik": "Skor, Oturum ve Dashboard / Score and Session Guide",
+      "ozet": "Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.",
+      "tarih": "2026-07-09",
+      "etiketler": [],
+      "yol": "/y/skor-oturum-dashboard-guide.html",
+      "sure": 1
     }
   ]
 }

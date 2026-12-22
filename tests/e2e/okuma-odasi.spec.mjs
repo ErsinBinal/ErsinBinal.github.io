@@ -52,7 +52,8 @@ const OMURGA = {
   v: 1,
   kayitlar: [
     { tur: 'kitap', slug: 'yalnizlik-paylasilmaz', id: ORNEK[1].id, yol: '/y/yalnizlik-paylasilmaz.html' },
-    { tur: 'not', slug: 'not-2026-09-04-1200', id: ORNEK[3].id, yol: '/y/not-2026-09-04-1200.html' }
+    { tur: 'not', slug: 'not-2026-09-04-1200', id: ORNEK[3].id, yol: '/y/not-2026-09-04-1200.html' },
+    { tur: 'kilavuz', slug: 'kullanim-kilavuzu-baslangic', id: 'guide-start', yol: '/y/kullanim-kilavuzu-baslangic.html' }
   ]
 };
 
@@ -149,10 +150,20 @@ test.describe('Okuma odasi — dort tur', () => {
     await page.locator('#kindMenu .kind-tab', { hasText: 'Tümü' }).click();
     await expect(page.locator('#articles')).not.toContainText('Abonelik Modelinin');
     await expect(page.locator('#articles')).not.toContainText('Dijital Donusumde');
-    // Kilavuzun /y/ sayfasi yok: kalici adres dugmesi cikmaz.
     await page.locator('#kindMenu .kind-tab', { hasText: 'Kılavuz' }).click();
+    await expect(satirlar.first()).toHaveAttribute('href', /^\/y\/[a-z0-9-]+\.html$/);
     await satirlar.first().click();
-    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' })).toHaveCount(0);
+    await expect(page).toHaveURL(/makaleler\.html#/);
+    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' })).toHaveCount(1);
+  });
+
+  test('satir gercek baglanti: degistirici tusla yeni sekmede acilir', async ({ page, context }) => {
+    await page.locator('#kindMenu .kind-tab', { hasText: 'Kılavuz' }).click();
+    const satir = page.locator('#articles a.article-row').first();
+    const [sekme] = await Promise.all([
+      context.waitForEvent('page'), satir.click({ modifiers: ['ControlOrMeta'] })
+    ]);
+    await expect(sekme).toHaveURL(/\/y\/[a-z0-9-]+\.html$/);
   });
 
   test('statik dizin oda kurulunca gizlenir; oturumsuz yonetim baglantisi yok', async ({ page }) => {
@@ -174,5 +185,6 @@ test.describe('Okuma odasi — JavaScript olmadan', () => {
     }
     await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]'))
       .toHaveAttribute('href', '/y/feed.xml');
+    await expect(page.locator('#articleCount')).toHaveText(String(await baglantilar.count()));
   });
 });

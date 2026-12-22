@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+  origin-id: CVM-28386996
+-->
+<meta name="author" content="Ersin Binal">
+<meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oyunlar: How to Play / Games Guide | Convivium</title>
+  <meta name="description" content="Convivium oyunlarının amacı, kontrolleri, terminal komutları ve ilk deneme taktiği.">
+  <link rel="canonical" href="https://ersinbinal.github.io/y/oyunlar-how-to-play-games-guide.html">
+  <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
+
+  <meta property="og:site_name" content="Convivium">
+  <meta property="og:title" content="Oyunlar: How to Play / Games Guide">
+  <meta property="og:description" content="Convivium oyunlarının amacı, kontrolleri, terminal komutları ve ilk deneme taktiği.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ersinbinal.github.io/y/oyunlar-how-to-play-games-guide.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oyunlar: How to Play / Games Guide">
+  <meta name="twitter:description" content="Convivium oyunlarının amacı, kontrolleri, terminal komutları ve ilk deneme taktiği.">
+  <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+
+  <meta name="theme-color" content="#00ff00">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="stylesheet" href="/assets/css/common.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=39">
+  <link rel="stylesheet" href="/assets/css/yazi.css">
+  <link rel="stylesheet" href="/assets/css/kenar.css">
+</head>
+<body class="yazi-page">
+  <a class="skip-link" href="#content">İçeriği atla</a>
+
+  <div class="site yazi-site">
+    <nav class="yazi-nav" aria-label="Site navigasyonu">
+      <a href="/" class="btn">&#8592; Ana Sayfa</a>
+      <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
+    </nav>
+
+    <main id="content" role="main">
+      <article class="yazi" data-tur="kilavuz">
+        <header class="yazi-baslik">
+          <p class="yazi-ust">KILAVUZ &middot; 9 Temmuz 2026 &middot; 2 dk okuma</p>
+          <h1>Oyunlar: How to Play / Games Guide</h1>
+        </header>
+        
+        <div class="yazi-govde">
+<!-- GOVDE:BASLANGIC -->
+<figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/games-guide.svg" alt="Convivium oyun rehberi gorseli" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Oyun rehberi; mantik, aksiyon, yilan ritmi ve terminal operasyonlarini ayni haritada toplar.</figcaption>
+        </figure>
+        <h2>Turkce: Oyun rotalari</h2>
+        <p>Convivium oyunlari kisa oturumlar icin tasarlandi: once mekanigi anla, sonra ritmi hizlandir, sonra skorunu kaydet. Terminalden <code>how to play</code>, <code>game guide</code> veya dogrudan oyun adini yazarak baslayabilirsin.</p>
+        <table class="command-table">
+          <thead><tr><th>Oyun</th><th>Komut</th><th>Amaç</th><th>Kontrol</th></tr></thead>
+          <tbody>
+            <tr><td>Cyberpunk Logic</td><td><code>run logic</code></td><td>Kisa mantik sorularinda dogru secimi bul.</td><td>Seceneklere tikla; hiz ve dogruluk puani belirler.</td></tr>
+            <tr><td>Uc Gunes Sinyali</td><td><code>run signal</code></td><td>Terminal temali sureli operasyonu yonet.</td><td>Ekrandaki komut ve secenekleri takip et.</td></tr>
+            <tr><td>Kul Hatti</td><td><code>run ash</code></td><td>Yandan akan aksiyonda hayatta kal, hurda topla, dusmanlari temizle.</td><td>WASD/Ok hareket, J saldiri, K/E kaldir-firlat, L sarj.</td></tr>
+            <tr><td>Kul Hatti II</td><td><code>ash2</code> veya <code>run ash</code> sonrasinda rota</td><td>Yaya aksiyon ve gemi duellosunu ayni kosuda yonet.</td><td>WASD/Ok hareket, J ates/yumruk, K bomba/etkilesim, Bosluk dash.</td></tr>
+            <tr><td>Neon River</td><td><code>run flow</code></td><td>Neon akintida yakit, ritim ve kacis hattini dengede tut.</td><td>Klavye veya dokunmatik kontrol; yakit ve engelleri izle.</td></tr>
+            <tr><td>Neon Serpent</td><td><code>run serpent</code></td><td>Yilan ritmini buyut, carpismadan skor al.</td><td>Ok/WASD yon degistirme; acele donuslerden kacin.</td></tr>
+            <tr><td>Universe-2</td><td><code>universe</code></td><td>Kurgu/deneyim hattinda sahne sahne ilerle.</td><td>Sayfa icindeki secimleri ve gecisleri takip et.</td></tr>
+          </tbody>
+        </table>
+        <h3>Ilk deneme plani</h3>
+        <ol>
+          <li><code>game guide</code> ile hangi oyunu sececegine karar ver.</li>
+          <li>Refleks oyunu istiyorsan <code>run ash</code> veya <code>run serpent</code> yaz.</li>
+          <li>Dusunme oyunu istiyorsan <code>run logic</code> veya <code>run signal</code> yaz.</li>
+          <li>Skor kaydi gerekiyorsa oyun sonunda dashboard veya skor paneli yonlendirmesini kullan.</li>
+        </ol>
+        <h2>English: Game routes</h2>
+        <p>Convivium games are built for short, readable sessions. Learn the core rule first, then chase a cleaner run. From the terminal, use <code>how to play</code>, <code>game guide</code>, or a direct route command.</p>
+        <ul>
+          <li><strong>Cyberpunk Logic:</strong> a compact logic quiz. Pick the best answer, protect your score, finish clean.</li>
+          <li><strong>Three Body Signal:</strong> a terminal-style timed operation. Read the prompts before acting.</li>
+          <li><strong>Ash Runner:</strong> retro brawler movement, throws and charged attacks. Keep space before chasing score.</li>
+          <li><strong>Neon River:</strong> arcade survival on a neon current. Fuel and positioning matter more than panic movement.</li>
+          <li><strong>Neon Serpent:</strong> snake-like rhythm play. Plan turns one beat early.</li>
+          <li><strong>Universe-2:</strong> an atmospheric fiction route; move through scenes rather than chasing a timer.</li>
+        </ul>
+        <blockquote>Best first command: <code>run logic</code> if you want a quick puzzle, <code>run ash</code> if you want movement, <code>run serpent</code> if you want pure arcade focus.</blockquote>
+<!-- GOVDE:BITIS -->
+        </div>
+        
+      </article>
+    </main>
+
+    
+
+    <footer class="yazi-alt">
+      <a href="/pages/makaleler.html" class="btn">Tüm yazılar</a>
+      <a href="/y/feed.xml" class="btn">RSS</a>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Oyunlar: How to Play / Games Guide",
+  "description": "Convivium oyunlarının amacı, kontrolleri, terminal komutları ve ilk deneme taktiği.",
+  "url": "https://ersinbinal.github.io/y/oyunlar-how-to-play-games-guide.html",
+  "datePublished": "2026-07-09",
+  "author": {
+    "@type": "Person",
+    "name": "Ersin Binal"
+  }
+}
+  </script>
+
+</body>
+</html>

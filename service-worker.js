@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v289';
+const CACHE_NAME = 'convivium-v290';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -44,10 +44,10 @@ const PRECACHE_ASSETS = [
   '/assets/css/common.css',
   '/assets/css/kenar.css',
   '/assets/css/animations.css',
-  '/assets/css/components.css?v=38',
+  '/assets/css/components.css?v=39',
   '/assets/css/dart-dashboard.css?v=6',
   '/assets/css/dashboard.css?v=1',
-  '/assets/css/articles.css?v=7',
+  '/assets/css/articles.css?v=8',
   '/assets/css/dart-skorbord.css?v=3',
   '/assets/css/arcade-kit.css?v=36',
   '/assets/css/neon-sheep.css?v=30',
@@ -55,7 +55,7 @@ const PRECACHE_ASSETS = [
   '/assets/css/bugy-cinema.css?v=3',
   '/assets/css/bugy-pet.css?v=8',
   '/assets/css/deb-companion.css?v=2',
-  '/assets/css/home.css?v=50',
+  '/assets/css/home.css?v=51',
   '/assets/css/bugy-studio.css?v=3',
   '/assets/css/demir-at.css?v=1',
   '/assets/js/lazy-load.js',
@@ -114,8 +114,8 @@ const PRECACHE_ASSETS = [
   '/assets/js/origin-beacon.js?v=1',
   '/assets/vendor/kenney/roguelike-characters/roguelikeChar_transparent.png?v=1',
   '/assets/js/supabase-client.js?v=46',
-  '/assets/js/articles.js?v=11',
-  '/assets/js/guide-kilavuz.js?v=1',
+  '/assets/js/articles.js?v=12',
+  '/assets/js/guide-kilavuz.js?v=2',
   '/assets/img/guides/apps-guide.svg',
   '/assets/img/guides/games-guide.svg',
   '/assets/img/guides/score-guide.svg',

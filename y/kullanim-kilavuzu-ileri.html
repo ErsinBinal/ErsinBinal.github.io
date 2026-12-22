@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+  origin-id: CVM-28386996
+-->
+<meta name="author" content="Ersin Binal">
+<meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk | Convivium</title>
+  <meta name="description" content="Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.">
+  <link rel="canonical" href="https://ersinbinal.github.io/y/kullanim-kilavuzu-ileri.html">
+  <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
+
+  <meta property="og:site_name" content="Convivium">
+  <meta property="og:title" content="Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk">
+  <meta property="og:description" content="Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ersinbinal.github.io/y/kullanim-kilavuzu-ileri.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk">
+  <meta name="twitter:description" content="Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.">
+  <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+
+  <meta name="theme-color" content="#00ff00">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="stylesheet" href="/assets/css/common.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=39">
+  <link rel="stylesheet" href="/assets/css/yazi.css">
+  <link rel="stylesheet" href="/assets/css/kenar.css">
+</head>
+<body class="yazi-page">
+  <a class="skip-link" href="#content">İçeriği atla</a>
+
+  <div class="site yazi-site">
+    <nav class="yazi-nav" aria-label="Site navigasyonu">
+      <a href="/" class="btn">&#8592; Ana Sayfa</a>
+      <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
+    </nav>
+
+    <main id="content" role="main">
+      <article class="yazi" data-tur="kilavuz">
+        <header class="yazi-baslik">
+          <p class="yazi-ust">KILAVUZ &middot; 29 Ağustos 2026 &middot; 2 dk okuma</p>
+          <h1>Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk</h1>
+        </header>
+        
+        <div class="yazi-govde">
+<!-- GOVDE:BASLANGIC -->
+<h2>Sanal dunya</h2>
+        <p><code>cd</code> ile gezdigin sey sayfa degil, terminalin kendi dunyasi. Kokte
+        <code>ls</code> yapinca gorunenler:</p>
+        <pre><code>/routes    home · map · archive · notes · open dossier
+/lab       run logic · run signal · run ash · pipe · outrun
+/notes     quote · note · ritual · manifest · clues
+/system    whoami · uptime · version · memory · ps
+/vault     muhurlu — acman gerekiyor
+/home      SENIN dosyalarin</code></pre>
+        <p>Kok listede gorunmeyen odalar da var: <code>/core</code> ve <code>/atlas</code>
+        muhurlu, <code>/ruins</code> ve <code>/net</code> ise calisma aninda baglanir.
+        <code>cd ruins</code> ve <code>cd net</code> calisir.</p>
+        <p>Odalarda su dongu isler: <code>look</code> &rarr; <code>examine &lt;nesne&gt;</code>
+        &rarr; <code>take &lt;nesne&gt;</code> &rarr; <code>inventory</code> &rarr;
+        <code>use &lt;nesne&gt; on &lt;hedef&gt;</code> &rarr; <code>unlock &lt;esik&gt;</code>.</p>
+
+        <h2><code>/home</code> — gercek bir dosya sistemi</h2>
+        <p>En fazla 24 dosya, dosya adi 32 karakter, icerik 4000 karakter. Hepsi tarayicinda
+        saklanir.</p>
+        <pre><code>touch notlar.txt
+echo "bir sey" &gt; notlar.txt
+echo "ekleme" &gt;&gt; notlar.txt
+cat notlar.txt
+rm notlar.txt</code></pre>
+
+        <h2><code>/net</code> — ag kesif bulmacasi</h2>
+        <p><code>cd net</code> ile girilir. Cevredeki cihazlari tarar, sifreli olanlari
+        ipuclariyla acar, uykudakileri uyandirirsin.</p>
+        <table class="command-table">
+          <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+          <tbody>
+            <tr><td><code>nmap</code></td><td>Cevredeki cihazlari tarar</td></tr>
+            <tr><td><code>connect &lt;ip&gt;</code></td><td>Cihaza baglanir</td></tr>
+            <tr><td><code>pass &lt;deneme&gt;</code></td><td>Sifre dener</td></tr>
+            <tr><td><code>hint</code></td><td>O dugumun ipucu</td></tr>
+            <tr><td><code>wake &lt;mac&gt;</code></td><td>Kapali cihazi uyandirir</td></tr>
+            <tr><td><code>download &lt;dosya&gt;</code></td><td>Kasadaki odulu indirir</td></tr>
+            <tr><td><code>disconnect</code></td><td>Cihazdan cikar</td></tr>
+          </tbody>
+        </table>
+        <p>Bagliyken <code>ls</code>, <code>cd</code> ve <code>cat</code> <strong>cihazin</strong>
+        dosyalarini gosterir, senin <code>/home</code>'unu degil.</p>
+        <p>Cihazlarin acik olmasi rastgele degil: zaman penceresine gore hesaplanir. Yani her
+        tarama farkli gorunur ama adildir; kasa her zaman kapali baslar ve yalniz
+        <code>wake</code> ile acilir.</p>
+
+        <h2>Kabuk ozellikleri</h2>
+        <p>Bu gercek bir kabuk. <code>shell</code> kilavuzu verir.</p>
+        <pre><code>help | grep oyun          boru hatti
+fortune | cowsay
+
+echo "not" &gt; dosya.txt    yonlendirme
+echo "ek" &gt;&gt; dosya.txt
+
+export AD=deger           degisken
+echo $AD
+env
+unset AD
+
+history                   numarali gecmis
+!42                       42 numarali komutu tekrar calistir
+
+alias ll look             kisisel kisayol
+unalias ll</code></pre>
+        <p>Tanimladigin kisisel alias, sitenin kendi takma adlariyla cakissa bile
+        <code>Enter</code>'da <strong>seninki</strong> once calisir.</p>
+
+        <h2>Klavye kisayollari</h2>
+        <pre><code>?  veya Ctrl+K   komut kabugunu ac
+Esc              kapat
+Tab              aktif oneriyi tamamla
+↑ / ↓            komut gecmisi (oneri acikken: oneri sec)
+
+Terminal kapaliyken sayfa kisayollari:
+D dossier · L logic · T signal · B ash · F flow · M map · N notes · A access</code></pre>
+
+        <h2>Terminal ici oyunlar</h2>
+        <p><code>pipe</code> reaktor sogutma, <code>outrun</code> surus oyunu,
+        <code>screen saver</code> ortak ekran koruyucu. Bu ucu acikken oneri listesi devre
+        disi kalir ki oyun kontrolleriyle karismasin.</p>
+<!-- GOVDE:BITIS -->
+        </div>
+        
+      </article>
+    </main>
+
+    
+
+    <footer class="yazi-alt">
+      <a href="/pages/makaleler.html" class="btn">Tüm yazılar</a>
+      <a href="/y/feed.xml" class="btn">RSS</a>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk",
+  "description": "Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.",
+  "url": "https://ersinbinal.github.io/y/kullanim-kilavuzu-ileri.html",
+  "datePublished": "2026-08-29",
+  "author": {
+    "@type": "Person",
+    "name": "Ersin Binal"
+  }
+}
+  </script>
+
+</body>
+</html>

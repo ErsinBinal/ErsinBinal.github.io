@@ -69,6 +69,14 @@ function isNoindex(html) {
   return Boolean(robots && /noindex/i.test(robots[1]));
 }
 
+// Tasinmis sayfa: aninda (0 sn) yonlenir ve canonical'i ayni hedefi gosterir.
+// Hedef dondurulur; sitemap'te eski adres degil hedef aranir.
+function redirectTarget(html) {
+  const refresh = html.match(/<meta http-equiv="refresh" content="0; url=\/([^"]+)">/i);
+  if (!refresh) return null;
+  return html.includes(`<link rel="canonical" href="https://ersinbinal.github.io/${refresh[1]}">`) ? refresh[1] : null;
+}
+
 function metaContent(html, attrName, value) {
   const tags = html.match(new RegExp(`<meta\\b[^>]*\\b${attrName}=["']${value}["'][^>]*>`, 'i'));
   if (!tags) return null;
@@ -392,7 +400,9 @@ if (fs.existsSync(sitemapPath)) {
   for (const file of htmlFiles) {
     const rel = relative(file).split(path.sep).join('/');
     if (rel.startsWith('assets/') || sitemapFiles.has(rel)) continue;
-    if (!isNoindex(fs.readFileSync(file, 'utf8'))) metaIssue(`${rel} dizinlenebilir ama sitemap.xml'de yok`);
+    const html = fs.readFileSync(file, 'utf8');
+    if (sitemapFiles.has(redirectTarget(html))) continue;
+    if (!isNoindex(html)) metaIssue(`${rel} dizinlenebilir ama sitemap.xml'de yok`);
   }
 }
 

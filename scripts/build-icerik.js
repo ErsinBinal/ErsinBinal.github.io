@@ -239,8 +239,80 @@ const TURLER = {
   makale: { ad: 'Makale',    coklu: 'Makaleler',    basliksiz: false },
   kitap:  { ad: 'Kitap',     coklu: 'Kitaplar',     basliksiz: false },
   film:   { ad: 'Film',      coklu: 'Filmler',      basliksiz: false },
-  not:    { ad: 'Karalama',  coklu: 'Karalamalar',  basliksiz: true }
+  not:    { ad: 'Karalama',  coklu: 'Karalamalar',  basliksiz: true },
+  // Veritabaninda YOK: metni assets/js/guide-kilavuz.js'te (kilavuzlariOku).
+  kilavuz: { ad: 'Kılavuz',  coklu: 'Kılavuzlar',   basliksiz: false }
 };
+
+// Bozuk slug -> dogrusu. Eski adres yonlendirme sayfasi olarak YASAR: paylasilmis
+// baglanti kirilmaz, tarayici yeni adrese tasinir. Veritabanindaki slug eski
+// kalsa da sayfa dogru adla uretilir. Satir silinirse eski adres 404 olur.
+const YONLENDIRME = {
+  'fiyatin-o-tesinde-gelir-yo-netiminin-gizli-diliyle-stratejiyi-o-g-ren-hatirla':
+    'fiyatin-otesinde-gelir-yonetiminin-gizli-dili-giris'
+};
+
+// Kilavuzlar tarayici modulunde yazili; ayni dosyayi burada calistirip okuruz.
+function kilavuzlariOku() {
+  const pencere = {};
+  const kaynak = fs.readFileSync(path.join(root, 'assets', 'js', 'guide-kilavuz.js'), 'utf8');
+  require('vm').runInNewContext(kaynak, { window: pencere });
+  return Array.from(pencere.ConviviumGuideArticles || [], (k) => {
+    const govde = govdeTemizle(k.content.trim());
+    return {
+      tur: 'kilavuz',
+      slug: k.slug,
+      id: k.id,
+      baslik: k.title,
+      ozet: k.summary,
+      tarih: k.date,
+      etiketler: [],
+      yol: `/y/${k.slug}.html`,
+      sure: okumaSuresi(govde),
+      _govde: govde
+    };
+  });
+}
+
+// Arama sonucunda gorunen aciklama. Yapistirilan ozetler basligi tekrar edip
+// kelime ortasinda kesiliyor: baslik atilir, kelime sinirinda kisaltilir.
+function aciklama(kayit) {
+  let metin = String(kayit.ozet || '').replace(/\s+/g, ' ').trim();
+  if (kayit.baslik && metin.startsWith(kayit.baslik)) metin = metin.slice(kayit.baslik.length).trim();
+  if (!metin) return kayit.baslik || '';
+  // Kisa ve noktasiz ozet tamdir; uzun ve noktasiz olan yapistirirken kesilmistir.
+  const yarim = metin.length >= 150 && !/[.!?…]$/.test(metin);
+  if (metin.length <= 200 && !yarim) return metin;
+  const kesik = metin.slice(0, 199);
+  return `${kesik.slice(0, kesik.lastIndexOf(' ')).replace(/[\s,;:–—-]+$/, '')}…`;
+}
+
+// Onizleme etiketleri yazinin kendisinden: eski baglantiyi paylasan da dogru kart gorur.
+function yonlendirmeSayfasi(kayit) {
+  const yol = `/y/${kayit.slug}.html`;
+  const baslik = kacis(kayit.baslik);
+  const ozet = kacis(aciklama(kayit));
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="refresh" content="0; url=${yol}">
+  <title>${baslik} | Convivium</title>
+  <meta name="description" content="${ozet}">
+  <link rel="canonical" href="${SITE}${yol}">
+  <meta property="og:title" content="${baslik}">
+  <meta property="og:description" content="${ozet}">
+  <meta property="og:url" content="${SITE}${yol}">
+  <meta property="og:image" content="${SITE}/assets/icons/og-image.png">
+</head>
+<body>
+  <main><h1>Bu yazı taşındı</h1><p><a href="${yol}">Yeni adrese git</a></p></main>
+</body>
+</html>
+`;
+}
 
 // Ture ozgu meta alanlari. Beyaz liste: veritabani ne tasirsa tasisin,
 // sayfaya yalniz bunlar cikar. Tanimsiz alan sessizce dusurulur.
@@ -338,13 +410,20 @@ function normalize(satirlar, uyarilar) {
   const kayitlar = [];
   const atlanan = [];
 
-  for (const satir of satirlar) {
-    const slug = guvenliSlug(satir.slug);
+  for (const ham of satirlar) {
+    // macOS'tan yapistirilan metin AYRISIK gelir (s + cengel). Ekranda ayni gorunur
+    // ama aramada "Giriş" ile eslesmez; tek bicime (NFC) indir.
+    const satir = { ...ham };
+    for (const alan of ['title', 'summary', 'content_html']) {
+      if (typeof satir[alan] === 'string') satir[alan] = satir[alan].normalize('NFC');
+    }
+    const hamSlug = guvenliSlug(satir.slug);
+    const slug = YONLENDIRME[hamSlug] || hamSlug;
     if (!slug) { atlanan.push(`slug gecersiz: ${JSON.stringify(satir.slug)}`); continue; }
     if (gorulen.has(slug)) { atlanan.push(`slug tekrar: ${slug}`); continue; }
     gorulen.add(slug);
 
-    const tur = TURLER[satir.kind] ? satir.kind : 'makale';
+    const tur = TURLER[satir.kind] && satir.kind !== 'kilavuz' ? satir.kind : 'makale';
     const govdeUyari = [];
     const govde = govdeTemizle(satir.content_html, govdeUyari);
     govdeUyari.forEach((u) => uyarilar.push(`${slug}: ${u}`));
@@ -428,6 +507,9 @@ function sayfaUret(kayit) {
     kayit.tur === 'not' ? null : `${kayit.sure} dk okuma`
   ].filter(Boolean).join(' &middot; ');
   const kunye = kunyeUret(kayit);
+  const ozet = aciklama(kayit);
+  // Yorum veritabani kaydina baglanir; kilavuzun kaydi yok.
+  const yorumlu = Boolean(kayit.id) && kayit.tur !== 'kilavuz';
 
   return `<!DOCTYPE html>
 <html lang="tr">
@@ -445,7 +527,7 @@ function sayfaUret(kayit) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${kacis(baslik)} | Convivium</title>
-  <meta name="description" content="${kacis(kayit.ozet.slice(0, 200))}">
+  <meta name="description" content="${kacis(ozet)}">
   <link rel="canonical" href="${kacis(kanonik)}">
   <link rel="alternate" type="application/rss+xml" title="${kacis(FEED_BASLIK)}" href="${FEED_YOL}">
   <meta name="robots" content="index, follow">
@@ -453,14 +535,14 @@ function sayfaUret(kayit) {
 
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="${kacis(baslik)}">
-  <meta property="og:description" content="${kacis(kayit.ozet.slice(0, 200))}">
+  <meta property="og:description" content="${kacis(ozet)}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="${kacis(kanonik)}">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="${SITE}/assets/icons/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${kacis(baslik)}">
-  <meta name="twitter:description" content="${kacis(kayit.ozet.slice(0, 200))}">
+  <meta name="twitter:description" content="${kacis(ozet)}">
   <meta name="twitter:image" content="${SITE}/assets/icons/og-image.png">
 
   <meta name="theme-color" content="#00ff00">
@@ -495,7 +577,7 @@ ${GOVDE_BIT}
       </article>
     </main>
 
-    ${kayit.id ? `<section class="yorumlar" id="yorumlar" data-makale="${kacis(kayit.id)}" aria-label="Yorumlar">
+    ${yorumlu ? `<section class="yorumlar" id="yorumlar" data-makale="${kacis(kayit.id)}" aria-label="Yorumlar">
       <h2 class="yorumlar-baslik">Yorumlar</h2>
       <p class="yorumlar-durum">Yorumun takma adınla görünür.</p>
       <p class="yorumlar-durum" id="yorumlarDurum" aria-live="polite">Yorumlar yükleniyor…</p>
@@ -513,14 +595,14 @@ ${JSON.stringify({
   '@context': 'https://schema.org',
   '@type': { makale: 'Article', kitap: 'Review', film: 'Review', not: 'SocialMediaPosting' }[kayit.tur] || 'Article',
   headline: baslik,
-  description: kayit.ozet.slice(0, 200),
+  description: ozet,
   url: kanonik,
   datePublished: kayit.tarih || undefined,
   keywords: kayit.etiketler.length ? kayit.etiketler.join(', ') : undefined,
   author: { '@type': 'Person', name: 'Ersin Binal' }
 }, null, 2)}
   </script>
-${kayit.id ? `  <script src="/assets/js/supabase-config.js"></script>
+${yorumlu ? `  <script src="/assets/js/supabase-config.js"></script>
   <script src="/assets/js/yorum.js" defer></script>` : ''}
 </body>
 </html>
@@ -608,8 +690,9 @@ function okumaOdasiYaz(kayitlar, yalnizDogrula) {
   const basIdx = html.indexOf(LISTE_BAS);
   const bitIdx = html.indexOf(LISTE_BIT);
   if (basIdx === -1 || bitIdx === -1 || bitIdx < basIdx) return { durum: 'bolge-yok' };
-  const yeni = html.slice(0, basIdx) + okumaOdasiBolgesi(kayitlar)
-    + html.slice(bitIdx + LISTE_BIT.length);
+  const yeni = (html.slice(0, basIdx) + okumaOdasiBolgesi(kayitlar)
+    + html.slice(bitIdx + LISTE_BIT.length))
+    .replace(/(<!-- ICERIK-SAYI -->)\d*(<!-- \/ICERIK-SAYI -->)/g, `$1${kayitlar.length}$2`);
   if (yeni === html) return { durum: 'guncel' };
   if (yalnizDogrula) return { durum: 'suruklendi' };
   fs.writeFileSync(OKUMA_ODASI, yeni);
@@ -624,7 +707,9 @@ function rfc822(iso) {
   return Number.isNaN(d.getTime()) ? '' : d.toUTCString();
 }
 
-function feedUret(kayitlar) {
+function feedUret(hepsi) {
+  // Abone yaziya abone: kilavuz akisa girmez.
+  const kayitlar = hepsi.filter((k) => k.tur !== 'kilavuz');
   const tarihli = kayitlar.filter((k) => rfc822(k.tarih));
   const enYeni = tarihli
     .map((k) => new Date(k.tarih))
@@ -706,6 +791,7 @@ function paketle(kayitlar, kaynak) {
       anahtar, ad: t.ad, coklu: t.coklu
     })),
     etiketler,
+    yonlendirme: YONLENDIRME,
     kayitlar: kayitlar.map(({ _govde, ...genel }) => genel)
   };
 }
@@ -717,7 +803,7 @@ function govdeEriyor(eski, yeni) {
   return Boolean(eski) && String(yeni || '').length < eski.length / 2;
 }
 
-module.exports = { guvenliSlug, govdeTemizle, govdeEriyor, feedUret, okumaOdasiBolgesi };
+module.exports = { YONLENDIRME, aciklama, kilavuzlariOku, yonlendirmeSayfasi, guvenliSlug, govdeTemizle, govdeEriyor, feedUret, okumaOdasiBolgesi };
 if (require.main === module) (async () => {
   const { kaynak, satirlar } = await kayitlariGetir();
 
@@ -734,7 +820,8 @@ if (require.main === module) (async () => {
       console.error('  npm run build:icerik');
       process.exit(kontrol ? 0 : 1);
     }
-    kayitlar = eski.kayitlar.map((k) => {
+    // Kilavuz govdesi repoda: json'dakini degil, asagida kaynagindan okunani kullan.
+    kayitlar = eski.kayitlar.filter((k) => k.tur !== 'kilavuz').map((k) => {
       if (kontrol) return { ...k, _govde: null };
       const ham = k.tur === 'not' ? (k.govde || null) : govdeSayfadanOku(k.slug);
       if (ham == null) return { ...k, _govde: null };
@@ -746,6 +833,8 @@ if (require.main === module) (async () => {
     kaynakAdi = eski.kaynak || 'yerel';
   }
 
+  // Once yazilar, sonra kilavuzlar: dizinde kilavuz yaziyi asagi itmesin.
+  kayitlar = [...kayitlar, ...kilavuzlariOku()];
   const paket = paketle(kayitlar, kaynakAdi);
   const metin = `${JSON.stringify(paket, null, 2)}\n`;
 
@@ -760,10 +849,23 @@ if (require.main === module) (async () => {
     const diskte = fs.existsSync(OUT_DIR)
       ? new Set(fs.readdirSync(OUT_DIR).filter(sayfaDosyasiMi))
       : new Set();
-    const beklenen = new Set(eski.kayitlar.map((k) => `${k.slug}.html`));
+    const beklenen = new Set([
+      ...eski.kayitlar.map((k) => k.slug), ...Object.keys(YONLENDIRME)
+    ].map((s) => `${s}.html`));
 
     for (const d of beklenen) if (!diskte.has(d)) hatalar.push(`sayfa eksik: /y/${d}`);
     for (const d of diskte) if (!beklenen.has(d)) hatalar.push(`sahipsiz sayfa: /y/${d}`);
+
+    if (metin !== `${JSON.stringify(eski, null, 2)}\n`) {
+      hatalar.push('icerik.json guncel degil (kilavuz ya da yonlendirme degismis)');
+    }
+    for (const k of kayitlar.filter((x) => x.tur === 'kilavuz')) {
+      if (govdeSayfadanOku(k.slug) !== k._govde) hatalar.push(`kilavuz sayfasi bayat: /y/${k.slug}.html`);
+    }
+    const slugs = new Set(eski.kayitlar.map((k) => k.slug));
+    for (const [e, y] of Object.entries(YONLENDIRME)) {
+      if (!slugs.has(y)) hatalar.push(`yonlendirme hedefi yok: ${e} -> ${y}`);
+    }
 
     const sayim = eski.kayitlar.length;
     if (eski.sayim && eski.sayim.toplam !== sayim) {
@@ -821,7 +923,9 @@ if (require.main === module) (async () => {
   // hareket --force olmadan DURUR: sahipsiz sayfayi silmek ve bir sayfanin
   // govdesini yarisindan kisasiyla ezmek. Kapi acikca adini ve iki boyutu basar.
   const zorla = process.argv.includes('--force');
-  const beklenen = new Set(kayitlar.map((k) => `${k.slug}.html`));
+  const beklenen = new Set([
+    ...kayitlar.map((k) => k.slug), ...Object.keys(YONLENDIRME)
+  ].map((s) => `${s}.html`));
   const sahipsiz = fs.readdirSync(OUT_DIR).filter(sayfaDosyasiMi)
     .filter((d) => !beklenen.has(d));
 
@@ -852,6 +956,11 @@ if (require.main === module) (async () => {
     fs.writeFileSync(path.join(OUT_DIR, `${kayit.slug}.html`), sayfaUret(kayit));
   }
   const yazilan = yazilacak.length;
+  for (const [e, y] of Object.entries(YONLENDIRME)) {
+    const hedef = kayitlar.find((k) => k.slug === y);
+    if (hedef) fs.writeFileSync(path.join(OUT_DIR, `${e}.html`), yonlendirmeSayfasi(hedef));
+    else console.warn(`  yonlendirme hedefi yok: ${e} -> ${y}`);
+  }
 
   fs.writeFileSync(OUT_JSON, metin);
   const sm = sitemapYaz(paket.kayitlar, false);

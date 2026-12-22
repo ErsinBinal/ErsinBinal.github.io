@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 //   3. Akis gecerli RSS 2.0; lastBuildDate en yeni kaydin tarihi.
 
 const require = createRequire(import.meta.url);
-const { guvenliSlug, govdeTemizle, feedUret } = require('../../scripts/build-icerik.js');
+const { guvenliSlug, govdeTemizle, feedUret, aciklama, kilavuzlariOku, yonlendirmeSayfasi, YONLENDIRME } = require('../../scripts/build-icerik.js');
 
 const articlesSource = await readFile(
   new URL('../../assets/js/articles.js', import.meta.url), 'utf8');
@@ -119,7 +119,7 @@ test('kaynak govde eridiyse ya da kayit kaybolduysa build hicbir sey yazmaz', as
   try {
     const repo = fileURLToPath(new URL('../../', import.meta.url));
     for (const yol of ['scripts/build-icerik.js', 'y', 'assets/data/icerik.json', 'assets/css',
-      'assets/js/supabase-config.js', 'pages/makaleler.html', 'index.html', 'sitemap.xml']) {
+      'assets/js/supabase-config.js', 'assets/js/guide-kilavuz.js', 'pages/makaleler.html', 'index.html', 'sitemap.xml']) {
       await cp(join(repo, yol), join(kok, yol), { recursive: true });
     }
     const { kayitlar } = JSON.parse(await readFile(join(kok, 'assets/data/icerik.json'), 'utf8'));
@@ -146,5 +146,41 @@ test('kaynak govde eridiyse ya da kayit kaybolduysa build hicbir sey yazmaz', as
     assert.deepEqual(await oku(), once);
   } finally {
     await rm(kok, { recursive: true, force: true });
+  }
+});
+
+test('aciklama: baslik tekrari atilir, kesik ozet kelime sinirinda biter, tam ozet korunur', () => {
+  assert.equal(aciklama({ baslik: 'Neksus', ozet: 'Bilgi aglarinin kisa tarihi' }), 'Bilgi aglarinin kisa tarihi');
+  assert.equal(aciklama({ baslik: 'Yazi', ozet: 'Yazi Govdenin ozeti.' }), 'Govdenin ozeti.');
+  assert.equal(aciklama({ baslik: 'Yazi', ozet: '' }), 'Yazi');
+  const uzun = aciklama({ baslik: 'Yazi', ozet: 'kelime '.repeat(60) });
+  assert.ok(uzun.length <= 200);
+  assert.match(uzun, /kelime…$/);
+});
+
+test('her kilavuzun statik sayfasi, aciklamasi ve og etiketi var; sitemap hepsini listeler', async () => {
+  const kok = new URL('../../', import.meta.url);
+  const sitemap = await readFile(new URL('sitemap.xml', kok), 'utf8');
+  const kilavuzlar = kilavuzlariOku();
+  assert.equal(kilavuzlar.length, 10);
+  for (const k of kilavuzlar) {
+    const html = await readFile(new URL(`y/${k.slug}.html`, kok), 'utf8');
+    assert.match(html, /<meta name="description" content="[^"]{20,}">/);
+    assert.match(html, /<meta property="og:title" content="[^"]+">/);
+    assert.ok(!html.includes('class="yorumlar"'), 'kilavuzun yorum kaydi yok');
+    assert.ok(sitemap.includes(`/y/${k.slug}.html</loc>`), k.slug);
+  }
+});
+
+test('bozuk adres dogrusuna yonlenir ve sitemap icinde yer almaz', async () => {
+  const kok = new URL('../../', import.meta.url);
+  const sitemap = await readFile(new URL('sitemap.xml', kok), 'utf8');
+  const { kayitlar } = JSON.parse(await readFile(new URL('assets/data/icerik.json', kok), 'utf8'));
+  for (const [eski, yeni] of Object.entries(YONLENDIRME)) {
+    const html = await readFile(new URL(`y/${eski}.html`, kok), 'utf8');
+    assert.equal(html, yonlendirmeSayfasi(kayitlar.find((k) => k.slug === yeni)));
+    assert.ok(html.includes(`content="0; url=/y/${yeni}.html"`));
+    assert.ok(!sitemap.includes(`/y/${eski}.html`));
+    assert.ok(sitemap.includes(`/y/${yeni}.html`));
   }
 });

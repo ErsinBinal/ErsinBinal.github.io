@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+  origin-id: CVM-28386996
+-->
+<meta name="author" content="Ersin Binal">
+<meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kullanım Kılavuzu 3 — Mekanizmayı görmek | Convivium</title>
+  <meta name="description" content="neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.">
+  <link rel="canonical" href="https://ersinbinal.github.io/y/kullanim-kilavuzu-mekanizma.html">
+  <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
+
+  <meta property="og:site_name" content="Convivium">
+  <meta property="og:title" content="Kullanım Kılavuzu 3 — Mekanizmayı görmek">
+  <meta property="og:description" content="neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ersinbinal.github.io/y/kullanim-kilavuzu-mekanizma.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kullanım Kılavuzu 3 — Mekanizmayı görmek">
+  <meta name="twitter:description" content="neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.">
+  <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+
+  <meta name="theme-color" content="#00ff00">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="stylesheet" href="/assets/css/common.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=39">
+  <link rel="stylesheet" href="/assets/css/yazi.css">
+  <link rel="stylesheet" href="/assets/css/kenar.css">
+</head>
+<body class="yazi-page">
+  <a class="skip-link" href="#content">İçeriği atla</a>
+
+  <div class="site yazi-site">
+    <nav class="yazi-nav" aria-label="Site navigasyonu">
+      <a href="/" class="btn">&#8592; Ana Sayfa</a>
+      <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
+    </nav>
+
+    <main id="content" role="main">
+      <article class="yazi" data-tur="kilavuz">
+        <header class="yazi-baslik">
+          <p class="yazi-ust">KILAVUZ &middot; 29 Ağustos 2026 &middot; 1 dk okuma</p>
+          <h1>Kullanım Kılavuzu 3 — Mekanizmayı görmek</h1>
+        </header>
+        
+        <div class="yazi-govde">
+<!-- GOVDE:BASLANGIC -->
+<p>Bu sitenin imzasi tek cumle: <strong>hicbir cikti, kendisini nasil urettigini
+        gosteremiyorsa yayinlanmaz.</strong> Bu bolumdeki uc komut o cumlenin karsiligi.</p>
+
+        <h2><code>neden</code> — oneri motorunun gerekcesi</h2>
+        <p>Terminal sana bir komut onerdiginde, <strong>neden</strong> onerdigini sorabilirsin.
+        Cevap suslenmis bir aciklama degil; motorun skoru hangi etkenlerden topladiginin
+        dokumudur.</p>
+        <pre><code>neden hepl</code></pre>
+        
+        <figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/kilavuz/terminal-neden.webp"
+               alt="neden komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Alttaki katkilarin toplami ustteki skora esittir; esit degilse bu bir hatadir.</figcaption>
+        </figure>
+        <p>Buradaki kural onemli: alt satirlardaki katkilarin toplami, ustteki toplam skora
+        <strong>esit olmak zorunda</strong>. Yani gosterilen gerekce, gercekten uygulanan karardir.</p>
+
+        <h2><code>step</code> — komutu calistirmadan incele</h2>
+        <p><code>step</code> bir komutu <strong>calistirmaz</strong>; kararin nasil verildigini
+        gosterir. Ornegin yazim hatasi duzeltmesinin arkasindaki dinamik programlama matrisini
+        cizer ve hangi yolun izlendigini isaretler.</p>
+        <pre><code>step cd hepl
+step suggest hepl</code></pre>
+        <p>Makinenin <em>yapmadigi</em> sey de gorunur: uzunluk farki cok buyukse hic hesaplamaz
+        ve bunu <code>BUDANDI</code> diye soyler. Kisayolu gizlemek yerine gostermek daha
+        ogretici.</p>
+        <p><code>step</code> hicbir sey degistirmez: calistirdiktan sonra sitede tek bir durum
+        bile degismemis olur.</p>
+
+        <h2><code>iz</code> — ciktiyi paylas</h2>
+        <p>Kazdigin bir tabakayi ya da bir arama sonucunu baskasina gonderebilirsin. Adres
+        cubugunda <code>#iz=</code> ile baslayan kisa bir adres olusur.</p>
+        
+        <figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/kilavuz/terminal-iz.webp"
+               alt="iz komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Adres, alti haneli muhur ve gorsel parmak izi.</figcaption>
+        </figure>
+        <p>Bu adresin ilginc yani: <strong>icerik tasimaz.</strong> Yalnizca "hangi tur, hangi
+        girdi" bilgisini tasir ve cikti karsi tarafin cihazinda yeniden hesaplanir. Sunucuda
+        hicbir sey saklanmaz, link 10-20 karakterdir.</p>
+        <p>Her adres bir <strong>muhur</strong> tasir. Link eksik kopyalanmis ya da bozulmussa
+        sessizce yanlis bir sey acmak yerine acikca reddedilir.</p>
+        <p>Ayrica tarayicinin <strong>geri tusu</strong> artik terminalde de calisir.</p>
+<!-- GOVDE:BITIS -->
+        </div>
+        
+      </article>
+    </main>
+
+    
+
+    <footer class="yazi-alt">
+      <a href="/pages/makaleler.html" class="btn">Tüm yazılar</a>
+      <a href="/y/feed.xml" class="btn">RSS</a>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kullanım Kılavuzu 3 — Mekanizmayı görmek",
+  "description": "neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.",
+  "url": "https://ersinbinal.github.io/y/kullanim-kilavuzu-mekanizma.html",
+  "datePublished": "2026-08-29",
+  "author": {
+    "@type": "Person",
+    "name": "Ersin Binal"
+  }
+}
+  </script>
+
+</body>
+</html>

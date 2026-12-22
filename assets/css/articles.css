@@ -288,6 +288,7 @@
   font: inherit;
   padding: 14px;
   text-align: left;
+  text-decoration: none;
 }
 
 .article-row:hover,
@@ -657,7 +658,7 @@ figcaption {
   gap: 8px;
 }
 
-.related-links button {
+.related-links a {
   border: 1px solid rgba(0, 255, 0, 0.36);
   border-radius: var(--border-radius-md, 6px);
   background: transparent;
@@ -665,9 +666,10 @@ figcaption {
   cursor: pointer;
   font: inherit;
   padding: 8px 10px;
+  text-decoration: none;
 }
 
-.related-links button:hover {
+.related-links a:hover {
   border-color: var(--color-accent, #00f3ff);
   color: var(--color-accent, #00f3ff);
 }

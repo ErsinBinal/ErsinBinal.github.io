@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 20:12:19 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 20:59:19 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Üyelik etiketleri ve taranabilir okuma odası</title>
+      <link>https://ersinbinal.github.io/pages/makaleler.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-22-uyelik-etiketleri-ve-taranabilir-okuma-odasi</guid>
+      <pubDate>Tue, 22 Dec 2026 20:59:19 +0000</pubDate>
+      <description>Üyelik isteyen bölümler kilit simgesiyle işaretlendi, üyelik sayfasına ne açıldığını anlatan kutu geldi. On kılavuzun her biri kendi kalıcı sayfasına kavuştu; okuma odasındaki satırlar artık gerçek bağlantı.</description>
+    </item>
     <item>
       <title>Kapılar açıldı</title>
       <link>https://ersinbinal.github.io/pages/changelog.html</link>

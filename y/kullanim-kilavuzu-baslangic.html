@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+  origin-id: CVM-28386996
+-->
+<meta name="author" content="Ersin Binal">
+<meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kullanım Kılavuzu 1 — Terminale başlangıç | Convivium</title>
+  <meta name="description" content="Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.">
+  <link rel="canonical" href="https://ersinbinal.github.io/y/kullanim-kilavuzu-baslangic.html">
+  <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
+
+  <meta property="og:site_name" content="Convivium">
+  <meta property="og:title" content="Kullanım Kılavuzu 1 — Terminale başlangıç">
+  <meta property="og:description" content="Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ersinbinal.github.io/y/kullanim-kilavuzu-baslangic.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kullanım Kılavuzu 1 — Terminale başlangıç">
+  <meta name="twitter:description" content="Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.">
+  <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+
+  <meta name="theme-color" content="#00ff00">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="stylesheet" href="/assets/css/common.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=39">
+  <link rel="stylesheet" href="/assets/css/yazi.css">
+  <link rel="stylesheet" href="/assets/css/kenar.css">
+</head>
+<body class="yazi-page">
+  <a class="skip-link" href="#content">İçeriği atla</a>
+
+  <div class="site yazi-site">
+    <nav class="yazi-nav" aria-label="Site navigasyonu">
+      <a href="/" class="btn">&#8592; Ana Sayfa</a>
+      <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
+    </nav>
+
+    <main id="content" role="main">
+      <article class="yazi" data-tur="kilavuz">
+        <header class="yazi-baslik">
+          <p class="yazi-ust">KILAVUZ &middot; 29 Ağustos 2026 &middot; 1 dk okuma</p>
+          <h1>Kullanım Kılavuzu 1 — Terminale başlangıç</h1>
+        </header>
+        
+        <div class="yazi-govde">
+<!-- GOVDE:BASLANGIC -->
+<p>Convivium'un ana yuzeyi bir menu degil, bir <strong>komut satiri</strong>. Bu kilavuz onu
+        sifirdan anlatir. Hicbir sey ezberlemen gerekmiyor; ilk bes komut yeterli.</p>
+
+        <h2>Terminali acmak</h2>
+        <p>Ana sayfadaki yesil <code>TERMINALI AC</code> dugmesi. Alternatifler: sag alttaki
+        <code>CMD</code> dugmesi, ya da klavyeden <code>?</code> veya <code>Ctrl+K</code>.</p>
+        <p><strong>Sik dusulen tuzak:</strong> acilinca once bir acilis dizisi akar. Komutlar
+        <code>OK: terminal ready</code> satiri gorunene kadar islenmez. Kapatmak icin
+        <code>Esc</code> ya da <code>exit</code>.</p>
+
+        <h2>Kayboldugunda: bu bes komut yeter</h2>
+        <table class="command-table">
+          <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+          <tbody>
+            <tr><td><code>help</code></td><td>Kisa pusula: niyet gruplari, nerede oldugun, siradaki hedef</td></tr>
+            <tr><td><code>help all</code></td><td>Butun komutlarin tam listesi, canli kayittan uretilir</td></tr>
+            <tr><td><code>man &lt;komut&gt;</code></td><td>Tek bir komutun kilavuzu</td></tr>
+            <tr><td><code>look</code></td><td>Bulundugun odayi tasvir eder</td></tr>
+            <tr><td><code>journal</code></td><td>Gorev kutugu: ilerleme ve siradaki hedef</td></tr>
+          </tbody>
+        </table>
+        <p><code>find &lt;kelime&gt;</code> komut ve rota arasinda arar.</p>
+        
+        <figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/kilavuz/terminal-help.webp"
+               alt="Terminalde help komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption><code>help</code> alti niyet grubunu, bulundugun odayi ve siradaki hedefi tek ekranda verir.</figcaption>
+        </figure>
+
+        <h2>Terminal nasil dusunur</h2>
+        <p>Bunu bilmek yuzlerce komutu ezberlemekten daha cok ise yarar.</p>
+        <h3>Kanonik komut ve alias</h3>
+        <p>Her komutun bir asil adi, bazen de duzinelerce takma adi var. <code>harita</code>
+        yazarsan calisir, ama oneride sana <code>map</code> gosterilir — kanonik olan odur.
+        Boylece zamanla asil adlari ogrenirsin.</p>
+        <h3>Oneriler</h3>
+        <p>Yazarken en fazla uc oneri cikar ve su kurallara uyar:</p>
+        <ul>
+          <li>Yazarken yazdigin sey <strong>kendiliginden degismez</strong>.</li>
+          <li><code>Tab</code> aktif oneriyi satira alir.</li>
+          <li>Fare veya dokunmatik secim yalnizca doldurur; calistirmaz.</li>
+          <li>Ok tuslariyla <strong>acikca</strong> sectigin oneri <code>Enter</code> ile calisir.</li>
+          <li>Yazim hatasinda ilk <code>Enter</code> yalnizca duzeltir, ikinci <code>Enter</code> calistirir.</li>
+        </ul>
+        <p>Bu kurallar kazayla yanlis komut calistirmani engellemek icin var.</p>
+
+        <h2>Sonraki adim</h2>
+        <p>Kilavuzun ikinci bolumu sitenin kendi gecmisini kazmayi ve arsivde aramayi anlatir.
+        Terminalde <code>open dossier</code> yazip <em>Kullanim Kilavuzu</em> klasorune bakabilirsin.</p>
+<!-- GOVDE:BITIS -->
+        </div>
+        
+      </article>
+    </main>
+
+    
+
+    <footer class="yazi-alt">
+      <a href="/pages/makaleler.html" class="btn">Tüm yazılar</a>
+      <a href="/y/feed.xml" class="btn">RSS</a>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kullanım Kılavuzu 1 — Terminale başlangıç",
+  "description": "Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.",
+  "url": "https://ersinbinal.github.io/y/kullanim-kilavuzu-baslangic.html",
+  "datePublished": "2026-08-29",
+  "author": {
+    "@type": "Person",
+    "name": "Ersin Binal"
+  }
+}
+  </script>
+
+</body>
+</html>

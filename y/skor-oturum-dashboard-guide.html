@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+  origin-id: CVM-28386996
+-->
+<meta name="author" content="Ersin Binal">
+<meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skor, Oturum ve Dashboard / Score and Session Guide | Convivium</title>
+  <meta name="description" content="Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.">
+  <link rel="canonical" href="https://ersinbinal.github.io/y/skor-oturum-dashboard-guide.html">
+  <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
+
+  <meta property="og:site_name" content="Convivium">
+  <meta property="og:title" content="Skor, Oturum ve Dashboard / Score and Session Guide">
+  <meta property="og:description" content="Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ersinbinal.github.io/y/skor-oturum-dashboard-guide.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skor, Oturum ve Dashboard / Score and Session Guide">
+  <meta name="twitter:description" content="Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.">
+  <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+
+  <meta name="theme-color" content="#00ff00">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="stylesheet" href="/assets/css/common.css">
+  <link rel="stylesheet" href="/assets/css/components.css?v=39">
+  <link rel="stylesheet" href="/assets/css/yazi.css">
+  <link rel="stylesheet" href="/assets/css/kenar.css">
+</head>
+<body class="yazi-page">
+  <a class="skip-link" href="#content">İçeriği atla</a>
+
+  <div class="site yazi-site">
+    <nav class="yazi-nav" aria-label="Site navigasyonu">
+      <a href="/" class="btn">&#8592; Ana Sayfa</a>
+      <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
+    </nav>
+
+    <main id="content" role="main">
+      <article class="yazi" data-tur="kilavuz">
+        <header class="yazi-baslik">
+          <p class="yazi-ust">KILAVUZ &middot; 9 Temmuz 2026 &middot; 1 dk okuma</p>
+          <h1>Skor, Oturum ve Dashboard / Score and Session Guide</h1>
+        </header>
+        
+        <div class="yazi-govde">
+<!-- GOVDE:BASLANGIC -->
+<figure class="article-image">
+          <img class="responsive" src="/assets/img/guides/score-guide.svg" alt="Skor ve dashboard rehberi gorseli" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Skor katmani oyun, dart ve dashboard izlerini ayni oturum hafizasinda okur.</figcaption>
+        </figure>
+        <h2>Turkce: Skorlar nerede yasar?</h2>
+        <p>Convivium'da skor ve oturum katmani iki amaca hizmet eder: oyunlardan kalan ilerlemeyi gorunur yapmak ve Dart Skorbord gibi araclarda mac akisini duzenlemek. Giris yapmadan da gezebilirsin; ancak bazi kayit ve cihazlar arasi tasima davranislari hesap gerektirebilir.</p>
+        <table class="command-table">
+          <thead><tr><th>Bolum</th><th>Komut</th><th>Not</th></tr></thead>
+          <tbody>
+            <tr><td>Dart Skorbord</td><td><code>dart</code></td><td>501, ATC ve Cricket modlari; manuel giris, butonlar, CPU ve oda akisi.</td></tr>
+            <tr><td>Dashboard</td><td><code>dashboard</code></td><td>Kayitli skorlar, oturum izleri ve kullanici yuzeyi.</td></tr>
+            <tr><td>Giris</td><td><code>access</code></td><td>Hesap gerektiren kayitlar icin auth ekranini acar.</td></tr>
+            <tr><td>Komut gecmisi</td><td><code>history</code></td><td>Terminalde son komutlarini listeler; site hesabi degildir.</td></tr>
+          </tbody>
+        </table>
+        <h3>Dart Skorbord hizli kullanim</h3>
+        <ol>
+          <li>Modu sec: 501, Around the Clock veya Cricket.</li>
+          <li>Oyuncu/karsilasma ayarlarini yap; istersen CPU sec.</li>
+          <li>Ok skorunu sayisal alandan veya segment butonlarindan gir.</li>
+          <li>Yanlis giriste <strong>Geri Al</strong> ile son hamleyi duzelt.</li>
+        </ol>
+        <h2>English: Scores and sessions</h2>
+        <p>The score layer keeps runs, matches and session traces visible. You can browse without signing in, while some persistence and cross-device behavior may require an account.</p>
+        <ul>
+          <li><code>dart</code> opens the scoreboard with 501, Around the Clock and Cricket modes.</li>
+          <li><code>dashboard</code> opens the place where saved activity and scores can be reviewed.</li>
+          <li><code>access</code> opens authentication when a feature needs an account.</li>
+          <li><code>history</code> is only terminal command history; it is separate from your account data.</li>
+        </ul>
+        <blockquote>Use <code>score guide</code> for the terminal summary and <code>read score guide</code> when you need this map again.</blockquote>
+<!-- GOVDE:BITIS -->
+        </div>
+        
+      </article>
+    </main>
+
+    
+
+    <footer class="yazi-alt">
+      <a href="/pages/makaleler.html" class="btn">Tüm yazılar</a>
+      <a href="/y/feed.xml" class="btn">RSS</a>
+    </footer>
+  </div>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Skor, Oturum ve Dashboard / Score and Session Guide",
+  "description": "Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.",
+  "url": "https://ersinbinal.github.io/y/skor-oturum-dashboard-guide.html",
+  "datePublished": "2026-07-09",
+  "author": {
+    "@type": "Person",
+    "name": "Ersin Binal"
+  }
+}
+  </script>
+
+</body>
+</html>

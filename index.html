@@ -61,12 +61,12 @@
   <!-- Preload Critical Assets -->
   <link rel="preload" href="/assets/css/common.css" as="style">
   <link rel="preload" href="/assets/css/animations.css" as="style">
-  <link rel="preload" href="/assets/css/home.css?v=50" as="style">
+  <link rel="preload" href="/assets/css/home.css?v=51" as="style">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/common.css">
   <link rel="stylesheet" href="/assets/css/animations.css">
-  <link rel="stylesheet" href="/assets/css/components.css?v=38">
+  <link rel="stylesheet" href="/assets/css/components.css?v=39">
   <link rel="stylesheet" href="/assets/css/arcade-kit.css?v=36">
   <link rel="stylesheet" href="/assets/css/neon-sheep.css?v=30">
   <link rel="stylesheet" href="/assets/css/bugy-v4.css?v=7">
@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
 
   <!-- Page-specific styles -->
-  <link rel="stylesheet" href="/assets/css/home.css?v=50">
+  <link rel="stylesheet" href="/assets/css/home.css?v=51">
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="scanline-effect">
@@ -269,6 +269,7 @@
           <a class="terminal-command" href="/account/dashboard.html" data-action="DASH">
             <span>&gt; dashboard</span>
             Skorlar, süreler ve son öneriler.
+            <small class="uyelik-notu"><svg class="kilit" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M3 6V4a3 3 0 0 1 6 0v2M1.5 6h9v7h-9z"/></svg>üyelik gerekir</small>
           </a>
         </section>
 
@@ -285,12 +286,12 @@
                 <em lang="en">open dossier</em>
               </a>
               <a class="route-link" href="/games/cyberpunk-logic-game.html">
-                <span class="route-kicker">Oyna · 3–5 dk</span>
+                <span class="route-kicker">Oyna · 3–5 dk · girişsiz</span>
                 <strong>Cyberpunk Logic</strong>
                 <em lang="en">run circuit</em>
               </a>
               <a class="route-link" href="/oracle/">
-                <span class="route-kicker">Sor · 1 dk</span>
+                <span class="route-kicker">Sor · 1 dk · girişsiz</span>
                 <strong>The Oracle</strong>
                 <em lang="en">open channel</em>
               </a>
@@ -322,19 +323,20 @@
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Lab / playable protocols</p>
             <h2 id="lab-title">Oynanabilir protokoller</h2>
+            <p class="gate-copy">Hepsi girişsiz açılır. Üyelik skorunu ve geçmişini saklar; <svg class="kilit" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M3 6V4a3 3 0 0 1 6 0v2M1.5 6h9v7h-9z"/></svg>işaretli bölümler üyelik ister.</p>
             <p class="gate-copy">Burada okumaktan çok denersin: oyunlar, terminaller ve ritüel araçları. Satırlar en kısa girişten daha niş deneylere doğru ilerler.</p>
             <div class="project-list">
-              <a class="project-row" href="/games/neon-river.html" data-artifact="river"><span>01</span><strong>Neon River</strong><small lang="en">type: game</small><em lang="en">status: playable</em></a>
+              <a class="project-row" href="/games/neon-river.html" data-artifact="river"><span>01</span><strong>Neon River</strong><small lang="en">type: game</small><em lang="en">status: no login</em></a>
               <a class="project-row" href="/games/cyberpunk-logic-game.html" data-artifact="logic"><span>02</span><strong>Cyberpunk Logic</strong><small lang="en">type: logic game</small><em lang="en">status: scored</em></a>
               <a class="project-row" href="/games/three-body-signal.html" data-artifact="triad"><span>03</span><strong>Üç Güneş Sinyali</strong><small lang="en">type: terminal game</small><em lang="en">status: 15 min op</em></a>
-              <a class="project-row" href="/games/ash-runner.html" data-artifact="ash"><span>04</span><strong>Kül Hattı</strong><small lang="en">type: brawler</small><em lang="en">status: playable</em></a>
-              <a class="project-row" href="/games/crude-buster.html" data-artifact="ash"><span>05</span><strong>Crude Buster</strong><small lang="en">type: co-op brawler</small><em lang="en">status: online co-op</em></a>
+              <a class="project-row" href="/games/ash-runner.html" data-artifact="ash"><span>04</span><strong>Kül Hattı</strong><small lang="en">type: brawler</small><em lang="en">status: no login</em></a>
+              <a class="project-row" href="/games/crude-buster.html" data-artifact="ash"><span>05</span><strong>Crude Buster</strong><small lang="en">type: co-op brawler</small><em><span lang="en">solo: no login</span><small class="uyelik-notu"><svg class="kilit" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M3 6V4a3 3 0 0 1 6 0v2M1.5 6h9v7h-9z"/></svg>online: üyelik gerekir</small></em></a>
               <a class="project-row" href="/tools/bartender.html" data-artifact="bar"><span>06</span><strong>Bartender</strong><small lang="en">type: ritual tool</small><em lang="en">status: ready</em></a>
               <a class="project-row" href="/tools/barista.html" data-artifact="coffee"><span>07</span><strong>Cyber Barista</strong><small lang="en">type: ritual tool</small><em lang="en">status: mood-based</em></a>
               <a class="project-row" href="/tools/the-realists-bar.html" data-artifact="bar"><span>08</span><strong>The Realists Bar</strong><small lang="en">type: assistant</small><em lang="en">status: pragmatic</em></a>
               <a class="project-row" href="/oracle/" data-artifact="oracle"><span>09</span><strong>The Oracle</strong><small lang="en">type: oracle</small><em lang="en">status: asks back</em></a>
               <a class="project-row" href="/tools/paradox-terminal.html" data-artifact="terminal"><span>10</span><strong>Paradox Terminal</strong><small lang="en">type: terminal</small><em lang="en">status: unstable</em></a>
-              <a class="project-row" href="/tools/dart-skorbord.html" data-artifact="logic"><span>11</span><strong>Dart Skorbord</strong><small lang="en">type: scoreboard</small><em lang="en">status: session saved</em></a>
+              <a class="project-row" href="/tools/dart-skorbord.html" data-artifact="logic"><span>11</span><strong>Dart Skorbord</strong><small lang="en">type: scoreboard</small><em lang="en">status: no login</em></a>
               <a class="project-row" href="/tools/ekol-aynasi.html" data-artifact="terminal"><span>12</span><strong>Ekol Aynası</strong><small lang="en">type: mirror</small><em lang="en">status: reflective</em></a>
               <a class="project-row" href="/tools/demir-at.html" data-artifact="logic"><span>13</span><strong>Demir At Terazisi</strong><small lang="en">type: comparator</small><em lang="en">status: 10 bikes</em></a>
               <a class="project-row" href="/games/neon-serpent.html" data-artifact="river"><span>14</span><strong>Neon Serpent</strong><small lang="en">type: arcade</small><em lang="en">status: leaderboard</em></a>
@@ -503,7 +505,7 @@
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Hidden / low frequency room</p>
             <h2 id="hidden-title">Arka oda <span class="sealed-label">· mühürlü</span></h2>
-            <p class="gate-copy">Bu kapı hesap istemez; dikkat ister. Üç izi terminalde doğru sırayla çağır, ardından <strong>unlock hidden</strong> yaz.</p>
+            <p class="gate-copy">Bu kapı da hesap istemez; dikkat ister. Üç izi terminalde doğru sırayla çağır, ardından <strong>unlock hidden</strong> yaz.</p>
             <div class="clue-panel" aria-label="Hidden katman ipuçları">
               <span>clue 1/3: signal</span>
               <span>clue 2/3: oracle</span>

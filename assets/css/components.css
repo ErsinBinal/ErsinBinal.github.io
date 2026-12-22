@@ -1458,3 +1458,27 @@ img.responsive:hover {
   content: "! ";
   font-weight: 700;
 }
+
+/* Uyelik sayfasi: uye olunca ne acilir */
+.auth-acilan h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.auth-acilan ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px 22px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-acilan li strong {
+  display: block;
+  color: var(--color-accent, #00f3ff);
+}
+
+.auth-acilan p {
+  margin: 0;
+}

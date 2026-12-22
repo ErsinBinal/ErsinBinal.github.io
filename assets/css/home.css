@@ -4976,3 +4976,23 @@ body.command-shell-open .bugy-onboard {
 @media (prefers-reduced-motion: reduce) {
   .action-link, .terminal-command { transition: none; }
 }
+
+    /* Uyelik isteyen oge: kilit + metin (yalniz simge yetmez). */
+    .kilit {
+      width: 0.8em;
+      height: 0.95em;
+      margin-right: 0.4em;
+      vertical-align: -0.1em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+    }
+
+    .uyelik-notu,
+    .project-row .uyelik-notu {
+      display: block;
+      margin-top: 4px;
+      color: #ffb000;
+      font-size: 0.82rem;
+      text-transform: none;
+    }
