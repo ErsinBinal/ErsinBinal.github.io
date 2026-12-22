@@ -131,10 +131,8 @@ bir `create` ifadesi bulursa paketi uretmeyi reddeder.
 
 Sira onemlidir: `site_events` once gelir cunku `kolektif-rituel` onu ALTER eder.
 
-**Durum (2026-12-20):** Onceki paketteki dokuz migration (site-events,
-shards, ruya-gunlugu, kolektif-rituel, bottles, finger-hediye, icerik-kind,
-icerik-turleri-ve-yorumlar, social-chat) canlida uygulanmis; salt-okunur
-`pg_catalog` sorgusuyla dogrulandi. `PENDING.sql` artik yalniz
-`2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql` dosyasini icerir. Uygulanan
-bir migration'i paketten cikarmak icin `scripts/build-migration-bundle.js`
-icindeki `ORDER` listesinden silip paketi yeniden uretin.
+**Durum (2026-12-22):** Bekleyen migration YOK; `ORDER` listesi bos.
+Onceki dokuz migration ile `2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql` ve
+`2026-12-22-dart-tablosu-takma-ad.sql` canlida uygulandi ve dogrulandi. Yeni
+migration'i `scripts/build-migration-bundle.js` icindeki `ORDER` listesine
+ekleyip paketi uretin; uygulayinca listeden silin.

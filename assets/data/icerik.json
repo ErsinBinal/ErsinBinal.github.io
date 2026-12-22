@@ -2,9 +2,9 @@
   "v": 1,
   "kaynak": "supabase",
   "sayim": {
-    "toplam": 2,
+    "toplam": 3,
     "makale": 2,
-    "kitap": 0,
+    "kitap": 1,
     "film": 0,
     "not": 0
   },
@@ -30,8 +30,29 @@
       "coklu": "Karalamalar"
     }
   ],
-  "etiketler": [],
+  "etiketler": [
+    "neksus"
+  ],
   "kayitlar": [
+    {
+      "tur": "kitap",
+      "slug": "neksus",
+      "id": "fc206957-4cdf-4b3a-ab2a-f87604ede1a4",
+      "baslik": "Neksus",
+      "ozet": "Taş devrinden yapay zekaya bilgi ağlarının kısa tarihi",
+      "tarih": "2026-09-21T12:02:50.67468+00:00",
+      "etiketler": [
+        "neksus"
+      ],
+      "yol": "/y/neksus.html",
+      "sure": 1,
+      "meta": {
+        "yazar": "Yuval Noah Harari",
+        "yil": 2024,
+        "puan": 7,
+        "cevirmen": "Çiğdem Şentuğ"
+      }
+    },
     {
       "tur": "makale",
       "slug": "fiyatin-otesinde-gelir-yonetiminin-gizli-diliyle-stratejiyi-ogren-hatirla-ve",

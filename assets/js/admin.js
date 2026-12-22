@@ -373,6 +373,23 @@
 
     validateArticle(data);
 
+    // 2026-09-21'de acik duran bir makalenin ustune kitap notu kaydedildi ve
+    // makalenin tek veritabani kopyasi silindi. Yazi baska bir seye donusuyor
+    // ya da eriyorsa once sor.
+    const onceki = data.id ? state.articles.find((article) => article.id === data.id) : null;
+    if (onceki) {
+      const eskiBoy = stripHtml(onceki.content_html || '').trim().length;
+      const yeniBoy = stripHtml(data.content_html).trim().length;
+      const turDegisti = (onceki.kind || 'makale') !== data.kind;
+      const eridi = eskiBoy > 1000 && yeniBoy < eskiBoy / 2;
+      if ((turDegisti || eridi) && !window.confirm(
+        `"${onceki.title || 'Başlıksız'}" yazısının ÜZERİNE yazılacak (${eskiBoy} karakter yerine ${yeniBoy}). Eski metin geri gelmez. Yeni yazı için önce "Yeni" ile formu temizleyin. Devam edilsin mi?`
+      )) {
+        setStatus('Kaydedilmedi; yayındaki yazı aynen duruyor.', 'info');
+        return;
+      }
+    }
+
     setStatus(data.status === 'published' ? 'Makale yayına hazırlanıyor...' : 'Makale kaydediliyor...', 'info');
     const saved = await backend.saveArticle({
       id: data.id,

@@ -22,10 +22,7 @@ CALISMA SEKLI (2026-12-20 itibariyla)
 ==========================================================================
 ACIK ISLER (dogrulandi: 2026-12-20)
 ==========================================================================
-  [ ] FILIZ gece isi PR acamiyor -> uretim 2026-09-08'den beri main'e
-      inmedi. Sebep depo ayari: Settings -> General -> Features ->
-      Pull requests KAPALI (API: has_pull_requests=false). Ac, ya da gece
-      isinin schedule'unu kaldir. (Is artik bu durumda KIRMIZI biter.)
+  [x] FILIZ gece isi: depo ayarinda Pull requests acildi (2026-12-22).
   [ ] Kul Hatti II devami: yaya jetpack/katman (W ziplama), modul agacina
       2. dal, muzik loop'u, denge/kolay mod, gemi hasar gorselleri.
       (games/ash-runner-2.html'de jetpack yok.)

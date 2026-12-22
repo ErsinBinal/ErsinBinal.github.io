@@ -7,8 +7,16 @@
     <description>Ersin Binal'ın yazıları: makaleler, kitap ve film notları, karalamalar.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Fri, 12 Jun 2026 15:41:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Sep 2026 12:02:50 GMT</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/y/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Neksus</title>
+      <link>https://ersinbinal.github.io/y/neksus.html</link>
+      <guid isPermaLink="true">https://ersinbinal.github.io/y/neksus.html</guid>
+      <pubDate>Mon, 21 Sep 2026 12:02:50 GMT</pubDate>
+      <category>Kitap</category>
+      <description>Taş devrinden yapay zekaya bilgi ağlarının kısa tarihi</description>
+    </item>
     <item>
       <title>Fiyatın Ötesinde: Gelir Yönetiminin Gizli Diliyle Stratejiyi Öğren, Hatırla ve Uygula (2. Kısım)</title>
       <link>https://ersinbinal.github.io/y/fiyatin-otesinde-gelir-yonetiminin-gizli-diliyle-stratejiyi-ogren-hatirla-ve.html</link>

@@ -24,10 +24,8 @@ const OUT = path.join(DB, 'PENDING.sql');
 // pg_catalog kontrolu): site-events, shards, ruya-gunlugu, kolektif-rituel,
 // bottles, finger-hediye, icerik-kind, icerik-turleri-ve-yorumlar, social-chat.
 // Kaynak dosyalari docs/database/ altinda duruyor; pakete yalniz bekleyenler girer.
-const ORDER = [
-  ['2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql',
-    'Yorumda takma ad + skor kapisi. article_comments (icerik-turleri) ve game_scores tablolarina dayanir.']
-];
+// 2026-12-22: yorum-takma-ad-ve-skor-kapisi ve dart-tablosu-takma-ad da uygulandi.
+const ORDER = [];
 
 const files = ORDER.map(([name, why]) => {
   const full = path.join(DB, name);

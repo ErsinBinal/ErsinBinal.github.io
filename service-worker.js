@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v288';
+const CACHE_NAME = 'convivium-v289';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -134,7 +134,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/moto-metrics.js?v=1',
   '/assets/js/demir-at.js?v=1',
   '/assets/js/auth.js?v=8',
-  '/assets/js/admin.js?v=39',
+  '/assets/js/admin.js?v=40',
   '/assets/js/dashboard.js?v=37',
   '/manifest.json'
 ];
