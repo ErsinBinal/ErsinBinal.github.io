@@ -44,7 +44,13 @@ test.describe('Ana sayfa UX sozlesmesi', () => {
   test('serbest metin onaysiz Oracle agina gonderilmez', async ({ page }) => {
     let oracleRequests = 0;
     page.on('request', (request) => {
-      if (request.url().includes('convivium-oracle')) oracleRequests += 1;
+      // Yalniz soru kanali sayilir. `origin-beacon.js` ayni Worker'a bos
+      // zamanda bir pixel (GET /beacon) yolluyor; onu da saymak testi
+      // zamanlamaya bagli kiliyordu (precache hafifleyince idle erken gelir).
+      const url = new URL(request.url());
+      if (!url.hostname.startsWith('convivium-oracle.')) return;
+      if (url.pathname === '/beacon') return;
+      oracleRequests += 1;
     });
     await page.locator('#command-launch').click();
     await page.locator('#command-input').fill('Bugün hangi varsayımı test etmeliyim?');
