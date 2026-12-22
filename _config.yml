@@ -1,0 +1,31 @@
+# GitHub Pages (Jekyll) yayin ayari.
+#
+# Site Jekyll'siz, duz statik dosyadir; Jekyll yalnizca Pages'in varsayilan
+# derleyicisi oldugu icin calisir. Bu dosyanin tek isi: gelistirme
+# dosyalarini (notlar, devir belgeleri, SQL, araclar, testler, Worker kaynagi)
+# canli alan adindan CIKARMAK. Depo herkese acik; bu bir gizlilik degil,
+# arama dizini ve kafa karisikligi temizligidir.
+#
+# DIKKAT: Ozel bir exclude listesi Jekyll'in varsayilan listesinin YERINE
+# gecer. node_modules bu yuzden burada tekrar yazili.
+# _ ve . ile baslayan dosyalar (_headers, .github) zaten yayinlanmaz.
+# LICENSE bilerek yayinda kalir. assets/**/SOURCES.md atif belgeleridir, kalir.
+#
+# Yeni bir kok dizin eklerken: halka acik sayfa ise buraya YAZMA.
+exclude:
+  - docs
+  - not.txt
+  - AGENTS.md
+  - README.md
+  - NOTICE.md
+  - package.json
+  - package-lock.json
+  - playwright.config.mjs
+  - vitest.config.mjs
+  - tests
+  - scripts
+  - workers
+  - src
+  - node_modules
+  - playwright-report
+  - test-results

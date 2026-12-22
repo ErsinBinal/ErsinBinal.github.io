@@ -7,7 +7,7 @@ kararıyla yeni ürün geliştirmeleri süresince park edildi.**
 Kapsam: `assets/js/home-protocol.js` ve ana terminalin doğrudan bağımlılıkları.
 
 > Öncelik kilidi 18 Temmuz 2026'da kapandı: A1, A2, A3, B1 ve B2 canlı
-> doğrulandı. [Üretim Sertleştirme Handoff](production-hardening-handoff.md)
+> doğrulandı. [Üretim Sertleştirme Handoff](archive/production-hardening-handoff.md)
 > artık kapanış kaydıdır; aktif ilerleyiş bu belgeden sürdürülür.
 
 Bu belge, refaktör yarım kaldığında sonraki oturumun güvenli biçimde devam
@@ -770,5 +770,5 @@ Hat park edildi. Kullanıcı yeniden modülerleştirme istediğinde önce canlı
 sürümleri ile bu belgedeki Faz 3B sınırını karşılaştır; yayımlanmış cache
 sürümünü geriye düşürme. Sıradaki mimari aday kart/collect ekonomi sahipliğidir,
 ancak yeni ürün hattıyla aynı değişiklik setine alınmamalıdır. İlk yeni ürün
-[Sinyal Arkeolojisi](sinyal-arkeolojisi-handoff.md) canlı kabul edilmiştir;
+[Sinyal Arkeolojisi](archive/sinyal-arkeolojisi-handoff.md) canlı kabul edilmiştir;
 sonraki ürün ayrı handoff ve değişiklik setiyle ilerlemelidir.

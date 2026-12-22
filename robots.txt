@@ -7,10 +7,7 @@ Allow: /
 # Sitemap
 Sitemap: https://ersinbinal.github.io/sitemap.xml
 
-# Assets (allow indexing)
-Allow: /assets/
-
-# Disallow temporary/development files
-Disallow: /scripts/
-Disallow: /.github/
-Disallow: /node_modules/
+# Gelistirme dosyalari (docs, scripts, tests, workers, src, not.txt ...)
+# _config.yml ile yayindan cikarildi: 404 doner, burada listelenmez.
+# Hesap/yonetim sayfalari Disallow EDILMEZ: tarayici onlari gorup
+# meta noindex'i okuyabilmeli; sitemap'te de yer almazlar.

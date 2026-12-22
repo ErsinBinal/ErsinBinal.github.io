@@ -1,10 +1,23 @@
 name: Flow Check (smoke + e2e)
 
-# Her main push'unda smoke otomatik kosar (Node yerelde yok -> tek dogrulama
-# hatti burasi). E2E varsayilan olarak sadece elle tetiklemede kosar.
+# Iki ayri soru, iki ayri is:
+#
+#   commit     "Push edilen KOD saglam mi?"
+#              npm run check + smoke + e2e, checkout'un KENDISINE karsi
+#              (yerel statik sunucu). Eskiden smoke/e2e canli siteye
+#              gidiyordu ve Pages deploy'u ile yarisiyordu: cogu zaman bir
+#              onceki surumu test ediyordu.
+#
+#   canli      "Yayindaki site ayakta mi?"
+#              Pages deploy'u bittikten SONRA canliya karsi smoke. Ayrica
+#              _config.yml ile yayindan cikarilan gelistirme dosyalari
+#              gercekten 404 mu, bakar.
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       run_e2e:
@@ -15,10 +28,23 @@ on:
         description: "Worker (AI arama) kontrollerini atla"
         type: boolean
         default: false
+      prod_smoke:
+        description: "Canli siteye karsi smoke da kossun mu?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
-  flow-check:
+  commit:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
+    env:
+      SITE_BASE: http://127.0.0.1:8080
+      SKIP_WORKER: ${{ inputs.skip_worker && '1' || '' }}
+      # Push'ta e2e HER ZAMAN kosar; elle tetiklemede secime baglidir.
+      RUN_E2E: ${{ github.event_name != 'workflow_dispatch' || inputs.run_e2e }}
     steps:
       - uses: actions/checkout@v5
 
@@ -32,23 +58,62 @@ jobs:
       - name: Statik, unit ve site butunluk kontrolleri
         run: npm run check
 
-      - name: Smoke testleri
-        env:
-          SKIP_WORKER: ${{ inputs.skip_worker && '1' || '' }}
+      - name: Commit'i yerelde yayinla
+        run: |
+          node tests/smoke/serve-static.mjs 8080 > /tmp/serve.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null "$SITE_BASE/" && exit 0
+            sleep 1
+          done
+          echo "Yerel sunucu acilmadi:"; cat /tmp/serve.log; exit 1
+
+      - name: Smoke testleri (commit)
         run: npm run test:smoke
 
       - name: Playwright tarayicilari
-        if: ${{ inputs.run_e2e }}
+        if: env.RUN_E2E == 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: E2E testleri
-        if: ${{ inputs.run_e2e }}
+      - name: E2E testleri (commit)
+        if: env.RUN_E2E == 'true'
         run: npm run test:e2e
 
       - name: E2E raporunu yukle
-        if: ${{ always() && inputs.run_e2e }}
+        if: always() && env.RUN_E2E == 'true'
         uses: actions/upload-artifact@v5
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  canli:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      || (github.event_name == 'workflow_dispatch' && inputs.prod_smoke)
+    runs-on: ubuntu-latest
+    env:
+      SITE_BASE: https://ersinbinal.github.io
+      SKIP_WORKER: ${{ inputs.skip_worker && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # smoke.mjs bagimsizdir (yalniz fetch); npm ci gerekmez.
+      - name: Smoke testleri (canli)
+        run: npm run test:smoke
+
+      - name: Gelistirme dosyalari yayinda degil
+        run: |
+          fail=0
+          for p in not.txt AGENTS.md package.json docs/database/PENDING.sql scripts/publish-slice.js tests/README.md workers/oracle/wrangler.toml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_BASE/$p")
+            echo "$code /$p"
+            if [ "$code" != "404" ]; then fail=1; fi
+          done
+          if [ "$fail" = "1" ]; then
+            echo "::warning::Bazi gelistirme dosyalari hala yayinda (_config.yml exclude listesine bak)."
+            exit 1
+          fi
