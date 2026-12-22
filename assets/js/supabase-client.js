@@ -1332,6 +1332,10 @@
   async function recordSiteEvent(eventKey, page) {
     try {
       if (!SITE_EVENT_KEYS.has(eventKey)) return false;
+      // Test trafigi olcum degildir: yerel sunucu ve otomasyon tarayicisi
+      // (Playwright, CI) CANLI tabloya yazip ziyaret nabzini sisiriyordu.
+      const host = globalThis.location?.hostname;
+      if (host === 'localhost' || host === '127.0.0.1' || globalThis.navigator?.webdriver) return false;
       const dedupeKey = `convivium.evt.${eventKey}`;
       if (sessionStorage.getItem(dedupeKey)) return false;
       sessionStorage.setItem(dedupeKey, '1');
