@@ -81,4 +81,36 @@ test.describe('Ana sayfa UX sozlesmesi', () => {
     expect(closeBox?.width).toBeGreaterThanOrEqual(44);
     expect(closeBox?.height).toBeGreaterThanOrEqual(44);
   });
+
+  test('acilis perdesi tiklamayi yutmaz ve ayni sekmede bir kez oynar', async ({ page }) => {
+    const loader = page.locator('#page-loader');
+    if (await loader.count()) {
+      expect(await loader.evaluate((node) => getComputedStyle(node).pointerEvents)).toBe('none');
+    }
+    await page.reload();
+    await expect(page.locator('#page-loader')).toHaveCount(0);
+  });
+
+  test('terminal oyunlari ilk yukte inmez; ilk komutta yuklenip calisir', async ({ page }) => {
+    const loaded = (name) => page.evaluate((needle) => performance.getEntriesByType('resource')
+      .some(({ name: url }) => url.includes(needle)), name);
+    await page.waitForLoadState('load');
+    for (const name of ['pipe-90.js', 'outrun-86.js', 'screen-saver.js', 'home/radio.js', 'deb-companion.js']) {
+      expect(await loaded(name), `${name} eager yuklenmemeli`).toBe(false);
+    }
+    await page.locator('#command-launch').click();
+    await page.locator('#command-input').fill('pipe');
+    await page.locator('#command-input').press('Enter');
+    await expect(page.locator('#command-output')).toContainText('PIPE-90');
+    expect(await loaded('pipe-90.js')).toBe(true);
+    await page.locator('#command-input').fill('radio next');
+    await page.locator('#command-input').press('Enter');
+    await expect(page.locator('#command-output')).toContainText('radio: istasyon');
+  });
+
+  test('Lab ve Arsiv yalniz komutla bulunan rotalari da listeler', async ({ page }) => {
+    for (const href of ['/games/neon-serpent.html', '/games/ash-runner-2.html', '/holo/', '/arsiv/']) {
+      await expect(page.locator(`main a[href="${href}"]`).first()).toBeAttached();
+    }
+  });
 });

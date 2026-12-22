@@ -57,12 +57,21 @@ import test from 'node:test';
 //     karakterini ekran okuyucuya dokmek yerine YALNIZ ILK SATIRI
 //     duyuruyor. Yarim kalmis bir paragraf okumak yol gostermez.
 //
+// DUSURME KAYDI (tavan ilk kez ASAGI indi):
+//   5026 -> 4873  (2026-12-20, guc katmani + tembel moduller)
+//     Tasinan: shutdown/restart/boot ekrani assets/js/home/power.js'e
+//     (createPower; ~180 satir). Acilis perdesi (#page-loader) yonetimi
+//     index.html satir ici betigine (oturumda bir kez, DOMContentLoaded).
+//     Eklenen tel: assets/js/home/lazy.js (createLazyLoader) + pipe/outrun/
+//     koruyucu/radyo/deb icin make*() ve lazyMod(); ~12 satir.
+//     Olcu 4853; +20 pay birakildi. Yeni dilimde once TASI, sonra yaz.
+//
 // Bu test kirildiginda iki mesru cevap vardir:
 //   1. Yeni karar mantigini assets/js/home/<ad>.js altina saf bir factory
 //      olarak tasi (tercih edilen; mimari zaten bunu soyluyor).
 //   2. Tavani bilincli olarak yukselt — ama o zaman yukaridaki circir kaydina
 //      yeni degeri VE gerekcesini yaz. Gerekcesiz yukseltme yasak.
-const CEILING = 5026;
+const CEILING = 4873;
 
 test('home-protocol.js satir tavanini asmiyor', async () => {
   const source = await readFile(
@@ -94,7 +103,7 @@ test('yeni home modulleri factory desenini korur', async () => {
   // D3: her modul window.ConviviumHome.create<Ad>(deps) fabrikasi tanimlar.
   const modules = [
     'navigator', 'vfs', 'world', 'economy', 'shop', 'ruins', 'net',
-    'tortu', 'sigil', 'iz', 'arsiv', 'okkam'
+    'tortu', 'sigil', 'iz', 'arsiv', 'okkam', 'power', 'lazy'
   ];
   for (const name of modules) {
     const source = await readFile(

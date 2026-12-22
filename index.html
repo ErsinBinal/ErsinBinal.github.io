@@ -13,7 +13,7 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-EACF331F">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Convivium - Ersin Binal</title>
+  <title>Ersin Binal | Convivium</title>
   <meta name="description" content="Ersin Binal'in kişisel sitesi - araştırmalar, makaleler, oyunlar ve deneysel projeler. Retro terminal estetiğiyle modern dokunuşlar.">
   <meta name="author" content="Ersin Binal">
   <meta name="copyright" content="Copyright (c) 2026 Ersin Binal. All rights reserved.">
@@ -24,12 +24,12 @@
   <meta name="robots" content="index, follow">
 
   <!-- Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://*.supabase.co wss://*.supabase.co;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://convivium-oracle.convivium.workers.dev https://*.supabase.co wss://*.supabase.co;">
   <meta name="convivium-oracle-endpoint" content="https://convivium-oracle.convivium.workers.dev">
 
   <!-- OpenGraph Meta Tags -->
   <meta property="og:site_name" content="Convivium">
-  <meta property="og:title" content="Convivium - Ersin Binal">
+  <meta property="og:title" content="Ersin Binal | Convivium">
   <meta property="og:description" content="Araştırmalar, makaleler, oyunlar ve deneysel projeler. Retro terminal estetiğiyle modern dokunuşlar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/">
@@ -38,7 +38,7 @@
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Convivium - Ersin Binal">
+  <meta name="twitter:title" content="Ersin Binal | Convivium">
   <meta name="twitter:description" content="Araştırmalar, makaleler, oyunlar ve deneysel projeler. Retro terminal estetiğiyle modern dokunuşlar.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
@@ -88,9 +88,25 @@
     </div>
   </div>
   <script>
-    window.setTimeout(() => {
-      document.getElementById('page-loader')?.classList.add('is-hidden');
-    }, 2200);
+    // Acilis perdesi oturumda BIR KEZ oynar; tekrar ziyarette hic cizilmez.
+    // DOMContentLoaded ile kapanir (window load gorselleri/fontlari bekler).
+    (() => {
+      const loader = document.getElementById('page-loader');
+      if (!loader) return;
+      let seen = false;
+      try {
+        seen = sessionStorage.getItem('convivium.boot.seen') === '1';
+        sessionStorage.setItem('convivium.boot.seen', '1');
+      } catch { /* depolama kapali: perde her seferinde kisa oynar */ }
+      if (seen) { loader.remove(); return; }
+      const start = performance.now();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hide = () => loader.classList.add('is-hidden');
+      const finish = () => window.setTimeout(hide, Math.max(0, (reduceMotion ? 100 : 900) - (performance.now() - start)));
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', finish, { once: true });
+      else finish();
+      window.setTimeout(hide, reduceMotion ? 300 : 1400);
+    })();
   </script>
 
   <!-- Skip Link for Accessibility -->
@@ -321,6 +337,8 @@
               <a class="project-row" href="/tools/dart-skorbord.html" data-artifact="logic"><span>11</span><strong>Dart Skorbord</strong><small lang="en">type: scoreboard</small><em lang="en">status: session saved</em></a>
               <a class="project-row" href="/tools/ekol-aynasi.html" data-artifact="terminal"><span>12</span><strong>Ekol Aynası</strong><small lang="en">type: mirror</small><em lang="en">status: reflective</em></a>
               <a class="project-row" href="/tools/demir-at.html" data-artifact="logic"><span>13</span><strong>Demir At Terazisi</strong><small lang="en">type: comparator</small><em lang="en">status: 10 bikes</em></a>
+              <a class="project-row" href="/games/neon-serpent.html" data-artifact="river"><span>14</span><strong>Neon Serpent</strong><small lang="en">type: arcade</small><em lang="en">status: leaderboard</em></a>
+              <a class="project-row" href="/games/ash-runner-2.html" data-artifact="ash"><span>15</span><strong>Kül Hattı II: Yörünge</strong><small lang="en">type: hybrid arcade</small><em lang="en">status: orbit op</em></a>
             </div>
 
             <!-- Terminal oyunlari bu listede HIC yoktu: yalnizca yazarak
@@ -427,6 +445,10 @@
               <a href="/tools/paradox-terminal.html"><span>/terminals</span><strong>paradox.run</strong><em>paradox</em></a>
               <a href="/tools/ekol-aynasi.html"><span>/mirrors</span><strong>ekol.aynasi</strong><em>reflect</em></a>
               <a href="/tools/demir-at.html"><span>/garage</span><strong>demir.at</strong><em>weigh</em></a>
+              <a href="/games/neon-serpent.html"><span>/games</span><strong>neon.serpent</strong><em>run serpent</em></a>
+              <a href="/games/ash-runner-2.html"><span>/games</span><strong>ash.runner.2</strong><em>run ash2</em></a>
+              <a href="/holo/"><span>/arşiv</span><strong>holo.kasa</strong><em>mühürsüz</em></a>
+              <a href="/arsiv/"><span>/arşiv</span><strong>kurtarılmış.eşya</strong><em>tozlu raf</em></a>
             </div>
           </div>
           <aside class="gate-drawer" aria-label="Arşiv komutları">
@@ -539,7 +561,6 @@
   <script src="/assets/js/bugy-v4.js?v=13" defer></script>
   <script src="/assets/js/bugy-v4-cinema.js?v=4" defer></script>
   <script src="/assets/js/bugy-pet.js?v=16" defer></script>
-  <script src="/assets/js/deb-companion.js?v=4" defer></script>
   <script src="/assets/js/home/routes.js?v=8" defer></script>
   <script src="/assets/js/home/route-commands.js?v=4" defer></script>
   <script src="/assets/js/home/guide-commands.js?v=1" defer></script>
@@ -563,20 +584,27 @@
   <script src="/assets/js/home/vfs.js?v=4" defer></script>
   <script src="/assets/js/home/navigator.js?v=14" defer></script>
   <script src="/assets/js/home/ux.js?v=1" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=45" defer></script>
 
   <!-- Journey Interaction Layer -->
   <script src="/assets/js/sfx.js?v=19" defer></script>
-  <!-- Terminal oyun/koruyucu modulleri: home-protocol'den ONCE yuklenmeli -->
-  <script src="/assets/js/home/pipe-90.js?v=1" defer></script>
-  <script src="/assets/js/home/outrun-86.js?v=1" defer></script>
-  <script src="/assets/js/home/screen-saver.js?v=4" defer></script>
+  <!-- Talep uzerine moduller: ilk yukte inmez; komut ilk kosuldugunda
+       assets/js/home/lazy.js buradaki surumlu adresten <script> ekler.
+       Adresler HTML'de durur ki ?v= ve precache senkronu ayni kalsin. -->
+  <template id="home-lazy-modules">
+    <span data-lazy="pipe-90" data-src="/assets/js/home/pipe-90.js?v=1"></span>
+    <span data-lazy="outrun-86" data-src="/assets/js/home/outrun-86.js?v=1"></span>
+    <span data-lazy="screen-saver" data-src="/assets/js/home/screen-saver.js?v=4"></span>
+    <span data-lazy="radio" data-src="/assets/js/home/radio.js?v=1"></span>
+    <span data-lazy="deb" data-src="/assets/js/deb-companion.js?v=4"></span>
+  </template>
+  <script src="/assets/js/home/lazy.js" defer></script>
+  <script src="/assets/js/home/power.js" defer></script>
   <script src="/assets/js/home/presence.js?v=3" defer></script>
   <script src="/assets/js/home/coop-gate.js?v=1" defer></script>
   <script src="/assets/js/home/night-mode.js?v=1" defer></script>
-  <script src="/assets/js/home/radio.js?v=1" defer></script>
   <script src="/assets/js/home/chat.js?v=5" defer></script>
   <script src="/assets/js/home/chat-symbols.js?v=1" defer></script>
   <script src="/assets/js/home/chat-deck.js?v=8" defer></script>

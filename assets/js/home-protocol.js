@@ -1,24 +1,6 @@
 (() => {
-      const pageLoader = document.getElementById('page-loader');
-      const loaderStart = performance.now();
-
-      const hidePageLoader = () => {
-        pageLoader?.classList.add('is-hidden');
-      };
-
-      if (pageLoader) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const minimumVisible = reduceMotion ? 100 : 900;
-        const finishLoader = () => {
-          const elapsed = performance.now() - loaderStart;
-          window.setTimeout(hidePageLoader, Math.max(0, minimumVisible - elapsed));
-        };
-
-        if (document.readyState === 'complete') finishLoader();
-        else window.addEventListener('load', finishLoader, { once: true });
-        window.setTimeout(hidePageLoader, reduceMotion ? 300 : 2200);
-      }
-
+      // Acilis perdesi (#page-loader) index.html'deki satir ici betikte
+      // yonetilir: oturumda bir kez, DOMContentLoaded ile kapanir.
       document.body.classList.add('js');
 
       const stages = [...document.querySelectorAll('.stage[id]')];
@@ -142,8 +124,7 @@
       let commandCloseTimer = null;
       let pendingOracleQuery = '';
       let lastFocusedElement = null;
-      let powerOverlay = null;
-      let powerSequenceTimers = [];
+      let powerMod = null;
       let vfsMod = null;
       let worldMod = null;
       let worldActionsMod = null;
@@ -234,7 +215,7 @@
           theme: selectedTheme,
           virtualCwd: vfsMod?.getCwd?.() || '/',
           screenSaverActive: Boolean(screenSaverMod?.isActive()),
-          powerState: powerOverlay?.classList.contains('is-off') ? 'off' : 'ready',
+          powerState: powerMod?.isOff() ? 'off' : 'ready',
           bugyEngine: bugyV4?.active ? 'v4' : bugyV3?.active ? 'v3' : bugyV2?.active ? 'v2' : localStorage.getItem('convivium.bugy.engine') || 'v1',
           bugyV4Skin: bugyV4?.skin || localStorage.getItem('convivium.bugy.v4.skin') || 'clippy',
           bugyV3Skin: bugyV3?.skin || localStorage.getItem('convivium.bugy.v3.skin') || 'classic',
@@ -257,20 +238,6 @@
         } catch {
           return null;
         }
-      };
-
-      const restorePowerOffPreference = () => {
-        const overlay = ensurePowerOverlay();
-        window.clearTimeout(commandCloseTimer);
-        window.clearInterval(commandBootTimer);
-        clearPowerTimers();
-        setPowerMode('OFFLINE');
-        overlay.classList.remove('is-active', 'is-booting', 'is-shutting-down');
-        overlay.classList.add('is-off');
-        const terminal = overlay.querySelector('.power-terminal');
-        if (terminal) terminal.textContent = '';
-        document.body.classList.add('power-state-active');
-        setCommandBusy(false);
       };
 
       const applyUserPreferences = () => {
@@ -329,14 +296,15 @@
             }
           }
           if (prefs.debActive) {
-            const deb = window.DebCompanion || window.NovaCompanion;
-            deb?.activate?.();
-            if (prefs.debDetailOpen && !deb?.getState?.().detailOpen) deb?.toggleDetail?.();
+            lazyMod('deb', debApi).then((deb) => {
+              deb?.activate?.();
+              if (prefs.debDetailOpen && !deb?.getState?.().detailOpen) deb?.toggleDetail?.();
+            });
           }
           if (prefs.powerState === 'off') {
-            restorePowerOffPreference();
+            powerMod?.restoreOff();
           } else if (prefs.screenSaverActive) {
-            window.setTimeout(() => screenSaverMod?.command(), 120);
+            window.setTimeout(() => lazyMod('screen-saver', makeScreenSaver).then((mod) => mod?.command()), 120);
           }
         } finally {
           restoringUserPreferences = false;
@@ -359,11 +327,6 @@
 
       const audioCue = (name, options) => {
         window.ConviviumAudio?.play?.(name, options);
-      };
-
-      const playPowerSound = (mode) => {
-        if (!audioEnabled) return;
-        window.ConviviumSFX?.[mode]?.();
       };
 
       const updateAccess = () => {
@@ -788,173 +751,33 @@
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
       };
 
-      const clearPowerTimers = () => {
-        powerSequenceTimers.forEach(timer => window.clearTimeout(timer));
-        powerSequenceTimers = [];
-      };
+      // Talep uzerine moduller (assets/js/home/lazy.js): pipe, outrun, koruyucu,
+      // radyo ve deb ilk komutta yuklenir. make() varsa yeniden yuklemez.
+      const lazyLoader = window.ConviviumHome?.createLazyLoader?.() || null;
+      if (!lazyLoader) console.error('[home-protocol] Lazy loader unavailable');
+      const lazyMod = async (name, make) => make() || ((await lazyLoader?.load(name)) ? make() : null);
+      const debApi = () => window.DebCompanion || window.NovaCompanion || null;
+      // deb kendini localStorage'dan geri getirir; acik birakildiysa hemen yukle.
+      try { if (localStorage.getItem('convivium.deb.active') === '1' || localStorage.getItem('convivium.nova.active') === '1') lazyMod('deb', debApi); } catch { /* depolama kapali */ }
 
-      const ensurePowerOverlay = () => {
-        if (powerOverlay) return powerOverlay;
-        powerOverlay = document.createElement('button');
-        powerOverlay.type = 'button';
-        powerOverlay.className = 'power-overlay';
-        powerOverlay.setAttribute('aria-label', 'Convivium power screen');
-        powerOverlay.innerHTML = [
-          '<span class="power-scan" aria-hidden="true"></span>',
-          '<span class="power-brand" aria-hidden="true">Convivium</span>',
-          '<span class="power-mode" aria-hidden="true">POWER</span>',
-          '<span class="power-sidecar" aria-hidden="true">',
-          '  <span>CRT: SYNC</span>',
-          '  <span>BUS: PUBLIC</span>',
-          '  <span>KEYS: LOCKED</span>',
-          '</span>',
-          '<span class="power-terminal" aria-live="polite"></span>',
-          '<span class="power-footer" aria-hidden="true">',
-          '  <span>640K PUBLIC MEMORY</span>',
-          '  <span>NO PRIVATE MOUNTS</span>',
-          '  <span>STATIC PAGE IMAGE</span>',
-          '</span>',
-          '<span class="power-restart">click to restart</span>'
-        ].join('');
-        powerOverlay.addEventListener('click', () => {
-          if (powerOverlay?.classList.contains('is-off')) renderPowerBoot();
-        });
-        document.body.appendChild(powerOverlay);
-        return powerOverlay;
-      };
+      // Guc katmani (assets/js/home/power.js): shutdown / restart / boot ekrani.
+      powerMod = window.ConviviumHome?.createPower?.({
+        pulse,
+        isAudioEnabled: () => audioEnabled,
+        closeCommand,
+        setCommandBusy: (busy) => setCommandBusy(busy),
+        persistUserPreferences,
+        clearCommandTimers: () => {
+          window.clearTimeout(commandCloseTimer);
+          window.clearInterval(commandBootTimer);
+        },
+        getLastFocused: () => lastFocusedElement,
+        mobileCommandButton
+      }) || null;
+      if (!powerMod) console.error('[home-protocol] Power module unavailable');
 
-      const setPowerMode = (label) => {
-        const mode = ensurePowerOverlay().querySelector('.power-mode');
-        if (mode) mode.textContent = label;
-      };
-
-      const renderPowerLines = (lines, done) => {
-        const overlay = ensurePowerOverlay();
-        const terminal = overlay.querySelector('.power-terminal');
-        if (!terminal) return;
-        clearPowerTimers();
-        terminal.textContent = '';
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const stepMs = reduceMotion ? 1 : 145;
-
-        lines.forEach((_, index) => {
-          const timer = window.setTimeout(() => {
-            terminal.textContent = lines.slice(0, index + 1).join('\n');
-            terminal.scrollTop = terminal.scrollHeight;
-            pulse(index % 2 ? 180 : 240, 0.028);
-            if (index === lines.length - 1) done?.();
-          }, stepMs * index);
-          powerSequenceTimers.push(timer);
-        });
-      };
-
-      const shutdownLines = () => [
-        'CONVIVIUM DOS/86 SHUTDOWN',
-        'REQUEST: visitor command accepted',
-        'DISPLAY: switching to monochrome console',
-        'PUBLIC SESSION: volatile interface only',
-        'FILES: no local file handles mounted',
-        'SECRETS: unavailable in browser runtime',
-        'AI: external oracle channel closed',
-        'NET: worker route released',
-        'CACHE: static assets left untouched',
-        'MEM: command buffer cleared',
-        'POWER: phosphor decay started',
-        '',
-        'It is now safe to stop reading this screen.'
-      ];
-
-      const bootLines = () => [
-        'CONVIVIUM BIOS 0.86',
-        'POST: display adapter online',
-        'RAM: public interface map checked',
-        'DISK: static page image found',
-        'SEC: private mounts skipped',
-        'NET: optional oracle route on standby',
-        'UI: terminal shell warming',
-        'SCAN: green phosphor stable',
-        'BOOT: returning to Convivium'
-      ];
-
-      const restartLines = () => [
-        'CONVIVIUM DOS/86 RESTART',
-        'REQUEST: warm reboot accepted',
-        'DISPLAY: saving public interface state',
-        'FILES: no local file handles mounted',
-        'SECRETS: unavailable in browser runtime',
-        'AI: oracle channel paused',
-        'MEM: command buffer cleared',
-        'POWER: cycling display bus',
-        '',
-        'Restarting...'
-      ];
-
-      const renderPowerBoot = () => {
-        const overlay = ensurePowerOverlay();
-        setPowerMode('BOOT');
-        overlay.classList.remove('is-off', 'is-shutting-down');
-        overlay.classList.add('is-active', 'is-booting');
-        document.body.classList.add('power-state-active');
-        playPowerSound('boot');
-        renderPowerLines(bootLines(), () => {
-          const timer = window.setTimeout(() => {
-            overlay.classList.remove('is-active', 'is-booting');
-            document.body.classList.remove('power-state-active');
-            setCommandBusy(false);
-            persistUserPreferences({ powerState: 'ready' });
-            if (lastFocusedElement && document.contains(lastFocusedElement) && typeof lastFocusedElement.focus === 'function') {
-              lastFocusedElement.focus();
-            } else {
-              mobileCommandButton?.focus();
-            }
-            pulse(420, 0.06);
-          }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 820);
-          powerSequenceTimers.push(timer);
-        });
-      };
-
-      const shutdownCommand = () => {
-        const overlay = ensurePowerOverlay();
-        setPowerMode('SHUTDOWN');
-        setCommandBusy(true);
-        closeCommand();
-        overlay.classList.remove('is-off', 'is-booting');
-        overlay.classList.add('is-active', 'is-shutting-down');
-        document.body.classList.add('power-state-active');
-        playPowerSound('shutdown');
-        renderPowerLines(shutdownLines(), () => {
-          const timer = window.setTimeout(() => {
-            overlay.classList.remove('is-shutting-down');
-            overlay.classList.add('is-off');
-            setPowerMode('OFFLINE');
-            const terminal = overlay.querySelector('.power-terminal');
-            if (terminal) terminal.textContent = '';
-            persistUserPreferences({ powerState: 'off' });
-            pulse(90, 0.1);
-          }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 720);
-          powerSequenceTimers.push(timer);
-        });
-        return 'shutdown sequence accepted';
-      };
-
-      const restartCommand = () => {
-        const overlay = ensurePowerOverlay();
-        setPowerMode('RESTART');
-        setCommandBusy(true);
-        closeCommand();
-        overlay.classList.remove('is-off');
-        overlay.classList.add('is-active', 'is-booting');
-        document.body.classList.add('power-state-active');
-        playPowerSound('restart');
-        renderPowerLines(restartLines(), () => {
-          const timer = window.setTimeout(renderPowerBoot, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 540);
-          powerSequenceTimers.push(timer);
-        });
-        return 'restart sequence accepted';
-      };
-
-      // Ekran koruyucu modulu (assets/js/home/screen-saver.js)
-      screenSaverMod = window.ConviviumHome?.createScreenSaver?.({
+      // Ekran koruyucu modulu (assets/js/home/screen-saver.js, tembel)
+      const makeScreenSaver = () => screenSaverMod || (screenSaverMod = window.ConviviumHome?.createScreenSaver?.({
         pulse,
         persistUserPreferences,
         closeCommand,
@@ -963,7 +786,7 @@
         setLastFocused: (el) => { lastFocusedElement = el; },
         // Ortak ekran koruyucu: presence gezginleri galakside uydu olur.
         getWanderers: () => presenceMod?.list?.() || []
-      }) || null;
+      }) || null);
 
       const normalizeCommand = (value) => value
         .toLocaleLowerCase('tr-TR')
@@ -2222,7 +2045,7 @@
         'PID  STATUS   PROCESS',
         `001  ${commandShell?.classList.contains('is-open') ? 'RUN' : 'IDLE'}     command.shell`,
         `002  ${screenSaverMod?.isActive() ? 'RUN' : 'IDLE'}     screen.saver`,
-        `003  ${powerOverlay?.classList.contains('is-active') || powerOverlay?.classList.contains('is-off') ? 'RUN' : 'IDLE'}     power.overlay`,
+        `003  ${powerMod?.isRunning() ? 'RUN' : 'IDLE'}     power.overlay`,
         `004  ${(window.DebCompanion || window.NovaCompanion)?.getState?.().active ? 'RUN' : 'IDLE'}     deb.companion`,
         `005  ${commandInFlight ? 'WAIT' : 'IDLE'}     oracle.channel`,
         `006  ${pipeMod?.isActive() ? 'RUN' : 'IDLE'}     pipe.game`,
@@ -2354,7 +2177,7 @@
       // Terminal oyun modulleri (assets/js/home/pipe-90.js, outrun-86.js).
       // Karsilikli dislama: outrun baslarken pipe'i sifirlar (ayni is-game-mode
       // sinifini paylasirlar).
-      pipeMod = window.ConviviumHome?.createPipe90?.({
+      const makePipe = () => pipeMod || (pipeMod = window.ConviviumHome?.createPipe90?.({
         commandShell,
         commandOutput,
         pulse,
@@ -2365,15 +2188,15 @@
         persist,
         scheduleWorldSave,
         updateAccess
-      }) || null;
-      outrunMod = window.ConviviumHome?.createOutrun86?.({
+      }) || null);
+      const makeOutrun = () => outrunMod || (outrunMod = window.ConviviumHome?.createOutrun86?.({
         commandShell,
         commandOutput,
         pulse,
         audioCue,
         normalizeCommand,
         resetPipe: () => pipeMod?.reset()
-      }) || null;
+      }) || null);
 
       // Canli varlik katmani (assets/js/home/presence.js): anonim es-zamanli
       // ziyaretci izi. Supabase yoksa modul sessizce devre disi kalir.
@@ -2393,9 +2216,9 @@
       nightModeMod?.start();
 
       // Convivium Radio (assets/js/home/radio.js): prosedurel WebAudio ambient.
-      radioMod = window.ConviviumHome?.createRadio?.({
+      const makeRadio = () => radioMod || (radioMod = window.ConviviumHome?.createRadio?.({
         isAudioEnabled: () => audioEnabled
-      }) || null;
+      }) || null);
 
       // Gelen sohbet mesajini Bugy V4 balonunda soyler (o an aktifse).
       // Diger companion motorlarinin (V2/V3/klasik/Deb) konusma balonu yok;
@@ -2494,8 +2317,8 @@
         return lines[Math.min(state.debBond - 1, lines.length - 1)];
       };
 
-      const debCommand = (action = 'summon') => {
-        const deb = window.DebCompanion || window.NovaCompanion;
+      const debCommand = async (action = 'summon') => {
+        const deb = await lazyMod('deb', debApi);
         if (!deb) return 'deb: module not ready';
         if (action === 'talk') return debTalk();
         if (action === 'whisper') {
@@ -3124,31 +2947,31 @@
           command: 'shutdown',
           description: 'retro guvenli kapanis ekranini baslatir',
           aliases: ['shatdawn', 'shut down', 'poweroff', 'power off', 'kapan', 'kapat sistemi', 'sistemi kapat'],
-          action: shutdownCommand
+          action: () => (powerMod ? powerMod.shutdown() : 'shutdown: unavailable')
         },
         {
           command: 'restart',
           description: 'retro yeniden baslatma sekansini calistirir',
           aliases: ['reboot', 'reset', 'warm reboot', 'yeniden baslat', 'yeniden başlat', 'tekrar baslat', 'tekrar başlat'],
-          action: restartCommand
+          action: () => (powerMod ? powerMod.restart() : 'restart: unavailable')
         },
         {
           command: 'screen saver',
           description: 'retro Convivium ekran koruyucuyu acar',
           aliases: ['screensaver', 'screen server', 'screen save', 'ekran koruyucu', 'koruyucu', 'idle screen'],
-          action: () => screenSaverMod ? screenSaverMod.command() : 'screen saver: unavailable'
+          action: async () => ((await lazyMod('screen-saver', makeScreenSaver)) ? screenSaverMod.command() : 'screen saver: unavailable')
         },
         {
           command: 'pipe',
           description: 'fuzyon reaktoru sogutma oyunu Pipe-90i acar',
           aliases: ['pipes', 'pipe game', 'pipe86', 'pipe90', 'boru oyunu', 'reactor', 'reaktor', 'coolant'],
-          action: () => pipeMod ? pipeMod.command('new') : 'pipe: unavailable'
+          action: async () => ((await lazyMod('pipe-90', makePipe)) ? pipeMod.command('new') : 'pipe: unavailable')
         },
         {
           command: 'outrun',
           description: "sozde-3B arcade surus oyunu Out Run '86i acar",
           aliases: ['out run', 'outrun86', 'ferrari', 'drive', 'surus', 'sürüş', 'sur', 'sür', 'race', 'yaris', 'yarış', 'arcade'],
-          action: () => outrunMod ? outrunMod.command('new') : 'outrun: unavailable'
+          action: async () => ((await lazyMod('outrun-86', makeOutrun)) ? outrunMod.command('new') : 'outrun: unavailable')
         },
         {
           command: 'random',
@@ -3310,7 +3133,7 @@
           command: 'radio',
           description: 'prosedurel ambient radyoyu acar/kapatir (radio next: istasyon)',
           aliases: ['radyo', 'fm'],
-          action: () => radioMod ? radioMod.command('') : 'radio: modul hazir degil.'
+          action: async () => ((await lazyMod('radio', makeRadio)) ? radioMod.command('') : 'radio: modul hazir degil.')
         },
         {
           command: 'wrapped',
@@ -3498,7 +3321,7 @@
         }
       ];
 
-      const keyboardHelpText = () => 'keyboard: Alt+D dossier, Alt+L logic, Alt+T signal, Alt+B ash, Alt+F flow, Alt+M map, Alt+N notes, Alt+A account, ? / Ctrl+K terminal, Tab complete, Up/Down history, Esc close';
+      const keyboardHelpText = () => "keyboard: Alt+D dossier, Alt+L logic, Alt+T signal, Alt+B ash, Alt+F flow, Alt+M map, Alt+N notes, Alt+A account (macOS'ta Option; Alt+D/F yalnız macOS'ta), ? / Ctrl+K terminal, Tab complete, Up/Down history, Esc close";
 
       // Yeni gelene yonelik kisa, adim adim baslangic rehberi (ProDOS prompt tarzi).
       const baslaCommand = () => [
@@ -4258,12 +4081,12 @@
         ['audio ', value => volumeCommand(value)],
         ['sound ', value => volumeCommand(value)],
         ['shop ', value => shopCommand(value)],
-        ['radio ', value => radioMod ? radioMod.command(value) : 'radio: modul hazir degil.'],
+        ['radio ', async value => ((await lazyMod('radio', makeRadio)) ? radioMod.command(value) : 'radio: modul hazir degil.')],
         ['chat ', value => chatMod ? chatMod.command(value) : 'chat: modul hazir degil.'],
         ['resonate ', value => coopGateMod ? coopGateMod.attempt(value) : 'resonate: kanal kapali.'],
         ['rezonans ', value => coopGateMod ? coopGateMod.attempt(value) : 'resonate: kanal kapali.'],
-        ['pipe ', value => pipeMod ? pipeMod.command(value) : 'pipe: unavailable'],
-        ['outrun ', value => outrunMod ? outrunMod.command(value) : 'outrun: unavailable'],
+        ['pipe ', async value => ((await lazyMod('pipe-90', makePipe)) ? pipeMod.command(value) : 'pipe: unavailable')],
+        ['outrun ', async value => ((await lazyMod('outrun-86', makeOutrun)) ? outrunMod.command(value) : 'outrun: unavailable')],
         ['grep ', value => `grep: tek basina degil, boru hattinda kullanilir. ornek: help | grep ${value || 'oyun'}`]
       ];
 
@@ -4894,14 +4717,19 @@
             updateGateButton(gate);
           });
         } else if (event.altKey && !event.ctrlKey && !event.metaKey) {
-          if (key === 'd') location.href = '/pages/makaleler.html';
-          else if (key === 'l') location.href = '/games/cyberpunk-logic-game.html';
-          else if (key === 't') location.href = '/games/three-body-signal.html';
-          else if (key === 'b') location.href = '/games/ash-runner.html';
-          else if (key === 'f') location.href = '/games/neon-river.html';
-          else if (key === 'm') scrollToSection('map', 'signal map');
-          else if (key === 'n') scrollToSection('notes', 'field notes');
-          else if (key === 'a') location.href = '/account/auth.html';
+          // event.code: macOS'ta Option+D event.key olarak '∂' verir, harf hic
+          // eslesmez. Alt+D (adres cubugu) ve Alt+F (menu) Windows/Linux'ta
+          // tarayicinindir; orada bu ikisine dokunulmaz.
+          const letter = /^Key[A-Z]$/.test(event.code) ? event.code.slice(3).toLowerCase() : '';
+          if ((letter === 'd' || letter === 'f') && !/Mac|iP(hone|ad|od)/.test(navigator.platform || navigator.userAgent)) return;
+          if (letter === 'd') location.href = '/pages/makaleler.html';
+          else if (letter === 'l') location.href = '/games/cyberpunk-logic-game.html';
+          else if (letter === 't') location.href = '/games/three-body-signal.html';
+          else if (letter === 'b') location.href = '/games/ash-runner.html';
+          else if (letter === 'f') location.href = '/games/neon-river.html';
+          else if (letter === 'm') scrollToSection('map', 'signal map');
+          else if (letter === 'n') scrollToSection('notes', 'field notes');
+          else if (letter === 'a') location.href = '/account/auth.html';
         }
       });
 

@@ -693,10 +693,10 @@
       margin: 0 auto;
       /* Ray bir menu degil, bu sayfadaki ilerleme gostergesidir: kartlarla
          ayni gorsel agirligi tasimamali. Aktif adim one cikar, gerisi geri
-         cekilir. */
+         cekilir — ama opacity ile degil, >= 4.5:1 kalan duz renklerle
+         (opacity 0.55 etiketleri ~2.6:1'e dusuruyordu). */
       border: 1px solid rgba(0, 255, 102, 0.1);
       background: rgba(0, 0, 0, 0.5);
-      opacity: 0.55;
       color: var(--journey-muted);
       font-family: var(--font-display);
       text-decoration: none;
@@ -711,8 +711,19 @@
     }
 
     .rail-link span {
-      color: var(--journey-cyan);
+      color: #2a99a3; /* soluk cyan, ~5:1 */
       font-size: 1rem;
+    }
+
+    .rail-link.is-active span,
+    .rail-link:hover span,
+    .rail-link:focus-visible span {
+      color: var(--journey-cyan);
+    }
+
+    /* Muhurlu adim aria-disabled: eski soluk gorunumu aynen korunur. */
+    .rail-link.is-sealed {
+      opacity: 0.55;
     }
 
     .rail-link.is-sealed em {
@@ -1623,7 +1634,7 @@
       border-left-color: rgba(255, 224, 138, 0.7);
       background: rgba(60, 46, 0, 0.28);
     }
-    .deck-time { color: rgba(202, 255, 216, 0.34); margin-right: 8px; font-size: 0.72rem; }
+    .deck-time { color: #6f9a7b; margin-right: 8px; font-size: 0.75rem; }
     .deck-tag { color: rgba(0, 255, 102, 0.92); }
     .deck-accept {
       display: inline-block;
@@ -2414,6 +2425,7 @@
         width: 7px;
         height: 7px;
         border-radius: 999px;
+        color: var(--journey-cyan); /* metinsiz nokta: eski parlaklik */
         background: currentColor;
       }
 
@@ -2654,7 +2666,7 @@
     }
 
     .command-input::placeholder {
-      color: rgba(201, 255, 214, 0.42);
+      color: #6f9a7b; /* ~5.3:1; alfa 0.42 ~3.6:1 kaliyordu */
     }
 
     .command-input:disabled {
@@ -3466,8 +3478,10 @@
         linear-gradient(315deg, rgba(255, 46, 166, 0.1), transparent 34%),
         #000;
       color: var(--journey-text);
-      pointer-events: auto;
-      animation: loader-auto-exit 0.5s ease 3.2s forwards;
+      /* Perde yalniz gosterir; tiklamayi hic yutmaz. JS yoksa ~1.4 sn'de
+         kendiliginden cekilir (JS varsa DOMContentLoaded ile daha once). */
+      pointer-events: none;
+      animation: loader-auto-exit 0.4s ease 1s forwards;
     }
 
     .page-loader.is-hidden {
@@ -4475,7 +4489,7 @@ body.command-shell-open .bugy-onboard {
 
 .command-titlebar-keys {
   margin-left: auto;
-  color: rgba(159, 255, 181, 0.42);
+  color: #6f9a7b;
 }
 .command-titlebar-keys kbd {
   font: inherit;
