@@ -16,7 +16,7 @@ const root = path.resolve(__dirname, '..');
 const OUT = path.join(root, 'assets', 'data', 'nabiz.json');
 const oku = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const sayHtml = (dir) => {
-  try { return fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.html')).length; }
+  try { return fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.html') && !f.startsWith('._')).length; }
   catch { return 0; }
 };
 

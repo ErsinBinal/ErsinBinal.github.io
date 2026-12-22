@@ -27,7 +27,7 @@ const SYNC_TARGETS = [
 function listFiles(dir, predicate) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    if (ignoredDirs.has(entry.name)) return [];
+    if (ignoredDirs.has(entry.name) || entry.name.startsWith('._')) return [];
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) return listFiles(fullPath, predicate);
     return predicate(fullPath) ? [fullPath] : [];

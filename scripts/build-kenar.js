@@ -50,7 +50,7 @@ const htmlDosyalari = (dizin, acc = []) => {
 };
 
 const kaynaklar = [];   // { ad, metin, uygulama }
-for (const f of fs.readdirSync(CSS_DIR).filter((f) => f.endsWith('.css'))) {
+for (const f of fs.readdirSync(CSS_DIR).filter((f) => f.endsWith('.css') && !f.startsWith('._'))) {
   if (f === 'kenar.css') continue;
   kaynaklar.push({
     ad: f,
