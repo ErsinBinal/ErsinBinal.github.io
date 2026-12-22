@@ -1,5 +1,9 @@
 -- Faz 2: Cyberpunk Logic Game global skor tablosu.
 -- Supabase SQL Editor'de bir kez calistirin.
+--
+-- UYARI (2026-12-20): Asagidaki acik okuma ve dogrudan yazma politikalari
+-- 2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql ile kapatildi (sahte skor +
+-- user_id sizintisi). Bu dosyayi yeniden kosarsan hemen ardindan o dosyayi da kos.
 
 create table if not exists public.game_scores (
   id uuid primary key default gen_random_uuid(),

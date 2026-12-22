@@ -309,19 +309,17 @@ for delete
 to authenticated
 using (public.is_admin());
 
+-- Skorlar herkese acik DEGIL (user_id sizdiriyordu): herkes game_leaderboard()
+-- ile okur, kullanici yalniz kendi satirini gorur. Dogrudan INSERT de yok;
+-- yazma submit_score() ile. Bkz. 2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql.
 drop policy if exists "Game scores are readable" on public.game_scores;
-create policy "Game scores are readable"
+drop policy if exists "Signed in users create own game scores" on public.game_scores;
+drop policy if exists "Users read own game scores" on public.game_scores;
+create policy "Users read own game scores"
 on public.game_scores
 for select
-to anon, authenticated
-using (true);
-
-drop policy if exists "Signed in users create own game scores" on public.game_scores;
-create policy "Signed in users create own game scores"
-on public.game_scores
-for insert
 to authenticated
-with check (user_id = auth.uid());
+using (user_id = auth.uid() or public.is_admin());
 
 drop policy if exists "Admins delete game scores" on public.game_scores;
 create policy "Admins delete game scores"
@@ -329,6 +327,130 @@ on public.game_scores
 for delete
 to authenticated
 using (public.is_admin());
+
+-- =============================================================
+-- Skor kapisi — bkz. 2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql
+-- Yazma yalniz submit_score() (oyun beyaz listesi, ust sinir, hiz siniri);
+-- herkese acik okuma yalniz game_leaderboard() (user_id donmez).
+-- =============================================================
+
+-- Hiz siniri sorgusu icin: kullanici + zaman.
+create index if not exists game_scores_user_created_idx
+  on public.game_scores (user_id, created_at desc);
+
+create or replace function public.submit_score(
+  p_game_key text,
+  p_score integer,
+  p_duration_seconds integer default 0,
+  p_trace integer default 0,
+  p_best_streak integer default 0,
+  p_initials text default null
+)
+returns public.game_scores
+language plpgsql security definer set search_path = public as $$
+declare
+  v_uid uuid := auth.uid();
+  v_game text := lower(btrim(coalesce(p_game_key, '')));
+  v_min integer;
+  v_max integer;
+  v_initials text;
+  v_row public.game_scores;
+begin
+  if v_uid is null then raise exception 'login_required'; end if;
+
+  -- Oyun beyaz listesi + makul aralik. Kaynak: games/*.html ve
+  -- assets/js/crude-buster.js icindeki game_key degerleri.
+  select r.min_score, r.max_score into v_min, v_max
+  from (values
+    ('ash-runner',      -100000, 20000000),
+    ('ash-runner-2',    -100000,  5000000),
+    ('crude-buster',    -100000,  5000000),
+    ('cyberpunk-logic', -100000,   100000),
+    ('neon-river',      -100000,  5000000),
+    ('neon-serpent',    -100000,  1000000),
+    ('universe-2',      -100000, 20000000)
+  ) as r(game_key, min_score, max_score)
+  where r.game_key = v_game;
+
+  if v_max is null then raise exception 'unknown_game'; end if;
+  if p_score is null or p_score < v_min or p_score > v_max then
+    raise exception 'score_out_of_range';
+  end if;
+
+  -- Ayni kullanicinin paralel istekleri sayaci birlikte atlatmasin.
+  perform pg_advisory_xact_lock(hashtext('submit_score:' || v_uid::text));
+
+  -- Dakikada 6, gunde 300. Bir oyun turu bundan hizli bitmez.
+  if (select count(*) from public.game_scores
+      where user_id = v_uid and created_at > now() - interval '1 minute') >= 6 then
+    raise exception 'rate_limit';
+  end if;
+  if (select count(*) from public.game_scores
+      where user_id = v_uid and created_at > now() - interval '24 hours') >= 300 then
+    raise exception 'daily_limit';
+  end if;
+
+  -- Bas harfler: tablo CHECK'i ^[A-Z]{3}$; burada da ayni kurala getirilir.
+  v_initials := upper(regexp_replace(coalesce(p_initials, ''), '[^A-Za-z]', '', 'g'));
+  v_initials := substr(rpad(case when v_initials = '' then 'USR' else v_initials end, 3, 'X'), 1, 3);
+
+  insert into public.game_scores
+    (game_key, user_id, initials, score, duration_seconds, trace, best_streak)
+  values (
+    v_game,
+    v_uid,
+    v_initials,
+    p_score,
+    -- Sekme acik kalirsa sure buyur; reddetmek yerine 24 saatte kesilir.
+    least(greatest(coalesce(p_duration_seconds, 0), 0), 86400),
+    least(greatest(coalesce(p_trace, 0), 0), 100),
+    least(greatest(coalesce(p_best_streak, 0), 0), 1000000)
+  )
+  returning * into v_row;
+  return v_row;
+end;
+$$;
+
+revoke execute on function public.submit_score(text, integer, integer, integer, integer, text) from public, anon;
+grant execute on function public.submit_score(text, integer, integer, integer, integer, text) to authenticated;
+
+-- user_id ve handle DONMEZ: tablo yalniz bas harf + skor gosterir, oyuncunun
+-- oyunlar arasi izi baglanamaz. Kolonlar eski istemci secimiyle ayni
+-- (id, initials, score, duration_seconds, trace, best_streak, created_at)
+-- ve ustune sira (rank).
+create or replace function public.game_leaderboard(p_game_key text, p_limit integer default 10)
+returns table(
+  id uuid,
+  rank bigint,
+  initials text,
+  score integer,
+  duration_seconds integer,
+  trace integer,
+  best_streak integer,
+  created_at timestamptz
+)
+language sql security definer set search_path = public stable as $$
+  select
+    s.id,
+    row_number() over (order by s.score desc, s.duration_seconds asc, s.created_at asc) as rank,
+    s.initials,
+    s.score,
+    s.duration_seconds,
+    s.trace,
+    s.best_streak,
+    s.created_at
+  from public.game_scores s
+  where s.game_key = lower(btrim(coalesce(p_game_key, '')))
+  order by s.score desc, s.duration_seconds asc, s.created_at asc
+  limit greatest(1, least(coalesce(p_limit, 10), 100));
+$$;
+
+revoke execute on function public.game_leaderboard(text, integer) from public;
+grant execute on function public.game_leaderboard(text, integer) to anon, authenticated;
+
+revoke all on public.game_scores from anon;
+revoke insert, update, truncate, references, trigger on public.game_scores from authenticated;
+grant select, delete on public.game_scores to authenticated;
 
 drop policy if exists "Users read own app sessions" on public.user_app_sessions;
 create policy "Users read own app sessions"

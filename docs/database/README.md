@@ -35,6 +35,9 @@ Daha once ilk SQL semasini calistirdiyseniz tum dosyayi tekrar calistirmak yerin
 1. `docs/database/2026-05-12-game-scores.sql` dosyasini SQL Editor'de calistirin.
 2. `/games/cyberpunk-logic-game.html` uzerinden giris yapmis bir kullaniciyla skor kaydedin.
 3. Skor kaydi basarili olursa oyun `GLOBAL SCOREBOARD` listesini gosterir.
+4. Ardindan `docs/database/2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql`
+   dosyasini da calistirin: 05-12'deki acik okuma ve dogrudan yazma
+   politikalarini kapatir (asagidaki "Skor kapisi" bolumu).
 
 ## Mevcut Kuruluma Faz 3 Ekleme
 
@@ -78,6 +81,24 @@ Frontend eksik schema durumunda ortak ucucu kanali calistirir; ozel mesaj ve
 engel icin guvensiz bir istemci fallback'i kullanmaz. Uygulama/kabul kaydi:
 [`../chat-social-ux-handoff.md`](../chat-social-ux-handoff.md).
 
+## Yorumda Takma Ad + Skor Kapisi (2026-12-20)
+
+`docs/database/2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql`:
+
+- `list_comments()` yazar adi olarak yalniz `@handle` doner; `display_name`
+  (kayitta "ad soyad") artik herkese acik yorumlarda gorunmez. Donus
+  kolonlari ayni, istemci degismedi.
+- `game_scores` tablosuna dogrudan INSERT kapandi. Yazma yalniz
+  `submit_score()` RPC'si ile: oyun beyaz listesi, oyun basina ust sinir,
+  kullanici basina dakikada 6 / gunde 300 kayit. **Yeni oyun eklenince**
+  fonksiyondaki listeye bir satir eklenmeli; yoksa skor `unknown_game` ile
+  reddedilir (`tests/unit/supabase-game-scores.test.mjs` bunu yakalar).
+- Herkese acik skor tablosu `game_leaderboard()` ile okunur; `user_id`
+  donmez. Tablo SELECT'i yalniz kendi satirin (dashboard gecmisi) ve admin.
+- `assets/js/supabase-client.js` once RPC'leri dener, RPC yoksa
+  (`PGRST202` / 404) eski tablo yoluna duser; migration istemciden once ya da
+  sonra uygulanabilir.
+
 ## Guvenlik Notlari
 
 - `anonKey` gizli degildir; tarayiciya konabilir.
@@ -109,3 +130,11 @@ Paket idempotenttir: yeniden calistirmak veri kaybetmez. Uretici, korumasiz
 bir `create` ifadesi bulursa paketi uretmeyi reddeder.
 
 Sira onemlidir: `site_events` once gelir cunku `kolektif-rituel` onu ALTER eder.
+
+**Durum (2026-12-20):** Onceki paketteki dokuz migration (site-events,
+shards, ruya-gunlugu, kolektif-rituel, bottles, finger-hediye, icerik-kind,
+icerik-turleri-ve-yorumlar, social-chat) canlida uygulanmis; salt-okunur
+`pg_catalog` sorgusuyla dogrulandi. `PENDING.sql` artik yalniz
+`2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql` dosyasini icerir. Uygulanan
+bir migration'i paketten cikarmak icin `scripts/build-migration-bundle.js`
+icindeki `ORDER` listesinden silip paketi yeniden uretin.
