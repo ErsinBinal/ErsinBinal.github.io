@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 20:59:19 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:47:44 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Yankı Protokolü</title>
+      <link>https://ersinbinal.github.io/games/yanki-protokolu.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-22-yanki-protokolu</guid>
+      <pubDate>Tue, 22 Dec 2026 21:47:44 +0000</pubDate>
+      <description>Laba yeni bulmaca geldi: her hamleni bir tur sonra tekrarlayan yankınla kapanan arşivden çıkmaya çalışıyorsun. Perde I dört bölüm, girişsiz oynanır, ilerleme tarayıcında saklanır.</description>
+    </item>
     <item>
       <title>Üyelik etiketleri ve taranabilir okuma odası</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>

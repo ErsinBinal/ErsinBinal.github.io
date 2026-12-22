@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v290';
+const CACHE_NAME = 'convivium-v291';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -23,6 +23,7 @@ const PRECACHE_ASSETS = [
   '/games/neon-serpent.html',
   '/games/three-body-signal.html',
   '/games/universe-2.html',
+  '/games/yanki-protokolu.html',
   '/pages/makaleler.html',
   '/pages/ozgecmisim.html',
   '/pages/changelog.html',
@@ -55,7 +56,7 @@ const PRECACHE_ASSETS = [
   '/assets/css/bugy-cinema.css?v=3',
   '/assets/css/bugy-pet.css?v=8',
   '/assets/css/deb-companion.css?v=2',
-  '/assets/css/home.css?v=51',
+  '/assets/css/home.css?v=52',
   '/assets/css/bugy-studio.css?v=3',
   '/assets/css/demir-at.css?v=1',
   '/assets/js/lazy-load.js',

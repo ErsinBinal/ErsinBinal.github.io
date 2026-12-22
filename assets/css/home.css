@@ -4996,3 +4996,12 @@ body.command-shell-open .bugy-onboard {
       font-size: 0.82rem;
       text-transform: none;
     }
+
+    /* Lab satirinda adin altindaki tek cumlelik aciklama. */
+    .project-row .proje-notu {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      text-transform: none;
+    }
