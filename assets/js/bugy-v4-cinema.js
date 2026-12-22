@@ -32,7 +32,7 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion() ? Math.min(ms, 120) : ms));
 
-  // Kenney duman/patlama kareleri (repo'da + service-worker precache'li).
+  // Kenney duman/patlama kareleri (repo'da; service-worker ilk kullanimda cache'ler).
   const SPRITE_NAMES = ['flash04', 'flash08', 'explosion00', 'explosion06', 'whitePuff08', 'blackSmoke08'];
   const SPR = {};
   let spritesReady = false;
@@ -41,7 +41,8 @@
     spritesReady = true;
     SPRITE_NAMES.forEach((n) => {
       const img = new Image();
-      img.src = `/assets/vendor/kenney/smoke-particles/${n}.png`;
+      // bugy-v3-loader.js ile AYNI URL bicimi: ortak kareler bir kez iner/cache'lenir.
+      img.src = `/assets/vendor/kenney/smoke-particles/${n}.webp?v=1`;
       SPR[n] = img;
     });
   };

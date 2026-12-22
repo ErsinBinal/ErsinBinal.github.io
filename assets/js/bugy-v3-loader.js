@@ -3,19 +3,19 @@
 
   const engineKey = 'convivium.bugy.engine';
   const skinKey = 'convivium.bugy.v3.skin';
-  const script = document.currentScript;
-  const wasmUrl = script?.dataset.wasm || '';
   const skins = ['classic', 'matrix', 'ember', 'ghost', 'royal'];
   const actions = ['storm', 'tornado', 'portal', 'clone', 'gravity', 'abduct'];
   const stateNames = ['walk', 'storm', 'tornado', 'portal', 'clone', 'gravity', 'abduct'];
   const actionCodes = Object.fromEntries(actions.map((name, index) => [name, index]));
   const skinCodes = Object.fromEntries(skins.map((name, index) => [name, index]));
-  const effectBase = '/assets/vendor/kenney/smoke-particles/';
+  // bugy-v4-cinema.js ayni kareleri AYNI URL bicimiyle ister; bicim degisirse
+  // ikisi birlikte degismeli, yoksa ortak kareler iki kez iner.
+  const effectUrl = name => `/assets/vendor/kenney/smoke-particles/${name}.webp?v=1`;
   const effectGroups = {
-    white: ['whitePuff00.png', 'whitePuff04.png', 'whitePuff08.png', 'whitePuff12.png', 'whitePuff16.png'],
-    black: ['blackSmoke00.png', 'blackSmoke04.png', 'blackSmoke08.png', 'blackSmoke12.png', 'blackSmoke16.png'],
-    flash: ['flash00.png', 'flash02.png', 'flash04.png', 'flash06.png', 'flash08.png'],
-    explosion: ['explosion00.png', 'explosion03.png', 'explosion06.png', 'explosion08.png']
+    white: ['whitePuff00', 'whitePuff04', 'whitePuff08', 'whitePuff12', 'whitePuff16'],
+    black: ['blackSmoke00', 'blackSmoke04', 'blackSmoke08', 'blackSmoke12', 'blackSmoke16'],
+    flash: ['flash00', 'flash02', 'flash04', 'flash06', 'flash08'],
+    explosion: ['explosion00', 'explosion03', 'explosion06', 'explosion08']
   };
   const characterTile = 16;
   const characterStride = 17;
@@ -78,7 +78,7 @@
       const image = new Image();
       image.decoding = 'async';
       image.onload = () => renderAtlas();
-      image.src = `${effectBase}${file}?v=1`;
+      image.src = effectUrl(file);
       return image;
     };
     let effectImages = {};
@@ -124,46 +124,6 @@
       );
       characterSheet.src = '/assets/vendor/kenney/roguelike-characters/roguelikeChar_transparent.png?v=1';
     };
-
-    const readExport = (exports, name) => exports[name] || exports[`_${name}`];
-
-    async function createWasmCore() {
-      if (!wasmUrl) throw new Error('bugy-v3 wasm disabled');
-      const response = await fetch(wasmUrl, { cache: 'no-store' });
-      if (!response.ok) throw new Error('bugy-v3.wasm bulunamadi');
-      const bytes = await response.arrayBuffer();
-      const module = await WebAssembly.instantiate(bytes, {
-        env: {
-          abort() {
-            throw new Error('Bugy V3 WASM abort');
-          }
-        }
-      });
-      const exports = module.instance.exports;
-      const fn = name => {
-        const exported = readExport(exports, name);
-        if (typeof exported !== 'function') throw new Error(`WASM export eksik: ${name}`);
-        return exported;
-      };
-      const api = {
-        mode: 'wasm',
-        init: fn('bugy_init'),
-        update: fn('bugy_update'),
-        trigger: fn('bugy_trigger'),
-        next: fn('bugy_next'),
-        setSkin: fn('bugy_set_skin'),
-        framebuffer: fn('bugy_framebuffer'),
-        width: fn('bugy_width'),
-        height: fn('bugy_height'),
-        x: fn('bugy_x'),
-        y: fn('bugy_y'),
-        state: fn('bugy_state'),
-        skin: fn('bugy_skin'),
-        draw() {}
-      };
-      api.init();
-      return api;
-    }
 
     function createFallbackCore() {
       const state = {
@@ -509,7 +469,7 @@
       if (core) return Promise.resolve(core);
       if (corePromise) return corePromise;
       loadAssets();
-      corePromise = createWasmCore().catch(() => createFallbackCore()).then(nextCore => {
+      corePromise = Promise.resolve(createFallbackCore()).then(nextCore => {
         core = nextCore;
         core.init();
         core.setSkin(skinCodes[skin] || 0);
@@ -522,11 +482,9 @@
 
     const loop = now => {
       if (!active) return;
-      // core ARTIK ASENKRON geliyor (ensureCore). loop'u baslatan her yer
-      // onu beklemiyor: `visibilitychange` dogrudan requestAnimationFrame
-      // cagiriyor. wasmUrl bos oldugu icin fallback su an aninda donuyor ve
-      // pencere kapali gorunuyor — ama `npm run build:bugy-v3` ile wasm
-      // gelirse fetch gercek sure alir ve burasi null core ile calisir.
+      // core ensureCore() Promise'i ile gelir; loop'u baslatan her yer onu
+      // beklemiyor (`visibilitychange` dogrudan requestAnimationFrame cagirir).
+      // Ilk karede core henuz yoksa sessizce don.
       if (!core) return;
       const dt = last ? now - last : 16;
       last = now;
