@@ -80,27 +80,20 @@ function attr(attrs, name) {
 function inlineScripts(file) {
   const html = fs.readFileSync(file, 'utf8');
   const blocks = [];
-  let i = 0;
-  while (i < html.length) {
-    const comment = html.indexOf('<!--', i);
-    const open = html.slice(i).search(/<script\b/i);
-    const script = open === -1 ? -1 : i + open;
-    if (script === -1 && comment === -1) break;
-    // Once gelen kazanir; yorum betikten onceyse betik tagi yorumun icindedir.
-    if (comment !== -1 && (script === -1 || comment < script)) {
-      const end = html.indexOf('-->', comment + 4);
-      i = end === -1 ? html.length : end + 3;
-      continue;
-    }
-    const gt = html.indexOf('>', script);
-    if (gt === -1) break;
-    const attrs = html.slice(script + 7, gt);
+  // Sirayla: yorum | tag (tirnakli oznitelikler butun yutulur). Oznitelik
+  // icindeki `<!--` boylece yorum baslangici sayilmaz.
+  const tokenRe = /<!--[\s\S]*?(?:-->|$)|<\/?([a-z][^\s\/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
+  let token;
+  while ((token = tokenRe.exec(html)) !== null) {
+    if ((token[1] || '').toLowerCase() !== 'script' || token[0][1] === '/') continue;
+    const attrs = token[2];
+    const gt = tokenRe.lastIndex - 1;
     // Tarayici da satir ici betigi ilk </script>'te bitirir; ayni kural.
     const closeRe = /<\/script\s*>/gi;
     closeRe.lastIndex = gt + 1;
     const close = closeRe.exec(html);
     const bodyEnd = close ? close.index : html.length;
-    i = close ? close.index + close[0].length : html.length;
+    tokenRe.lastIndex = close ? close.index + close[0].length : html.length;
     if (attr(attrs, 'src') !== null) continue;
     const type = (attr(attrs, 'type') || '').trim().toLowerCase();
     if (!JS_TYPES.has(type)) continue; // ld+json, importmap, sablonlar

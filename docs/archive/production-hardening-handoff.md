@@ -267,7 +267,7 @@ Sonuç (18 Temmuz 2026):
 - HTML precache dilimi için Service Worker ileri yönde `convivium-v197` oldu.
   Canlı site 18 Temmuz kabulünde bu sürümü sunuyordu.
 - Hosting değiştirilmedi ve root'a işlevsiz `_headers` eklenmedi. Karar,
-  [ADR-001 — HTTP Güvenlik Header'ları ve Hosting](architecture/adr-001-http-security-headers.md)
+  [ADR-001 — HTTP Güvenlik Header'ları ve Hosting](../architecture/adr-001-http-security-headers.md)
   içinde: GitHub Pages şimdilik korunur; gerçek header önceliklenirse ayrı onaylı
   Cloudflare Pages preview/geçişi yapılır.
 - `npm run check`: unit 12/12, Worker 12/12, 27 HTML / 27 CSP / 22 tam sürümlü

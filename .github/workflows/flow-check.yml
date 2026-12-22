@@ -16,7 +16,8 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["pages build and deployment"]
+    # Ad API'deki "name" ile birebir ayni olmali; tutmazsa is sessizce hic kosmaz.
+    workflows: ["pages-build-deployment"]
     types: [completed]
   workflow_dispatch:
     inputs:
