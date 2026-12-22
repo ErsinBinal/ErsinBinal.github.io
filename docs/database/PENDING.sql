@@ -45,22 +45,25 @@
 --    oyuncunun tum oyunlardaki izi birbirine baglanabiliyordu.
 --    Artik:
 --      * yazma yalniz submit_score() ile: oyun beyaz listesi, oyun basina
---        makul ust sinir, kullanici basina dakikada 6 / gunde 300 kayit;
+--        makul ust sinir, kullanici basina dakikada 12 / gunde 300 kayit;
 --      * herkese acik okuma yalniz game_leaderboard() ile: user_id DONMEZ;
 --      * tablo SELECT'i yalniz kendi satirin (dashboard gecmisi) ve admin.
 --
 -- NEDEN UST SINIRLAR BU KADAR GENIS
---   Amac gercek skoru reddetmek degil, int tavanini ve absurt degerleri
---   kesmek. Sinirlar canli tablodaki en yuksek skorlarin (2026-12-20,
---   salt-okunur sorgu) en az ~100 kati: ash-runner 127154, ash-runner-2 1965,
+--   Amac gercek skoru reddetmek degil, absurt degerleri kesmek. Skoru
+--   tarayici hesapliyor; bu kapi sahte skoru ZORLASTIRIR, imkansiz kilmaz.
+--   Sinirlar canli tablodaki en yuksek skorlarin (2026-12-20,
+--   salt-okunur sorgu) en az ~15 kati: ash-runner 127154, ash-runner-2 1965,
 --   crude-buster 3720, cyberpunk-logic 50, neon-river 2650 (en dusuk -400:
 --   eksi skor gercek, alt sinir bu yuzden negatif).
 --   Yeni oyun eklenince submit_score() icindeki listeye bir satir eklenir.
 --
 -- ISTEMCI UYUMU
 --   assets/js/supabase-client.js once yeni RPC'leri dener; RPC yoksa
---   (PGRST202 / 404) eski dogrudan yazma/okumaya duser. Bu yuzden migration
---   istemciden once ya da sonra uygulanabilir, siralama sorun olmaz.
+--   (PGRST202 / 404) eski dogrudan yazma/okumaya duser.
+--   SIRA: once siteyi yayinla, sonra bu dosyayi uygula. Eski istemci dogrudan
+--   INSERT/SELECT kullanir; migration once uygulanirsa yayina kadar skorlar
+--   calismaz.
 --
 -- GUVENLIDIR: idempotent (create or replace / drop-before-create /
 -- if not exists). Mevcut skor ve yorum satirlarina dokunmaz.
@@ -134,13 +137,13 @@ begin
   -- assets/js/crude-buster.js icindeki game_key degerleri.
   select r.min_score, r.max_score into v_min, v_max
   from (values
-    ('ash-runner',      -100000, 20000000),
-    ('ash-runner-2',    -100000,  5000000),
-    ('crude-buster',    -100000,  5000000),
-    ('cyberpunk-logic', -100000,   100000),
-    ('neon-river',      -100000,  5000000),
-    ('neon-serpent',    -100000,  1000000),
-    ('universe-2',      -100000, 20000000)
+    ('ash-runner',      -10000, 2000000),
+    ('ash-runner-2',    -10000,  200000),
+    ('crude-buster',    -10000,  200000),
+    ('cyberpunk-logic', -10000,    5000),
+    ('neon-river',      -10000,  200000),
+    ('neon-serpent',    -10000,  100000),
+    ('universe-2',      -10000, 2000000)
   ) as r(game_key, min_score, max_score)
   where r.game_key = v_game;
 
@@ -152,9 +155,10 @@ begin
   -- Ayni kullanicinin paralel istekleri sayaci birlikte atlatmasin.
   perform pg_advisory_xact_lock(hashtext('submit_score:' || v_uid::text));
 
-  -- Dakikada 6, gunde 300. Bir oyun turu bundan hizli bitmez.
+  -- Dakikada 12, gunde 300. Kisa turlu oyunlar (neon-serpent) her
+  -- olumde otomatik kaydeder; 6 sinir gercek oyuncuyu kesiyordu.
   if (select count(*) from public.game_scores
-      where user_id = v_uid and created_at > now() - interval '1 minute') >= 6 then
+      where user_id = v_uid and created_at > now() - interval '1 minute') >= 12 then
     raise exception 'rate_limit';
   end if;
   if (select count(*) from public.game_scores

@@ -99,7 +99,12 @@
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
-      .slice(0, 96);
+      .replace(/^(.{80}).+$/, (_, bas) => {
+        // build-icerik.js guvenliSlug ile ayni kural: 80'de, kelime sinirinda.
+        const son = bas.lastIndexOf('-');
+        return son > 40 ? bas.slice(0, son) : bas;
+      })
+      .replace(/-+$/, '');
   }
 
   // --- Icerik turleri --------------------------------------------------------
@@ -393,10 +398,8 @@
         'Content-Type': 'application/json',
         Authorization: `Bearer ${accessToken}`
       },
-      body: JSON.stringify({
-        first_name: String(firstName || '').trim().slice(0, 64),
-        last_name: String(lastName || '').trim().slice(0, 64)
-      })
+      // Ad GONDERILMEZ: Worker yalniz profilde kayitli adi okur.
+      body: '{}'
     });
 
     let data;
@@ -526,7 +529,7 @@
   }
 
   const SCORE_ERROR_TR = {
-    login_required: 'Global skor icin once giris yapmalisiniz.',
+    login_required: 'Global skor için önce giriş yapmalısınız.',
     unknown_game: 'Bu oyun skor tablosunda tanimli degil.',
     score_out_of_range: 'Skor gecerli aralikta degil; kaydedilmedi.',
     rate_limit: 'Cok hizli: bir dakika bekle, sonra tekrar kaydet.',
@@ -543,8 +546,9 @@
 
   async function saveGameScore(score) {
     const client = await requireClient();
-    const user = await getUser();
-    if (!user) throw new Error('Global skor icin once giris yapmalisiniz.');
+    // Oturum yokken SDK Ingilizce "Auth session missing!" firlatiyor.
+    const user = await getUser().catch(() => null);
+    if (!user) throw new Error('Global skor için önce giriş yapmalısınız.');
 
     const fallbackInitials = String(
       score.initials ||
@@ -961,7 +965,7 @@
         duration_seconds: match.duration_seconds,
         opponentType: match.opponent_type || 'human',
         own: {
-          label: own.label || (slot === 'RED' ? 'Kirmizi Oyuncu' : 'Mavi Oyuncu'),
+          label: own.label || (slot === 'RED' ? 'Kırmızı Oyuncu' : 'Mavi Oyuncu'),
           average: Number(own.average || 0),
           highestTurn: Number(own.highestTurn || 0),
           totalDarts: Number(own.totalDarts || 0),
@@ -976,7 +980,7 @@
           segments: (own.segments && typeof own.segments === 'object') ? own.segments : {}
         },
         opponent: {
-          label: opponent.label || match.opponent_label || (opponentSlot === 'RED' ? 'Kirmizi Oyuncu' : 'Mavi Oyuncu'),
+          label: opponent.label || match.opponent_label || (opponentSlot === 'RED' ? 'Kırmızı Oyuncu' : 'Mavi Oyuncu'),
           points: Number(opponent.points || 0)
         }
       };

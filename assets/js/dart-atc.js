@@ -49,11 +49,11 @@
     }
 
     function names() {
-      return host.names ? host.names() : { RED: 'Kirmizi Oyuncu', BLUE: 'Mavi Oyuncu' };
+      return host.names ? host.names() : { RED: 'Kırmızı Oyuncu', BLUE: 'Mavi Oyuncu' };
     }
     function display(slot) {
       var n = names();
-      return n[slot] || (slot === 'RED' ? 'Kirmizi Oyuncu' : 'Mavi Oyuncu');
+      return n[slot] || (slot === 'RED' ? 'Kırmızı Oyuncu' : 'Mavi Oyuncu');
     }
     function currentTarget(slot) {
       return TARGETS[state.pointers[slot]];

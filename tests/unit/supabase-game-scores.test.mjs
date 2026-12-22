@@ -112,7 +112,7 @@ test('saveGameScore surfaces server-side refusals in Turkish and does not fall b
 
 test('saveGameScore still requires a signed-in user', async () => {
   const { backend, calls } = createBackend({ user: null });
-  await assert.rejects(backend.saveGameScore({ game_key: 'neon-river', score: 5 }), /giris yapmalisiniz/);
+  await assert.rejects(backend.saveGameScore({ game_key: 'neon-river', score: 5 }), /giriş yapmalısınız/);
   assert.equal(calls.some((call) => call.type === 'rpc'), false);
 });
 

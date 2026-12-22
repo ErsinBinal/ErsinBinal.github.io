@@ -7,7 +7,7 @@
     BLUE: 'dart-blue-session'
   };
   const SLOT_NAMES = {
-    RED: 'Kirmizi Oyuncu',
+    RED: 'Kırmızı Oyuncu',
     BLUE: 'Mavi Oyuncu'
   };
 
@@ -909,7 +909,7 @@
 
   function render() {
     const cm = customMode();
-    if (cm) { cm.render(); return; }
+    if (cm) { cm.refresh(); return; }
     const isCpuTurn = Boolean(cpuConfig[state.currentTurn]);
     if (onlineMode) {
       els.turnIndicator.textContent = state.isComplete

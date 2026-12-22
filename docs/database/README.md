@@ -90,14 +90,14 @@ engel icin guvensiz bir istemci fallback'i kullanmaz. Uygulama/kabul kaydi:
   kolonlari ayni, istemci degismedi.
 - `game_scores` tablosuna dogrudan INSERT kapandi. Yazma yalniz
   `submit_score()` RPC'si ile: oyun beyaz listesi, oyun basina ust sinir,
-  kullanici basina dakikada 6 / gunde 300 kayit. **Yeni oyun eklenince**
+  kullanici basina dakikada 12 / gunde 300 kayit. **Yeni oyun eklenince**
   fonksiyondaki listeye bir satir eklenmeli; yoksa skor `unknown_game` ile
   reddedilir (`tests/unit/supabase-game-scores.test.mjs` bunu yakalar).
 - Herkese acik skor tablosu `game_leaderboard()` ile okunur; `user_id`
   donmez. Tablo SELECT'i yalniz kendi satirin (dashboard gecmisi) ve admin.
 - `assets/js/supabase-client.js` once RPC'leri dener, RPC yoksa
-  (`PGRST202` / 404) eski tablo yoluna duser; migration istemciden once ya da
-  sonra uygulanabilir.
+  (`PGRST202` / 404) eski tablo yoluna duser. **Once site yayinlanir, sonra
+  migration uygulanir**: eski istemci dogrudan tabloya yaziyor.
 
 ## Guvenlik Notlari
 

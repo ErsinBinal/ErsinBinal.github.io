@@ -20,25 +20,13 @@ const DB = path.join(root, 'docs', 'database');
 const OUT = path.join(DB, 'PENDING.sql');
 
 // SIRA ONEMLI. Her satir: [dosya, neden bu sirada].
+// 2026-12-20: Asagidaki dokuz migration canlida UYGULANMIS (salt-okunur
+// pg_catalog kontrolu): site-events, shards, ruya-gunlugu, kolektif-rituel,
+// bottles, finger-hediye, icerik-kind, icerik-turleri-ve-yorumlar, social-chat.
+// Kaynak dosyalari docs/database/ altinda duruyor; pakete yalniz bekleyenler girer.
 const ORDER = [
-  ['2026-07-02-site-events.sql',
-    'Once bu: kolektif-rituel bu tabloyu ALTER ediyor. Ana semada yok, ayri tutuluyor.'],
-  ['2026-07-17-shards.sql',
-    'world_state.shards kolonu. Ana semadaki world_state tablosuna dayanir.'],
-  ['2026-07-22-ruya-gunlugu.sql',
-    'Yalniz fonksiyon; bagimliligi yok.'],
-  ['2026-07-22-kolektif-rituel.sql',
-    'site_events tablosunu ALTER eder — yukaridaki ilk adim kosmus olmali.'],
-  ['2026-07-17-bottles.sql',
-    'Kendi tablosunu yaratir; auth.users disinda bagimliligi yok.'],
-  ['2026-07-22-finger-hediye.sql',
-    'profiles kolonlari + RPC. Ana semadaki profiles tablosuna dayanir.'],
-  ['2026-09-21-icerik-kind.sql',
-    'articles kolonlari (kind/tags). Ana semadaki articles tablosuna dayanir.'],
-  ['2026-09-21-icerik-turleri-ve-yorumlar.sql',
-    'articles kind genisler + meta + article_comments. icerik-kind ONCE kosmali.'],
-  ['2026-07-20-social-chat.sql',
-    'En buyugu: 5 tablo, RLS ve RPC. En sona konur, digerlerine dayanmaz.']
+  ['2026-12-20-yorum-takma-ad-ve-skor-kapisi.sql',
+    'Yorumda takma ad + skor kapisi. article_comments (icerik-turleri) ve game_scores tablolarina dayanir.']
 ];
 
 const files = ORDER.map(([name, why]) => {
@@ -98,8 +86,11 @@ const header = `-- Convivium — BEKLEYEN SUPABASE MIGRATION'LARI (tek paket)
 -- GUVENLIDIR: hepsi idempotent (if not exists / drop-before-create).
 -- Yeniden calistirmak veri kaybetmez, zaten uygulanmis adimlari atlar.
 --
--- SIRA ONEMLI ve bu dosyada dogru kurulmustur. Ozellikle:
---   site_events ONCE gelir; kolektif-rituel onu ALTER eder.
+-- SIRA ONEMLI ve bu dosyada dogru kurulmustur.
+--
+-- ONCEKI PAKET (9 migration: site-events ... social-chat) canlida uygulandi;
+-- 2026-12-20'de salt-okunur pg_catalog sorgusuyla dogrulandi. Bu paket yalniz
+-- henuz uygulanmamis olanlari icerir.
 --
 -- Calistirdiktan sonra en alttaki DOGRULAMA sorgusu neyin kuruldugunu listeler.
 
@@ -120,73 +111,25 @@ const verify = `
 -- ============================================================
 -- DOGRULAMA — bunu calistirdiktan sonra ayrica kos
 -- ============================================================
--- Beklenen: asagidaki satirlarin hepsi 'VAR' demeli.
+-- Beklenen: asagidaki satirlarin hepsi 'TAMAM' demeli.
 
-select 'tablo: bottle_messages' as ne,
-       case when to_regclass('public.bottle_messages') is null then 'YOK' else 'VAR' end as durum
-union all select 'tablo: friendships',
-       case when to_regclass('public.friendships') is null then 'YOK' else 'VAR' end
-union all select 'tablo: chat_threads',
-       case when to_regclass('public.chat_threads') is null then 'YOK' else 'VAR' end
-union all select 'tablo: chat_messages',
-       case when to_regclass('public.chat_messages') is null then 'YOK' else 'VAR' end
-union all select 'tablo: member_blocks',
-       case when to_regclass('public.member_blocks') is null then 'YOK' else 'VAR' end
-union all select 'tablo: site_events',
-       case when to_regclass('public.site_events') is null then 'YOK' else 'VAR' end
-union all select 'kolon: world_state.shards',
-       case when exists (select 1 from information_schema.columns
-              where table_schema='public' and table_name='world_state' and column_name='shards')
-            then 'VAR' else 'YOK' end
-union all select 'rpc: throw_bottle',
-       case when to_regprocedure('public.throw_bottle(text,uuid)') is null then 'YOK' else 'VAR' end
-union all select 'rpc: finger_profile',
-       case when exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-              where n.nspname='public' and p.proname='finger_profile')
-            then 'VAR' else 'YOK' end
-union all select 'rpc: gift_card',
-       case when exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-              where n.nspname='public' and p.proname='gift_card')
-            then 'VAR' else 'YOK' end
-union all select 'rpc: collect_pulse',
-       case when exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-              where n.nspname='public' and p.proname='collect_pulse')
-            then 'VAR' else 'YOK' end
-union all select 'rpc: dream_stats',
-       case when exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-              where n.nspname='public' and p.proname='dream_stats')
-            then 'VAR' else 'YOK' end
-union all select 'kolon: articles.kind',
-       case when exists (select 1 from information_schema.columns
-              where table_schema='public' and table_name='articles' and column_name='kind')
-            then 'VAR' else 'YOK' end
-union all select 'kolon: articles.tags',
-       case when exists (select 1 from information_schema.columns
-              where table_schema='public' and table_name='articles' and column_name='tags')
-            then 'VAR' else 'YOK' end
-union all select 'kisit: articles_kind_check',
-       case when exists (select 1 from pg_constraint
-              where conname='articles_kind_check' and conrelid='public.articles'::regclass)
-            then 'VAR' else 'YOK' end
-union all select 'kisit: articles_tags_sane',
-       case when exists (select 1 from pg_constraint
-              where conname='articles_tags_sane' and conrelid='public.articles'::regclass)
-            then 'VAR' else 'YOK' end
-union all select 'kolon: articles.meta',
-       case when exists (select 1 from information_schema.columns
-              where table_schema='public' and table_name='articles' and column_name='meta')
-            then 'VAR' else 'YOK' end
-union all select 'tur listesi: kitap+film',
-       case when exists (select 1 from pg_constraint
-              where conname='articles_kind_check' and conrelid='public.articles'::regclass
-                and pg_get_constraintdef(oid) like '%kitap%')
-            then 'VAR' else 'YOK' end
-union all select 'tablo: article_comments',
-       case when to_regclass('public.article_comments') is null then 'YOK' else 'VAR' end
-union all select 'rpc: post_comment',
-       case when to_regprocedure('public.post_comment(uuid,text)') is null then 'YOK' else 'VAR' end
-union all select 'rpc: list_comments',
-       case when to_regprocedure('public.list_comments(uuid,integer)') is null then 'YOK' else 'VAR' end;
+select 'rpc: submit_score' as ne,
+       case when to_regprocedure('public.submit_score(text,integer,integer,integer,integer,text)') is null then 'YOK' else 'TAMAM' end as durum
+union all select 'rpc: game_leaderboard',
+       case when to_regprocedure('public.game_leaderboard(text,integer)') is null then 'YOK' else 'TAMAM' end
+union all select 'yorum: takma ad',
+       case when pg_get_functiondef('public.list_comments(uuid,integer)'::regprocedure) like '%p.display_name%' then 'GERCEK AD' else 'TAMAM' end
+union all select 'anon skor okuyamaz',
+       case when has_table_privilege('anon', 'public.game_scores', 'select') then 'ACIK' else 'TAMAM' end
+union all select 'acik okuma politikasi yok',
+       case when exists (select 1 from pg_policies where schemaname = 'public'
+              and tablename = 'game_scores' and policyname = 'Game scores are readable') then 'ACIK' else 'TAMAM' end
+union all select 'girisli dogrudan yazamaz',
+       case when has_table_privilege('authenticated', 'public.game_scores', 'insert') then 'ACIK' else 'TAMAM' end
+union all select 'anon submit_score calistiramaz',
+       case when has_function_privilege('anon', 'public.submit_score(text,integer,integer,integer,integer,text)', 'execute') then 'ACIK' else 'TAMAM' end
+union all select 'anon tabloyu okuyabilir',
+       case when has_function_privilege('anon', 'public.game_leaderboard(text,integer)', 'execute') then 'TAMAM' else 'KAPALI' end;
 `;
 
 fs.writeFileSync(OUT, header + body + verify);

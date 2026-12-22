@@ -22,7 +22,7 @@ const YORUMLAR = [
   {
     id: 'c1', body: 'Bu yazidaki olcu fikri cok isine yariyor.',
     created_at: '2026-09-10T09:00:00Z',
-    author_name: 'Deniz', author_handle: 'deniz', is_mine: false
+    author_name: 'Deniz Gercekad', author_handle: 'deniz', is_mine: false
   }
 ];
 
@@ -56,6 +56,9 @@ test.describe('Yorum adasi', () => {
     await page.goto(YOL);
     await expect(page.locator('#yorumlarDurum')).toHaveText('1 yorum');
     await expect(page.locator('.yorum-govde')).toContainText('olcu fikri');
+    // Gercek ad degil takma ad gorunur; eski RPC author_name dondurse bile.
+    await expect(page.locator('#yorumlar')).toContainText('@deniz');
+    await expect(page.locator('#yorumlar')).not.toContainText('Deniz Gercekad');
     await expect(page.locator('.yorum-form')).toHaveCount(0);
     await expect(page.locator('.yorumlar-giris .btn')).toHaveAttribute(
       'href', '/account/auth.html');

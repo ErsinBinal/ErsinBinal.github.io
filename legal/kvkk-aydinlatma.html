@@ -106,9 +106,10 @@
       <p>
         Acik riza vermeniz halinde, talebinizle birlikte ad ve soyadiniz guvenli bir
         sunucu (Cloudflare Worker) araciligiyla bir internet arama servisine iletilir.
-        Arama yalnizca <strong>profilinizde kayitli kendi adiniz</strong> ile yapilir ve
-        rizaniz sunucu tarafinda da kontrol edilir; baska bir kisinin adi aratilamaz.
-        donen <em>kamuya acik</em> sonuclar bir yapay zeka modeli tarafindan ozetlenir.
+        Arama yalnizca <strong>profilinizde kayitli ad ve soyad</strong> ile yapilir ve
+        rizaniz sunucu tarafinda da kontrol edilir; istekte gonderilen baska bir ad
+        dikkate alinmaz. Profilinize yalnizca kendi adinizi yaziniz.
+        Donen <em>kamuya acik</em> sonuclar bir yapay zeka modeli tarafindan ozetlenir.
         Sonuclar size gosterilir ve <strong>yalnizca siz "dogru" diyerek onayladiginizda</strong>
         profilinize kaydedilir.
       </p>
@@ -145,7 +146,7 @@
         Yazi yorumlari: yazilara biraktiginiz yorumlar herkese acik sayfalarda
         gorunur ve gercek adinizla degil, <strong>takma adinizla</strong> (kullanici
         adi / handle) iliskilendirilir. Yorum metni ve zamani herkes tarafindan
-        okunabilir; kendi yorumunuzu silebilirsiniz.
+        okunabilir; silinmesini 9. maddedeki haklariniz kapsaminda talep edebilirsiniz.
       </div>
 
       <h2>7. Verilerin Aktarilmasi (Yurt Disi Dahil)</h2>
@@ -157,6 +158,7 @@
         <li><strong>Supabase</strong> — hesap, profil ve uye sohbeti (arkadaslik/DM/grup mesajlari dahil) veritabani (sunucu konumu yurt disi).</li>
         <li><strong>Cloudflare</strong> — guvenli istek araci (Worker) ve oracle/komut satiri sorulari icin yapay zeka (Workers AI).</li>
         <li><strong>Pollinations</strong> — yedek yapay zeka servisi: Cloudflare AI yanit veremezse, oracle/komut satirina yazdiginiz soru hesabinizla iliskilendirilmeden bu servise iletilir. Sorulariniza kisisel bilgi yazmayiniz.</li>
+        <li><strong>Have I Been Pwned</strong> — sizmis sifre kontrolu: sifreniz tarayicinizdan cikmaz; yalnizca sifre ozetinin (SHA-1) ilk 5 karakteri Worker uzerinden bu servise sorulur.</li>
         <li><strong>Arama / yapay zeka servisleri</strong> (or. Tavily, Google, Cloudflare AI) — yalnizca acik riza verdiyseniz, profil arastirmasi icin.</li>
       </ul>
       <p>Verileriniz bunlarin disinda ucuncu kisilerle pazarlama amaciyla paylasilmaz, satilmaz.</p>

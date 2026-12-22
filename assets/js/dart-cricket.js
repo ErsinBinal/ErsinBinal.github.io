@@ -54,8 +54,8 @@
     }
 
     function other(slot) { return slot === 'RED' ? 'BLUE' : 'RED'; }
-    function names() { return host.names ? host.names() : { RED: 'Kirmizi Oyuncu', BLUE: 'Mavi Oyuncu' }; }
-    function display(slot) { var n = names(); return n[slot] || (slot === 'RED' ? 'Kirmizi Oyuncu' : 'Mavi Oyuncu'); }
+    function names() { return host.names ? host.names() : { RED: 'Kırmızı Oyuncu', BLUE: 'Mavi Oyuncu' }; }
+    function display(slot) { var n = names(); return n[slot] || (slot === 'RED' ? 'Kırmızı Oyuncu' : 'Mavi Oyuncu'); }
     function isOnline() { return Boolean(host.isOnline && host.isOnline()); }
     function cpuFor(slot) { var c = host.cpuConfig ? host.cpuConfig() : {}; return c[slot] || null; }
 

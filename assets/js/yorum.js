@@ -104,7 +104,9 @@
     const ust = document.createElement('p');
     ust.className = 'yorum-ust';
     const ad = document.createElement('strong');
-    ad.textContent = y.author_name || y.author_handle || 'gezgin';
+    // Yalniz takma ad. author_name BILEREK okunmuyor: eski list_comments()
+    // orada kayittaki gercek adi donduruyor (KVKK metni takma ad diyor).
+    ad.textContent = y.author_handle ? `@${y.author_handle}` : 'gezgin';
     const zaman = document.createElement('time');
     zaman.dateTime = y.created_at;
     zaman.textContent = tarihYaz(y.created_at);

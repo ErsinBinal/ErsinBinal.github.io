@@ -7,8 +7,8 @@ const root = path.resolve(__dirname, '..');
 // tek satirla HATA'ya cevrilir. (Bkz. asagidaki "Bas metadatasi" ve "SRI".)
 //   STRICT_META: dizinlenebilir sayfa basligi/H1/description/canonical/OG
 //   STRICT_SRI : cdn.jsdelivr.net script'lerinde integrity + crossorigin
-const STRICT_META = false;
-const STRICT_SRI = false;
+const STRICT_META = true;
+const STRICT_SRI = true;
 
 const ignoredDirs = new Set([
   '.git',
@@ -152,7 +152,7 @@ for (const file of htmlFiles) {
     if (!policy.includes("base-uri 'self'")) {
       addError(`${relative(file)} CSP eksik: base-uri 'self'`);
     }
-    if (relative(file) === path.join('oracle', 'index.html') && !policy.includes('https://*.workers.dev')) {
+    if (relative(file) === path.join('oracle', 'index.html') && !/https:\/\/[\w.*-]+\.workers\.dev/.test(policy)) {
       addError('/oracle/ CSP connect-src workers.dev icermiyor');
     }
     if (html.includes('/assets/js/sfx.js') && !policy.includes("media-src 'self' data: blob:")) {

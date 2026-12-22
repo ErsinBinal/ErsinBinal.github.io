@@ -31,17 +31,29 @@ url.search = '';
 url.hash = '';
 
 const normalized = url.toString().replace(/\/$/, '');
-const indexPath = path.resolve(__dirname, '..', 'index.html');
-const html = fs.readFileSync(indexPath, 'utf8');
-const next = html.replace(
-  /(<meta\s+name="convivium-oracle-endpoint"\s+content=")[^"]*(">\s*)/,
-  `$1${normalized}$2`
-);
-
-if (next === html) {
+// Adres iki yerde yasiyor: meta etiketi ve CSP connect-src. CSP artik tam host
+// yaziyor (*.workers.dev degil); biri unutulursa istek sessizce engellenir.
+const root = path.resolve(__dirname, '..');
+const metaRe = /(<meta\s+name="convivium-oracle-endpoint"\s+content=")([^"]*)("\s*\/?>)/;
+const eski = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(metaRe) || [])[2];
+if (!eski) {
   console.error('Could not find convivium-oracle-endpoint meta tag in index.html.');
   process.exit(1);
 }
 
-fs.writeFileSync(indexPath, next);
-console.log(`Oracle endpoint set: ${normalized}`);
+const atla = new Set(['node_modules', '.git', '.claude', '.wrangler']);
+const uzantilar = /\.(html|js)$/;
+let degisen = 0;
+(function gez(klasor) {
+  for (const oge of fs.readdirSync(klasor, { withFileTypes: true })) {
+    if (atla.has(oge.name) || oge.name.startsWith('._')) continue;
+    const tam = path.join(klasor, oge.name);
+    if (oge.isDirectory()) { gez(tam); continue; }
+    if (!uzantilar.test(oge.name)) continue;
+    const kaynak = fs.readFileSync(tam, 'utf8');
+    const yeni = kaynak.split(new URL(eski).origin).join(url.origin)
+      .replace(metaRe, `$1${normalized}$3`);
+    if (yeni !== kaynak) { fs.writeFileSync(tam, yeni); degisen += 1; }
+  }
+})(root);
+console.log(`Oracle endpoint set: ${normalized} (${degisen} dosya)`);
