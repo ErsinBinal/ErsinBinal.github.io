@@ -111,25 +111,6 @@ const PRECACHE_ASSETS = [
   '/assets/js/service-worker-register.js?v=4',
   '/assets/js/origin-beacon.js?v=1',
   '/assets/vendor/kenney/roguelike-characters/roguelikeChar_transparent.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/whitePuff00.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/whitePuff04.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/whitePuff08.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/whitePuff12.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/whitePuff16.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/blackSmoke00.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/blackSmoke04.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/blackSmoke08.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/blackSmoke12.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/blackSmoke16.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/flash00.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/flash02.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/flash04.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/flash06.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/flash08.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/explosion00.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/explosion03.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/explosion06.png?v=1',
-  '/assets/vendor/kenney/smoke-particles/explosion08.png?v=1',
   '/assets/js/supabase-client.js?v=45',
   '/assets/js/articles.js?v=10',
   '/assets/js/guide-kilavuz.js?v=1',
@@ -168,15 +149,61 @@ const OPTIONAL_PRECACHE_ASSETS = PRECACHE_ASSETS.filter(
   (asset) => !CRITICAL_PRECACHE_ASSETS.includes(asset)
 );
 
+// Iki cache:
+// - CACHE_NAME (shell): surumsuz HTML/CSS/JS. Her yayinda (CACHE_NAME bump)
+//   bastan kurulur; boylece surumsuz dosyalar yayinla birlikte tazelenir.
+// - ASSETS_CACHE: `?v=` tasiyan asset'ler, gorseller/GLB'ler ve surumu sabit
+//   CDN dosyalari. Yayinlar arasinda YASAR; activate yalniz eskimis surumleri
+//   budar. Tamamen sifirlamak gerekirse (nadir) sonekteki numarayi ilerlet.
+// DIKKAT: `?v=` URL'leri cache-first sunulur ve bir daha sorulmaz. Icerik
+// degisince `?v=` ilerlemeli — JS icinden istenen (crude sheet, kenney kare,
+// holo GLB) URL'ler publish:slice'in kapsami disinda, elle ilerletilir.
+const ASSETS_CACHE = 'convivium-assets-v1';
+const NAVIGATION_TIMEOUT_MS = 3500;
+const LONG_LIVED_MEDIA = /\.(?:png|jpe?g|webp|gif|svg|ico|glb|woff2?|mp3|ogg|wav)$/i;
+// Yalniz tam surum pinli jsDelivr paketleri (paket@1.2.3/...). Aralik/etiket
+// (paket@2, @latest) degisebilir; onlar cache'lenmez.
+const PINNED_CDN_PATH = /^\/npm\/(?:@[^/]+\/)?[^/@]+@\d+\.\d+\.\d+(?:[-+][^/]*)?\//;
+
+const toAbsoluteUrl = (asset) => new URL(asset, self.location.origin).href;
+// HTTP cache'teki deploy oncesi kopya yerine sunucuya dogrulatarak al
+// (ETag ile degismeyen dosya 304 doner, govde yeniden inmez).
+const freshRequest = (asset) => new Request(toAbsoluteUrl(asset), { cache: 'no-cache' });
+
+const isSameOriginUrl = (url) => url.origin === self.location.origin;
+const isPinnedCdnUrl = (url) =>
+  url.protocol === 'https:' && url.hostname === 'cdn.jsdelivr.net' && PINNED_CDN_PATH.test(url.pathname);
+const isVersionedUrl = (url) => isSameOriginUrl(url) && url.searchParams.has('v');
+
+// Ayni dosyanin farkli surumlerini tanimak icin anahtar: yol (surumsuz).
+const assetKey = (href) => {
+  const url = new URL(href);
+  if (isSameOriginUrl(url)) return url.pathname;
+  if (isPinnedCdnUrl(url)) return url.origin + url.pathname.replace(/@\d+\.\d+\.\d+(?:[-+][^/]*)?\//, '@/');
+  return url.href;
+};
+
+const cacheNameFor = (url) => {
+  if (isVersionedUrl(url) || isPinnedCdnUrl(url)) return ASSETS_CACHE;
+  if (isSameOriginUrl(url) && LONG_LIVED_MEDIA.test(url.pathname)) return ASSETS_CACHE;
+  return CACHE_NAME;
+};
+
 // Install event - precache assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(async (cache) => {
+    Promise.all([caches.open(CACHE_NAME), caches.open(ASSETS_CACHE)])
+      .then(async ([shellCache, assetsCache]) => {
         console.log('[SW] Precaching critical shell');
-        await cache.addAll(CRITICAL_PRECACHE_ASSETS);
+        await shellCache.addAll(CRITICAL_PRECACHE_ASSETS.map(freshRequest));
         const optionalResults = await Promise.allSettled(
-          OPTIONAL_PRECACHE_ASSETS.map((asset) => cache.add(asset))
+          OPTIONAL_PRECACHE_ASSETS.map(async (asset) => {
+            const url = new URL(toAbsoluteUrl(asset));
+            if (cacheNameFor(url) !== ASSETS_CACHE) return shellCache.add(freshRequest(asset));
+            // Surumlu dosya zaten varsa yeniden indirme: yayinin asil kazanci bu.
+            if (isVersionedUrl(url) && await assetsCache.match(url.href)) return undefined;
+            return assetsCache.add(freshRequest(asset));
+          })
         );
         const failedOptional = optionalResults.filter((result) => result.status === 'rejected').length;
         if (failedOptional) {
@@ -198,19 +225,40 @@ self.addEventListener('message', (event) => {
   }
 });
 
+// Asset cache'inden, precache listesinde artik baska surumle gecen kayitlari sil.
+const pruneAssetsCache = async () => {
+  const current = new Map();
+  for (const asset of PRECACHE_ASSETS) {
+    const href = toAbsoluteUrl(asset);
+    if (cacheNameFor(new URL(href)) === ASSETS_CACHE) current.set(assetKey(href), href);
+  }
+  const cache = await caches.open(ASSETS_CACHE);
+  const requests = await cache.keys();
+  await Promise.all(requests.map((request) => {
+    const wanted = current.get(assetKey(request.url));
+    if (!wanted || wanted === request.url) return undefined;
+    return cache.delete(request);
+  }));
+};
+
 // Activate event - clean old caches
 self.addEventListener('activate', (event) => {
+  const keep = new Set([CACHE_NAME, ASSETS_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((cacheNames) => {
         return Promise.all(
           cacheNames
-            .filter((name) => name !== CACHE_NAME)
+            .filter((name) => !keep.has(name))
             .map((name) => {
               console.log('[SW] Deleting old cache:', name);
               return caches.delete(name);
             })
         );
+      })
+      .then(() => pruneAssetsCache())
+      .catch((error) => {
+        console.warn('[SW] Asset cache prune failed:', error);
       })
       .then(() => {
         // Tum client'lari kontrol et
@@ -219,13 +267,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-const isSameOriginRequest = (request) => request.url.startsWith(self.location.origin);
+const isCacheableResponse = (url, response) => {
+  if (!response) return false;
+  if (isSameOriginUrl(url)) return response.status === 200;
+  // CDN: yalniz okunabilir (CORS) ve basarili cevap. Opak (no-cors) cevap
+  // durumu bilinmedigi ve cors isteklerine sunulamadigi icin saklanmaz.
+  if (isPinnedCdnUrl(url)) return response.ok && response.type === 'cors';
+  return false;
+};
 
 const cacheResponse = async (request, response) => {
-  if (!response || response.status !== 200 || !isSameOriginRequest(request)) return;
+  const url = new URL(request.url);
+  if (!isCacheableResponse(url, response)) return;
   const responseClone = response.clone();
-  const cache = await caches.open(CACHE_NAME);
+  const cacheName = cacheNameFor(url);
+  const cache = await caches.open(cacheName);
   await cache.put(request, responseClone);
+  if (cacheName !== ASSETS_CACHE) return;
+  // Yeni surum geldiyse ayni dosyanin eski surumlerini birak.
+  const key = assetKey(request.url);
+  const siblings = await cache.keys();
+  await Promise.all(siblings
+    .filter((entry) => entry.url !== request.url && assetKey(entry.url) === key)
+    .map((entry) => cache.delete(entry)));
 };
 
 const offlineDocument = async () => {
@@ -236,6 +300,9 @@ const offlineDocument = async () => {
   );
 };
 
+// Network-first, ama zayif baglantida sonsuza dek bekleme: NAVIGATION_TIMEOUT_MS
+// icinde cevap yoksa ve sayfanin cache'li kopyasi varsa onu goster. Kopya yoksa
+// ag cevabini beklemeye devam et (yavas da olsa gercek sayfa offline'dan iyidir).
 const networkFirstDocument = (event) => {
   const networkPromise = fetch(event.request);
   const cacheUpdate = networkPromise.then((response) => cacheResponse(event.request, response));
@@ -243,9 +310,22 @@ const networkFirstDocument = (event) => {
     console.warn('[SW] Document cache update failed:', error);
   }));
 
-  return networkPromise.catch(async () => {
-    const cachedResponse = await caches.match(event.request);
-    return cachedResponse || offlineDocument();
+  const cachedDocument = () => caches.match(event.request).catch(() => null);
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (response) => {
+      if (settled || !response) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(response);
+    };
+    const timer = setTimeout(() => {
+      cachedDocument().then(finish);
+    }, NAVIGATION_TIMEOUT_MS);
+    networkPromise.then(finish, async () => {
+      finish((await cachedDocument()) || (await offlineDocument()));
+    });
   });
 };
 
@@ -253,6 +333,36 @@ const fetchAndCache = async (request) => {
   const networkResponse = await fetch(request);
   await cacheResponse(request, networkResponse);
   return networkResponse;
+};
+
+const unavailable = () => new Response('', { status: 503, statusText: 'Service Unavailable' });
+
+// Surumlu (?v=) ve pinli CDN dosyalari degismez: cache'te varsa agi hic sorma.
+const cacheFirst = async (request) => {
+  const cachedResponse = await caches.match(request).catch(() => null);
+  if (cachedResponse) return cachedResponse;
+  try {
+    return await fetchAndCache(request);
+  } catch {
+    return unavailable();
+  }
+};
+
+// supabase-config.js: her zaman agdan taze (HTTP cache'i atla), ama ag yoksa
+// son kopyayi kullan; yoksa cevrimdisi tum uyelik sayfalari kilitlenir.
+const networkFirstConfig = async (request) => {
+  try {
+    const response = await fetch(request, { cache: 'no-store' });
+    if (response.status === 200) {
+      const cache = await caches.open(ASSETS_CACHE);
+      await cache.put(request, response.clone());
+    }
+    return response;
+  } catch (error) {
+    const cachedResponse = await caches.match(request).catch(() => null);
+    if (cachedResponse) return cachedResponse;
+    throw error;
+  }
 };
 
 // Fetch event - serve from cache, fallback to network
@@ -268,8 +378,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   const requestUrl = new URL(event.request.url);
-  if (requestUrl.origin === self.location.origin && requestUrl.pathname === '/assets/js/supabase-config.js') {
-    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+  if (isSameOriginUrl(requestUrl) && requestUrl.pathname === '/assets/js/supabase-config.js') {
+    event.respondWith(networkFirstConfig(event.request));
     return;
   }
 
@@ -279,6 +389,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (isVersionedUrl(requestUrl) || isPinnedCdnUrl(requestUrl)) {
+    event.respondWith(cacheFirst(event.request));
+    return;
+  }
+
+  // Surumsuz dosyalar: stale-while-revalidate.
   const cachedPromise = caches.match(event.request).catch(() => null);
   const revalidatePromise = cachedPromise.then(async (cachedResponse) => {
     if (!cachedResponse) return;
@@ -295,7 +411,7 @@ self.addEventListener('fetch', (event) => {
     try {
       return await fetchAndCache(event.request);
     } catch {
-      return new Response('', { status: 503, statusText: 'Service Unavailable' });
+      return unavailable();
     }
   }));
 });
