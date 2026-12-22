@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 // ICERIK OMURGASI — kalici adres ve govde temizligi.
 //
@@ -44,15 +48,27 @@ test('okuma odasi ve derleme ayni slug kuralini kullanir', () => {
     'fiyatin-otesinde-gelir-yonetiminin-gizli-diliyle-stratejiyi-ogren-hatirla-ve');
 });
 
-test('src\'siz gorsel atilir ve uyarilir; yalniz kalan figur de gider', () => {
+test('src\'siz gorsel atilir ve uyarilir; ALTYAZI KALIR, yeri isaretlenir', () => {
   const uyarilar = [];
   const cikti = govdeTemizle(
     '<p>Metin</p><figure><img alt="pastedGraphic_3.png" class="responsive"><figcaption>Bu cizim</figcaption></figure>'
     + '<img alt="Lale" loading="lazy"><img src="/a.png" alt="var">', uyarilar);
-  assert.doesNotMatch(cikti, /pastedGraphic|Lale|Bu cizim/);
+  // Gorsel etiketi gider...
+  assert.doesNotMatch(cikti, /<img(?![^>]*\bsrc=)/);
+  // ...ama yazarin cumlesi KALIR: bu dosya makalenin tek tam kopyasi olabilir.
+  assert.match(cikti, /<p class="yazi-gorsel-notu">Bu cizim<\/p>/);
+  // Gorselin yeri de kaybolmasin: geri yuklenince nereye gidecegi belli olsun.
+  assert.match(cikti, /<!-- gorsel yok: pastedGraphic_3\.png -->/);
+  assert.match(cikti, /<!-- gorsel yok: Lale -->/);
   assert.match(cikti, /<img src="\/a.png" alt="var">/);
   assert.equal(uyarilar.length, 1);
   assert.match(uyarilar[0], /\(2\): pastedGraphic_3\.png, Lale/);
+});
+
+test('altyazisiz yalniz figur tamamen gider', () => {
+  const cikti = govdeTemizle('<p>A</p><figure><img alt="x.png"></figure>', []);
+  assert.doesNotMatch(cikti, /<figure|<figcaption|yazi-gorsel-notu/);
+  assert.match(cikti, /<!-- gorsel yok: x\.png -->/);
 });
 
 test('tek kalin parcali kisa paragraf h2 olur, kalin giris kalir', () => {
@@ -94,4 +110,41 @@ test('akis gecerli RSS 2.0 ve deterministik', () => {
   assert.match(xml, /<description>Özet &lt;b&gt;<\/description>/);
   assert.match(xml, /<link>https:\/\/ersinbinal\.github\.io\/y\/a\.html<\/link>/);
   assert.equal((xml.match(/<item>/g) || []).length, 2);
+});
+
+// 2026-09-21'de 2. Kisim makalesinin govdesi veritabaninda kisa bir kitap
+// notuyla ezildi. Agli build o gunku veriyle kosarsa HICBIR SEY yazmamali.
+test('kaynak govde eridiyse ya da kayit kaybolduysa build hicbir sey yazmaz', async () => {
+  const kok = await mkdtemp(join(tmpdir(), 'icerik-'));
+  try {
+    const repo = fileURLToPath(new URL('../../', import.meta.url));
+    for (const yol of ['scripts/build-icerik.js', 'y', 'assets/data/icerik.json', 'assets/css',
+      'assets/js/supabase-config.js', 'pages/makaleler.html', 'index.html', 'sitemap.xml']) {
+      await cp(join(repo, yol), join(kok, yol), { recursive: true });
+    }
+    const { kayitlar } = JSON.parse(await readFile(join(kok, 'assets/data/icerik.json'), 'utf8'));
+    const uzun = kayitlar[0];
+    const sahte = join(kok, 'sahte-ag.cjs');
+    const kos = async (satirlar) => {
+      await writeFile(sahte, `globalThis.fetch = async () => ({ ok: true, json: async () => (${JSON.stringify(satirlar)}) });`);
+      return spawnSync(process.execPath, ['-r', sahte, join(kok, 'scripts/build-icerik.js')], { cwd: kok, encoding: 'utf8' });
+    };
+    const oku = async () => Promise.all((await readdir(join(kok, 'y'))).sort()
+      .filter((d) => !d.startsWith('._')).map((d) => readFile(join(kok, 'y', d), 'utf8')));
+    const once = await oku();
+    const satir = (k, govde) => ({ id: k.id, slug: k.slug, title: 'Neksus', summary: '', content_html: govde,
+      published_at: k.tarih, created_at: k.tarih, updated_at: k.tarih, kind: 'kitap', tags: [], meta: {} });
+
+    const eriyen = await kos(kayitlar.map((k) => satir(k, '<p>Kisa kitap notu.</p>')));
+    assert.equal(eriyen.status, 1, eriyen.stdout + eriyen.stderr);
+    assert.match(eriyen.stderr, /govde yarisindan kisa: \/y\//);
+    assert.deepEqual(await oku(), once);
+
+    const kayip = await kos([]);
+    assert.equal(kayip.status, 1, kayip.stdout + kayip.stderr);
+    assert.ok(kayip.stderr.includes(`sahipsiz sayfa silinecekti: /y/${uzun.slug}.html`));
+    assert.deepEqual(await oku(), once);
+  } finally {
+    await rm(kok, { recursive: true, force: true });
+  }
 });

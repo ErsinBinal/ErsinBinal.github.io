@@ -178,20 +178,24 @@ function baslikMetni(ham) {
 function yapistirmaIzleriniTemizle(html, uyarilar) {
   let cikti = html;
 
-  // 1) src'siz gorsel. Figur icindeyse figur de gider: altyazi ("Bu cizim...")
-  //    gorsel olmadan bosluga isaret eder.
+  // 1) src'siz gorsel. Gorsel gider, YAZI KALIR: altyazi yazarin kendi cumlesi
+  //    ve bu dosya makalenin tek tam kopyasi. Gorselin yeri de kaybolmasin diye
+  //    yerine isaret birakiyoruz; gorseller geri yuklenince nereye gidecegi belli.
   const srcsiz = [];
+  const isaret = (alt) => `<!-- gorsel yok: ${(alt || 'alt yok').replace(/--+/g, '-')} -->`;
   cikti = cikti.replace(/<figure\b[^>]*>[\s\S]*?<\/figure\s*>/gi, (figur) => {
     const gorseller = figur.match(/<img\b[^>]*>/gi) || [];
     if (!gorseller.length || gorseller.some(srcVarMi)) return figur;
     if (/<(?:video|iframe|picture|source)\b/i.test(figur)) return figur;
     gorseller.forEach((g) => srcsiz.push(altOku(g)));
-    return '';
+    const altyazi = (figur.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption\s*>/i) || [, ''])[1].trim();
+    const notlar = gorseller.map((g) => isaret(altOku(g))).join('\n');
+    return altyazi ? `${notlar}\n<p class="yazi-gorsel-notu">${altyazi}</p>` : notlar;
   });
   cikti = cikti.replace(/<img\b[^>]*>/gi, (etiket) => {
     if (srcVarMi(etiket)) return etiket;
     srcsiz.push(altOku(etiket));
-    return '';
+    return isaret(altOku(etiket));
   });
   if (uyarilar && srcsiz.length) {
     uyarilar.push(`src'siz gorsel atildi (${srcsiz.length}): `
@@ -708,7 +712,12 @@ function paketle(kayitlar, kaynak) {
 
 // Birim testleri saf yardimcilari dogrudan cagirir (tests/unit/icerik.test.mjs);
 // betik yalniz komut satirindan calistirildiginda yazar/denetler.
-module.exports = { guvenliSlug, govdeTemizle, feedUret, okumaOdasiBolgesi };
+// Yeni govde eskisinin yarisindan kisaysa kaynak bozulmus olabilir.
+function govdeEriyor(eski, yeni) {
+  return Boolean(eski) && String(yeni || '').length < eski.length / 2;
+}
+
+module.exports = { guvenliSlug, govdeTemizle, govdeEriyor, feedUret, okumaOdasiBolgesi };
 if (require.main === module) (async () => {
   const { kaynak, satirlar } = await kayitlariGetir();
 
@@ -787,7 +796,10 @@ if (require.main === module) (async () => {
       console.error('icerik omurgasi surukleniyor:');
       hatalar.slice(0, 15).forEach((h) => console.error(`  ${h}`));
       if (hatalar.length > 15) console.error(`  ... +${hatalar.length - 15}`);
-      console.error('Duzeltmek icin: npm run build:icerik');
+      // Agli build veritabanini kaynak alir; govde orada bozuksa sayfayi ezer.
+      // Once sablon/liste suruklenmesini agsiz kapat, agli build bilincli olsun.
+      console.error('Duzeltmek icin: npm run build:icerik -- --offline');
+      console.error('(veritabanindan tazelemek icin: npm run build:icerik)');
       process.exit(1);
     }
     const ozet = Object.keys(TURLER)
@@ -802,18 +814,44 @@ if (require.main === module) (async () => {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   // Silinen/arsivlenen yazinin sayfasi kalmamali: once sahipsizleri temizle.
+  //
+  // AMA /y/ bazen bir yazinin TEK tam kopyasidir. 2026-09-21'de veritabaninda
+  // 2. Kisim makalesinin govdesi 225 karakterlik bir kitap notuyla degistirildi;
+  // o gun agli bir build kosulsa makale tamamen giderdi. Bu yuzden yikici iki
+  // hareket --force olmadan DURUR: sahipsiz sayfayi silmek ve bir sayfanin
+  // govdesini yarisindan kisasiyla ezmek. Kapi acikca adini ve iki boyutu basar.
+  const zorla = process.argv.includes('--force');
   const beklenen = new Set(kayitlar.map((k) => `${k.slug}.html`));
-  let silinen = 0;
-  for (const dosya of fs.readdirSync(OUT_DIR).filter(sayfaDosyasiMi)) {
-    if (!beklenen.has(dosya)) { fs.unlinkSync(path.join(OUT_DIR, dosya)); silinen += 1; }
+  const sahipsiz = fs.readdirSync(OUT_DIR).filter(sayfaDosyasiMi)
+    .filter((d) => !beklenen.has(d));
+
+  // Once DENETLE, sonra yaz: yarim is birakmamak icin tek bir satir bile
+  // yazmadan itirazlari topluyoruz.
+  const itirazlar = sahipsiz.map((d) => `sahipsiz sayfa silinecekti: /y/${d}`);
+  const yazilacak = kayitlar.filter((k) => k._govde != null); // null: agsiz mod, sayfaya dokunma
+  const korunan = kayitlar.length - yazilacak.length;
+  for (const kayit of yazilacak) {
+    const eskiGovde = govdeSayfadanOku(kayit.slug);
+    if (govdeEriyor(eskiGovde, kayit._govde)) {
+      itirazlar.push(`govde yarisindan kisa: /y/${kayit.slug}.html`
+        + ` (${eskiGovde.length} -> ${kayit._govde.length} karakter, "${kayitBasligi(kayit)}")`);
+    }
   }
 
-  let yazilan = 0, korunan = 0;
-  for (const kayit of kayitlar) {
-    if (kayit._govde == null) { korunan += 1; continue; } // agsiz mod: makale sayfasina dokunma
-    fs.writeFileSync(path.join(OUT_DIR, `${kayit.slug}.html`), sayfaUret(kayit));
-    yazilan += 1;
+  if (itirazlar.length && !zorla) {
+    console.error('icerik kapisi DURDU — veri kaybi riski, hicbir sey yazilmadi:');
+    itirazlar.forEach((i) => console.error(`  ${i}`));
+    console.error('Once kaynak veritabanini duzeltin.'
+      + ' Gercekten isteniyorsa: npm run build:icerik -- --force');
+    process.exit(1);
   }
+
+  for (const d of sahipsiz) fs.unlinkSync(path.join(OUT_DIR, d));
+  const silinen = sahipsiz.length;
+  for (const kayit of yazilacak) {
+    fs.writeFileSync(path.join(OUT_DIR, `${kayit.slug}.html`), sayfaUret(kayit));
+  }
+  const yazilan = yazilacak.length;
 
   fs.writeFileSync(OUT_JSON, metin);
   const sm = sitemapYaz(paket.kayitlar, false);

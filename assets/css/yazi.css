@@ -384,3 +384,10 @@
   font-size: .86rem;
   color: var(--color-text-dim);
 }
+
+/* Gorseli kayip figurun altyazisi: yazarin cumlesi kalir. */
+.yazi-gorsel-notu {
+  font-size: .86rem;
+  font-style: italic;
+  color: var(--color-text-dim);
+}

@@ -914,6 +914,13 @@
   async function bootReader() {
     if (!document.body.classList.contains('articles-page')) return;
 
+    // Statik dizin (build-icerik yazar) JS'siz ziyaretci ve tarayici icin.
+    // JS kosuyorsa oda ayni baglantilari gosterecek: dizini daha ILK ANDA
+    // gizle. Sona birakilirsa Supabase cevabi gelene kadar (en kotu 3.5 sn)
+    // liste iki kez gorunuyordu.
+    const dizin = document.getElementById('icerikDizin');
+    if (dizin) dizin.hidden = true;
+
     const backend = window.ConviviumBackend;
     // Gizlilik-dostu sayac: kimliksiz gorunum (oturumda 1; tablo yoksa no-op).
     backend?.recordSiteEvent?.('articles.view', '/pages/makaleler.html');
@@ -983,10 +990,9 @@
     const initial = state.all.find((article) => article.slug === hashSlug) || state.all[0];
     renderReader(initial, { updateHash: Boolean(hashSlug) });
 
-    // Statik dizin (build-icerik yazar) JS'siz ziyaretci ve tarayici icindi;
-    // oda kurulduysa ayni baglantilar okuyucuda var, tekrar gostermiyoruz.
-    const dizin = document.getElementById('icerikDizin');
-    if (dizin && state.all.length) dizin.hidden = true;
+    // Oda bos kaldiysa (hicbir kayit gelmediyse) dizini geri ac: ziyaretci
+    // bos sayfayla kalmasin, en azindan kalici adresler elinde olsun.
+    if (dizin && !state.all.length) dizin.hidden = false;
   }
 
   // Dashboard/Yonetim baglantilari herkese acik gezinmede durmaz: oturum
@@ -1026,11 +1032,20 @@
     template.innerHTML = String(html || '');
     const kok = template.content;
 
+    // Gorsel gider, altyazi KALIR: altyazi yazarin kendi cumlesi, gorselin
+    // kaybi onu silmeyi gerektirmiyor. build-icerik.js ayni kurali uyguluyor.
     kok.querySelectorAll('img').forEach((img) => {
       if ((img.getAttribute('src') || '').trim()) return;
       const figur = img.closest('figure');
       img.remove();
-      if (figur && !figur.querySelector('img, video, iframe, picture, source')) figur.remove();
+      if (!figur || figur.querySelector('img, video, iframe, picture, source')) return;
+      const altyazi = figur.querySelector('figcaption');
+      const metin = altyazi ? altyazi.textContent.trim() : '';
+      if (!metin) { figur.remove(); return; }
+      const not = document.createElement('p');
+      not.className = 'yazi-gorsel-notu';
+      not.textContent = metin;
+      figur.replaceWith(not);
     });
 
     kok.querySelectorAll('b, strong').forEach((el) => {
