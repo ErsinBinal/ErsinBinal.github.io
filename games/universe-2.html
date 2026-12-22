@@ -15,10 +15,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self';">
   <title>Universe-2: Akıntı Filosu | Convivium</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-item-key="universe-2" data-item-type="game" data-item-title="Universe-2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="universe-2" data-item-type="game" data-item-title="Universe-2"></script>
   <meta name="description" content="Neon River sonrası başlayan dikey arcade shooter.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/games/universe-2.html">
@@ -234,7 +234,7 @@
       box-shadow: 0 0 34px rgba(0,255,255,0.2);
     }
 
-    .panel h1 {
+    .panel h2 {
       font-size: clamp(28px, 7vw, 58px);
       color: #fff;
       margin-bottom: 10px;
@@ -270,6 +270,12 @@
       100% { opacity: 0; transform: perspective(720px) rotateX(10deg) translateY(-10vmin) scale(0.28); }
     }
 
+    .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+    .cvm-home { position: fixed; left: 12px; bottom: 12px; z-index: 9998; padding: 4px 10px; font: 10px monospace; letter-spacing: 0.06em; color: rgba(108,255,155,0.85); background: rgba(0,0,0,0.72); border: 1px solid rgba(108,255,155,0.35); border-radius: 4px; text-decoration: none; opacity: 0.72; }
+    .cvm-home:hover, .cvm-home:focus-visible { opacity: 1; }
+    .panel .save-note a { color: #74ffff; }
+    [hidden] { display: none !important; }
+
     @media (max-width: 720px) {
       #hud { font-size: 11px; width: 210px; }
       #message { bottom: 18px; }
@@ -288,9 +294,12 @@
   </style>
 </head>
 <body>
-  <div id="stage">
+  <h1 class="sr-only">Universe-2: Akıntı Filosu</h1>
+  <noscript><p style="color:#eaffff;text-align:center;padding:24px">Bu oyun JavaScript gerektirir.</p></noscript>
+  <main id="stage" aria-label="Universe-2 oyun alanı">
     <canvas id="game" width="640" height="840" aria-label="Universe-2 arcade shooter"></canvas>
-  </div>
+  </main>
+  <a class="cvm-home" id="homeLink" href="/">&larr; Convivium</a>
   <div id="scanlines"></div>
 
   <div id="hud">
@@ -318,10 +327,11 @@
 
   <div id="gameOver" class="hide">
     <div class="panel">
-      <h1>UÇAK DÜŞTÜ</h1>
+      <h2>UÇAK DÜŞTÜ</h2>
       <p id="finalScore">Skor: 0</p>
       <p id="finalWave">Dalga: 1</p>
       <p id="finalHigh">En iyi skor: 0</p>
+      <p id="saveNote" class="save-note" aria-live="polite" hidden></p>
       <button id="nextUniverse" type="button" style="display:none;">DASHBOARD'A DÖN</button>
       <button id="restart" type="button">YENİDEN BAŞLAT</button>
     </div>
@@ -363,8 +373,20 @@
         finalWave: document.getElementById("finalWave"),
         finalHigh: document.getElementById("finalHigh"),
         nextUniverse: document.getElementById("nextUniverse"),
-        restart: document.getElementById("restart")
+        restart: document.getElementById("restart"),
+        homeLink: document.getElementById("homeLink"),
+        saveNote: document.getElementById("saveNote")
       };
+
+      // Oyun girissiz oynanir; giris yalnizca skoru Convivium tablosuna yazar.
+      function showSaveNote() {
+        if (document.body.classList.contains("auth-granted")) { ui.saveNote.hidden = true; return; }
+        const link = document.createElement("a");
+        link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
+        link.textContent = "Skoru kaydetmek için giriş yap";
+        ui.saveNote.replaceChildren(link);
+        ui.saveNote.hidden = false;
+      }
 
       if (fromNeon) {
         ui.intro.classList.add("rift");
@@ -552,6 +574,10 @@
         if (state.mode === "play") update(dt);
         else if (state.mode === "eject") updateEjection(dt);
         else updateBackdrop(dt);
+
+        // Ana sayfa linki oyun sirasinda gizli: dokunmatik kontrolle cakismasin.
+        const showHome = state.mode !== "play" && state.mode !== "eject";
+        if (ui.homeLink.hidden === showHome) ui.homeLink.hidden = !showHome;
 
         draw();
         requestAnimationFrame(loop);
@@ -1146,6 +1172,7 @@
         ui.finalScore.textContent = "Skor: " + state.score;
         ui.finalWave.textContent = "Dalga: " + state.wave;
         ui.finalHigh.textContent = "En iyi skor: " + state.high;
+        showSaveNote();
         sessionStorage.setItem("universe2ArcadeScore", String(state.score));
         ui.nextUniverse.style.display = state.nextDimension ? "inline-block" : "none";
         ui.gameOver.classList.remove("hide");

@@ -110,6 +110,8 @@
     .card h2 { margin: 0 0 8px; color: var(--amber); font-size: 1.05rem; text-transform: uppercase; }
     .card p { margin: 0 0 12px; font-size: 0.82rem; line-height: 1.5; color: var(--ink); }
     .card p.dim { color: var(--muted); font-size: 0.74rem; }
+    .card p.save-note a { color: var(--accent); }
+    .card p.save-note[hidden] { display: none; }
 
     .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .actions button, .actions a {
@@ -197,13 +199,14 @@
       #game-container { height: calc((var(--vh) * 100) - 296px - var(--safe-top) - var(--safe-bottom)); margin-top: calc(92px + var(--safe-top)); }
     }
   </style>
-  <script src="/assets/js/phaser.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-item-key="ash-runner-2" data-item-type="game" data-item-title="Kul Hatti II"></script>
+  <script src="/assets/js/phaser.min.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="ash-runner-2" data-item-type="game" data-item-title="Kul Hatti II"></script>
 </head>
 <body>
+  <noscript><p style="padding:24px;text-align:center;color:#53d5ff">Bu oyun JavaScript gerektirir.</p></noscript>
   <main id="game-shell" aria-label="Kül Hattı II uzay arcade oyun alanı">
     <div id="game-container"></div>
   </main>
@@ -226,7 +229,7 @@
       <button id="start-run" type="button">Görevi Başlat</button>
       <button id="mute-toggle" type="button" aria-pressed="false">Ses Açık</button>
       <a href="/games/ash-runner.html">Bölüm I</a>
-      <a href="/">Index</a>
+      <a href="/">&larr; Convivium</a>
     </div>
   </section>
 
@@ -266,6 +269,7 @@
       <div><span>Ulaşılan güverte</span><strong id="over-deck">1</strong></div>
       <div><span>Hurda kasası</span><strong id="over-scrap">0</strong></div>
     </div>
+    <p class="save-note" id="over-save-note" hidden></p>
     <div class="actions">
       <button id="over-restart" type="button">Yeniden Başlat</button>
       <button id="over-hangar" type="button">Hangara Git</button>
@@ -623,6 +627,18 @@
         document.getElementById("over-best").textContent = UI.pad(RUN.best);
         document.getElementById("over-deck").textContent = RUN.deck;
         document.getElementById("over-scrap").textContent = RUN.scrapBank;
+        // Girissiz oynanir; skor yalnizca oturum varsa tabloya yazilir.
+        const saveNote = document.getElementById("over-save-note");
+        if (saveNote) {
+          const guest = !document.body.classList.contains("auth-granted");
+          if (guest) {
+            const link = document.createElement("a");
+            link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
+            link.textContent = "Skoru kaydetmek için giriş yap";
+            saveNote.replaceChildren(link);
+          }
+          saveNote.hidden = !guest;
+        }
         UI.hideAll(); c.classList.remove("is-hidden");
       },
       _saveScore() {

@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self';">
-    <title>NEON RIVER: ULTIMATE</title>
+    <title>Neon River: Ultimate | Convivium</title>
     <meta name="description" content="Neon ızgarada akıntıya karşı hayatta kalma temalı retro arcade oyunu.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/games/neon-river.html">
@@ -40,19 +40,48 @@
         canvas { box-shadow: 0 0 60px rgba(0,255,255,0.1); image-rendering: pixelated; }
         /* CRT Efekti */
         .scanlines { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%); background-size: 100% 4px; pointer-events: none; z-index: 100; }
+        .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+        .cvm-home { position: fixed; left: 12px; bottom: 12px; z-index: 9998; padding: 4px 10px; font: 10px monospace; letter-spacing: 0.06em; color: rgba(108,255,155,0.85); background: rgba(0,0,0,0.72); border: 1px solid rgba(108,255,155,0.35); border-radius: 4px; text-decoration: none; opacity: 0.72; }
+        .cvm-home:hover, .cvm-home:focus-visible { opacity: 1; }
+        .save-note { position: fixed; left: 50%; top: calc(50% + 136px); transform: translateX(-50%); z-index: 101; margin: 0; padding: 7px 14px; background: rgba(0,0,0,0.92); border: 1px solid rgba(0,255,255,0.35); color: #aaa; font-size: 14px; text-align: center; }
+        .save-note a { color: #0ff; }
+        [hidden] { display: none !important; }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-    <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-    <script src="/assets/js/auth-gate.js?v=23" data-item-key="neon-river" data-item-type="game" data-item-title="Neon River"></script>
+    <script src="/assets/js/phaser.min.js?v=1"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+    <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="neon-river" data-item-type="game" data-item-title="Neon River"></script>
 </head>
 <body>
 
 <div class="scanlines"></div>
-<div id="game-container"></div>
+<h1 class="sr-only">Neon River: Ultimate</h1>
+<noscript><p style="color:#0ff;text-align:center;padding:24px">Bu oyun JavaScript gerektirir.</p></noscript>
+<main id="game-container" aria-label="Neon River oyun alanı"></main>
+<a class="cvm-home" id="home-link" href="/">&larr; Convivium</a>
+<p class="save-note" id="save-note" aria-live="polite" hidden></p>
 
 <script>
+// --- SAYFA CERCEVESI: ana sayfa linki + giris notu ---
+// Oyun girissiz oynanir; giris yalnizca skoru Convivium tablosuna yazar.
+const PageChrome = {
+    home: document.getElementById('home-link'),
+    note: document.getElementById('save-note'),
+    signedIn() { return document.body.classList.contains('auth-granted'); },
+    menu() { this.home.hidden = false; this.note.hidden = true; },
+    play() { this.home.hidden = true; this.note.hidden = true; },
+    over() {
+        this.home.hidden = false;
+        if (this.signedIn()) { this.note.hidden = true; return; }
+        const link = document.createElement('a');
+        link.href = '/account/auth.html?returnTo=' + encodeURIComponent(location.pathname + location.search);
+        link.textContent = 'Skoru kaydetmek için giriş yap';
+        this.note.replaceChildren(link);
+        this.note.hidden = false;
+    }
+};
+
 // --- SES MOTORU (Synthesizer) ---
 // Harici dosya olmadan ses üretir
 const SynthAudio = {
@@ -169,6 +198,7 @@ class MenuScene extends Phaser.Scene {
     }
 
     create() {
+        PageChrome.menu();
         let cw = this.cameras.main.width;
         let ch = this.cameras.main.height;
         const compact = ch < 620;
@@ -296,6 +326,7 @@ class GameScene extends Phaser.Scene {
     }
 
     create() {
+        PageChrome.play();
         this.W = this.cameras.main.width;
         this.H = this.cameras.main.height;
         this.score = 0;
@@ -643,6 +674,7 @@ class GameScene extends Phaser.Scene {
             score: this.score,
             duration_seconds: window.ConviviumActivity.getElapsedSeconds()
         });
+        PageChrome.over();
 
         // Game Over Ekranı
         let bg = this.add.rectangle(this.W/2, this.H/2, 400, 250, 0x000000, 0.9).setStrokeStyle(4, 0xff0000);
