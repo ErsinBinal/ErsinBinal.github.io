@@ -20,6 +20,11 @@
  *   Kontrol calismazsa (cevrimdisi, Worker kapali, zaman asimi) kayit
  *   ENGELLENMEZ. Bir erisilebilirlik arizasi insanlarin uye olmasini
  *   durdurmamali; kontrol bir ek katman, kapinin kendisi degil.
+ *
+ * TAVSIYE NITELIGINDE
+ *   Engel yalniz sitenin formunda. Supabase'e dogrudan giden bir kayit istegi
+ *   bu kontrolu atlar. Cagiran taraf (auth.js) yazarken degil, alandan cikinca
+ *   ve gonderirken sorar; her ara degerin oneki Worker'a gitmez.
  */
 (() => {
   'use strict';

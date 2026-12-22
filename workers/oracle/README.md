@@ -7,7 +7,7 @@ The website is static on GitHub Pages, so it cannot safely host an LLM endpoint 
 ## Provider order
 
 1. Cloudflare Workers AI through the `AI` binding
-2. Pollinations text endpoint from inside the Worker
+2. Pollinations text endpoint from inside the Worker (`POST https://text.pollinations.ai/` with a JSON `messages` body and `private: true`; the question never goes into the URL)
 3. Local canned answer if every external provider fails
 
 No provider API key is required for the default setup.
@@ -16,8 +16,11 @@ Cloudflare Workers AI currently includes a free daily allocation on Workers Free
 
 ## Profil arastirma (`/enrich-profile`)
 
-`POST /enrich-profile` `{ "first_name": "...", "last_name": "..." }` alir ve
-kisinin olasi meslek/egitim/departman bilgisini doner.
+`POST /enrich-profile` cagiran kullanicinin olasi meslek/egitim/departman
+bilgisini doner. Govdedeki `first_name`/`last_name` **yok sayilir**: Worker,
+kullanicinin kendi `profiles` satirini (`first_name, last_name, ai_consent`)
+kendi token'iyla Supabase REST'ten okur. `ai_consent` true degilse `403` doner;
+yalniz kayitli ad aranir. Sonuc onbellegi `user.id` ile kapsamlidir.
 
 Bu rota public anonim kullanima acik degildir. Tarayici mevcut Supabase
 oturumunun access token'ini `Authorization: Bearer ...` ile gonderir; Worker

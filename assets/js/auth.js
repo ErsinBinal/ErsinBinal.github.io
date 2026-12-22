@@ -54,6 +54,11 @@
   //
   // ARIZADA ACIK: kontrol calismazsa kayit ENGELLENMEZ. Worker'in kapali
   // olmasi insanlarin uye olmasini durdurmamali — bu bir ek katman, kapi degil.
+  // TAVSIYE NITELIGINDE: engel yalniz bu formda; Supabase'e dogrudan giden bir
+  // kayit istegi bu kontrolu atlar. Gercek zorlama sunucu tarafinda olurdu.
+  //
+  // NE ZAMAN: yazarken degil, alandan cikinca (change) ve gonderirken. Her ara
+  // degerin oneki Worker'a gitmesin; bir sifre icin tek sorgu yeter.
   const sizinti = () => window.ConviviumSifreSizinti || null;
 
   function sizintiKutusu(form) {
@@ -71,12 +76,15 @@
     kutu.textContent = metin;
   }
 
-  // Yazarken: uyar ama engelleme. Gonderirken: engelle.
+  // Alandan cikinca: uyar ama engelleme. Gonderirken: engelle.
   async function sizintiDenetle(form, sifre, { sessiz = false } = {}) {
     const modul = sizinti();
     if (!modul || !sifre) { if (!sessiz) sizintiYaz(form, '', ''); return { engelle: false }; }
 
     const sayi = await modul.kacKezSizmis(sifre);
+    // Sorgu surerken sifre degistiyse sonucu yazma: o sifreye ait degil.
+    const alan = form.elements.password;
+    if (alan && alan.value !== sifre) return { engelle: sayi > 0, sayi };
     if (sayi === null) {
       // Kontrol yapilamadi. Sessizce gec: kullaniciya anlatacak bir sey yok,
       // yapabilecegi bir sey de yok.
@@ -84,21 +92,13 @@
       return { engelle: false };
     }
     if (sayi === 0) {
-      sizintiYaz(form, 'iyi', 'Bu sifre bilinen veri sizintilarinda gorunmuyor.');
+      sizintiYaz(form, 'iyi', 'Ek kontrol: bu sifre bilinen veri sizintilarinda gorunmuyor.');
       return { engelle: false };
     }
     sizintiYaz(form, 'kotu',
-      `Bu sifre bilinen veri sizintilarinda ${modul.sayiYaz(sayi)} kez gorulmus. `
+      `Ek kontrol: bu sifre bilinen veri sizintilarinda ${modul.sayiYaz(sayi)} kez gorulmus. `
       + 'Baska bir sifre sec.');
     return { engelle: true, sayi };
-  }
-
-  function gecikmeli(fn, ms) {
-    let sayac = null;
-    return (...arg) => {
-      clearTimeout(sayac);
-      sayac = setTimeout(() => fn(...arg), ms);
-    };
   }
 
   function passwordPolicyError(value) {
@@ -130,16 +130,19 @@
     return Math.min(score, 100);
   }
 
-  const signUpSizintiGecikmeli = gecikmeli((deger) => {
-    if (passwordPolicyError(deger)) { sizintiYaz(signUpForm, '', ''); return; }
-    sizintiDenetle(signUpForm, deger);
-  }, 700);
+  // Alandan cikinca tek sorgu. Politika saglanmadan sormuyoruz — zaten
+  // reddedilecek bir sifre icin ag istegi israf.
+  function sizintiAlandanCikinca(form, deger) {
+    if (passwordPolicyError(deger)) { sizintiYaz(form, '', ''); return; }
+    sizintiDenetle(form, deger);
+  }
 
   function updatePasswordStrength() {
     if (!signUpPassword) return;
     if (strengthMeter) strengthMeter.style.setProperty('--strength', `${passwordStrength(signUpPassword.value)}%`);
     updatePasswordRules(signUpPassword.value);
-    signUpSizintiGecikmeli(signUpPassword.value);
+    // Sifre degisti: eski sonuc artik bu sifreye ait degil.
+    sizintiYaz(signUpForm, '', '');
   }
 
   async function refreshSession() {
@@ -290,17 +293,12 @@
     }
   });
 
-  // Yazarken kontrol: 700 ms sessizlikten sonra. Her tusa basista sorgu
-  // atmak hem gereksiz hem hiz sinirini yakar. Politika saglanmadan da
-  // sormuyoruz — zaten reddedilecek bir sifre icin ag istegi israf.
-  const recoverySizintiGecikmeli = gecikmeli((deger) => {
-    if (passwordPolicyError(deger)) { sizintiYaz(recoveryForm, '', ''); return; }
-    sizintiDenetle(recoveryForm, deger);
-  }, 700);
-
   recoveryForm.elements.password.addEventListener('input', () => {
     updateRuleList(recoveryForm, recoveryForm.elements.password.value);
-    recoverySizintiGecikmeli(recoveryForm.elements.password.value);
+    sizintiYaz(recoveryForm, '', '');
+  });
+  recoveryForm.elements.password.addEventListener('change', () => {
+    sizintiAlandanCikinca(recoveryForm, recoveryForm.elements.password.value);
   });
 
   // Sifirlama baglantisiyla donuste Supabase PASSWORD_RECOVERY olayini yayar.
@@ -320,6 +318,7 @@
 
   if (signUpPassword) {
     signUpPassword.addEventListener('input', updatePasswordStrength);
+    signUpPassword.addEventListener('change', () => sizintiAlandanCikinca(signUpForm, signUpPassword.value));
   }
   document.addEventListener('DOMContentLoaded', refreshSession);
 })();
