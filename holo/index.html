@@ -13,12 +13,23 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-0791C9FB">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hologram Kasasi - Convivium</title>
-  <meta name="description" content="Convivium terminalinin kurtarilmis 3D kalintilari: yesil hologram olarak taranan sinyal arkeolojisi.">
+  <title>Hologram Kasası | Convivium</title>
+  <meta name="description" content="Convivium terminalinin kurtarılmış 3D kalıntıları: yeşil hologram olarak taranan sinyal arkeolojisi.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/holo/">
   <meta name="robots" content="index, follow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self';">
+  <meta property="og:site_name" content="Convivium">
+  <meta property="og:title" content="Hologram Kasası | Convivium">
+  <meta property="og:description" content="Convivium terminalinin kurtarılmış 3D kalıntıları: yeşil hologram olarak taranan sinyal arkeolojisi.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ersinbinal.github.io/holo/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hologram Kasası | Convivium">
+  <meta name="twitter:description" content="Convivium terminalinin kurtarılmış 3D kalıntıları: yeşil hologram olarak taranan sinyal arkeolojisi.">
+  <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://convivium-oracle.convivium.workers.dev; media-src 'self' data: blob:; connect-src 'self'; font-src 'self';">
   <meta name="theme-color" content="#00ff66">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
@@ -102,27 +113,28 @@
   <header>
     <span class="mark">CONVIVIUM <b>//</b> HOLOGRAM KASASI</span>
     <span class="spacer"></span>
-    <a class="back" href="/arsiv/">Kurtarilmis Esyalar</a>
+    <a class="back" href="/arsiv/">Kurtarılmış Eşyalar</a>
     <a class="back" href="/">&#8592; Ana Terminal</a>
   </header>
 
   <main>
     <canvas id="stage"></canvas>
-    <div class="overlay-top">
-      <h1 id="relicTitle">SINYAL ARKEOLOJISI</h1>
-      <p class="relic-meta" id="relicMeta">kalinti taraniyor...</p>
+    <div class="overlay-top" aria-live="polite">
+      <h1 id="relicTitle">SİNYAL ARKEOLOJİSİ</h1>
+      <p class="relic-meta" id="relicMeta">kalıntı taranıyor...</p>
       <p class="relic-note" id="relicNote"></p>
     </div>
     <div class="scan-label">HOLO-SCAN v1<br>GB-CVM ARCHIVE</div>
     <div class="loader" id="loader">hologram derleniyor...</div>
     <div class="fallback" id="fallback">
-      Bu cihaz 3D hologram taramasini calistiramiyor (WebGL yok).<br>
-      Kalintilari terminalden metin olarak okuyabilirsin: <a href="/">ana terminal</a> &rarr; <em>cd ruins</em>.
+      Bu cihaz 3D hologram taramasını çalıştıramıyor (WebGL yok).<br>
+      Kalıntıları terminalden metin olarak okuyabilirsin: <a href="/">ana terminal</a> &rarr; <em>cd ruins</em>.
     </div>
+    <noscript><p class="fallback" style="display:grid;z-index:5;background:#000"><span>Hologram kasası için JavaScript gerekli. Kalıntılar <a href="/arsiv/">Kurtarılmış Eşyalar</a> sayfasında da duruyor.</span></p></noscript>
   </main>
 
-  <nav class="rail" id="rail" aria-label="Kalinti secimi"></nav>
-  <p class="hint">Surukle: cevir &middot; iki parmak / tekerlek: yakinlas &middot; her gun bir kalinti "gunun buluntusu" olur.</p>
+  <nav class="rail" id="rail" aria-label="Kalıntı seçimi"></nav>
+  <p class="hint">Sürükle: çevir &middot; iki parmak / tekerlek: yakınlaş &middot; her gün bir kalıntı "günün buluntusu" olur.</p>
 
   <script type="importmap">
   {

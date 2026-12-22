@@ -144,6 +144,6 @@ test.describe('Tam kayit akisi (opsiyonel)', () => {
     await page.click('#signUpForm button[type="submit"]');
 
     // Durum mesaji bir sonuc gostermeli (basari ya da bilinen hata).
-    await expect(page.locator('#authStatus')).not.toHaveText('Yukleniyor...', { timeout: 15000 });
+    await expect(page.locator('#authStatus')).not.toHaveText('Yükleniyor...', { timeout: 15000 });
   });
 });
