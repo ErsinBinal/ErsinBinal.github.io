@@ -12,7 +12,7 @@
 <meta name="author" content="Ersin Binal">
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-B6A8290C">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Oracle | Convivium</title>
   <meta name="description" content="The Oracle - kapalı işaretler ve kehanet motoru.">
   <meta name="author" content="Ersin Binal">
@@ -34,10 +34,10 @@
   <meta name="convivium-oracle-endpoint" content="https://convivium-oracle.convivium.workers.dev">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-auth-mode="open" data-item-key="oracle" data-item-type="app" data-item-title="The Oracle"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="oracle" data-item-type="app" data-item-title="The Oracle"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -872,6 +872,7 @@
   <canvas class="noise-canvas" id="noise-canvas" aria-hidden="true"></canvas>
 
   <main class="oracle-shell">
+    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
     <header class="topbar">
       <a class="back-link" href="/" aria-label="Convivium ana sayfasına dön">[ &lt; ] Convivium</a>
       <div class="system-stamp" id="system-stamp">hat kapalı</div>
@@ -1738,7 +1739,11 @@
         }
       };
 
+      // Hareket azaltma: tek durgun kare; sekme gizliyken dongu durur.
+      const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      const sigilShouldLoop = () => !(reduceMotion && reduceMotion.matches) && !document.hidden;
       const drawSigil = () => {
+        state.raf = 0;
         const canvas = els.sigilCanvas;
         const ctx = canvas.getContext('2d');
         const rect = canvas.getBoundingClientRect();
@@ -1769,7 +1774,11 @@
         ctx.beginPath();
         ctx.arc(cx, cy, 92 + Math.sin(time) * 6, 0, Math.PI * 2);
         ctx.stroke();
-        state.raf = requestAnimationFrame(drawSigil);
+        if (sigilShouldLoop()) state.raf = requestAnimationFrame(drawSigil);
+      };
+      const restartSigil = () => {
+        if (state.raf) cancelAnimationFrame(state.raf);
+        drawSigil();
       };
 
       // ── Events ─────────────────────────────────────────────
@@ -1798,6 +1807,9 @@
         els.accept.addEventListener('click', () => updateCurrentAcceptance(true));
         els.refuse.addEventListener('click', () => updateCurrentAcceptance(false));
         window.addEventListener('resize', drawNoise);
+        window.addEventListener('resize', () => { if (!state.raf) drawSigil(); });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && !state.raf) drawSigil(); });
+        if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener('change', restartSigil);
       };
 
       // ── Init ───────────────────────────────────────────────
@@ -1808,7 +1820,12 @@
         renderHistory();
         drawNoise();
         drawSigil();
-        loadBehavioralContext();
+        // Supabase betikleri defer: gecmis, onlar yuklendikten sonra okunur.
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', loadBehavioralContext, { once: true });
+        } else {
+          loadBehavioralContext();
+        }
       };
 
       init();

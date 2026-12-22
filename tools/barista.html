@@ -12,9 +12,9 @@
 <meta name="author" content="Ersin Binal">
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-B6BDAAF4">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cyber Barista | Convivium</title>
-    <meta name="description" content="Interaktif kahve onerici - ruh halinize gore kahve onerileri.">
+    <meta name="description" content="İnteraktif kahve önerici — ruh haline göre kahve önerileri.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/tools/barista.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="Cyber Barista | Convivium">
-    <meta property="og:description" content="Interaktif kahve onerici.">
+    <meta property="og:description" content="İnteraktif kahve önerici.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ersinbinal.github.io/tools/barista.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cyber Barista | Convivium">
-    <meta name="twitter:description" content="Interaktif kahve onerici.">
+    <meta name="twitter:description" content="İnteraktif kahve önerici.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
@@ -43,10 +43,10 @@
     <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
 
     <!-- lottie-player kaldirildi (2026-07-02): sayfada hicbir <lottie-player> ogesi yoktu; olu yuk + genis CSP gerektiriyordu. -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-    <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-    <script src="/assets/js/auth-gate.js?v=23" data-item-key="cyber-barista" data-item-type="app" data-item-title="Cyber Barista"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+    <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="cyber-barista" data-item-type="app" data-item-title="Cyber Barista"></script>
 
     <style>
         /* ============================
@@ -308,6 +308,10 @@
         .btn-action { display: block; width: 100%; text-align: center; padding: 14px; margin-top: 15px; text-decoration: none; border: 1px solid var(--border); color: var(--primary); font-weight: bold; transition: 0.3s; background: transparent; }
         .btn-action:hover { background: var(--primary); color: #1a1512; }
 
+        .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+        .save-hint { margin: 12px 0 0; font-size: 0.85rem; color: var(--text-main); text-align: center; }
+        .save-hint a { color: var(--primary); }
+
         @keyframes fadeIn { to { opacity: 1; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -327,7 +331,10 @@
 
     <nav><a href="/">[ ← ANA MENÜ ]</a></nav>
 
-    <div class="container">
+    <main class="container">
+        <h1 class="sr-only">Cyber Barista</h1>
+        <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+        <p class="sr-only" id="sr-status" aria-live="polite"></p>
         
         <div class="stage-area" id="stage-area">
             
@@ -336,7 +343,7 @@
                 <div class="hud-ring ring-2"></div>
                 <div class="hud-ring ring-3"></div>
                 <div class="hud-scanner"></div>
-                <div class="barista-holo" role="img" aria-label="Cyber Barista hologrami: onluklu robot barista"></div>
+                <div class="barista-holo" role="img" aria-label="Cyber Barista hologramı: önlüklü robot barista"></div>
                 
                 <div class="hud-data data-tl">
                     SYS: ONLINE<br>
@@ -419,9 +426,10 @@
                 </div>
                 
                 <button type="button" id="reload-btn" class="btn-action">YENİ SİPARİŞ OLUŞTUR</button>
+                <p class="save-hint" id="save-hint" hidden>Kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fbarista.html">giriş yap</a>.</p>
             </div>
         </div>
-    </div>
+    </main>
 
     <script>
         document.getElementById('reload-btn')?.addEventListener('click', () => location.reload());
@@ -508,7 +516,23 @@
             reactEl.classList.add('show');
         }
 
+        const srStatus = document.getElementById('sr-status');
+        // Kayit yalniz oturumla; girissiz ziyaretci kisa bir ipucu gorur.
+        async function saveOrHint(payload) {
+            // Defer betikleri DOMContentLoaded'dan once biter; once onlari bekle.
+            if (document.readyState === 'loading') {
+                await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+            }
+            const activity = window.ConviviumActivity;
+            let session = null;
+            try { session = activity ? await activity.requireSession() : null; } catch { session = null; }
+            if (session) { activity.recordRecommendation(payload); return; }
+            const hint = document.getElementById('save-hint');
+            if (hint) hint.hidden = false;
+        }
+
         function type(txt, cb) {
+            if (srStatus) srStatus.textContent = txt;
             dialogue.textContent = "";
             let i = 0;
             let timer = setInterval(() => {
@@ -586,7 +610,8 @@
             coffee.playlist.forEach(song => { plBox.innerHTML += `<div class="song-item"><span class="song-icon">♪</span> ${song}</div>`; });
 
             dialogue.textContent = "Hazır. Mükemmel sıcaklıkta.";
-            window.ConviviumActivity?.recordRecommendation({
+            if (srStatus) srStatus.textContent = `Hazır: ${coffee.name}. ${coffee.desc}`;
+            saveOrHint({
                 recommendation_title: coffee.name,
                 recommendation_summary: `${coffee.brand} / ${coffee.temp === "hot" ? "Sıcak" : "Soğuk"} / ${coffee.desc}`,
                 recommendation_meta: {

@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dart Skorbord | Convivium</title>
-  <meta name="description" content="Iki kullanicili, Supabase istatistik destekli 501 dart skorbord deneyimi.">
+  <meta name="description" content="İki kullanıcılı, Supabase istatistik destekli 501 dart skorbord deneyimi.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/tools/dart-skorbord.html">
   <meta name="robots" content="index, follow">
@@ -22,7 +22,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Dart Skorbord | Convivium">
-  <meta property="og:description" content="Iki kullanicili, Supabase istatistik destekli 501 dart skorbord deneyimi.">
+  <meta property="og:description" content="İki kullanıcılı, Supabase istatistik destekli 501 dart skorbord deneyimi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/tools/dart-skorbord.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -31,10 +31,10 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dart Skorbord | Convivium">
-  <meta name="twitter:description" content="Iki kullanicili, Supabase istatistik destekli 501 dart skorbord deneyimi.">
+  <meta name="twitter:description" content="İki kullanıcılı, Supabase istatistik destekli 501 dart skorbord deneyimi.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co;">
   <meta name="theme-color" content="#0f172a">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="dart-page">
-  <a class="skip-link" href="#dartApp">Icerigi atla</a>
+  <a class="skip-link" href="#dartApp">İçeriğe atla</a>
 
   <header class="dart-shell dart-topbar" role="banner">
     <div>
@@ -53,15 +53,16 @@
     <nav class="dart-nav" aria-label="Site navigasyonu">
       <a href="/">Ana Sayfa</a>
       <a href="/account/dashboard.html">Dashboard</a>
-      <a href="/account/auth.html">Uyelik</a>
+      <a href="/account/auth.html">Üyelik</a>
     </nav>
   </header>
 
   <main id="dartApp" class="dart-shell dart-app" role="main">
+    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
     <section class="dart-status-panel" aria-live="polite">
       <div>
-        <strong id="turnIndicator">Siradaki: Kirmizi Oyuncu</strong>
-        <span id="syncStatus">Misafir modu aktif. Iki oyuncu giris yaparsa mac istatistikleri kaydedilir.</span>
+        <strong id="turnIndicator">Sıradaki: Kırmızı Oyuncu</strong>
+        <span id="syncStatus">Misafir modu aktif. İki oyuncu giriş yaparsa maç istatistikleri kaydedilir.</span>
       </div>
       <div class="dart-status-actions">
         <div class="dart-mode-select" role="group" aria-label="Oyun modu">
@@ -69,40 +70,40 @@
           <button type="button" class="dart-mode-btn" data-mode="atc">Around the Clock</button>
           <button type="button" class="dart-mode-btn" data-mode="cricket">Cricket</button>
         </div>
-        <label class="dart-rule-toggle" id="doubleOutWrap" title="Bitis icin son ok double olmali">
+        <label class="dart-rule-toggle" id="doubleOutWrap" title="Bitiş için son ok double olmalı">
           <input type="checkbox" id="doubleOutToggle" checked>
           <span>Double-out</span>
         </label>
-        <button id="newMatchButton" type="button">Yeni Mac</button>
+        <button id="newMatchButton" type="button">Yeni Maç</button>
       </div>
     </section>
 
     <section class="dart-online" aria-label="Online oyun">
       <div class="dart-online-head">
         <strong>Online Oyun</strong>
-        <span id="onlineStatus">Oda kurun ya da bir kod ile katilin. Misafir olarak da oynanabilir.</span>
+        <span id="onlineStatus">Oda kurun ya da bir kod ile katılın. Misafir olarak da oynanabilir.</span>
       </div>
       <div class="dart-online-controls">
-        <input id="onlineName" type="text" maxlength="24" placeholder="Goruntu adin (opsiyonel)" autocomplete="off">
+        <input id="onlineName" type="text" maxlength="24" placeholder="Görüntü adın (opsiyonel)" aria-label="Görüntü adın (opsiyonel)" autocomplete="off">
         <button id="onlineCreate" type="button">Oda Kur</button>
-        <input id="onlineCodeInput" type="text" maxlength="5" placeholder="ODA KODU" autocomplete="off">
-        <button id="onlineJoin" type="button">Katil</button>
-        <button id="onlineLeave" type="button" hidden>Ayril</button>
+        <input id="onlineCodeInput" type="text" maxlength="5" placeholder="ODA KODU" aria-label="Oda kodu" autocomplete="off">
+        <button id="onlineJoin" type="button">Katıl</button>
+        <button id="onlineLeave" type="button" hidden>Ayrıl</button>
       </div>
       <p class="dart-online-code">Oda kodu: <strong id="onlineCode" hidden></strong></p>
     </section>
 
-    <section class="dart-auth-grid" aria-label="Oyuncu girisleri">
+    <section class="dart-auth-grid" aria-label="Oyuncu girişleri">
       <article class="dart-auth-card dart-auth-red">
         <div class="dart-card-head">
           <span>Player 01</span>
-          <strong id="redAuthName">Kirmizi Oyuncu</strong>
+          <strong id="redAuthName">Kırmızı Oyuncu</strong>
         </div>
-        <form id="redAuthForm" class="dart-login-form" data-slot="RED">
-          <input name="email" type="email" placeholder="E-posta" autocomplete="email">
-          <input name="password" type="password" placeholder="Sifre" autocomplete="current-password">
-          <button type="submit">Giris</button>
-          <button id="redSignOut" type="button">Cikis</button>
+        <form id="redAuthForm" class="dart-login-form" data-slot="RED" aria-label="Kırmızı oyuncu girişi">
+          <input name="email" type="email" placeholder="E-posta" aria-label="Kırmızı oyuncu e-posta" autocomplete="email">
+          <input name="password" type="password" placeholder="Şifre" aria-label="Kırmızı oyuncu şifre" autocomplete="current-password">
+          <button type="submit">Giriş</button>
+          <button id="redSignOut" type="button">Çıkış</button>
         </form>
         <p id="redAuthStatus" class="dart-auth-status">Misafir.</p>
         <div class="dart-cpu-section" id="redCpuSection">
@@ -122,11 +123,11 @@
           <span>Player 02</span>
           <strong id="blueAuthName">Mavi Oyuncu</strong>
         </div>
-        <form id="blueAuthForm" class="dart-login-form" data-slot="BLUE">
-          <input name="email" type="email" placeholder="E-posta" autocomplete="email">
-          <input name="password" type="password" placeholder="Sifre" autocomplete="current-password">
-          <button type="submit">Giris</button>
-          <button id="blueSignOut" type="button">Cikis</button>
+        <form id="blueAuthForm" class="dart-login-form" data-slot="BLUE" aria-label="Mavi oyuncu girişi">
+          <input name="email" type="email" placeholder="E-posta" aria-label="Mavi oyuncu e-posta" autocomplete="email">
+          <input name="password" type="password" placeholder="Şifre" aria-label="Mavi oyuncu şifre" autocomplete="current-password">
+          <button type="submit">Giriş</button>
+          <button id="blueSignOut" type="button">Çıkış</button>
         </form>
         <p id="blueAuthStatus" class="dart-auth-status">Misafir.</p>
         <div class="dart-cpu-section" id="blueCpuSection">
@@ -146,14 +147,14 @@
       <article id="cardRED" class="dart-player dart-player-red is-active">
         <div class="dart-player-meta">
           <span>RED</span>
-          <strong id="labelRED">Kirmizi Oyuncu</strong>
+          <strong id="labelRED">Kırmızı Oyuncu</strong>
         </div>
         <div id="checkoutRED" class="dart-checkout"></div>
         <div id="scoreRED" class="dart-score">501</div>
         <div class="dart-metrics">
           <span>Ortalama <strong id="avgRED">0.0</strong></span>
-          <span>Sira <strong id="turnsRED">0</strong></span>
-          <span>En Yuksek <strong id="highRED">0</strong></span>
+          <span>Sıra <strong id="turnsRED">0</strong></span>
+          <span>En Yüksek <strong id="highRED">0</strong></span>
         </div>
       </article>
 
@@ -166,15 +167,15 @@
         <div id="scoreBLUE" class="dart-score">501</div>
         <div class="dart-metrics">
           <span>Ortalama <strong id="avgBLUE">0.0</strong></span>
-          <span>Sira <strong id="turnsBLUE">0</strong></span>
-          <span>En Yuksek <strong id="highBLUE">0</strong></span>
+          <span>Sıra <strong id="turnsBLUE">0</strong></span>
+          <span>En Yüksek <strong id="highBLUE">0</strong></span>
         </div>
       </article>
     </section>
 
     <section id="atcSection" class="atc-board" hidden aria-label="Around the Clock skor paneli">
       <article id="atcRED" class="atc-player atc-red is-active">
-        <div class="atc-meta"><span>RED</span><strong id="atcNameRED">Kirmizi Oyuncu</strong></div>
+        <div class="atc-meta"><span>RED</span><strong id="atcNameRED">Kırmızı Oyuncu</strong></div>
         <div class="atc-target-label">Hedef</div>
         <div class="atc-target"><strong id="atcTargetRED">1</strong></div>
         <div class="atc-progress" id="atcProgRED">0 / 21</div>
@@ -195,7 +196,7 @@
       <header class="cricket-head">
         <div class="cricket-player cricket-red is-active" id="cricketHeadRED">
           <span>RED</span>
-          <strong id="cricketNameRED">Kirmizi Oyuncu</strong>
+          <strong id="cricketNameRED">Kırmızı Oyuncu</strong>
           <div class="cricket-score" id="cricketScoreRED">0</div>
         </div>
         <div class="cricket-player cricket-blue" id="cricketHeadBLUE">
@@ -211,26 +212,26 @@
       </div>
     </section>
 
-    <section class="dart-turn-panel" aria-label="Mevcut sira">
+    <section class="dart-turn-panel" aria-label="Mevcut sıra">
       <div>
-        <span class="dart-panel-label">Mevcut atislar</span>
+        <span class="dart-panel-label">Mevcut atışlar</span>
         <div id="dartBadges" class="dart-badges"></div>
       </div>
       <div class="dart-turn-total">
-        <span>Set Toplami</span>
+        <span>Set Toplamı</span>
         <strong id="turnTotal">0</strong>
       </div>
       <button id="undoButton" type="button">Geri Al</button>
     </section>
 
-    <section class="dart-board-wrap" aria-label="Gorsel dart tahtasi">
+    <section class="dart-board-wrap" aria-label="Görsel dart tahtası">
       <svg id="dartBoardSvg" xmlns="http://www.w3.org/2000/svg"></svg>
-      <p class="dart-board-hint">Tahtadan segmente dokun: tek / triple / double otomatik hesaplanir. Klasik tus takimi ve manuel giris asagida korunur.</p>
+      <p class="dart-board-hint">Tahtadan segmente dokun: tek / triple / double otomatik hesaplanır. Klasik tuş takımı ve manuel giriş aşağıda korunur.</p>
     </section>
 
-    <section class="dart-controls" aria-label="Skor girisi">
-      <form id="manualScoreForm" class="dart-manual-form">
-        <input id="keyboardInput" type="number" inputmode="numeric" min="0" placeholder="Ok skoru (0-60)">
+    <section class="dart-controls" aria-label="Skor girişi">
+      <form id="manualScoreForm" class="dart-manual-form" aria-label="Manuel skor girişi">
+        <input id="keyboardInput" type="number" inputmode="numeric" min="0" placeholder="Ok skoru (0-60)" aria-label="Ok skoru (0-60)">
         <button type="submit">Onayla</button>
       </form>
       <div class="dart-keypad">
@@ -248,13 +249,13 @@
 
   <div id="dartOverlay" class="dart-overlay" hidden>
     <div class="dart-overlay-card">
-      <strong id="overlayTitle">Mac</strong>
+      <strong id="overlayTitle">Maç</strong>
       <p id="overlayText"></p>
-      <button id="overlayResetButton" type="button" hidden>Yeni Mac Baslat</button>
+      <button id="overlayResetButton" type="button" hidden>Yeni Maç Başlat</button>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=45" defer></script>
   <script src="/assets/js/dart-board-svg.js?v=3" defer></script>

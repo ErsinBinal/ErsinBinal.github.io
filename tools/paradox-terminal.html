@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paradoks Terminal | Convivium</title>
-  <meta name="description" content="Paradokslar ve felsefi kisa notlarin bulundugu retro terminal tarzi sayfa.">
+  <meta name="description" content="Paradokslar ve felsefi kısa notların bulunduğu retro terminal tarzı sayfa.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/tools/paradox-terminal.html">
   <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Paradoks Terminal | Convivium">
-  <meta property="og:description" content="Paradokslar ve felsefi kisa notlar.">
+  <meta property="og:description" content="Paradokslar ve felsefi kısa notlar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/tools/paradox-terminal.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,17 +34,17 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Paradoks Terminal | Convivium">
-  <meta name="twitter:description" content="Paradokslar ve felsefi kisa notlar.">
+  <meta name="twitter:description" content="Paradokslar ve felsefi kısa notlar.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <!-- PWA -->
   <meta name="theme-color" content="#00ff00">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-auth-mode="open" data-item-key="paradox-terminal" data-item-type="app" data-item-title="Paradoks Terminal"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="paradox-terminal" data-item-type="app" data-item-title="Paradoks Terminal"></script>
 
   <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,6 +187,11 @@
       .cycle-metaphors { font-size: 0.93em; }
       .paradox-desc { font-size: 0.95em; padding: 12px 5px; }
     }
+    .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+    .home-link { position: fixed; top: 12px; left: 12px; z-index: 10; color: #00ff00; background: #000; padding: 4px 10px; font-size: 0.9em; text-decoration: none; }
+    .home-link:hover, .home-link:focus-visible { text-decoration: underline; box-shadow: 0 0 8px #007700; }
+    .save-hint { margin: 14px 0 0; font-size: 0.9em; color: #7fbf7f; }
+    .save-hint a { color: #00ff00; }
     .skip-link:focus { position: static; left: 12px; top: 12px; background: #00ff00; color: #000; padding: 8px 12px; z-index:9999; border-radius:4px; }
   </style>
   <link rel="stylesheet" href="/assets/css/kenar.css">
@@ -194,17 +199,21 @@
 <body>
   <a class="skip-link" href="#main-content" style="position:absolute;left:-999px;top:auto;overflow:hidden;">İçeriğe atla</a>
   <script type="application/ld+json">{ "@context":"https://schema.org","@type":"WebSite","name":"Convivium - Ersin Binal","url":"https://ersinbinal.github.io/" }</script>
-  <div class="container" id="main-content">
+  <a class="home-link" href="/">← Convivium</a>
+  <main class="container" id="main-content">
+    <h1 class="sr-only">Paradoks Terminal</h1>
+    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
     <div class="matrix">
       <canvas id="matrix-rain" class="matrix-rain"></canvas>
       <div class="paradox-loader" id="paradox-loader"></div>
     </div>
-    <div class="arcade-title" id="paradox-title"></div>
+    <div class="arcade-title" id="paradox-title" role="heading" aria-level="2"></div>
     <div class="arcade-meta" id="paradox-meta"></div>
     <div class="cycle-metaphors" id="cycle-metaphors"></div>
-    <div class="paradox-desc" id="paradox-desc"></div>
-    <button class="btn-next" id="btn-next">Sonraki Paradox</button>
-  </div>
+    <div class="paradox-desc" id="paradox-desc" aria-live="polite"></div>
+    <button class="btn-next" id="btn-next" type="button">Sonraki Paradoks</button>
+    <p class="save-hint" id="save-hint" hidden>Geçmişe kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fparadox-terminal.html">giriş yap</a>.</p>
+  </main>
   <script>
     // Matrix Yağmur Efekti
     const canvas = document.getElementById('matrix-rain');
@@ -228,10 +237,36 @@
         drops[i]++;
       }
     }
-    setInterval(drawMatrixRain, 38);
+    // rAF + kare kisitlayici (~26 fps). Hareket azaltma: tek durgun kare.
+    const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const RAIN_STEP_MS = 38;
+    let rainRaf = 0;
+    let rainLast = 0;
+    function drawStaticRain() {
+      for (let i = 0; i < 40; i++) drawMatrixRain();
+    }
+    function rainLoop(now) {
+      rainRaf = 0;
+      if (document.hidden) return;
+      if (now - rainLast >= RAIN_STEP_MS) {
+        rainLast = now;
+        drawMatrixRain();
+      }
+      rainRaf = requestAnimationFrame(rainLoop);
+    }
+    function startRain() {
+      if (rainRaf) cancelAnimationFrame(rainRaf);
+      rainRaf = 0;
+      if (reduceMotion && reduceMotion.matches) { drawStaticRain(); return; }
+      if (!document.hidden) rainRaf = requestAnimationFrame(rainLoop);
+    }
+    startRain();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !rainRaf) startRain(); });
+    if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener('change', startRain);
     window.addEventListener('resize', ()=>{
       width = canvas.width = canvas.offsetWidth = document.querySelector('.matrix').clientWidth;
       height = canvas.height = canvas.offsetHeight = document.querySelector('.matrix').clientHeight;
+      if (reduceMotion && reduceMotion.matches) drawStaticRain();
     });
 
     // Paradox veri tabanı
@@ -314,6 +349,19 @@
         metaphorsEl.textContent = list[i];
       }, 3200);
     }
+    // Kayit yalniz oturumla; girissiz ziyaretci kisa bir ipucu gorur.
+    async function saveOrHint(payload) {
+      // Defer betikleri DOMContentLoaded'dan once biter; once onlari bekle.
+      if (document.readyState === 'loading') {
+        await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+      }
+      const activity = window.ConviviumActivity;
+      let session = null;
+      try { session = activity ? await activity.requireSession() : null; } catch { session = null; }
+      if (session) { activity.recordRecommendation(payload); return; }
+      const hint = document.getElementById('save-hint');
+      if (hint) hint.hidden = false;
+    }
     // Matrix loader ve içerik gösterimi
     function showParadox(idx) {
       let px = paradoxes[idx];
@@ -336,7 +384,7 @@
           descEl.textContent = px.desc;
           cycleMetaphors(px.metaphors);
           btnNext.disabled = false;
-          window.ConviviumActivity?.recordRecommendation({
+          saveOrHint({
             recommendation_title: px.title,
             recommendation_summary: px.meta,
             recommendation_meta: { metaphor: px.metaphors[0] }

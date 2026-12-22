@@ -41,10 +41,10 @@
   <meta name="theme-color" content="#00ff00">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-  <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-  <script src="/assets/js/auth-gate.js?v=23" data-auth-mode="open" data-item-key="ekol-aynasi" data-item-type="app" data-item-title="Ekol Aynası"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+  <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+  <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="ekol-aynasi" data-item-type="app" data-item-title="Ekol Aynası"></script>
   <style>
     /* --- MİMARİ NOT: TASARIM DİLİ ---
        Convivium'un fosfor-terminal kimliği: siyah zemin, yeşil fosfor vurgu,
@@ -206,6 +206,8 @@
     .rank-note { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.5px; margin-top: 10px; font-style: italic; }
 
     .hidden { display: none; }
+    .save-hint { margin: 18px 0 0; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); }
+    .save-hint a { color: var(--primary); }
     footer.pagefoot { text-align: center; margin-top: 40px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 1.5px; }
     footer.pagefoot a { color: var(--text-dim); text-decoration: none; }
     footer.pagefoot a:hover { color: var(--primary); }
@@ -257,7 +259,8 @@
   <!-- Arka plan öykünme figürü: SVG piksel-mozaik, JS ile çizilir (renderFig). -->
   <div class="figure-stage" aria-hidden="true" id="figure-stage"></div>
 
-  <div class="wrap" id="main-content">
+  <main class="wrap" id="main-content">
+    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
     <header class="masthead">
       <div class="sysline">convivium // strategic-schools.mirror</div>
       <h1><svg class="laurel" viewBox="0 0 64 64" aria-hidden="true"><use href="#laurel-branch"/></svg>EKOL AYNASI<svg class="laurel r" viewBox="0 0 64 64" aria-hidden="true"><use href="#laurel-branch"/></svg></h1>
@@ -295,14 +298,15 @@
     <section class="panel report hidden" id="screen-report">
       <div class="kicker">değerlendirme raporu</div>
       <div id="r-body"></div>
-      <button class="btn ghost" id="btn-restart">↺ baştan bak</button>
+      <p class="save-hint" id="save-hint" hidden>Sonucu kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fekol-aynasi.html">giriş yap</a>.</p>
+      <button class="btn ghost" id="btn-restart" type="button">↺ baştan bak</button>
     </section>
 
     <div class="meander" aria-hidden="true" style="margin-top:36px"></div>
     <footer class="pagefoot">
       <a href="/">◂ convivium</a> · ayna yargılamaz, yansıtır
     </footer>
-  </div>
+  </main>
 
   <script>
   (() => {
@@ -1141,7 +1145,7 @@
       show('report');
       window.scrollTo({ top: 0 });
 
-      window.ConviviumActivity?.recordRecommendation({
+      saveOrHint({
         recommendation_title: `Ekol Aynası: ${s.label}`,
         recommendation_summary: s.core,
         recommendation_meta: {
@@ -1151,6 +1155,16 @@
           sun_tzu: R.sunOverlay
         }
       });
+    }
+
+    // Kayit yalniz oturumla; girissiz ziyaretci kisa bir ipucu gorur.
+    async function saveOrHint(payload) {
+      const activity = window.ConviviumActivity;
+      let session = null;
+      try { session = activity ? await activity.requireSession() : null; } catch { session = null; }
+      if (session) { activity.recordRecommendation(payload); return; }
+      const hint = document.getElementById('save-hint');
+      if (hint) hint.hidden = false;
     }
 
     function restart() {

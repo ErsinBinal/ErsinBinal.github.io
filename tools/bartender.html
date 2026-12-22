@@ -12,9 +12,9 @@
 <meta name="author" content="Ersin Binal">
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-4D87734A">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bartender | Convivium</title>
-    <meta name="description" content="Interaktif kokteyl onerici - ruh halinize gore icecek onerileri.">
+    <meta name="description" content="İnteraktif kokteyl önerici — ruh haline göre içecek önerileri.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/tools/bartender.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="Bartender | Convivium">
-    <meta property="og:description" content="Interaktif kokteyl onerici.">
+    <meta property="og:description" content="İnteraktif kokteyl önerici.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ersinbinal.github.io/tools/bartender.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,17 +34,17 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bartender | Convivium">
-    <meta name="twitter:description" content="Interaktif kokteyl onerici.">
+    <meta name="twitter:description" content="İnteraktif kokteyl önerici.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
     <meta name="theme-color" content="#ff9900">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-    <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-    <script src="/assets/js/auth-gate.js?v=23" data-item-key="bartender" data-item-type="app" data-item-title="Bartender"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+    <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="bartender" data-item-type="app" data-item-title="Bartender"></script>
 
     <style>
         /* ============================
@@ -177,6 +177,10 @@
         .btn-full.highlight { border-color: var(--primary); color: var(--primary); font-weight: bold; }
         .btn-full:hover { background: var(--primary); color: #000; }
 
+        .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+        .save-hint { margin: 12px 0 0; font-size: 0.85rem; color: var(--text-main); text-align: center; }
+        .save-hint a { color: var(--primary); }
+
         @keyframes fadeIn { to { opacity: 1; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
@@ -197,7 +201,10 @@
 
     <nav><a href="/">← GERİ</a></nav>
 
-    <div class="container">
+    <main class="container">
+        <h1 class="sr-only">Bartender</h1>
+        <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+        <p class="sr-only" id="sr-status" aria-live="polite"></p>
         <div class="stage-area">
             <div class="wall-texture"></div>
             <div class="bar-background">
@@ -233,9 +240,10 @@
                 
                 <a id="price-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-full highlight">Fiyat Araştırması</a>
                 <button type="button" id="restart-btn" class="btn-full">Yeniden Başlat</button>
+                <p class="save-hint" id="save-hint" hidden>Kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fbartender.html">giriş yap</a>.</p>
             </div>
         </div>
-    </div>
+    </main>
 
     <script>
         document.getElementById('restart-btn')?.addEventListener('click', () => location.reload());
@@ -371,13 +379,29 @@
         const resultCard = document.getElementById('result-card');
         const root = document.documentElement;
 
+        const srStatus = document.getElementById('sr-status');
         function type(txt, cb) {
+            if (srStatus) srStatus.textContent = txt;
             dialogue.textContent = "";
             let i = 0; let currentText = "";
             let timer = setInterval(() => {
                 currentText += txt.charAt(i); dialogue.textContent = currentText; i++;
                 if(i >= txt.length) { clearInterval(timer); if(cb) cb(); }
             }, 30);
+        }
+
+        // Kayit yalniz oturumla; girissiz ziyaretci kisa bir ipucu gorur.
+        async function saveOrHint(payload) {
+            // Defer betikleri DOMContentLoaded'dan once biter; once onlari bekle.
+            if (document.readyState === 'loading') {
+                await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+            }
+            const activity = window.ConviviumActivity;
+            let session = null;
+            try { session = activity ? await activity.requireSession() : null; } catch { session = null; }
+            if (session) { activity.recordRecommendation(payload); return; }
+            const hint = document.getElementById('save-hint');
+            if (hint) hint.hidden = false;
         }
 
         function setScene(scene) {
@@ -502,7 +526,8 @@
 
             document.getElementById('price-btn').href = `https://www.google.com/search?q=${encodeURIComponent(drink.query + " 2026")}`;
             dialogue.textContent = "Servis edildi. Afiyet olsun.";
-            window.ConviviumActivity?.recordRecommendation({
+            if (srStatus) srStatus.textContent = `Servis edildi: ${drink._name}. ${drink.desc}`;
+            saveOrHint({
                 recommendation_title: drink._name,
                 recommendation_summary: drink.desc,
                 recommendation_meta: {

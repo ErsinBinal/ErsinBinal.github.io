@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Realists Bar | Convivium</title>
-    <meta name="description" content="The Realists Bar - Pragmatik icecek onerileri.">
+    <meta name="description" content="The Realists Bar — pragmatik içecek önerileri.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/tools/the-realists-bar.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="The Realists Bar | Convivium">
-    <meta property="og:description" content="Pragmatik icecek onerileri.">
+    <meta property="og:description" content="Pragmatik içecek önerileri.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ersinbinal.github.io/tools/the-realists-bar.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,17 +34,17 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Realists Bar | Convivium">
-    <meta name="twitter:description" content="Pragmatik icecek onerileri.">
+    <meta name="twitter:description" content="Pragmatik içecek önerileri.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
     <meta name="theme-color" content="#4caf50">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7"></script>
-    <script src="/assets/js/supabase-config.js"></script>
-  <script src="/assets/js/supabase-client.js?v=45"></script>
-    <script src="/assets/js/auth-gate.js?v=23" data-item-key="realists-bar" data-item-type="app" data-item-title="The Realists Bar"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
+    <script src="/assets/js/supabase-config.js" defer></script>
+  <script src="/assets/js/supabase-client.js?v=45" defer></script>
+    <script src="/assets/js/auth-gate.js?v=23" defer data-auth-mode="open" data-item-key="realists-bar" data-item-type="app" data-item-title="The Realists Bar"></script>
     <style>
         /* --- MİMARİ NOT: CSS DEĞİŞKENLERİ --- */
         /* Renkleri buradan tek hamlede değiştirebilirsin */
@@ -69,13 +69,19 @@
 
         /* --- HEADER & NAV --- */
         header {
-            padding: 2rem 1rem;
+            position: relative;
+            padding: 3rem 1rem 2rem;
             text-align: center;
             border-bottom: 1px solid #333;
         }
 
         h1 { margin: 0; font-weight: 300; letter-spacing: 2px; }
         p.subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+        .home-link { position: absolute; top: 12px; left: 12px; color: var(--text-muted); font-size: 0.85rem; text-decoration: none; padding: 4px 10px; }
+        .home-link:hover, .home-link:focus-visible { color: var(--accent); text-decoration: underline; }
+        .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+        .save-hint { margin: 0 1rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+        .save-hint a { color: var(--accent); }
 
         /* --- FILTER SECTION --- */
         .filters {
@@ -156,18 +162,22 @@
 <body>
 
     <header>
+        <a class="home-link" href="/">← Convivium</a>
         <h1>THE REALIST'S BAR</h1>
         <p class="subtitle">Pratik. Lezzetli. Bilimsel. Saçmalık yok.</p>
     </header>
 
     <div class="filters" id="filterContainer">
-        <button class="active" data-filter="all">Tümü</button>
-        <button data-filter="ekşi">Ekşi & Ferah</button>
-        <button data-filter="baharat">Baharatlı & Keskin</button>
-        <button data-filter="gövdeli">Buru & Gövdeli</button>
+        <button type="button" class="active" data-filter="all">Tümü</button>
+        <button type="button" data-filter="ekşi">Ekşi & Ferah</button>
+        <button type="button" data-filter="baharat">Baharatlı & Keskin</button>
+        <button type="button" data-filter="gövdeli">Buru & Gövdeli</button>
     </div>
+    <p class="sr-only" id="sr-status" aria-live="polite"></p>
+    <p class="save-hint" id="save-hint" hidden>Seçimini kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fthe-realists-bar.html">giriş yap</a>.</p>
 
     <main class="menu-grid" id="menuContainer">
+        <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
         </main>
 
     <script>
@@ -231,6 +241,21 @@
         const container = document.getElementById('menuContainer');
         const buttons = document.querySelectorAll('.filters button');
 
+        const srStatus = document.getElementById('sr-status');
+        // Kayit yalniz oturumla; girissiz ziyaretci kisa bir ipucu gorur.
+        async function saveOrHint(payload) {
+            // Defer betikleri DOMContentLoaded'dan once biter; once onlari bekle.
+            if (document.readyState === 'loading') {
+                await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+            }
+            const activity = window.ConviviumActivity;
+            let session = null;
+            try { session = activity ? await activity.requireSession() : null; } catch { session = null; }
+            if (session) { activity.recordRecommendation(payload); return; }
+            const hint = document.getElementById('save-hint');
+            if (hint) hint.hidden = false;
+        }
+
         // --- RENDER FONKSİYONU ---
         // Veriyi alır ve HTML kartlarına dönüştürür
         function renderRecipes(filterType) {
@@ -242,6 +267,7 @@
 
             if (filteredData.length === 0) {
                 container.innerHTML = '<p style="color:var(--text-muted)">Bu kategoride henüz reçete yok.</p>';
+                if (srStatus) srStatus.textContent = 'Bu kategoride henüz reçete yok.';
                 return;
             }
 
@@ -265,6 +291,7 @@
                 `;
                 container.appendChild(card);
             });
+            if (srStatus) srStatus.textContent = `${filteredData.length} reçete gösteriliyor.`;
         }
 
         // --- EVENT LISTENERS ---
@@ -279,7 +306,7 @@
                 renderRecipes(filter);
                 const selectedRecipe = recipes.find(r => filter === 'all' || r.category === filter);
                 if (selectedRecipe) {
-                    window.ConviviumActivity?.recordRecommendation({
+                    saveOrHint({
                         recommendation_title: selectedRecipe.name,
                         recommendation_summary: selectedRecipe.why,
                         recommendation_meta: {
