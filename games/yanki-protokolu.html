@@ -837,7 +837,7 @@ function winCard(){
  const next=MAPS.find(m=>m.id===lid+1),actEnd=!next||actOf(lid+1)!==actOf(lid);
  if(lid===12){$('logH').textContent='SEKTÖR 1 KAPATILDI · SON KOMUT BEKLENİYOR';
   $('logBtns').innerHTML=`<div class="endsel"><button class="btn pri" id="eSil">YANKI'yı sil</button><button class="btn" id="eSak">YANKI'yı sakla</button></div><button class="btn ghost" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button>`}
- else $('logBtns').innerHTML=(next?`<button class="btn pri" id="lNext">${actEnd?actOf(lid+1).name.split(' · ')[0]+'\'ye geç':'Sonraki sektör'}</button>`:'')+`<button class="btn" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button>`;
+ else $('logBtns').innerHTML=(next?`<button class="btn pri" id="lNext">${actEnd?({2:'Perde II\'ye geç',3:'Perde III\'e geç'}[actOf(lid+1).id]):'Sonraki sektör'}</button>`:'')+`<button class="btn" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button>`;
  if($('eSil')){$('eSil').onclick=()=>ending('sil');$('eSak').onclick=()=>ending('sakla')}
  $('log').classList.add('on');
  typeInto($('logBody'),`<span class="src">${t.log.src}</span>${esc(t.log.body)}${t.log.coda||''}`);
