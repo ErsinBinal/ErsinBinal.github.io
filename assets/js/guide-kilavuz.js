@@ -33,7 +33,7 @@
         sıfırdan anlatır. Hiçbir şey ezberlemen gerekmiyor; ilk beş komut yeterli.</p>
 
         <h2>Terminali açmak</h2>
-        <p>Ana sayfadaki yeşil <code>TERMINALI AC</code> düğmesi. Alternatifler: sağ alttaki
+        <p>Ana sayfadaki yeşil <code>CMD Terminal</code> düğmesi. Alternatifler: sağ alttaki
         <code>CMD</code> düğmesi, ya da klavyeden <code>?</code> veya <code>Ctrl+K</code>.</p>
         <p><strong>Sık düşülen tuzak:</strong> açılınca önce bir açılış dizisi akar. Komutlar
         <code>OK: terminal ready</code> satırı görünene kadar işlenmez. Kapatmak için
@@ -195,7 +195,7 @@ step suggest hepl</code></pre>
           <tbody>
             <tr><td><code>bottle throw &lt;mesaj&gt;</code></td><td>Şişe atar (24 saatte en fazla 3)</td></tr>
             <tr><td><code>bottle catch</code></td><td>Başkasının attığı rastgele bir şişeyi yakalar</td></tr>
-            <tr><td><code>bottle list</code></td><td>Kendi sattığın ve yakaladığın şişeler</td></tr>
+            <tr><td><code>bottle list</code></td><td>Kendi attığın ve yakaladığın şişeler</td></tr>
           </tbody>
         </table>
         <p>Yalnızca kendi gönderdiğin ve yakaladığın şişeleri okuyabilirsin.</p>
