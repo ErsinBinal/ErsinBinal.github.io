@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 21:47:44 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 03:53:28 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Yankı Protokolü: Perde II ve III</title>
+      <link>https://ersinbinal.github.io/games/yanki-protokolu.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-23-yanki-protokolu-perde-ii-ve-iii</guid>
+      <pubDate>Wed, 23 Dec 2026 03:53:28 +0000</pubDate>
+      <description>Yankı Protokolü tamamlandı: Sessiz Bölge ve Kök Dizin perdeleriyle sekiz yeni bölüm ve iki ayrı son geldi. İlerlemen duruyor, kaldığın yerden devam edersin.</description>
+    </item>
     <item>
       <title>Yankı Protokolü</title>
       <link>https://ersinbinal.github.io/games/yanki-protokolu.html</link>
