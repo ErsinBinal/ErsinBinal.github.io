@@ -57,16 +57,16 @@
         
         <div class="yazi-govde">
 <!-- GOVDE:BASLANGIC -->
-<p>Convivium eskiden uydurma kalintilar tasiyordu. Artik gercek bir katman var:
-        deponun kendi gecmisi. Bu bolum onu kazan komutlari anlatir.</p>
+<p>Convivium eskiden uydurma kalıntılar taşıyordu. Artık gerçek bir katman var:
+        deponun kendi geçmişi. Bu bölüm onu kazan komutları anlatır.</p>
 
-        <h2><code>kaz</code> — bir tabaka cikar</h2>
-        <p>Sitenin git gecmisinden gercek bir parca cikarir: tarih, commit, dosya ve o gun
-        degisen kod. Uydurma degildir; her karotun altinda hangi commit'ten geldigi yazar.</p>
+        <h2><code>kaz</code> — bir tabaka çıkar</h2>
+        <p>Sitenin git geçmişinden gerçek bir parça çıkarır: tarih, commit, dosya ve o gün
+        değişen kod. Uydurma değildir; her karotun altında hangi commit'ten geldiği yazar.</p>
         <table class="command-table">
-          <thead><tr><th>Kullanim</th><th>Ne yapar</th></tr></thead>
+          <thead><tr><th>Kullanım</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>kaz</code></td><td>Gunun karotu — herkes ayni gun ayni tabakayi kazar</td></tr>
+            <tr><td><code>kaz</code></td><td>Günün karotu — herkes aynı gün aynı tabakayı kazar</td></tr>
             <tr><td><code>kaz 42</code></td><td>42. derinlik (1 = en eski)</td></tr>
             <tr><td><code>kaz cdbbc3f</code></td><td>Belirli bir commit</td></tr>
           </tbody>
@@ -74,47 +74,47 @@
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-kaz.webp"
-               alt="kaz komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption>Kazilan her tabaka kaynagini soyler: <em>bu tabaka uydurulmadi</em>.</figcaption>
+               alt="kaz komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Kazılan her tabaka kaynağını söyler: <em>bu tabaka uydurulmadı</em>.</figcaption>
         </figure>
 
         <h2><code>tabaka</code> — eralar</h2>
-        <p>Deponun gecmisi sekiz eraya ayrilir. Ayrim tarihe gore degil, <strong>neyle
-        ugrasildigina</strong> gore yapilir: her commit'in dosyalari sekiz kategoriye dagilir ve
-        bu dagilimin degistigi noktalar isaretlenir.</p>
-        <p>Eralarin Turkce adlari var — Atolye Katmani, Oyun Katmani, Zemin Katmani gibi.
-        Ad, o donemin ortalamadan en cok sapan kategorisinden uretilir.</p>
+        <p>Deponun geçmişi sekiz eraya ayrılır. Ayrım tarihe göre değil, <strong>neyle
+        uğraşıldığına</strong> göre yapılır: her commit'in dosyaları sekiz kategoriye dağılır ve
+        bu dağılımın değiştiği noktalar işaretlenir.</p>
+        <p>Eraların Türkçe adları var — Atölye Katmanı, Oyun Katmanı, Zemin Katmanı gibi.
+        Ad, o dönemin ortalamadan en çok sapan kategorisinden üretilir.</p>
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-tabaka.webp"
-               alt="tabaka komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption>Eralar zaman ekseninde degil, ugras ekseninde bulunur.</figcaption>
+               alt="tabaka komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Eralar zaman ekseninde değil, uğraş ekseninde bulunur.</figcaption>
         </figure>
 
-        <h2><code>damar</code> — birlikte degisen dosyalar</h2>
-        <p>Iki dosya ayni commit'te sik degisiyorsa aralarinda bir damar vardir. Bu komut o
-        kumeleri gosterir. Ortaya cikanlar bazen sitenin unuttugu seylerdir: <code>/tools/</code>
-        klasorune tasinmadan onceki kok seviye donem, terk edilmis prototipler, silinmis
+        <h2><code>damar</code> — birlikte değişen dosyalar</h2>
+        <p>İki dosya aynı commit'te sık değişiyorsa aralarında bir damar vardır. Bu komut o
+        kümeleri gösterir. Ortaya çıkanlar bazen sitenin unuttuğu şeylerdir: <code>/tools/</code>
+        klasörüne taşınmadan önceki kök seviye dönem, terk edilmiş prototipler, silinmiş
         denemeler.</p>
 
         <h2><code>taban</code> — zemin</h2>
-        <p>Neredeyse her commit'te degisen dosyalar bir damar degildir; sitenin uzerinde durdugu
-        zemindir. <code>taban</code> onlari ayri gosterir — cunku damar listesine karisirlarsa
-        her seyi birbirine baglar ve yapiyi gorunmez kilarlar.</p>
+        <p>Neredeyse her commit'te değişen dosyalar bir damar değildir; sitenin üzerinde durduğu
+        zemindir. <code>taban</code> onları ayrı gösterir — çünkü damar listesine karışırlarsa
+        her şeyi birbirine bağlar ve yapıyı görünmez kılarlar.</p>
 
-        <h2><code>ara</code> — arsivi tara</h2>
-        <p>Arsiv aramasi tamamen tarayicinda calisir: sunucu yok, ag istegi yok, ucak modunda
-        bile calisir. Ama asil onemli olan bulunan sonuc degil, <strong>neden</strong> bulundugu.
-        Her sonucun altinda hangi kelimenin ne kadar katki verdigi yazar.</p>
+        <h2><code>ara</code> — arşivi tara</h2>
+        <p>Arşiv araması tamamen tarayıcında çalışır: sunucu yok, ağ isteği yok, uçak modunda
+        bile çalışır. Ama asıl önemli olan bulunan sonuç değil, <strong>neden</strong> bulunduğu.
+        Her sonucun altında hangi kelimenin ne kadar katkı verdiği yazar.</p>
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-ara.webp"
-               alt="ara komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption>Her sonucun altindaki <code>neden:</code> satiri skorun nereden geldigini soyler.</figcaption>
+               alt="ara komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Her sonucun altındaki <code>neden:</code> satırı skorun nereden geldiğini söyler.</figcaption>
         </figure>
-        <p><code>arsiv indeks</code> ile indeksin neyi kapsadigina bakabilirsin.</p>
-        <p class="article-note"><strong>Not:</strong> <code>/net</code> bulmacasi arama
-        indeksine bilerek dahil edilmemistir. Bir bulmacanin cevabi arama sonucunda cikmamali.</p>
+        <p><code>arsiv indeks</code> ile indeksin neyi kapsadığına bakabilirsin.</p>
+        <p class="article-note"><strong>Not:</strong> <code>/net</code> bulmacası arama
+        indeksine bilerek dahil edilmemiştir. Bir bulmacanın cevabı arama sonucunda çıkmamalı.</p>
 <!-- GOVDE:BITIS -->
         </div>
         

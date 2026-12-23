@@ -57,86 +57,86 @@
         
         <div class="yazi-govde">
 <!-- GOVDE:BASLANGIC -->
-<h2>Sanal dunya</h2>
-        <p><code>cd</code> ile gezdigin sey sayfa degil, terminalin kendi dunyasi. Kokte
-        <code>ls</code> yapinca gorunenler:</p>
+<h2>Sanal dünya</h2>
+        <p><code>cd</code> ile gezdiğin şey sayfa değil, terminalin kendi dünyası. Kökte
+        <code>ls</code> yapınca görünenler:</p>
         <pre><code>/routes    home · map · archive · notes · open dossier
 /lab       run logic · run signal · run ash · pipe · outrun
 /notes     quote · note · ritual · manifest · clues
 /system    whoami · uptime · version · memory · ps
-/vault     muhurlu — acman gerekiyor
-/home      SENIN dosyalarin</code></pre>
-        <p>Kok listede gorunmeyen odalar da var: <code>/core</code> ve <code>/atlas</code>
-        muhurlu, <code>/ruins</code> ve <code>/net</code> ise calisma aninda baglanir.
-        <code>cd ruins</code> ve <code>cd net</code> calisir.</p>
-        <p>Odalarda su dongu isler: <code>look</code> &rarr; <code>examine &lt;nesne&gt;</code>
+/vault     mühürlü — açman gerekiyor
+/home      SENİN dosyaların</code></pre>
+        <p>Kök listede görünmeyen odalar da var: <code>/core</code> ve <code>/atlas</code>
+        mühürlü, <code>/ruins</code> ve <code>/net</code> ise çalışma anında bağlanır.
+        <code>cd ruins</code> ve <code>cd net</code> çalışır.</p>
+        <p>Odalarda şu döngü işler: <code>look</code> &rarr; <code>examine &lt;nesne&gt;</code>
         &rarr; <code>take &lt;nesne&gt;</code> &rarr; <code>inventory</code> &rarr;
         <code>use &lt;nesne&gt; on &lt;hedef&gt;</code> &rarr; <code>unlock &lt;esik&gt;</code>.</p>
 
-        <h2><code>/home</code> — gercek bir dosya sistemi</h2>
-        <p>En fazla 24 dosya, dosya adi 32 karakter, icerik 4000 karakter. Hepsi tarayicinda
-        saklanir.</p>
+        <h2><code>/home</code> — gerçek bir dosya sistemi</h2>
+        <p>En fazla 24 dosya, dosya adı 32 karakter, içerik 4000 karakter. Hepsi tarayıcında
+        saklanır.</p>
         <pre><code>touch notlar.txt
-echo "bir sey" &gt; notlar.txt
+echo "bir şey" &gt; notlar.txt
 echo "ekleme" &gt;&gt; notlar.txt
 cat notlar.txt
 rm notlar.txt</code></pre>
 
-        <h2><code>/net</code> — ag kesif bulmacasi</h2>
-        <p><code>cd net</code> ile girilir. Cevredeki cihazlari tarar, sifreli olanlari
-        ipuclariyla acar, uykudakileri uyandirirsin.</p>
+        <h2><code>/net</code> — ağ keşif bulmacası</h2>
+        <p><code>cd net</code> ile girilir. Çevredeki cihazları tarar, şifreli olanları
+        ipuçlarıyla açar, uykudakileri uyandırırsın.</p>
         <table class="command-table">
           <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>nmap</code></td><td>Cevredeki cihazlari tarar</td></tr>
-            <tr><td><code>connect &lt;ip&gt;</code></td><td>Cihaza baglanir</td></tr>
-            <tr><td><code>pass &lt;deneme&gt;</code></td><td>Sifre dener</td></tr>
-            <tr><td><code>hint</code></td><td>O dugumun ipucu</td></tr>
-            <tr><td><code>wake &lt;mac&gt;</code></td><td>Kapali cihazi uyandirir</td></tr>
-            <tr><td><code>download &lt;dosya&gt;</code></td><td>Kasadaki odulu indirir</td></tr>
-            <tr><td><code>disconnect</code></td><td>Cihazdan cikar</td></tr>
+            <tr><td><code>nmap</code></td><td>Çevredeki cihazları tarar</td></tr>
+            <tr><td><code>connect &lt;ip&gt;</code></td><td>Cihaza bağlanır</td></tr>
+            <tr><td><code>pass &lt;deneme&gt;</code></td><td>Şifre dener</td></tr>
+            <tr><td><code>hint</code></td><td>O düğümün ipucu</td></tr>
+            <tr><td><code>wake &lt;mac&gt;</code></td><td>Kapalı cihazı uyandırır</td></tr>
+            <tr><td><code>download &lt;dosya&gt;</code></td><td>Kasadaki ödülü indirir</td></tr>
+            <tr><td><code>disconnect</code></td><td>Cihazdan çıkar</td></tr>
           </tbody>
         </table>
-        <p>Bagliyken <code>ls</code>, <code>cd</code> ve <code>cat</code> <strong>cihazin</strong>
-        dosyalarini gosterir, senin <code>/home</code>'unu degil.</p>
-        <p>Cihazlarin acik olmasi rastgele degil: zaman penceresine gore hesaplanir. Yani her
-        tarama farkli gorunur ama adildir; kasa her zaman kapali baslar ve yalniz
-        <code>wake</code> ile acilir.</p>
+        <p>Bağlıyken <code>ls</code>, <code>cd</code> ve <code>cat</code> <strong>cihazın</strong>
+        dosyalarını gösterir, senin <code>/home</code>'unu değil.</p>
+        <p>Cihazların açık olması rastgele değil: zaman penceresine göre hesaplanır. Yani her
+        tarama farklı görünür ama adildir; kasa her zaman kapalı başlar ve yalnız
+        <code>wake</code> ile açılır.</p>
 
-        <h2>Kabuk ozellikleri</h2>
-        <p>Bu gercek bir kabuk. <code>shell</code> kilavuzu verir.</p>
-        <pre><code>help | grep oyun          boru hatti
+        <h2>Kabuk özellikleri</h2>
+        <p>Bu gerçek bir kabuk. <code>shell</code> kılavuzu verir.</p>
+        <pre><code>help | grep oyun          boru hattı
 fortune | cowsay
 
-echo "not" &gt; dosya.txt    yonlendirme
+echo "not" &gt; dosya.txt    yönlendirme
 echo "ek" &gt;&gt; dosya.txt
 
-export AD=deger           degisken
+export AD=deger           değişken
 echo $AD
 env
 unset AD
 
-history                   numarali gecmis
-!42                       42 numarali komutu tekrar calistir
+history                   numaralı geçmiş
+!42                       42 numaralı komutu tekrar çalıştır
 
-alias ll look             kisisel kisayol
+alias ll look             kişisel kısayol
 unalias ll</code></pre>
-        <p>Tanimladigin kisisel alias, sitenin kendi takma adlariyla cakissa bile
-        <code>Enter</code>'da <strong>seninki</strong> once calisir.</p>
+        <p>Tanımladığın kişisel alias, sitenin kendi takma adlarıyla çakışsa bile
+        <code>Enter</code>'da <strong>seninki</strong> önce çalışır.</p>
 
-        <h2>Klavye kisayollari</h2>
-        <pre><code>?  veya Ctrl+K   komut kabugunu ac
+        <h2>Klavye kısayolları</h2>
+        <pre><code>?  veya Ctrl+K   komut kabuğunu aç
 Esc              kapat
-Tab              aktif oneriyi tamamla
-↑ / ↓            komut gecmisi (oneri acikken: oneri sec)
+Tab              aktif öneriyi tamamla
+↑ / ↓            komut geçmişi (öneri açıkken: öneri seç)
 
-Terminal kapaliyken sayfa kisayollari:
+Terminal kapalıyken sayfa kısayolları:
 D dossier · L logic · T signal · B ash · F flow · M map · N notes · A access</code></pre>
 
-        <h2>Terminal ici oyunlar</h2>
-        <p><code>pipe</code> reaktor sogutma, <code>outrun</code> surus oyunu,
-        <code>screen saver</code> ortak ekran koruyucu. Bu ucu acikken oneri listesi devre
-        disi kalir ki oyun kontrolleriyle karismasin.</p>
+        <h2>Terminal içi oyunlar</h2>
+        <p><code>pipe</code> reaktör soğutma, <code>outrun</code> sürüş oyunu,
+        <code>screen saver</code> ortak ekran koruyucu. Bu üçü açıkken öneri listesi devre
+        dışı kalır ki oyun kontrolleriyle karışmasın.</p>
 <!-- GOVDE:BITIS -->
         </div>
         

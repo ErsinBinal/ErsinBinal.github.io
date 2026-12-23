@@ -57,50 +57,50 @@
         
         <div class="yazi-govde">
 <!-- GOVDE:BASLANGIC -->
-<p>Bu sitenin imzasi tek cumle: <strong>hicbir cikti, kendisini nasil urettigini
-        gosteremiyorsa yayinlanmaz.</strong> Bu bolumdeki uc komut o cumlenin karsiligi.</p>
+<p>Bu sitenin imzası tek cümle: <strong>hiçbir çıktı, kendisini nasıl ürettiğini
+        gösteremiyorsa yayınlanmaz.</strong> Bu bölümdeki üç komut o cümlenin karşılığı.</p>
 
-        <h2><code>neden</code> — oneri motorunun gerekcesi</h2>
-        <p>Terminal sana bir komut onerdiginde, <strong>neden</strong> onerdigini sorabilirsin.
-        Cevap suslenmis bir aciklama degil; motorun skoru hangi etkenlerden topladiginin
-        dokumudur.</p>
+        <h2><code>neden</code> — öneri motorunun gerekçesi</h2>
+        <p>Terminal sana bir komut önerdiğinde, <strong>neden</strong> önerdiğini sorabilirsin.
+        Cevap süslenmiş bir açıklama değil; motorun skoru hangi etkenlerden topladığının
+        dökümüdür.</p>
         <pre><code>neden hepl</code></pre>
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-neden.webp"
-               alt="neden komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption>Alttaki katkilarin toplami ustteki skora esittir; esit degilse bu bir hatadir.</figcaption>
+               alt="neden komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Alttaki katkıların toplamı üstteki skora eşittir; eşit değilse bu bir hatadır.</figcaption>
         </figure>
-        <p>Buradaki kural onemli: alt satirlardaki katkilarin toplami, ustteki toplam skora
-        <strong>esit olmak zorunda</strong>. Yani gosterilen gerekce, gercekten uygulanan karardir.</p>
+        <p>Buradaki kural önemli: alt satırlardaki katkıların toplamı, üstteki toplam skora
+        <strong>eşit olmak zorunda</strong>. Yani gösterilen gerekçe, gerçekten uygulanan karardır.</p>
 
-        <h2><code>step</code> — komutu calistirmadan incele</h2>
-        <p><code>step</code> bir komutu <strong>calistirmaz</strong>; kararin nasil verildigini
-        gosterir. Ornegin yazim hatasi duzeltmesinin arkasindaki dinamik programlama matrisini
-        cizer ve hangi yolun izlendigini isaretler.</p>
+        <h2><code>step</code> — komutu çalıştırmadan incele</h2>
+        <p><code>step</code> bir komutu <strong>çalıştırmaz</strong>; kararın nasıl verildiğini
+        gösterir. Örneğin yazım hatası düzeltmesinin arkasındaki dinamik programlama matrisini
+        çizer ve hangi yolun izlendiğini işaretler.</p>
         <pre><code>step cd hepl
 step suggest hepl</code></pre>
-        <p>Makinenin <em>yapmadigi</em> sey de gorunur: uzunluk farki cok buyukse hic hesaplamaz
-        ve bunu <code>BUDANDI</code> diye soyler. Kisayolu gizlemek yerine gostermek daha
-        ogretici.</p>
-        <p><code>step</code> hicbir sey degistirmez: calistirdiktan sonra sitede tek bir durum
-        bile degismemis olur.</p>
+        <p>Makinenin <em>yapmadığı</em> şey de görünür: uzunluk farkı çok büyükse hiç hesaplamaz
+        ve bunu <code>BUDANDI</code> diye söyler. Kısayolu gizlemek yerine göstermek daha
+        öğretici.</p>
+        <p><code>step</code> hiçbir şey değiştirmez: çalıştırdıktan sonra sitede tek bir durum
+        bile değişmemiş olur.</p>
 
-        <h2><code>iz</code> — ciktiyi paylas</h2>
-        <p>Kazdigin bir tabakayi ya da bir arama sonucunu baskasina gonderebilirsin. Adres
-        cubugunda <code>#iz=</code> ile baslayan kisa bir adres olusur.</p>
+        <h2><code>iz</code> — çıktıyı paylaş</h2>
+        <p>Kazdığın bir tabakayı ya da bir arama sonucunu başkasına gönderebilirsin. Adres
+        çubuğunda <code>#iz=</code> ile başlayan kısa bir adres oluşur.</p>
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-iz.webp"
-               alt="iz komutunun ciktisi" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption>Adres, alti haneli muhur ve gorsel parmak izi.</figcaption>
+               alt="iz komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
+          <figcaption>Adres, altı haneli mühür ve görsel parmak izi.</figcaption>
         </figure>
-        <p>Bu adresin ilginc yani: <strong>icerik tasimaz.</strong> Yalnizca "hangi tur, hangi
-        girdi" bilgisini tasir ve cikti karsi tarafin cihazinda yeniden hesaplanir. Sunucuda
-        hicbir sey saklanmaz, link 10-20 karakterdir.</p>
-        <p>Her adres bir <strong>muhur</strong> tasir. Link eksik kopyalanmis ya da bozulmussa
-        sessizce yanlis bir sey acmak yerine acikca reddedilir.</p>
-        <p>Ayrica tarayicinin <strong>geri tusu</strong> artik terminalde de calisir.</p>
+        <p>Bu adresin ilginç yanı: <strong>içerik taşımaz.</strong> Yalnızca "hangi tür, hangi
+        girdi" bilgisini taşır ve çıktı karşı tarafın cihazında yeniden hesaplanır. Sunucuda
+        hiçbir şey saklanmaz, link 10-20 karakterdir.</p>
+        <p>Her adres bir <strong>mühür</strong> taşır. Link eksik kopyalanmış ya da bozulmuşsa
+        sessizce yanlış bir şey açmak yerine açıkça reddedilir.</p>
+        <p>Ayrıca tarayıcının <strong>geri tuşu</strong> artık terminalde de çalışır.</p>
 <!-- GOVDE:BITIS -->
         </div>
         
