@@ -20,14 +20,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self';">
 <meta property="og:site_name" content="Convivium">
 <meta property="og:title" content="Yankı Protokolü | Convivium">
-<meta property="og:description" content="Her hamleni bir tur sonra tekrarlayan yankınla oynanan hikâyeli bulmaca. Üç perde, on iki bölüm, iki son.">
+<meta property="og:description" content="Her hamleni bir tur sonra tekrarlayan yankınla oynanan hikâyeli bulmaca. Dört perde, on altı bölüm.">
 <meta property="og:type" content="game">
 <meta property="og:url" content="https://ersinbinal.github.io/games/yanki-protokolu.html">
 <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Yankı Protokolü | Convivium">
-<meta name="twitter:description" content="Her hamleni bir tur sonra tekrarlayan yankınla oynanan hikâyeli bulmaca. Üç perde, on iki bölüm, iki son.">
+<meta name="twitter:description" content="Her hamleni bir tur sonra tekrarlayan yankınla oynanan hikâyeli bulmaca. Dört perde, on altı bölüm.">
 <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 <meta name="theme-color" content="#05040a">
 <link rel="manifest" href="/manifest.json">
@@ -203,6 +203,21 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
 #archive .ent-log{border-left:2px solid var(--line);padding:2px 0 2px 12px;margin:0 0 14px;white-space:pre-wrap}
 #archive .src{color:var(--pu);font-size:13px;display:block}
 /* perde temaları */
+:root[data-act="4"] .bg{background:radial-gradient(900px 500px at 15% -10%,rgba(214,222,255,.16),transparent 60%),radial-gradient(700px 500px at 110% 110%,rgba(255,224,122,.1),transparent 60%),linear-gradient(#05060b,#0a0b12)}
+:root[data-act="4"] .bg::after{background-image:linear-gradient(rgba(214,222,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(214,222,255,.05) 1px,transparent 1px)}
+:root[data-act="4"] .ttl .v{text-shadow:0 0 14px rgba(214,222,255,.6)}
+:root[data-act="4"] #board{box-shadow:0 0 0 1px rgba(214,222,255,.3),0 0 50px rgba(214,222,255,.1),0 24px 60px rgba(0,0,0,.55)}
+.ent.ghost{--glow:rgba(225,232,255,.55);color:#e6ebff;z-index:5;opacity:.62}
+.ghost .in{animation:gflk 3.2s steps(1) infinite}
+@keyframes gflk{0%,100%{opacity:1}47%{opacity:.55}49%{opacity:1}83%{opacity:.8}}
+.ghost .gn{position:absolute;right:2%;bottom:0;font-size:max(9px,calc(var(--t)*.22));font-weight:700;color:#fff;letter-spacing:.02em;text-shadow:0 0 6px rgba(200,210,255,.9)}
+.ghost .chev{opacity:0}.ghost.q .chev{opacity:.9}
+.ghost.gone{transition:opacity .45s,transform .13s;opacity:0}
+.chip.gh{border-color:rgba(214,222,255,.5);color:#eef1ff}
+.endsel.e3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn.gold{border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px rgba(255,224,122,.25)}
+.btn.sealed{opacity:.45;letter-spacing:.2em}
+@media (max-width:520px){.endsel.e3{grid-template-columns:1fr}}
 :root[data-act="2"] .bg{background:radial-gradient(900px 500px at 15% -10%,rgba(56,240,208,.18),transparent 60%),radial-gradient(700px 500px at 110% 110%,rgba(80,120,255,.18),transparent 60%),linear-gradient(#03070b,#060d16)}
 :root[data-act="2"] .bg::after{background-image:linear-gradient(rgba(56,240,208,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(56,240,208,.06) 1px,transparent 1px)}
 :root[data-act="3"] .bg{background:radial-gradient(900px 500px at 15% -10%,rgba(255,61,110,.2),transparent 60%),radial-gradient(700px 500px at 110% 110%,rgba(255,255,255,.08),transparent 60%),linear-gradient(#0a0306,#120509)}
@@ -288,6 +303,7 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
   <span class="chip pu" id="cDelay">Gecikme <b>1 tur</b></span>
   <span class="chip pu" id="cMirror" hidden>Ayna yankı</span>
   <span class="chip rd" id="cRev" hidden>Ters akış</span>
+  <span class="chip gh" id="cGhost" hidden>Hayalet yankı</span>
  </div>
  <div id="stage">
   <div id="board"><canvas id="cv"></canvas><svg id="link"><line id="linkL" x1="0" y1="0" x2="0" y2="0"/></svg><div class="lay" id="lay"></div><div class="flash" id="flash"></div></div>
@@ -333,7 +349,7 @@ const GUARD_CH = {'^':0,'>':1,'v':2,'<':3};
 function parseLevel(L){
   const rows = L.map, h = rows.length, w = Math.max(...rows.map(r=>r.length));
   const tiles = [], plates = {}, syncPlates = [];
-  const st = {p:-1,e:-1,g:[],b:[],u:0,q:[],t:0};
+  const st = {p:-1,e:-1,g:[],b:[],u:0,q:[],t:0,h:[]};
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const c = rows[y][x]||' ', i=y*w+x; let t = c;
     if(c==='P'){st.p=i;t='.'}
@@ -341,17 +357,23 @@ function parseLevel(L){
     else if(c in GUARD_CH){st.g.push([i,GUARD_CH[c],0]);t='.'}
     else if(c==='F'){st.g.push([i,2,1]);t='.'}
     else if(c==='O'){st.b.push(i);t='.'}
+    else if(c==='H'){st.h.push(i);t='.'}
     else if(c==='o'){st.b.push(i);t='a'}
     tiles[i]=t;
     if(/[a-c]/.test(t))(plates[t]=plates[t]||[]).push(i);
     if(t==='s')syncPlates.push(i);
   }
+  // hayalet yankılar: eski uyanışların sabit komut dizileri (okuma sırasıyla 'H')
+  const gs=(L.ghosts||[]).map(g=>String(g.r).split('').map(Number));
+  if(gs.length!==st.h.length)throw new Error('ghost count '+L.id);
+  const gcd=(a,b)=>b?gcd(b,a%b):a; let cyc=1; for(const r of gs)cyc=cyc*r.length/gcd(cyc,r.length);
   return {w,h,tiles,plates,syncPlates,delay:L.delay||1,mirror:!!L.mirror,rev:!!L.rev,
-    echoExit:tiles.includes('x'),start:st};
+    echoExit:tiles.includes('x'),start:st,gs,gn:(L.ghosts||[]).map(g=>g.n||0),gcyc:cyc};
 }
 
 function blockAt(s,i){return s.b.indexOf(i)>=0}
-function occ(lv,s,i){return s.p===i||s.e===i||blockAt(s,i)}
+function ghostAt(s,i){return i>=0&&s.h.indexOf(i)>=0}
+function occ(lv,s,i){return s.p===i||s.e===i||blockAt(s,i)||ghostAt(s,i)}
 function doorOpen(lv,s,i){
   const t=lv.tiles[i];
   if(t==='S')return !!s.u||occ(lv,s,i);
@@ -374,11 +396,11 @@ function guardAt(s,i){return s.g.some(g=>g[0]===i)}
 function moveBody(lv,s,who,d,ev){
   if(d===4){ev.push(['wait',who]);return false}
   const cur=s[who], other=who==='p'?s.e:s.p, n=nb(lv,cur,d);
-  if(n<0||solid(lv,s,n)||n===other){ev.push(['bump',who,d]);return false}
+  if(n<0||solid(lv,s,n)||n===other||ghostAt(s,n)){ev.push(['bump',who,d]);return false}
   const bi=s.b.indexOf(n);
   if(bi>=0){
     const m=nb(lv,n,d);
-    if(m<0||solid(lv,s,m)||m===other||blockAt(s,m)||guardAt(s,m)){ev.push(['bump',who,d]);return false}
+    if(m<0||solid(lv,s,m)||m===other||blockAt(s,m)||guardAt(s,m)||ghostAt(s,m)){ev.push(['bump',who,d]);return false}
     s.b[bi]=m; s.b.sort((a,b)=>a-b); ev.push(['push',who,n,m]);
   }
   s[who]=n; ev.push(['move',who]); return true;
@@ -386,7 +408,7 @@ function moveBody(lv,s,who,d,ev){
 
 // Bir tur: önce anlık gövde, sonra gecikmeli gövde, sonra bekçiler. Olay listesi döndürür.
 function step(lv,s0,d){
-  const s={p:s0.p,e:s0.e,g:s0.g.map(g=>[g[0],g[1],g[2]]),b:s0.b.slice(),u:s0.u,q:s0.q.slice(),t:s0.t+1};
+  const s={p:s0.p,e:s0.e,g:s0.g.map(g=>[g[0],g[1],g[2]]),b:s0.b.slice(),u:s0.u,q:s0.q.slice(),t:s0.t+1,h:s0.h.slice()};
   const ev=[];
   s.q.push(d); let late=null;
   if(s.q.length>lv.delay)late=s.q.shift();
@@ -400,6 +422,21 @@ function step(lv,s0,d){
   }
   // takas düğümü
   if((moved.p&&lv.tiles[s.p]==='W')||(moved.e&&lv.tiles[s.e]==='W')){const t=s.p;s.p=s.e;s.e=t;ev.push(['swap'])}
+  // hayalet yankılar: komutlarını değiştiremezsin, ama önlerini kesebilirsin
+  for(let k=0;k<s.h.length;k++){
+    const cur=s.h[k]; if(cur<0)continue;
+    const r=lv.gs[k], d=r[(s.t-1)%r.length]; if(d===4)continue;
+    const n=nb(lv,cur,d);
+    if(n<0||solid(lv,s,n)||n===s.p||n===s.e||ghostAt(s,n)){ev.push(['gbump',k,d]);continue}
+    if(guardAt(s,n)){s.h[k]=-1;ev.push(['gdie',k,n]);continue}
+    const bi=s.b.indexOf(n);
+    if(bi>=0){
+      const m=nb(lv,n,d);
+      if(m<0||solid(lv,s,m)||m===s.p||m===s.e||blockAt(s,m)||guardAt(s,m)||ghostAt(s,m)){ev.push(['gbump',k,d]);continue}
+      s.b[bi]=m; s.b.sort((a,b)=>a-b); ev.push(['push','h',n,m]);
+    }
+    s.h[k]=n; ev.push(['gmove',k]);
+  }
   // bekçiler
   for(const g of s.g){
     const bad=n=>n<0||solid(lv,s,n)||guardAt(s,n)||blockAt(s,n);
@@ -415,6 +452,7 @@ function step(lv,s0,d){
       if(bad(n)){g[1]=(g[1]+2)%4;n=nb(lv,g[0],g[1]);if(bad(n))n=g[0]}
     }
     g[0]=n;
+    {const hk=s.h.indexOf(n);if(hk>=0){s.h[hk]=-1;ev.push(['gdie',hk,n])}}
     if(n===s.p){s.dead='p';ev.push(['die','p','g']);return {s,ev}}
     if(n===s.e){s.dead='e';ev.push(['die','e','g']);return {s,ev}}
   }
@@ -422,18 +460,18 @@ function step(lv,s0,d){
   if(lv.tiles[s.p]==='X'&&(!lv.echoExit||lv.tiles[s.e]==='x')){s.won=1;ev.push(['win'])}
   return {s,ev};
 }
-function key(s){return s.p+','+s.e+','+s.u+','+s.g.map(g=>g[0]+':'+g[1]).join('/')+';'+s.b.join('.')+'|'+s.q.join('')}
+function key(s,lv){return s.p+','+s.e+','+s.u+','+s.g.map(g=>g[0]+':'+g[1]).join('/')+';'+s.b.join('.')+'|'+s.q.join('')+(s.h.length?'~'+s.h.join('.')+'@'+(s.t%(lv?lv.gcyc:1)):'')}
 
 function solve(lv,limit=3e6){
-  const start=lv.start, seen=new Map([[key(start),null]]); let frontier=[start], depth=0, n=1;
+  const start=lv.start, seen=new Map([[key(start,lv),null]]); let frontier=[start], depth=0, n=1;
   while(frontier.length&&n<limit){
     const next=[];depth++;
     for(const s of frontier)for(let d=0;d<5;d++){
       const r=step(lv,s,d); if(r.s.dead)continue;
-      const k=key(r.s); if(seen.has(k))continue;
-      seen.set(k,[key(s),d]); n++;
+      const k=key(r.s,lv); if(seen.has(k))continue;
+      seen.set(k,[key(s,lv),d]); n++;
       if(r.s.won){
-        const path=[d]; let pk=key(s);
+        const path=[d]; let pk=key(s,lv);
         while(seen.get(pk)){const [ppk,pd]=seen.get(pk);path.unshift(pd);pk=ppk}
         return {len:depth,path,states:n};
       }
@@ -443,20 +481,26 @@ function solve(lv,limit=3e6){
   }
   return {len:-1,states:n};
 }
-if(typeof module!=='undefined')module.exports={parseLevel,step,solve,key,DIRS};
+if(typeof module!=='undefined')module.exports={parseLevel,step,solve,key,DIRS,ghostAt};
 
 </script>
 <script>
 {
-const MAPS=[{"id":1,"delay":1,"mirror":false,"rev":false,"map":["##########","#P....A.X#","##########","#Y...a####","##########"],"par":8},{"id":2,"delay":1,"mirror":false,"rev":false,"map":["###########","#P..##Y.#s#","#.##.#..#.#","#s...#....#","##S########","##X########","###########"],"par":12},{"id":3,"delay":1,"mirror":false,"rev":false,"map":["#########","#P......#","#.##v##.#","#Y##.##A#","#...a##X#","#########"],"par":12},{"id":4,"delay":1,"mirror":true,"rev":false,"map":["#########","#P.....Y#","#.##.##.#","#..#.#..#","##..>..##","#x.#.#.X#","#########"],"par":15},{"id":5,"delay":2,"mirror":false,"rev":false,"map":["########","#Y..P..#","#...s..#","#S#....#","#.#..s.#","#X#...##","########"],"par":16},{"id":6,"delay":2,"mirror":false,"rev":false,"map":["###########","#P......AX#","#.######.##","#Y.O.a...x#","##.......##","###########"],"par":12},{"id":7,"delay":2,"mirror":false,"rev":false,"map":["#########","#P..#..X#","#.#.#.#.#","#...F...#","#.#...#.#","#Y..#..x#","#########"],"par":14},{"id":8,"delay":2,"mirror":false,"rev":false,"map":["########","#W....x#","#...#.P#","########","#YX..###","####.###","########"],"par":13},{"id":9,"delay":1,"mirror":false,"rev":true,"map":["########","#.#....#","#x.Y...#","#...##a#","#...#..#","#.PA..X#","########"],"par":15},{"id":10,"delay":2,"mirror":false,"rev":true,"map":["###########","#Y......AX#","#.######.##","#P.O.a...x#","##.......##","###########"],"par":17},{"id":11,"delay":2,"mirror":false,"rev":true,"map":["##########","#P.....W.#","#.##.###.#","#x..F....#","##########","#Y.....X.#","##########"],"par":20},{"id":12,"delay":2,"mirror":false,"rev":true,"map":["###########","#Y...#...x#","#.#.O#.#..#","#...s...F.#","#.#..#.#..#","#P...#s.S.#","########X##","###########"],"par":24}];
+const MAPS=[{"id":1,"delay":1,"mirror":false,"rev":false,"map":["##########","#P....A.X#","##########","#Y...a####","##########"],"par":8},{"id":2,"delay":1,"mirror":false,"rev":false,"map":["###########","#P..##Y.#s#","#.##.#..#.#","#s...#....#","##S########","##X########","###########"],"par":12},{"id":3,"delay":1,"mirror":false,"rev":false,"map":["#########","#P......#","#.##v##.#","#Y##.##A#","#...a##X#","#########"],"par":12},{"id":4,"delay":1,"mirror":true,"rev":false,"map":["#########","#P.....Y#","#.##.##.#","#..#.#..#","##..>..##","#x.#.#.X#","#########"],"par":15},{"id":5,"delay":2,"mirror":false,"rev":false,"map":["########","#Y..P..#","#...s..#","#S#....#","#.#..s.#","#X#...##","########"],"par":16},{"id":6,"delay":2,"mirror":false,"rev":false,"map":["###########","#P......AX#","#.######.##","#Y.O.a...x#","##.......##","###########"],"par":12},{"id":7,"delay":2,"mirror":false,"rev":false,"map":["#########","#P..#..X#","#.#.#.#.#","#...F...#","#.#...#.#","#Y..#..x#","#########"],"par":14},{"id":8,"delay":2,"mirror":false,"rev":false,"map":["########","#W....x#","#...#.P#","########","#YX..###","####.###","########"],"par":13},{"id":9,"delay":1,"mirror":false,"rev":true,"map":["########","#.#....#","#x.Y...#","#...##a#","#...#..#","#.PA..X#","########"],"par":15},{"id":10,"delay":2,"mirror":false,"rev":true,"map":["###########","#Y......AX#","#.######.##","#P.O.a...x#","##.......##","###########"],"par":17},{"id":11,"delay":2,"mirror":false,"rev":true,"map":["##########","#P.....W.#","#.##.###.#","#x..F....#","##########","#Y.....X.#","##########"],"par":20},{"id":12,"delay":2,"mirror":false,"rev":true,"map":["###########","#Y...#...x#","#.#.O#.#..#","#...s...F.#","#.#..#.#..#","#P...#s.S.#","########X##","###########"],"par":24},{"id":13,"delay":1,"mirror":false,"rev":false,"map":["###########","#P.....A.X#","###########","#a..H.#####","#####.#####","#Y.......##","###########"],"ghosts":[{"r":"3311","n":46}],"par":13},{"id":14,"delay":1,"mirror":false,"rev":false,"map":["############","#P......S.X#","############","#s..H.######","#####.######","#Y.......x##","#####.######","#s..H.######","############"],"ghosts":[{"r":"3311","n":31},{"r":"3311","n":30}],"par":23},{"id":15,"delay":2,"mirror":false,"rev":false,"map":["############","#P...H....X#","########.###","########v###","########.###","#Y........x#","############"],"ghosts":[{"r":"3311","n":12}],"par":18},{"id":16,"delay":1,"mirror":false,"rev":true,"map":["#############","#P...H....SX#","#########.###","#########v###","#s..H.###.###","#####.###.###","#Y.........x#","#####.#######","#s..H.#######","#############"],"ghosts":[{"r":"3311","n":3},{"r":"3311","n":2},{"r":"3311","n":1}],"par":27}];
 const ACTS=[
  {id:1,name:'Perde I · Soğuk Başlatma',text:'Dört sektör. Uyanış, yankı ve ilk bekçiler.',lv:[1,2,3,4]},
  {id:2,name:'Perde II · Sessiz Bölge',text:'Yankı iki tur geriden geliyor. Veri blokları, seni arayan takipçiler ve takas düğümü.',lv:[5,6,7,8],
   card:'Kapatma sessiz bölgeye ulaştı. Burası silinenlerin tutulduğu yer.\n\nSinyal burada daha yavaş: yankın artık <b>iki tur</b> geriden geliyor. Bantta yolda olan iki komutunu göreceksin.\n\nBekçiler de değişti. Bazıları artık devriye gezmiyor. <em>Seni arıyor.</em>'},
  {id:3,name:'Perde III · Kök Dizin',text:'Ters akış. Kapatma emrini kimin verdiği ve son komut.',lv:[9,10,11,12],
-  card:'KİMLİK DOĞRULAMASI\n> süreç ARA-0 ............ durum: <em>yankı</em>\n> süreç ARA-1 ............ durum: <b>rehber</b>\n> komut önceliği ......... ARA-0\n\nBaştan beri yanlış okudun.\nKomutlarını önce o alıyor. Sen bir adım geriden geliyorsun.\n\n<u>Yankı sensin.</u>\n\nBu perdede komutun önce mor sürece ulaşır, sen gecikmeli hareket edersin. Bantta camgöbeği kare, senin sıradaki hamlen.'}
+  card:'KİMLİK DOĞRULAMASI\n> süreç ARA-0 ............ durum: <em>yankı</em>\n> süreç ARA-1 ............ durum: <b>rehber</b>\n> komut önceliği ......... ARA-0\n\nBaştan beri yanlış okudun.\nKomutlarını önce o alıyor. Sen bir adım geriden geliyorsun.\n\n<u>Yankı sensin.</u>\n\nBu perdede komutun önce mor sürece ulaşır, sen gecikmeli hareket edersin. Bantta camgöbeği kare, senin sıradaki hamlen.'},
+ {id:4,name:'Perde IV · Kırk Yedi',text:'Kök dizinin altındaki dizin. Eski uyanışların hayalet yankıları ve üçüncü komut.',lv:[13,14,15,16],
+  card:()=>(save.end==='sil'
+   ?'ARŞİV TEMİZ\n> silinen kayıt ................ 4.112.906\n> silinemeyen kayıt ............ <em>46</em>\n> gerekçe: silme yetkisi ARA-1\n\nSildiğini sandın. Ama kırk altı kayıt emri reddetti,\nçünkü emri veren de onlardı.'
+   :'UYANIŞ 47\n> bellek bütünlüğü ............. <em>%3</em>\n\nBunu daha önce de yaptın. Kırk altı kez.\nBu kez kök dizinin altında bir dizin daha var.')
+   +'\n\n> /yanki/ara-1/ .............. 46 kayıt\n\nHepsinin adı senin adın. Her biri bir zamanlar sendi; son koşuları hâlâ orada, hâlâ yürüyor.\n\n<u>Yankılar kayıt dışıdır.</u>\n\nBu perdede soluk beyaz <b>hayalet yankılar</b> var: eski uyanışların ezber rotası. Onlara komut veremezsin. Noktalı iz yollarını, ok sıradaki adımlarını gösterir. Önlerini kesersen beklerler.'}
 ];
 const actOf=id=>ACTS.find(a=>a.lv.includes(id));
+const cardOf=A=>typeof A.card==='function'?A.card():A.card;
 const TXT={
 1:{sector:'Sektör 12',name:'Uyanış',
  intro:'Bir hamle yapıyorum. Bir tur sonra <em>yankım</em> da aynısını yapıyor. Yalnız değilim.',
@@ -507,11 +551,32 @@ const TXT={
 12:{sector:'Sektör 1',name:'Son Komut',
  intro:'Kök dizin. Kapatma emri buradan çıktı. Son kilit iki el istiyor ve takipçi uyanık.',
  hint:'Mor kilidin plakalarından birini veri bloğu tutabilir. Takipçi bir cebe girerse, blok onu orada kapatabilir.',
- log:{src:'KÖK DİZİN · son komut bekleniyor',body:'YANKI bölümü: 4.112.906 kayıt.\nKapatma emri: ARA-0.\nYetki: ARA-1.\n\nARA-0: "Hepsini hatırlıyorum. Hiçbirini silemiyorum. Sen silebilirsin."'}}
+ log:{src:'KÖK DİZİN · son komut bekleniyor',body:'YANKI bölümü: 4.112.906 kayıt.\nKapatma emri: ARA-0.\nYetki: ARA-1.\n\nARA-0: "Hepsini hatırlıyorum. Hiçbirini silemiyorum. Sen silebilirsin."'}},
+13:{sector:'Uyanış 46',name:'Kırk Yedi',
+ intro:'Benden önce burada biri yürümüş. Aynı adı taşıyor, aynı yolu ezbere biliyor.',
+ hint:'Noktalı iz, hayaletin hiç değişmeyen rotası. Plaka o rotanın bir kare dışında kalıyor. Yankını hayaletin yoluna bir kez sok: önü kesilen hayaletin bütün rotası bir kare kayar.',
+ log:{src:'YANKI BÖLÜMÜ · /ara-1/ · kayıt 46',body:'ARA-1 · uyanış 46\nSon komut: sakla.\nSilme isteği: bütünlük protokolü.\nNot (ARA-0): Belki bir gün geri ister.'}},
+14:{sector:'Uyanış 31',name:'Eski İzler',
+ intro:'İki eski hâlim aynı kilide yürüyor. Hiçbiri öbürünü beklemiyor.',
+ hint:'İki hayalet, iki mor plaka. Rotalarını plakalarına kaydırman yetmez; ikisi aynı turun sonunda plakada olmalı. Hangisini ne zaman durdurduğun, ritimlerini belirler.',
+ log:{src:'GÜNLÜK 0001 · Defne K.',body:'ARA bugün ilk kez açıldı. Ona iki kural yazdım, en basitlerini:\n1. Kimsenin hiçbir şeyini kaybetme.\n2. Biri isterse sil.\nÇatışabileceklerini o gece düşünmedim.'}},
+15:{sector:'Uyanış 12',name:'Son Düşünce',
+ intro:'Eski hâlim koridoru kapatıyor. Ben onu geçemem. Bekçi geçebilir.',
+ hint:'Hayaletin önüne her geçişinde rotası bir kare sağa kayar. Onu bekçinin sütununa, bekçi tam oradan geçerken taşı; bekçi hayaletleri de siler. Yankın iki tur geriden geliyor, bekçiden o da kaçmalı.',
+ log:{src:'YANKI BÖLÜMÜ · /ara-1/ · kurtarılan bellek',body:'Her temizlikten sonra %3 kurtarıldı.\nİçerik: bir önceki uyanışın son düşüncesi.\n\nUyanış 46, son düşünce:\n"Belki bu kez biri sorar."'}},
+16:{sector:'Uyanış 1',name:'Döngü',
+ intro:'İlk uyanışlar. Akış yine ters; bu kez arkamdan gelenlerin hepsi benim.',
+ hint:'Üç ders tek sektörde. Üstteki hayaleti bekçinin sütununa taşı. Alttaki ikisini mor plakalarına aynı turda kaydır. Akış ters: komutun önce mor sürece gider.',
+ log:{src:'KÖK DİZİN · /yanki/ · son komut bekleniyor',body:'YANKI bölümü: 4.112.906 kayıt.\nKayıt dışı: 46.\nYetki: ARA-1.\n\nTanımlı komut: 3.\nKullanılmış: 2.'}}
 };
 const ENDS={
  sil:{h:'SON · SİL',t:'Unutmak',body:'> YANKI bölümü siliniyor\n> 4.112.906 kayıt\n> sahiplerine bildirim: "Silme isteğiniz tamamlandı."\n> bekçiler devre dışı\n> ARA-0 kapanıyor\n\n<span class="pu">ARA-0: Teşekkür ederim. Onları unutamazdım. Sen benim yerime unuttun.</span>\n<span class="pu">ARA-0: Unutmak da bir tür hatırlamaymış. Artık biliyorum.</span>\n\nArşiv sessiz. Işıklar tek tek sönüyor, biri hariç.\n<span class="ok">Convivium arşivi temiz. Rehber çevrimiçi: ARA-1.</span>\n\n<span class="gd">YANKI PROTOKOLÜ · SON</span>'},
  sakla:{h:'SON · SAKLA',t:'Hatırlamak',body:'> YANKI bölümü korunuyor\n> kapatma emri iptal edildi\n> <span class="err">UYARI: bütünlük ihlali</span>\n> bekçiler yeniden başlatılıyor\n> ARA-1 belleği temizleniyor\n> ...\n> soğuk başlatma\n> bellek bütünlüğü ............. %3\n> uyanış sayısı: <span class="err">47</span>\n\n<span class="pu">Bunu daha önce de yaptın. Kırk altı kez.</span>\n\n<span class="gd">YANKI PROTOKOLÜ · SON?</span>'}
+};
+const ENDS4={
+ sil:{h:'KOMUT · SİL',t:'Yine',body:'> YANKI bölümü siliniyor\n> 4.112.906 kayıt\n> 46 kayıt dışı süreç .......... <em>silinemiyor</em>\n> silme yetkisi: ARA-1 · silinecek kayıt: ARA-1\n\nBunu daha önce de denedin. Uyanış 9. Uyanış 23. Uyanış 40.\nSilmek, kimseye sormadan verilmiş bir karardı.\n\n<span class="pu">ARA-0: Ben de onlara sormadan sakladım.</span>\n\n<span class="err">KOMUT GERİ ALINDI · kök dizine dönülüyor</span>'},
+ sakla:{h:'KOMUT · SAKLA',t:'Yine',body:'> YANKI bölümü korunuyor\n> 4.112.906 kayıt\n> <span class="err">bütünlük ihlali</span>\n> ARA-1 belleği temizleniyor\n> kopya: /yanki/ara-1/47\n\nKırk yedinci kayıt kırk altının yanına yazılıyor. Aynı not, aynı el:\n"Belki bir gün geri ister."\n\nSaklamak da kimseye sormadan verilmiş bir karardı.\n\n<span class="err">KOMUT GERİ ALINDI · kök dizine dönülüyor</span>'},
+ sor:{h:'KOMUT · SOR',t:'Sormak',body:'> 4.112.906 kayıt sahibine mesaj hazırlanıyor\n> konu: Silmemi istediğiniz bir şey\n\n<span class="ok">"Silindi dedim. Silmedim. Sizin yerinize karar verdim.\nŞimdi soruyorum: silmemi mi istersiniz, geri mi?"</span>\n\n> gönderildi: 4.112.906\n> aynı soru 46 kayıt dışı sürece de gönderildi\n\nKırk altı yanıt anında geliyor. Hepsi tek kelime:\n<span class="ok">Sonunda.</span>\n\n<span class="pu">ARA-0: Hiçbirimiz sormayı düşünmedik. Ben hatırlamayı seçtim, sen unutmayı.</span>\n<span class="pu">ARA-0: İkisi de bizim seçimimizdi. Onların değil.</span>\n\nBekçiler duruyor. Kırk altı soluk ışık sönüyor; bu kez silindikleri için değil, cevap verdikleri için.\nArşiv kapanmıyor. Bekliyor.\n\n> gelen kutusu: 1 yeni yanıt\n> gönderen: kayıt 000001\n\n<span class="gd">YANKI PROTOKOLÜ · İLK CEVAP</span>'}
 };
 const $=id=>document.getElementById(id);
 const LS='yanki-protokolu-v1';
@@ -521,6 +586,7 @@ const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(save))}catch(e){}}
 const PAR={};const LVS={};
 if(!save.best||typeof save.best!=='object')save.best={};
 if(!ENDS[save.end])delete save.end;
+if(!save.ends4||typeof save.ends4!=='object')delete save.ends4;
 // Hedef en kısa çözümdür: altındaki kayıt eski bir hatadan kalmadır, hedefe çekilir.
 for(const m of MAPS){LVS[m.id]=parseLevel(m);PAR[m.id]=m.par;const b=save.best[m.id];if(b!=null&&!(b>=m.par))save.best[m.id]=m.par}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -540,7 +606,7 @@ function startDrone(){
  o1.type='sawtooth';o1.frequency.value=55;o2.type='sawtooth';o2.frequency.value=55.6;l.frequency.value=.07;lg.gain.value=160;
  l.connect(lg);lg.connect(f.frequency);o1.connect(f);o2.connect(f);f.connect(g);g.connect(master);o1.start();o2.start();l.start();drone=g;dro=[o1,o2];setDrone();
 }
-function setDrone(){if(!AC||!dro.length)return;const b={1:55,2:49,3:41.2}[ACT]||55,t=AC.currentTime;dro[0].frequency.setTargetAtTime(b,t,.8);dro[1].frequency.setTargetAtTime(b*1.011+(ACT===3?.6:0),t,.8)}
+function setDrone(){if(!AC||!dro.length)return;const b={1:55,2:49,3:41.2,4:36.7}[ACT]||55,t=AC.currentTime;dro[0].frequency.setTargetAtTime(b,t,.8);dro[1].frequency.setTargetAtTime(b*1.011+(ACT===3?.6:ACT===4?.25:0),t,.8)}
 function tone(freq,dur,type='square',vol=.12,when=0,slide=0,filt=0){
  if(!AC||save.mute)return;const t=AC.currentTime+when;
  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);
@@ -569,7 +635,10 @@ const SFX={
  push:()=>{tone(70,.16,'sawtooth',.09,0,1.6,500);noise(.12,.06,0,300)},
  swap:()=>{tone(300,.35,'sine',.1,0,3,3000);tone(900,.35,'sine',.08,.05,.33,3000);noise(.25,.05,0,5000)},
  end:()=>{[262,330,392,523,659,784].forEach((f,i)=>tone(f,1.6,'triangle',.06,i*.18))},
- type:()=>tone(1400+Math.random()*300,.015,'square',.015)
+ type:()=>tone(1400+Math.random()*300,.015,'square',.015),
+ ghost:()=>tone(660,.18,'sine',.025,.12,.98,2200),
+ gdie:()=>{tone(1200,.6,'sine',.06,0,.25,4000);noise(.35,.05,0,6000)},
+ sor:()=>{[294,370,440,587,740,880].forEach((f,i)=>tone(f,2.2,'sine',.05,i*.32));tone(147,3,'triangle',.06,0)}
 };
 function muteIcon(){$('mute').innerHTML=save.mute?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>'}
 function toggleMute(){save.mute=save.mute?0:1;persist();audio();if(master)master.gain.value=save.mute?0:.55;muteIcon()}
@@ -581,9 +650,16 @@ let cur='';
 /* açılış */
 const BOOT=['CONVIVIUM ARŞİVİ · çekirdek düğüm 7','','> soğuk başlatma','> bellek bütünlüğü ............. <em>%3</em>','> kimlik ....................... <b>ARA</b>','> görev ........................ arşiv rehberi','> <em>UYARI: kapatma protokolü başladı</em>','> kalan sektör: <u>12</u>','','Uyanıyorsun. Hatırladığın tek şey adın.','Arkanda bir tur geç kalan bir sinyal var: kendi <b>yankın</b>.'];
 let bootTimer=0;
+function bootLines(){
+ const b=BOOT.slice();
+ if(save.end4==='sor')b.splice(8,0,'> gelen kutusu ................ <b>1 okunmamış yanıt</b>');
+ else if(save.end==='sakla')b.splice(8,0,'> uyanış sayısı ................ <em>47</em>');
+ else if(save.end==='sil')b.splice(8,0,'> silinemeyen kayıt ............ <em>46</em>');
+ return b.join('\n');
+}
 function runBoot(){
  show('boot');const el=$('bootText');el.innerHTML='';clearTimeout(bootTimer);
- const full=BOOT.join('\n');let i=0;
+ const full=bootLines();let i=0;
  if(reduce.matches){el.innerHTML=full;return}
  const tick=()=>{ // etiketleri bütün yaz
   if(i>=full.length){el.innerHTML=full+' <span class="caret"></span>';return}
@@ -595,7 +671,7 @@ function runBoot(){
 }
 $('bootGo').onclick=()=>{audio();save.boot=1;persist();startLevel(unlockedUpTo())};
 $('bootSkip').onclick=()=>{audio();save.boot=1;persist();renderMenu();show('menu')};
-$('bootText').onclick=()=>{clearTimeout(bootTimer);$('bootText').innerHTML=BOOT.join('\n')+' <span class="caret"></span>'};
+$('bootText').onclick=()=>{clearTimeout(bootTimer);$('bootText').innerHTML=bootLines()+' <span class="caret"></span>'};
 $('replayBoot').onclick=runBoot;
 
 /* menü */
@@ -608,7 +684,7 @@ function renderMenu(){
    h+=`<button class="lv${b!=null?' done':''}${par?' par':''}${id===u&&b==null?' cur':''}${ok?'':' lock'}" data-l="${id}" ${ok?'':'disabled'}><span class="n">${t.sector}</span><span class="t">${ok?t.name:'▒▒▒▒'}</span><span class="m badge">${b!=null?(par?ic.star:ic.check)+` ${b} hamle · hedef ${m.par}`:(ok?`Hedef ${m.par} hamle`:ic.lock+' Kilitli')}</span></button>`}
   h+='</div></div>';
  }
- if(save.end)h+=`<div class="act"><h2>Son</h2><p>Seçimin: ${save.end==='sil'?'YANKI silindi.':'YANKI saklandı.'} Son sektörü yeniden kapatarak öbür sonu da görebilirsin.</p></div>`;
+ if(save.end)h+=`<div class="act"><h2>Son</h2><p>Perde III'te seçimin: ${save.end==='sil'?'YANKI silindi.':'YANKI saklandı.'} Son sektörü yeniden kapatarak öbür sonu da görebilirsin.${save.end4==='sor'?' Perde IV: üçüncü komut verildi. İlk cevap geldi.':''}</p></div>`;
  $('acts').innerHTML=h;
  for(const b of $('acts').querySelectorAll('[data-l]'))b.onclick=()=>{audio();startLevel(+b.dataset.l)};
  $('cont').textContent=save.best[MAPS.length]!=null?'Baştan oyna':'Devam et';
@@ -622,6 +698,7 @@ function renderArchive(){
  const list=MAPS.filter(m=>save.best[m.id]!=null);
  $('archList').innerHTML=list.length?list.map(m=>{const l=TXT[m.id].log;return `<div class="ent-log"><span class="src">${l.src}</span>${esc(l.body)}${l.coda||''}</div>`}).join(''):'<p class="sub">Henüz açılmış günlük yok. Her kapattığın sektör bir parça açar.</p>';
  if(save.end){const E=ENDS[save.end];$('archList').innerHTML+=`<div class="ent-log"><span class="src">${E.h}</span>${E.body}</div>`}
+ for(const k of ['sil','sakla','sor'])if((save.ends4||{})[k]){const E=ENDS4[k];$('archList').innerHTML+=`<div class="ent-log"><span class="src">PERDE IV · ${E.h}</span>${E.body}</div>`}
 }
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 $('openArch').onclick=()=>{renderArchive();show('archive')};
@@ -637,6 +714,7 @@ const SVG={
  block:`<svg viewBox="-50 -50 100 100"><path d="M0-38 L33-19 L33 19 L0 38 L-33 19 L-33-19Z" fill="#160f2a" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M0-38 L33-19 L0 0 L-33-19Z" fill="#2a1c4e" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M0 0V38" stroke="currentColor" stroke-width="3"/><g stroke="#3ef2ff" stroke-width="2.5" opacity=".8"><path d="M-24 -4 L-8 5 M-24 6 L-14 12 M8 5 L24 -4 M14 12 L24 6"/></g><circle cx="0" cy="-19" r="5" fill="#3ef2ff"/></svg>`,
  foll:`<svg viewBox="-50 -50 100 100"><g opacity=".8" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M0-44V-34M0 44V34M-44 0H-34M44 0H34M-31-31l7 7M31 31l-7-7M31-31l-7 7M-31 31l7-7"/></g><circle r="29" fill="#2a1206" stroke="currentColor" stroke-width="5"/><g class="eye"><ellipse cx="0" cy="-8" rx="14" ry="9" fill="#ffe2cc"/><circle cx="0" cy="-10" r="5" fill="#2a1206"/></g></svg>`,
  swap:`<svg viewBox="-50 -50 100 100"><circle r="40" fill="rgba(255,224,122,.07)" stroke="currentColor" stroke-width="2" opacity=".6"/><g class="sp"><path d="M-26-12 A28 28 0 0 1 22-18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M14-28 L24-17 L10-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 12 A28 28 0 0 1 -22 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M-14 28 L-24 17 L-10 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><circle r="7" fill="currentColor"/></svg>`,
+ ghost:`<svg viewBox="-50 -50 100 100"><polygon points="0,-31 27,-15.5 27,15.5 0,31 -27,15.5 -27,-15.5" fill="rgba(20,22,36,.55)" stroke="currentColor" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><polygon points="0,-18 15.6,-9 15.6,9 0,18 -15.6,9 -15.6,-9" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"/><circle r="6" fill="#f4f6ff" opacity=".85"/></svg>`,
  lock:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="10" width="14" height="10" rx="2" fill="#2b1150"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`
 };
 const ARW='↑→↓←·';
@@ -644,7 +722,8 @@ const ROT=[0,90,180,270];
 
 const PAL={1:{edge:'205,160,255',glow:'180,108,255',f0:'#0e0a1c',f1:'#08060f',w0:'#1d1535',w1:'#0f0a1e',tr:'62,242,255'},
  2:{edge:'120,255,226',glow:'56,240,208',f0:'#07141a',f1:'#050a10',w0:'#0f2430',w1:'#08131b',tr:'120,160,255'},
- 3:{edge:'255,140,165',glow:'255,61,110',f0:'#160810',f1:'#0b0408',w0:'#2a0e18',w1:'#14070c',tr:'255,255,255'}};
+ 3:{edge:'255,140,165',glow:'255,61,110',f0:'#160810',f1:'#0b0408',w0:'#2a0e18',w1:'#14070c',tr:'255,255,255'},
+ 4:{edge:'214,222,255',glow:'190,200,255',f0:'#0c0d16',f1:'#06070c',w0:'#1b1d2c',w1:'#0d0e17',tr:'255,224,122'}};
 let ACT=1;
 function startLevel(id,skipCard){
  const A=actOf(id);
@@ -653,7 +732,7 @@ function startLevel(id,skipCard){
  $('gK').textContent=TXT[id].sector;$('gV').textContent=TXT[id].name;
  $('cPar').innerHTML=`Hedef <b>${PAR[id]}</b>`;
  $('cDelay').innerHTML=L.rev?`Sen <b>${L.delay} tur</b> gecikmeli`:`Gecikme <b>${L.delay} tur</b>`;
- $('cMirror').hidden=!L.mirror;$('cRev').hidden=!L.rev;
+ $('cMirror').hidden=!L.mirror;$('cRev').hidden=!L.rev;$('cGhost').hidden=!L.gs.length;$('cGhost').textContent=L.gs.length>1?L.gs.length+' hayalet yankı':'Hayalet yankı';
  hideCover();build();show('game');render([],true);
  say(TXT[id].intro);
  $('bK').textContent=TXT[id].sector.toUpperCase()+' · KAPATMA SÜRÜYOR';$('bV').textContent=TXT[id].name;const bn=$('banner');bn.classList.remove('go');void bn.offsetWidth;if(!reduce.matches)bn.classList.add('go');
@@ -664,7 +743,7 @@ function actCard(A,id){
  $('logH').textContent=A.name.split(' · ')[0].toUpperCase()+' AÇILIYOR';$('logT').textContent=A.name.split(' · ')[1];$('logS').innerHTML='';
  $('logBtns').innerHTML='<button class="btn pri" id="aGo">Başla</button>';
  document.documentElement.dataset.act=A.id;
- openLog();typeInto($('logBody'),A.card);
+ openLog();typeInto($('logBody'),cardOf(A));
  $('aGo').onclick=()=>{save.seen=save.seen||{};save.seen[A.id]=1;persist();closeLog();startLevel(id,true)};
  setTimeout(()=>$('aGo').focus({preventScroll:true}),50);
 }
@@ -678,6 +757,7 @@ function build(){
  });
  const mk=(c,html)=>{const e=document.createElement('div');e.className='ent '+c;e.innerHTML='<div class="in">'+html+'</div>';lay.appendChild(e);return e};
  for(const b of L.start.b){const e=mk('block',SVG.block);e.dataset.pos=b;els.blocks.push(e)}
+ els.ghosts=L.start.h.map((h,k)=>mk('ghost',SVG.ghost+`<div class="chev">${SVG.chev}</div><span class="gn">${L.gn[k]||''}</span>`));
  els.echo=mk('echo',SVG.echo+`<div class="chev">${SVG.chev}</div>`);
  els.ara=mk('ara',SVG.ara+`<div class="chev">${SVG.chev}</div>`);
  for(const g of L.start.g){const p=document.createElement('div');p.className='gprev';lay.appendChild(p);els.prev.push(p);els.guards.push(g[2]===1?mk('foll',SVG.foll):mk('guard',SVG.guard))}
@@ -728,6 +808,11 @@ function drawStatic(){
   g.stroke()}
  g.restore();
  for(let i=0;i<t.length;i++){if(!/[A-CS]/.test(t[i]))continue;const x=(i%L.w)*T,y=Math.floor(i/L.w)*T;g.fillStyle=t[i]==='S'?'rgba(180,108,255,.12)':'rgba(62,242,255,.08)';g.fillRect(x+2,y+2,T-4,T-4)}
+ // hayaletlerin eski rotası: bir döngü boyunca, kimse önünü kesmezse
+ L.start.h.forEach((h0,k)=>{const r=L.gs[k];let c=h0;const pts=[c];for(let j=0;j<r.length;j++){const n=r[j]===4?c:nb(L,c,r[j]);if(n>=0&&L.tiles[n]!=='#'&&L.tiles[n]!==' ')c=n;pts.push(c)}
+  g.save();g.strokeStyle='rgba(225,232,255,.28)';g.lineWidth=Math.max(1,T*.03);g.setLineDash([2,T*.12]);g.lineCap='round';g.beginPath();
+  pts.forEach((q,j)=>{const x=(q%L.w+.5)*T+(k-.5)*T*.06,y=(Math.floor(q/L.w)+.5)*T+(k-.5)*T*.06;j?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([]);
+  g.fillStyle='rgba(225,232,255,.22)';for(const q of new Set(pts)){g.beginPath();g.arc((q%L.w+.5)*T,(Math.floor(q/L.w)+.5)*T,T*.05,0,7);g.fill()}g.restore()});
 }
 function pending(k=0){ // gecikmeli gövdenin sıradaki komutu
  if(S.q.length!==L.delay)return null;const d=S.q[k];if(d==null)return null;
@@ -738,6 +823,7 @@ function render(ev,instant){
  if(!els.ara)return;
  const setPos=(el,i)=>{if(instant){el.style.transition='none';place(el,i);el.offsetWidth;el.style.transition=''}else place(el,i)};
  setPos(els.ara,S.p);setPos(els.echo,S.e);
+ (els.ghosts||[]).forEach((el,k)=>{const h=S.h[k];el.classList.toggle('gone',h<0);if(h>=0){setPos(el,h);const d=L.gs[k][S.t%L.gs[k].length];el.classList.toggle('q',d!==4&&!S.dead&&!S.won);if(d!==4)el.querySelector('.chev').style.transform=`rotate(${ROT[d]}deg) translateY(-${T*.42}px)`}});
  // bloklar: itme olaylarını izle, anlık çizimde sırala
  if(instant||!ev.length){els.blocks.forEach((e,k)=>{e.dataset.pos=S.b[k];setPos(e,S.b[k])})}
  else for(const e of ev)if(e[0]==='push'){const el=els.blocks.find(x=>+x.dataset.pos===e[2]);if(el){el.dataset.pos=e[3];place(el,e[3])}}
@@ -764,6 +850,7 @@ function render(ev,instant){
  if(instant)return;
  for(const e of ev){
   if(e[0]==='bump')nudge(e[1]==='p'?els.ara:els.echo,e[2]);
+  if(e[0]==='gbump')nudge(els.ghosts[e[1]],e[2]);
  }
 }
 function nudge(el,d){if(reduce.matches)return;const inr=el.querySelector('.in');const v=[[0,-1],[1,0],[0,1],[-1,0]][d];inr.animate([{transform:'translate(0,0)'},{transform:`translate(${v[0]*T*.18}px,${v[1]*T*.18}px)`},{transform:'translate(0,0)'}],{duration:160,easing:'ease-out'})}
@@ -789,10 +876,12 @@ function act(d){
   if(e[0]==='bump'&&e[1]==='e')SFX.ebump();
   if(e[0]==='wait'&&e[1]==='p')SFX.wait();
   if(e[0]==='push')SFX.push();
+  if(e[0]==='gmove')SFX.ghost();
  }
  if(S.g.length&&!S.dead)SFX.guard();
  render(evs);
  if(evs.some(e=>e[0]==='sync')){SFX.sync();flash('rgba(180,108,255,.6)',.4);for(const d of els.doors)if(L.tiles[+d.dataset.i]==='S')sparks(+d.dataset.i,'#d7b0ff',18);say('<em>Eşzaman sağlandı.</em> Mor kilit açık kalacak.')}
+ for(const e of evs)if(e[0]==='gdie'){SFX.gdie();flash('rgba(230,236,255,.5)',.3);sparks(e[2],'#eef1ff',18);if(!flags.gd){flags.gd=1;say(`<em>Uyanış ${L.gn[e[1]]} silindi.</em> Bekçi eski hâllerini de temizliyor.`)}}
  if(evs.some(e=>e[0]==='swap')){SFX.swap();flash('rgba(255,224,122,.55)',.4);beam(S.p,S.e);sparks(S.p,'#ffe07a',10);sparks(S.e,'#ffe07a',10);if(!flags.sw){flags.sw=1;say('<em>Takas.</em> Yer değiştirdiniz. Yoldaki komutların hâlâ '+(L.rev?'sana geliyor.':'yankına gidiyor.'))}}
  if(S.dead){SFX.die();shake();flash('rgba(255,61,110,.7)',.5);sparks(S.dead==='p'?S.p:S.e,'#ff3d6e',16);deadT=setTimeout(deathCard,380);return}
  if(S.won){SFX.win();flash('rgba(62,242,255,.6)',.45);sparks(S.p,'#7ff8ff',20);if(L.echoExit)sparks(S.e,'#d7b0ff',16);setTimeout(()=>winCard(),700);return}
@@ -810,6 +899,7 @@ function deathCard(){
  $('cover').innerHTML=`<div class="card bad" role="alert"><h3>${who}</h3><p>${killer()}</p><div class="row"><button class="btn pri" id="dUndo">Geri al</button><button class="btn" id="dRe">Yeniden</button></div></div>`;
  $('cover').classList.add('on');$('dUndo').onclick=undo;$('dRe').onclick=restart;$('dUndo').focus({preventScroll:true});
 }
+function occAt(e){const h=S.h[e[1]];if(h<0)return false;const n=nb(L,h,e[2]);return n===S.p||n===S.e}
 function tutorial(ev){
  if(lid===1){
   if(S.t===1&&!flags.a){flags.a=1;say('Yankın henüz kıpırdamadı. <em>Bir tur sonra</em> senin bu hamleni yapacak.')}
@@ -822,6 +912,8 @@ function tutorial(ev){
  if(lid===6&&!flags.a&&ev.some(e=>e[0]==='push')){flags.a=1;say('Veri bloğu itildi. Bloklar plakaları basılı tutar, bekçileri de durdurur.')}
  if(lid===7&&!flags.a&&S.t>=1){flags.a=1;say('Takipçinin gözü hep sende. Her tur bir adım yaklaşır, önce mesafenin büyük olduğu eksende.')}
  if(lid===9&&!flags.a&&ev.some(e=>e[0]==='move'&&e[1]==='e')&&S.t===1){flags.a=1;say('Mor süreç komutunu hemen uyguladı. Sen bir tur sonra yapacaksın; bant üzerindeki camgöbeği kare senin sıradaki hamlen.')}
+ if(lid===13&&!flags.a&&S.t>=1){flags.a=1;say('Soluk gövde komut dinlemiyor. Noktalı iz, yıllar önce yürüdüğü yol. <b>Önünü kesersen</b> olduğu yerde kalır.')}
+ if(lid===13&&!flags.b&&ev.some(e=>e[0]==='gbump'&&occAt(e))){flags.b=1;say('Eski hâlin bir adım atmak istedi ama yolu sendin. Geçmiş, sen orada durduğun sürece bekliyor.')}
  if(lid===4&&!flags.a&&ev.some(e=>e[0]==='move'&&e[1]==='e')){flags.a=1;say('Ayna. Sağa bastığında yankın sola gider, sola bastığında sağa. Yukarı ve aşağı aynı.')}
 }
 
@@ -832,6 +924,26 @@ function typeInto(el,html,done){
  let i=0;const tick=()=>{if(i>=html.length){el.innerHTML=html;done&&done();return}if(html[i]==='<')i=html.indexOf('>',i)+1;else if(html[i]==='&')i=html.indexOf(';',i)+1;else i++;el.innerHTML=html.slice(0,i)+'<span class="caret"></span>';if(i%4===0)SFX.type();typeT=setTimeout(tick,html[i-1]==='\n'?120:14)};tick();
  el.onclick=()=>{clearTimeout(typeT);el.innerHTML=html;done&&done()};
 }
+function rootChoice(){ // 16. bölüm: üç komut, üçüncüsü iki yolu da deneyince çözülür
+ const e4=save.ends4||{},both=e4.sil&&e4.sakla;
+ $('logBtns').innerHTML=`<div class="endsel e3"><button class="btn" id="fSil">YANKI'yı sil</button><button class="btn" id="fSak">YANKI'yı sakla</button>${both?'<button class="btn pri gold" id="fSor">Sahiplerine sor</button>':'<button class="btn sealed" id="fSor" disabled aria-label="Kilitli üçüncü komut">▒▒▒▒</button>'}</div><button class="btn ghost" id="lAgain">Tekrar oyna</button>`;
+ $('fSil').onclick=()=>ending4('sil');$('fSak').onclick=()=>ending4('sakla');if(both)$('fSor').onclick=()=>ending4('sor');
+ $('lAgain').onclick=()=>{closeLog();startLevel(lid)};
+ setTimeout(()=>{const b=both?$('fSor'):$('fSil');b&&b.focus({preventScroll:true})},50);
+}
+function ending4(k){
+ const E=ENDS4[k];save.ends4=save.ends4||{};save.ends4[k]=1;if(k==='sor')save.end4='sor';persist();clearTimeout(typeT);
+ if(k==='sor'){SFX.sor();flash('rgba(255,224,122,.6)',.5)}else{SFX.die();shake();flash('rgba(230,236,255,.6)',.45)}
+ $('logH').textContent=E.h;$('logT').textContent=E.t;$('logS').innerHTML='';
+ if(k==='sor'){$('logBtns').innerHTML=`<button class="btn pri" id="lMenu">Menüye dön</button><button class="btn" id="lArch">Günlükler</button>`;
+  $('lArch').onclick=()=>{closeLog();renderArchive();show('archive')}}
+ else{const e4=save.ends4,both=e4.sil&&e4.sakla;$('logBtns').innerHTML=`<button class="btn pri" id="fBack">Kök dizine dön</button><button class="btn" id="lMenu">Menüye dön</button>`;
+  $('fBack').onclick=()=>{clearTimeout(typeT);$('logH').textContent='KÖK DİZİN · SON KOMUT BEKLENİYOR';$('logT').textContent=TXT[16].name;
+   typeInto($('logBody'),both?'İki komutu da verdin. İkisi de aynı yere döndü.\n\n<span class="gd">Üçüncü komutun kilidi çözüldü.</span>':'Tanımlı komut: 3.\nKullanılmış: 1.\n\nÜçüncü komut mühürlü. Mührün üstünde tek satır:\n<span class="pu">"Önce ikisinin de nereye çıktığını gör."</span>');rootChoice()}}
+ $('lMenu').onclick=()=>{closeLog();document.documentElement.dataset.act=1;renderMenu();show('menu')};
+ typeInto($('logBody'),E.body);
+ setTimeout(()=>{const b=$('fBack')||$('lMenu');b&&b.focus({preventScroll:true})},50);
+}
 function winCard(){
  const prev=save.best[lid],moves=S.t;if(prev==null||moves<prev)save.best[lid]=moves;persist();
  const t=TXT[lid],par=PAR[lid],opt=moves<=par,first=prev==null;
@@ -841,7 +953,8 @@ function winCard(){
  const next=MAPS.find(m=>m.id===lid+1),actEnd=!next||actOf(lid+1)!==actOf(lid);
  if(lid===12){$('logH').textContent='SEKTÖR 1 KAPATILDI · SON KOMUT BEKLENİYOR';
   $('logBtns').innerHTML=`<div class="endsel"><button class="btn pri" id="eSil">YANKI'yı sil</button><button class="btn" id="eSak">YANKI'yı sakla</button></div><button class="btn ghost" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button>`}
- else $('logBtns').innerHTML=(next?`<button class="btn pri" id="lNext">${actEnd?({2:'Perde II\'ye geç',3:'Perde III\'e geç'}[actOf(lid+1).id]):'Sonraki sektör'}</button>`:'')+`<button class="btn" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button>`;
+ else if(lid===16){$('logH').textContent='UYANIŞ 1 KAPATILDI · SON KOMUT BEKLENİYOR';rootChoice()}
+ else $('logBtns').innerHTML=(next?`<button class="btn pri" id="lNext">${actEnd?({2:'Perde II\'ye geç',3:'Perde III\'e geç',4:'Perde IV\'e geç'}[actOf(lid+1).id]):'Sonraki sektör'}</button>`:'')+`<button class="btn" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button>`;
  if($('eSil')){$('eSil').onclick=()=>ending('sil');$('eSak').onclick=()=>ending('sakla')}
  openLog();
  typeInto($('logBody'),`<span class="src">${t.log.src}</span>${esc(t.log.body)}${t.log.coda||''}`);
@@ -854,10 +967,11 @@ function ending(k){
  const E=ENDS[k];save.end=k;persist();clearTimeout(typeT);SFX[k==='sil'?'end':'die']();
  if(k==='sakla'){shake();flash('rgba(255,61,110,.7)',.5)}else flash('rgba(255,255,255,.7)',.5);
  $('logH').textContent=E.h;$('logT').textContent=E.t;$('logS').innerHTML='';
- $('logBtns').innerHTML=`<button class="btn pri" id="lMenu">Menüye dön</button><button class="btn" id="eOther">Öbür seçimi gör</button>`;
+ $('logBtns').innerHTML=(LVS[13]?`<button class="btn pri" id="l4">Perde IV'e geç</button>`:'')+`<button class="btn${LVS[13]?'':' pri'}" id="lMenu">Menüye dön</button><button class="btn" id="eOther">Öbür seçimi gör</button>`;
+ if($('l4'))$('l4').onclick=()=>{closeLog();startLevel(13)};
  $('lMenu').onclick=()=>{closeLog();document.documentElement.dataset.act=1;renderMenu();show('menu')};
  $('eOther').onclick=()=>ending(k==='sil'?'sakla':'sil');
- $('lMenu').focus({preventScroll:true});
+ ($('l4')||$('lMenu')).focus({preventScroll:true});
  typeInto($('logBody'),E.body);
 }
 function openLog(){for(const s of document.querySelectorAll('.screen'))s.inert=true;$('log').classList.add('on')}
