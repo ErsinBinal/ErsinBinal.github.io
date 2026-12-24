@@ -102,7 +102,8 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
 .badge svg{width:14px;height:14px}
 
 /* oyun */
-#game{padding:10px 12px 16px;gap:8px;min-height:100%}
+#game{position:relative;padding:8px 12px;gap:6px;height:100%;height:100dvh;min-height:0}
+#game>*{flex-shrink:0}
 .top{width:min(980px,100%);display:flex;align-items:center;gap:10px}
 .ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(16,12,30,.7);display:grid;place-items:center;flex:none}
 .ib svg{width:20px;height:20px}
@@ -114,7 +115,7 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
 .chip b{color:var(--ink);font-weight:600}
 .chip.cy{border-color:rgba(62,242,255,.4)}.chip.pu{border-color:rgba(180,108,255,.6);color:#d7b8ff}
 .chip.over b{color:var(--red)}
-#stage{position:relative;width:min(980px,100%);display:grid;place-items:center;padding:6px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:relative;width:min(980px,100%);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 #board{position:relative;border-radius:10px;box-shadow:0 0 0 1px rgba(180,108,255,.25),0 0 50px rgba(180,108,255,.12),0 24px 60px rgba(0,0,0,.55)}
 #board canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
 .lay{position:absolute;inset:0}
@@ -175,18 +176,32 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
 #say.sol{-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),rgba(0,0,0,.25));mask-image:linear-gradient(#000 calc(100% - 18px),rgba(0,0,0,.25))}
 #sayOlc{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
 #say b,#sayOlc b{color:var(--cy);font-weight:600}#say em{color:#d7b8ff;font-style:normal}#say .who{color:var(--dim)}
+.tape>span{white-space:nowrap}
+#cMoves b{display:inline-block;min-width:2ch;text-align:center}
 .tape{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
 .cells{display:flex;gap:4px}
 .cells span{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;border:1px solid rgba(180,108,255,.2);color:var(--mut);font-size:14px;background:rgba(16,12,30,.6)}
 .cells span.nx{border-color:var(--pu);color:#fff;background:rgba(180,108,255,.25);box-shadow:0 0 12px rgba(180,108,255,.5)}
 .ctrl{width:min(620px,100%);display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+#game .ctrl{margin-top:auto}
 .pad{display:none;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:6px}
 .pad button{border:1px solid var(--line);background:rgba(16,12,30,.75);border-radius:12px;display:grid;place-items:center}
 .pad button:active{background:rgba(62,242,255,.2);border-color:var(--cy)}
 .pad svg{width:22px;height:22px}
 .pad .w{font-size:13px;color:var(--mut)}
 .side{display:flex;flex-direction:column;gap:8px}
-@media (pointer:coarse),(max-width:600px){.pad{display:grid}.keys,#bWait{display:none}.side .btn{padding:9px 12px;font-size:14px}}
+@media (pointer:coarse),(max-width:600px){.pad{display:grid}.keys,#bWait{display:none}.side .btn{padding:9px 12px;font-size:14px}.pad .w{font-size:12px;padding:0}}
+@media (pointer:fine) and (min-width:601px){#game .side{flex-direction:row}}
+@media (pointer:coarse) and (orientation:portrait),(max-width:600px){.chip{font-size:12px;padding:2px 8px}.hud{gap:4px}#say,#sayOlc{font-size:14px;line-height:1.45}.pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:5px}.ctrl{flex-wrap:nowrap;gap:8px}.side .btn{padding:9px 8px}.cells{gap:2px}}
+@media (pointer:coarse) and (orientation:portrait) and (max-height:660px){.pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}#say,#sayOlc{font-size:13px;line-height:1.4}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:500px){
+#game.on{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:4px 12px;align-items:start}
+#game .top{grid-column:2;grid-row:1}#game .ttl{display:flex;gap:8px;justify-content:center;align-items:baseline}#game .ttl .v{font-size:20px}
+#game .hud{grid-column:2;grid-row:2;gap:3px}#game .chip{font-size:12px;padding:1px 7px}
+#stage{grid-column:1;grid-row:1/6;align-self:center}
+#say{grid-column:2;grid-row:3;font-size:12px;line-height:1.35;min-height:0;max-height:100%}
+.tape{grid-column:2;grid-row:4;justify-self:center}.tape>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ctrl{grid-column:2;grid-row:5;flex-wrap:nowrap}.pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:3px}}
 #trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
 #bUndo.cikmaz{border-color:var(--gold)}
 .carp{position:absolute;background:currentColor;z-index:3}
@@ -799,12 +814,20 @@ function isV(i){ // kapı dikey bir koridordaysa çubuklar yatay
  const w=L.w,t=L.tiles,open=j=>t[j]&&t[j]!=='#'&&t[j]!==' ';
  return open(i-w)||open(i+w)?!(open(i-1)||open(i+1))||false:false;
 }
+const YATAY=matchMedia('(pointer:coarse) and (orientation:landscape) and (max-height:500px)');
 function layout(){
  if(!L)return;
- const st=$('stage'),W=Math.min(st.clientWidth||innerWidth,980)-4;
- const fine=matchMedia('(pointer:coarse),(max-width:600px)').matches;
- const Hmax=Math.max(220,innerHeight-(fine?400:300));
- T=Math.max(22,Math.min(68,Math.floor(Math.min(W/L.w,Hmax/L.h))));
+ const st=$('stage'),W=Math.min(st.clientWidth||innerWidth,980)-4,gm=$('game'),yat=YATAY.matches,sy=$('say'),olc=$('sayOlc');
+ // metin alanı, bölümde çıkabilecek en uzun iletinin yüksekliğini baştan ayırır: tuşlar yerinden oynamaz
+ let mx=0,Hmax=gm.clientHeight-16;
+ if(yat)sy.style.minHeight=sy.style.maxHeight='';
+ else{
+  olc.style.width=sy.offsetWidth+'px';for(const q of iletiler()){olc.innerHTML=q;mx=Math.max(mx,olc.offsetHeight)}olc.innerHTML='';
+  Hmax-=mx+6;for(const c of gm.children)if(c!==st&&c!==sy&&!('yok' in c.dataset))Hmax-=c.offsetHeight+6;
+  const ek=Math.min(mx-56,Math.max(0,Math.ceil(Math.min(26,W/L.w)*L.h-Hmax)));if(ek>0){mx-=ek;Hmax+=ek}
+  sy.style.minHeight=sy.style.maxHeight=mx+'px';
+ }
+ T=Math.max(22,Math.min(68,Math.floor(Math.min(W/L.w,Hmax/L.h))));solma();
  const b=$('board');b.style.width=T*L.w+'px';b.style.height=T*L.h+'px';document.documentElement.style.setProperty('--t',T+'px');
  drawStatic();
  for(const d of [...els.doors,...els.plates,...els.portals,...els.swaps])place(d,+d.dataset.i);
