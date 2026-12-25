@@ -39,7 +39,7 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
   <link rel="stylesheet" href="/assets/css/common.css">
-  <link rel="stylesheet" href="/assets/css/dart-skorbord.css?v=4">
+  <link rel="stylesheet" href="/assets/css/dart-skorbord.css?v=5">
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="dart-page">
@@ -59,22 +59,27 @@
 
   <main id="dartApp" class="dart-shell dart-app" role="main">
     <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
-    <section class="dart-status-panel" aria-live="polite">
-      <div>
-        <strong id="turnIndicator">Sıradaki: Kırmızı Oyuncu</strong>
-        <span id="syncStatus">Misafir modu aktif. İki oyuncu giriş yaparsa maç istatistikleri kaydedilir.</span>
-      </div>
-      <div class="dart-status-actions">
-        <div class="dart-mode-select" role="group" aria-label="Oyun modu">
-          <button type="button" class="dart-mode-btn is-active" data-mode="x01">501</button>
-          <button type="button" class="dart-mode-btn" data-mode="atc">Around the Clock</button>
-          <button type="button" class="dart-mode-btn" data-mode="cricket">Cricket</button>
+    <section class="dart-status-panel" aria-label="Maç ayarları">
+      <div class="dart-status-head">
+        <div class="dart-status-text" aria-live="polite">
+          <strong id="turnIndicator">Sıradaki: Kırmızı Oyuncu</strong>
+          <span id="syncStatus">Misafir modu aktif. İki oyuncu giriş yaparsa maç istatistikleri kaydedilir.</span>
         </div>
-        <label class="dart-rule-toggle" id="doubleOutWrap" title="Bitiş için son ok double olmalı">
-          <input type="checkbox" id="doubleOutToggle" checked>
-          <span>Double-out</span>
-        </label>
         <button id="newMatchButton" type="button">Yeni Maç</button>
+      </div>
+      <div class="dart-settings">
+        <div class="dart-setting">
+          <span class="dart-setting-label" id="modeLabel">Oyun</span>
+          <div class="dart-mode-select" role="group" aria-labelledby="modeLabel">
+            <button type="button" class="dart-mode-btn is-active" data-mode="x01">501</button>
+            <button type="button" class="dart-mode-btn" data-mode="atc">Around the Clock</button>
+            <button type="button" class="dart-mode-btn" data-mode="cricket">Cricket</button>
+          </div>
+          <label class="dart-rule-toggle" id="doubleOutWrap" title="Bitiş için son ok double olmalı">
+            <input type="checkbox" id="doubleOutToggle" checked>
+            <span>Double-out</span>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -263,7 +268,7 @@
   <script src="/assets/js/dart-atc.js?v=5" defer></script>
   <script src="/assets/js/dart-cricket.js?v=4" defer></script>
   <script src="/assets/js/dart-spiker-adlar.js?v=1" defer></script>
-  <script src="/assets/js/dart-spiker.js?v=1" defer></script>
+  <script src="/assets/js/dart-spiker.js?v=2" defer></script>
   <script src="/assets/js/dart-skorbord.js?v=12" defer></script>
   <script src="/assets/js/sfx.js?v=19" defer></script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​​​​‌‌​‌‌​​​‌‌​​‌​​‌​​​​​‌​​‌‌​‌‌​​​‌‌​​‌​​‌​​​‌​‌​​‌‌‌​​​​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>

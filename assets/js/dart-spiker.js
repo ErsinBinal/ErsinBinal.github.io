@@ -293,11 +293,15 @@
     root = document.createElement('div');
     root.className = 'dart-mode-select dart-spiker';
     root.setAttribute('role', 'group');
-    root.setAttribute('aria-label', 'Spiker sesi');
+    root.setAttribute('aria-labelledby', 'spikerLabel');
+    var box = document.createElement('div');
+    box.className = 'dart-setting';
     var label = document.createElement('span');
-    label.className = 'dart-spiker-label';
+    label.className = 'dart-setting-label';
+    label.id = 'spikerLabel';
     label.textContent = 'Spiker';
-    root.appendChild(label);
+    box.appendChild(label);
+    box.appendChild(root);
     ['tr', 'en', 'off'].forEach(function (k) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -310,11 +314,11 @@
       var b = e.target.closest('button[data-spiker]');
       if (b) setLang(b.dataset.spiker);
     });
-    host.appendChild(root);
     // Ses modelinin lisansı, sesin yapay zekâ üretimi olduğunun açıkça yazılmasını istiyor.
     note = document.createElement('p');
     note.className = 'dart-spiker-note';
-    host.appendChild(note);
+    box.appendChild(note);
+    host.appendChild(box);
     paint();
   }
 
@@ -328,7 +332,7 @@
   });
   if (window.speechSynthesis) window.speechSynthesis.getVoices(); // liste ilk çağrıda dolmaya başlar
 
-  var hostEl = document.querySelector('.dart-status-actions');
+  var hostEl = document.querySelector('.dart-settings');
   if (hostEl) mount(hostEl);
 
   window.ConviviumDartSpiker = {

@@ -122,14 +122,19 @@
 }
 
 .dart-status-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
   gap: 14px;
   padding: 14px;
 }
 
-.dart-status-panel div {
+.dart-status-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dart-status-text {
   display: grid;
   gap: 4px;
   min-width: 0;
@@ -152,6 +157,17 @@
 .dart-status-panel button {
   padding: 0 16px;
   white-space: nowrap;
+}
+
+.dart-status-panel #newMatchButton {
+  flex: none;
+  border-color: var(--dart-amber);
+  background: var(--dart-amber);
+  color: #171003;
+}
+
+.dart-status-panel #newMatchButton:hover {
+  background: #ffd272;
 }
 
 .dart-auth-grid,
@@ -510,22 +526,42 @@ input:disabled {
   opacity: 0.56;
 }
 
-/* --- Durum paneli aksiyonlari + kural toggle --- */
-.dart-status-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+/* --- Durum paneli: oyun ve spiker ayarlari + kural toggle --- */
+.dart-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  padding-top: 14px;
+  border-top: 1px solid var(--dart-line);
+}
+
+.dart-setting {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.dart-status-panel .dart-setting-label {
+  color: var(--dart-text);
+  font-weight: 800;
+}
+
+.dart-spiker-note {
+  margin: 0;
+  padding-top: 5px;
+  color: var(--dart-muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
 }
 
 .dart-rule-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border: 1px solid var(--dart-line);
-  border-radius: 8px;
-  background: rgba(2, 6, 23, 0.6);
+  justify-self: start;
+  gap: 8px;
+  min-height: 44px;
+  padding-right: 12px;
   color: var(--dart-text);
   font-weight: 700;
   font-size: 0.86rem;
@@ -709,33 +745,45 @@ input:disabled {
 
 /* --- Mod secici --- */
 .dart-mode-select {
-  display: inline-flex;
+  display: flex;
   gap: 0;
   border: 1px solid var(--dart-line);
   border-radius: 8px;
   overflow: hidden;
 }
 
-.dart-mode-btn {
-  min-height: 44px;
-  padding: 0 14px;
+.dart-status-panel .dart-mode-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 8px;
   border: 0;
+  border-radius: 0;
   border-right: 1px solid var(--dart-line);
   background: rgba(2, 6, 23, 0.6);
   color: var(--dart-muted);
   font: inherit;
   font-weight: 800;
+  line-height: 1.2;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
 }
 
-.dart-mode-btn:last-child { border-right: 0; }
+.dart-status-panel .dart-mode-btn:last-child { border-right: 0; }
 
-.dart-mode-btn:hover:not(.is-active) { color: #fff; }
+.dart-status-panel .dart-mode-btn:hover { transform: none; }
 
-.dart-mode-btn.is-active {
+.dart-status-panel .dart-mode-btn:hover:not(.is-active) { color: #fff; }
+
+.dart-status-panel .dart-mode-btn.is-active {
   background: rgba(245, 158, 11, 0.16);
   color: var(--dart-amber);
+}
+
+/* Grup tasmayi kirptigi icin odak halkasi icerden cizilir. */
+.dart-status-panel .dart-mode-btn:focus-visible {
+  outline: 3px solid var(--dart-amber);
+  outline-offset: -3px;
 }
 
 .dart-mode-btn:disabled { cursor: not-allowed; opacity: 0.5; }
@@ -969,6 +1017,13 @@ input:disabled {
   background: var(--dart-panel);
 }
 
+@media (max-width: 700px) {
+  .dart-settings {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
 @media (max-width: 860px) {
   .dart-online-controls {
     grid-template-columns: 1fr 1fr;
@@ -1032,16 +1087,10 @@ input:disabled {
     max-width: calc(100vw - 56px);
   }
 
-  .dart-status-panel {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
   .dart-nav,
   .dart-card-head,
   .dart-player-meta,
   .dart-nav a,
-  .dart-status-panel button,
   .dart-manual-form button {
     width: 100%;
   }
@@ -1070,9 +1119,3 @@ input:disabled {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-/* Spiker seçici (siteye de bu blok girecek) */
-.dart-spiker{display:inline-flex;align-items:center}
-.dart-spiker-note{flex:1 1 100%;margin:0;color:var(--dart-muted);font-size:.82rem}
-.dart-spiker .dart-spiker-label{display:inline-block;flex:none}
-@media(max-width:480px){.dart-spiker,.dart-status-actions .dart-mode-select{display:flex;width:100%}.dart-spiker .dart-mode-btn,.dart-status-actions .dart-mode-btn{flex:1 1 0;width:auto;min-width:0;padding:0 6px;white-space:normal;font-size:.9rem}}
