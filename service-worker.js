@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v293';
+const CACHE_NAME = 'convivium-v294';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -49,7 +49,7 @@ const PRECACHE_ASSETS = [
   '/assets/css/dart-dashboard.css?v=6',
   '/assets/css/dashboard.css?v=1',
   '/assets/css/articles.css?v=8',
-  '/assets/css/dart-skorbord.css?v=3',
+  '/assets/css/dart-skorbord.css?v=4',
   '/assets/css/arcade-kit.css?v=36',
   '/assets/css/neon-sheep.css?v=30',
   '/assets/css/bugy-v4.css?v=7',
@@ -130,7 +130,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/dart-online.js?v=2',
   '/assets/js/dart-atc.js?v=5',
   '/assets/js/dart-cricket.js?v=4',
-  '/assets/js/dart-skorbord.js?v=11',
+  '/assets/js/dart-skorbord.js?v=12',
   '/assets/js/moto-data.js?v=1',
   '/assets/js/moto-metrics.js?v=1',
   '/assets/js/demir-at.js?v=1',

@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 11:20:20 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 15:11:14 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Dart skorborduna sesli spiker geldi</title>
+      <link>https://ersinbinal.github.io/tools/dart-skorbord.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-25-dart-skorborduna-sesli-spiker-geldi</guid>
+      <pubDate>Fri, 25 Dec 2026 15:11:14 +0000</pubDate>
+      <description>Spiker 501'de tur toplamını ve kalan sayıyı, bütün modlarda maç başını ve sonunu okuyor. Türkçe ya da İngilizce seçebilir, istersen kapatabilirsin. Spikerin ve salonun sesi yapay zekâ ile üretildi.</description>
+    </item>
     <item>
       <title>Kullanım kılavuzları doğru Türkçe yazımla</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>

@@ -46,6 +46,15 @@
   const audioCue = (name) => {
     window.ConviviumAudio?.play?.(name);
   };
+  // Sesli spiker (dart-spiker.js). Yüklenmediyse sessizce atlanır.
+  const spiker = (method, ...args) => {
+    window.ConviviumDartSpiker?.[method]?.(...args);
+  };
+  // Spiker aynı anda konuşacaksa efekt çalmaz; ikisi üst üste binmesin.
+  const cueUnlessSpoken = (name) => {
+    if (!window.ConviviumDartSpiker?.isOn?.()) audioCue(name);
+  };
+  const otherSlot = (slot) => (slot === 'RED' ? 'BLUE' : 'RED');
   const checkoutRoutes = {
     170: 'T20 - T20 - BULL',
     167: 'T20 - T19 - BULL',
@@ -387,7 +396,6 @@
       online.sendDart({ value: numericValue, isDouble: isDouble, segment: segment });
     }
 
-    audioCue(numericValue >= 50 ? 'app.highScore' : 'app.score');
     const slot = state.currentTurn;
     const currentScore = state.scores[slot];
 
@@ -417,6 +425,10 @@
       }
     }
 
+    // Turu bitiren okta (üçüncü ok, bust, bitiş) spiker konuşur.
+    const endsTurn = isBust || nextScore === 0 || dartsInTurn === 3;
+    (endsTurn ? cueUnlessSpoken : audioCue)(numericValue >= 50 ? 'app.highScore' : 'app.score');
+
     if (isBust) {
       state.scores[slot] = state.currentTurnStartScore;
       recordThrow(slot, numericValue, {
@@ -427,7 +439,8 @@
         segment: segment
       });
       completeTurn(slot, 0, dartsInTurn, true);
-      audioCue('game.bust');
+      cueUnlessSpoken('game.bust');
+      spiker('bust', state.scores[otherSlot(slot)]);
       const bustMsg = (doubleOut && nextScore === 0 && !finishesOnDouble)
         ? 'Double-out: bitiş için double gerekli (çift sayı ya da Bull). Sıra rakibe geçiyor.'
         : 'Skor geçersiz oldu. Sıra rakibe geçiyor.';
@@ -448,7 +461,8 @@
       completeTurn(slot, rawTurnTotal, dartsInTurn, false);
       state.isComplete = true;
       render();
-      audioCue('game.win');
+      cueUnlessSpoken('game.win');
+      spiker('win', slot, displayName(slot));
       showOverlay('Leg kazanıldı', `${displayName(slot)} maçı bitirdi.`, true);
       persistCompletedMatch(slot);
       return;
@@ -459,8 +473,9 @@
     if (state.currentSetDarts.length === 3) {
       const scored = rawTurnTotal;
       completeTurn(slot, scored, 3, false);
+      spiker('score', scored, state.scores[otherSlot(slot)]);
       if (scored >= 100) {
-        audioCue(scored === 180 ? 'app.highScore' : 'game.power');
+        cueUnlessSpoken(scored === 180 ? 'app.highScore' : 'game.power');
         resolveTurn(scored === 180 ? 'Perfect 180' : 'Harika set', `Set toplamı: ${scored}`, false);
       } else if (scored <= 40) {
         resolveTurn('Düşük set', `Set toplamı: ${scored}`, false);
@@ -497,6 +512,7 @@
     if (onlineMode) return;
     if (!state.history.length || state.isResolving || state.isComplete || state.persistedMatchId) return;
     audioCue('app.undo');
+    spiker('stop');
     const previous = state.history.pop();
     state = {
       ...state,
@@ -991,6 +1007,7 @@
     const cm = customMode();
     if (cm) cm.newMatch();
     else startNewMatch();
+    spiker('start', 'RED', displayName('RED'));
   }
   els.newMatchButton.addEventListener('click', newMatchForMode);
   els.overlayResetButton.addEventListener('click', newMatchForMode);
@@ -1085,7 +1102,8 @@
   function initModes() {
     const modeHost = {
       els: els,
-      audioCue: audioCue,
+      // Bitiş efekti onComplete'te çalınır: kazananı spiker okuyacaksa susar, berabere bitişte duyulur.
+      audioCue: (name) => { if (name !== 'game.win') audioCue(name); },
       showOverlay: showOverlay,
       hideOverlay: hideOverlay,
       setBoardEnabled: (en) => { if (boardController) boardController.setEnabled(en); },
@@ -1096,7 +1114,11 @@
       sendAction: (type, payload) => { if (online) online.sendAction(type, payload); },
       cpuConfig: () => cpuConfig,
       names: () => ({ RED: displayName('RED'), BLUE: displayName('BLUE') }),
-      onComplete: (winnerSlot) => { persistCustomMatch(winnerSlot); }
+      onComplete: (winnerSlot) => {
+        (winnerSlot ? cueUnlessSpoken : audioCue)('game.win');
+        if (winnerSlot) spiker('win', winnerSlot, displayName(winnerSlot));
+        persistCustomMatch(winnerSlot);
+      }
     };
 
     if (window.ConviviumDartATC) atc = window.ConviviumDartATC.create(modeHost);
