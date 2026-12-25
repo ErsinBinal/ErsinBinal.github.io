@@ -108,3 +108,28 @@ test('pub: tuslarla giris ve mac sonu', async ({ page }) => {
   await page.locator('#overlayResetButton').click();
   expect(await skor(page)).toEqual(['501', '501']);
 });
+
+test('pub: spiker ve efektler calar', async ({ page }) => {
+  const kayit = [];
+  page.on('request', (r) => {
+    const m = /\/assets\/audio\/dart\/(.+)\.mp3$/.exec(r.url());
+    if (m) kayit.push(m[1]);
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem('convivium.dart.gorunum', 'pub');
+    localStorage.setItem('convivium.audio.enabled', 'true');
+    window.__efekt = 0;
+    const cal = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { window.__efekt += 1; return cal.apply(this); };
+  });
+  await page.goto(SAYFA);
+  await page.waitForFunction(() => window.ConviviumDartMatch);
+  await page.locator('#pubBasla').click();
+  await expect.poll(() => kayit).toContain('tr/start-red');
+  const once = await page.evaluate(() => window.__efekt);
+  await vur(page, 134, 0);
+  expect(await page.evaluate(() => window.__efekt)).toBeGreaterThan(once);
+  await vur(page, 134, 0);
+  await vur(page, 134, 0);
+  await expect.poll(() => kayit).toContain('tr/s60');
+});
