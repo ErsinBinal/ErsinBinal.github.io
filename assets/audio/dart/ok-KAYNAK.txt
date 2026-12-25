@@ -1,4 +1,4 @@
-ok-1.wav, ok-2.wav: dart tahtasına saplanan ok (gerçek kayıt).
+ok-tok-1.wav, ok-tok-2.wav: dart tahtasına saplanan ok (gerçek kayıt).
 Kaynak: "Darts.wav", aidansamuel, https://freesound.org/people/aidansamuel/sounds/540132/
 Lisans: Creative Commons 0 (kamu malı), http://creativecommons.org/publicdomain/zero/1.0/
-İşlem: iki vuruş kesildi, 75 Hz altı temizlendi, sonu kısıldı, ses düzeyi eşitlendi.
+İşlem: iki vuruş kesildi, perde düşürüldü (0,68 kat), kalın sesler öne alındı, 1300 Hz üstü kısıldı, sonu kısıldı, ses düzeyi eşitlendi.

@@ -12,7 +12,7 @@ async function ac(page, depo = {}) {
     window.__efekt = [];
     const cal = HTMLMediaElement.prototype.play;
     // Aynı ses iki yoldan da çalabilir (HTML ses öğesi, Web Audio); kaynağıyla ya da uzunluğuyla tanınır.
-    HTMLMediaElement.prototype.play = function () { if (!this.muted) window.__efekt.push(/ok-\d\.wav$/.test(this.src) ? 'ok' : this.src.length); return cal.apply(this); };
+    HTMLMediaElement.prototype.play = function () { if (!this.muted) window.__efekt.push(/ok-tok-\d\.wav$/.test(this.src) ? 'ok' : this.src.length); return cal.apply(this); };
     const basla = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...a) { window.__efekt.push(Math.abs(this.buffer.duration - 0.3) < 0.001 ? 'ok' : this.buffer.length); window.__hizli = (window.__hizli || 0) + 1; return basla.apply(this, a); };
   }, { 'convivium.dart.spiker': 'off', 'convivium.dart.gorunum': 'pub', ...depo });
@@ -164,7 +164,7 @@ test('"?" isareti yerlesimi kaydirmaz', async ({ page }) => {
     for (const gorunum of ['klasik', 'pub']) {
       await ac(page);
       await page.locator(`[data-gorunum-sec="${gorunum}"]`).click();
-      const olc = () => page.evaluate(() => [...document.querySelectorAll('.dart-mode-btn, #pubIska, #pubTus, #dartBoardSvg')].map((e) => {
+      const olc = () => page.evaluate(() => [...document.querySelectorAll('.dart-mode-btn, #pubIska, #pubTus, #dartBoardSvg')].filter((e) => e.getClientRects().length).map((e) => {
         const k = e.getBoundingClientRect();
         return [k.x, k.y + scrollY, k.width, k.height].map(Math.round).join();
       }));

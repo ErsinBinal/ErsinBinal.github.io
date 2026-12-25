@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v298';
+const CACHE_NAME = 'convivium-v299';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -108,7 +108,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/home/chat.js?v=5',
   '/assets/js/home/chat-symbols.js?v=1',
   '/assets/js/home/chat-deck.js?v=8',
-  '/assets/js/sfx.js?v=21',
+  '/assets/js/sfx.js?v=22',
   '/assets/js/home-protocol.js?v=113',
   '/assets/js/bugy-studio.js?v=6',
   '/assets/js/service-worker-register.js?v=4',
