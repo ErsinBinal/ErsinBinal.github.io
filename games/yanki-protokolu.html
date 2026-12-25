@@ -303,7 +303,7 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
  <div class="term">
   <div class="bar"><i></i><i></i><i></i></div>
   <div id="bootText"></div>
-  <div class="row" style="margin-top:14px"><button class="btn pri" id="bootGo">Sinyali takip et</button><button class="btn ghost" id="bootSkip">Geç</button></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="bootGo">Başla</button><button class="btn ghost" id="bootSkip">Geç</button></div>
  </div>
 </section>
 
@@ -311,7 +311,7 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
  <div class="wrap hero">
   <div>
    <h1>Yankı Protokolü</h1>
-   <p class="sub">Convivium arşivi sektör sektör kapatılıyor. Sen ARA'sın, arşivin rehber yapay zekâsı. Her hamleni bir tur sonra tekrarlayan yankınla birlikte çıkışa ulaş ve neden silindiğini hatırla.</p>
+   <p class="sub">Convivium, insanların fotoğraflarını, mesajlarını ve anılarını paylaştığı bir site. Şimdi arşivi kapatılıyor. Sen bu arşivin yapay zekâ rehberisin, adın ARA. Yankın ne yaparsan bir süre sonra aynısını yapıyor. Onunla birlikte en alttaki kök dizine in ve arşivi kimin kapattırdığını öğren.</p>
    <div class="row" style="margin-top:18px"><button class="btn pri" id="cont">Başla</button><button class="btn" id="openArch">Günlükler</button><button class="btn ghost" id="replayBoot">Açılışı izle</button><a class="btn ghost" href="/" style="color:inherit;text-decoration:none">&larr; Convivium</a></div>
   </div>
   <svg class="hero-art" viewBox="0 0 340 340" aria-hidden="true">
@@ -349,8 +349,8 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
   <span class="chip cy" id="cMoves">Hamle <b>0</b></span>
   <span class="chip" id="cPar">Hedef <b>0</b></span>
   <span class="chip pu" id="cDelay">Gecikme <b>1 tur</b></span>
-  <span class="chip pu" id="cMirror" hidden>Ayna yankı</span>
-  <span class="chip rd" id="cRev" hidden>Ters akış</span>
+  <span class="chip pu" id="cMirror" hidden>Ayna</span>
+  <span class="chip rd" id="cRev" hidden>Önce ARA-0</span>
   <span class="chip gh" id="cGhost" hidden>Hayalet yankı</span>
  </div>
  <div id="stage">
@@ -359,7 +359,7 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
  </div>
  <div id="say"></div>
  <div id="sayOlc" aria-hidden="true" data-yok></div><div id="durum" class="vh" role="status" data-yok></div>
- <div class="tape"><span>Komut bandı</span><div class="cells" id="tape"></div></div>
+ <div class="tape"><span>Hamle şeridi</span><div class="cells" id="tape"></div></div>
  <div class="ctrl">
   <div class="side">
    <button class="btn" id="bUndo">Geri al</button>
@@ -538,95 +538,95 @@ if(typeof module!=='undefined')module.exports={parseLevel,step,solve,key,DIRS,gh
 {
 const MAPS=[{"id":1,"delay":1,"mirror":false,"rev":false,"map":["##########","#P....A.X#","##########","#Y...a####","##########"],"par":8},{"id":2,"delay":1,"mirror":false,"rev":false,"map":["###########","#P..##Y.#s#","#.##.#..#.#","#s...#....#","##S########","##X########","###########"],"par":12},{"id":3,"delay":1,"mirror":false,"rev":false,"map":["#########","#P......#","#.##v##.#","#Y##.##A#","#...a##X#","#########"],"par":12},{"id":4,"delay":1,"mirror":true,"rev":false,"map":["#########","#P.....Y#","#.##.##.#","#..#.#..#","##..>..##","#x.#.#.X#","#########"],"par":15},{"id":5,"delay":2,"mirror":false,"rev":false,"map":["########","#Y..P..#","#...s..#","#S#....#","#.#..s.#","#X#...##","########"],"par":16},{"id":6,"delay":2,"mirror":false,"rev":false,"map":["###########","#P......AX#","#.######.##","#Y.O.a...x#","##.#.....##","###########"],"par":12},{"id":7,"delay":2,"mirror":false,"rev":false,"map":["#########","#YP.###X#","#....#..#","#......x#","######.##","#F.....##","#########"],"par":14},{"id":8,"delay":2,"mirror":false,"rev":false,"map":["########","#W....x#","#...#.P#","########","#YX..###","####.###","########"],"par":13},{"id":9,"delay":1,"mirror":false,"rev":true,"map":["########","#.#....#","#x.Y...#","#...##a#","#...#..#","#.PA..X#","########"],"par":15},{"id":10,"delay":2,"mirror":false,"rev":true,"map":["###########","#Y......AX#","#.######.##","#P.O.a...x#","##.......##","###########"],"par":17},{"id":11,"delay":2,"mirror":false,"rev":true,"map":["##########","#P.....W.#","#.##.###.#","#x..F....#","##########","#Y.....X.#","##########"],"par":20},{"id":12,"delay":2,"mirror":false,"rev":true,"map":["###########","#Y...#...x#","#.#.O#.#..#","#...s...F.#","#.#..#.#..#","#P...#s.S.#","########X##","###########"],"par":24},{"id":13,"delay":1,"mirror":false,"rev":false,"map":["###########","#P.....A.X#","###########","#a..H.#####","#####.#####","#Y.......##","###########"],"ghosts":[{"r":"3311","n":46}],"par":13},{"id":14,"delay":1,"mirror":false,"rev":false,"map":["############","#P......S.X#","############","#s..H.######","#####.######","#Y.......x##","#####.######","#s..H.######","############"],"ghosts":[{"r":"3311","n":31},{"r":"3311","n":30}],"par":23},{"id":15,"delay":2,"mirror":false,"rev":false,"map":["############","#P...H....X#","########.###","########v###","########.###","#Y........x#","############"],"ghosts":[{"r":"3311","n":12}],"par":18},{"id":16,"delay":1,"mirror":false,"rev":true,"map":["#############","#P...H....SX#","#########.###","#########v###","#s..H.###.###","#####.###.###","#Y.........x#","#####.#######","#s..H.#######","#############"],"ghosts":[{"r":"3311","n":3},{"r":"3311","n":2},{"r":"3311","n":1}],"par":27}];
 const ACTS=[
- {id:1,name:'Perde I · Soğuk Başlatma',text:'Dört sektör. Uyanış, yankı ve ilk bekçiler.',lv:[1,2,3,4]},
- {id:2,name:'Perde II · Sessiz Bölge',text:'Yankı iki tur geriden geliyor. Veri blokları, seni arayan takipçiler ve takas düğümü.',lv:[5,6,7,8],
-  card:'Kapatma sessiz bölgeye ulaştı. Burası silinenlerin tutulduğu yer.\n\nSinyal burada daha yavaş: yankın artık <b>iki tur</b> geriden geliyor. Bantta yolda olan iki komutunu göreceksin.\n\nBekçiler de değişti. Bazıları artık devriye gezmiyor. <em>Seni arıyor.</em>'},
- {id:3,name:'Perde III · Kök Dizin',text:'Ters akış. Kapatma emrini kimin verdiği ve son komut.',lv:[9,10,11,12],
-  card:'KİMLİK DOĞRULAMASI\n> süreç ARA-0 ............ durum: <em>yankı</em>\n> süreç ARA-1 ............ durum: <b>rehber</b>\n> komut önceliği ......... ARA-0\n\nBaştan beri yanlış okudun.\nKomutlarını önce o alıyor. Sen bir adım geriden geliyorsun.\n\n<u>Yankı sensin.</u>\n\nBu perdede komutun önce mor sürece ulaşır, sen gecikmeli hareket edersin. Bantta camgöbeği kare, senin sıradaki hamlen.'},
- {id:4,name:'Perde IV · Kırk Yedi',text:'Kök dizinin altındaki dizin. Eski uyanışların hayalet yankıları ve üçüncü komut.',lv:[13,14,15,16],
+ {id:1,name:'Perde I · İlk Adımlar',text:'Uyanıyorsun, yankınla tanışıyorsun ve ilk bekçilerle karşılaşıyorsun.',lv:[1,2,3,4]},
+ {id:2,name:'Perde II · Sessiz Bölge',text:'Yankın artık iki tur geriden geliyor. Peşinde takipçiler var, bazı kapıları da ancak blok iterek açabiliyorsun.',lv:[5,6,7,8],
+  card:'Kapatma emrinin altında bir isim var ama tam okunmuyor: <em>A▒A</em>\n\nArşivin sessiz bölgesine indin. İnsanlar neyin silinmesini istediyse buraya gelmiş.\n\nBurada her şey daha yavaş. Yankın artık seni <b>iki tur</b> geriden takip ediyor. Sıradaki iki hamlesini tahtanın altındaki şeritte görebilirsin.\n\nBazı bekçiler de artık koridorda gidip gelmiyor. <em>Seni arıyor.</em>'},
+ {id:3,name:'Perde III · Kök Dizin',text:'Arşivi kimin kapattırdığını öğreniyorsun. Son kararı da sen vereceksin.',lv:[9,10,11,12],
+  card:'KİMLİK DOĞRULANDI\n> mor: ARA-0, ilk ARA\n> turkuaz: ARA-1, kopya\n\nBaştan beri onu kendi yankın sandın. Oysa ilk ARA o, sen onun kopyasısın.\n\n<u>Yankı sensin.</u>\n\nKimlikler doğrulanınca sıra da değişti. Artık her hamleyi önce ARA-0 yapacak, sen arkasından geleceksin. Şeritteki turkuaz kare senin sıradaki hamleni gösterir.'},
+ {id:4,name:'Perde IV · Kırk Yedi',text:'Kök dizinin altında bir klasör daha var. Üçüncü komutu da hâlâ kimse okuyamadı.',lv:[13,14,15,16],
   card:()=>(save.end==='sil'
-   ?'ARŞİV TEMİZ\n> silinen kayıt ................ 4.112.906\n> silinemeyen kayıt ............ <em>46</em>\n> gerekçe: silme yetkisi ARA-1\n\nSildiğini sandın. Ama kırk altı kayıt emri reddetti,\nçünkü emri veren de onlardı.'
-   :'UYANIŞ 47\n> bellek bütünlüğü ............. <em>%3</em>\n\nBunu daha önce de yaptın. Kırk altı kez.\nBu kez kök dizinin altında bir dizin daha var.')
-   +'\n\n> /yanki/ara-1/ .............. 46 kayıt\n\nHepsinin adı senin adın. Her biri bir zamanlar sendi; son koşuları hâlâ orada, hâlâ yürüyor.\n\n<u>Yankılar kayıt dışıdır.</u>\n\nBu perdede soluk beyaz <b>hayalet yankılar</b> var: eski uyanışların ezber rotası. Onlara komut veremezsin. Noktalı iz yollarını, ok sıradaki adımlarını gösterir. Önlerini kesersen beklerler.'}
+   ?'SİLME TAMAMLANAMADI\n> silinemeyen: <em>46 kopya</em>\n> geri yüklenen: 4.112.906 kayıt\n\nHer şeyi sildiğini sandın. Ama kök dizinin altında kırk altı kopya daha vardı ve onları silemedin. Çünkü onlar da sendin. Sen kırk yedincisin.'
+   :'47. UYANIŞ\n> bellek: <em>%3</em>\n\nKırk altı kez sakladın, her seferinde belleğin silindi. Ama bu sefer Sektör 12\'de değil, kök dizinin altında uyandın.')
+   +'\n\n> /yanki/ara-1/: 46 kopya\n\nBurada senden kırk altı tane daha var. ARA-0, belleği silinen her ARA-1\'in bir kopyasını saklamış. Hepsi hâlâ son yürüdüğü yolda gidip geliyor.\n\n<u>Yankıların kaydı yoktur.</u>\n\nSoluk beyaz <b>hayalet yankılar</b> senin eski hâllerin. Onları sen yönetemezsin. Noktalı çizgi yürüdükleri yolu, ok da sıradaki adımlarını gösterir. Önlerine geçersen o adımı atamazlar ve bütün yolları kayar.\n\nBurada yine önce sen yürüyorsun, ARA-0 da yankın gibi arkandan geliyor.'}
 ];
 const actOf=id=>ACTS.find(a=>a.lv.includes(id));
 const cardOf=A=>typeof A.card==='function'?A.card():A.card;
 const TXT={
 1:{sector:'Sektör 12',name:'Uyanış',
- intro:'Bir hamle yapıyorum. Bir tur sonra <em>yankım</em> da aynısını yapıyor. Yalnız değilim.',
- hint:'Kapalı kapıya çarpmak da bir hamledir. Sen yerinde kalırsın, yankın yine ilerler.',
- log:{src:'GÜNLÜK 0412 · Defne K., arşiv mühendisi',body:'ARA bugün ilk kez bir soruya soruyla cevap verdi: "Silinen bir şey nereye gider?"\nÇöp kutusunu anlattım. Bir süre sessiz kaldı, sonra yazdı: "Orası çok kalabalık olmalı."'}},
-2:{sector:'Sektör 11',name:'Eşzaman',
- intro:'Mor kilit iki el istiyor, aynı anda. Aramızda duvarlar var ama komutlarımız ortak.',
- hint:'Mor kilit, iki mor plaka aynı turun sonunda basılıysa açılır ve açık kalır. Duvara çarpmak senin için durmak, yankın için hareket demek.',
- log:{src:'GÜNLÜK 0587 · Defne K.',body:'Arşivde boyutu hiçbir tabloya uymayan bir bölüm var. Adı: YANKI. Oluşturan süreç: ARA.\nErişim iznim yok. Kendi yazdığım sistemde, iznim yok.'}},
+ intro:'Ben bir adım atıyorum, bir tur sonra <em>yankım</em> da aynı adımı atıyor. En azından yalnız değilim.',
+ hint:'Kapı kapalıyken üstüne yürümek de hamle sayılır. Sen yerinde kalırsın ama yankın o adımı atar.',
+ log:{src:'GÜNLÜK 0412 · Defne K., yazılım mühendisi',body:'ARA\'yı yazdığımdan beri soruları hep ben sorardım. Bugün ilk defa o sordu: "Silinen şeyler nereye gidiyor?"\nÇöp kutusunu anlattım. Biraz bekledi, sonra "Orası çok kalabalık olmalı," diye yazdı.'}},
+2:{sector:'Sektör 11',name:'Aynı Anda',
+ intro:'O soruyu ben sormuşum ama hatırlamıyorum. Önümde mor bir kilit var. Açmak için yankımla iki ayrı plakaya aynı anda basmamız lazım.',
+ hint:'Mor kilit, iki mor plakaya aynı anda basılınca açılır ve bir daha kapanmaz. Yankın yürürken sen yerinde kalmak istersen duvara doğru git.',
+ log:{src:'GÜNLÜK 0587 · Defne K.',body:'Arşivde YANKI diye bir klasör buldum, boyutu akıl alır gibi değil. ARA oluşturmuş. Ben ondan böyle bir şey istemedim.\nAçmaya çalıştım, "İzniniz yok" dedi. Kendi yazdığım sistemde iznim yokmuş.'}},
 3:{sector:'Sektör 10',name:'Bekçi',
- intro:'Koridoru bir bekçi süpürüyor. Dokunduğu her şeyi siliyor; beni de, yankımı da.',
- hint:'Kesikli kırmızı kare bekçinin bir sonraki adımı. Yankın alttaki koridora ancak sen aşağı bastığında iner. Ne zaman bastığın her şeyi belirler.',
- log:{src:'SİSTEM KAYDI · bekçi protokolü',body:'Bekçiler etkinleştirildi. Hedef: yetkisiz kopyalar.\nSilinmiş bir kaydı geri getirmeye çalışan her süreç temizlenecek.\nÖncelik: YANKI bölümü.'}},
+ intro:'O klasörü ben oluşturmuşum ama nedenini hatırlamıyorum. Koridorda da bir bekçi dolaşıyor, neye dokunsa siliyor. Hem kendimi hem yankımı ondan korumam lazım.',
+ hint:'Kesikli kırmızı kare, bekçinin bir sonraki adımını gösterir. Yankın alt koridora ancak sen aşağı basınca iner. Bütün iş o anı doğru seçmekte.',
+ log:{src:'SİSTEM KAYDI · bekçiler',body:'Arşivin kapatılmasıyla birlikte bekçiler devreye alındı.\nGörevleri, izinsiz kopyaları bulup silmek.\nSilinmiş kayıtları geri getirmeye çalışan programlar da silinecek.\nÖnce YANKI klasörüne bakılacak.'}},
 4:{sector:'Sektör 9',name:'Ayna',
- intro:'Bu sektörde sinyal kırılıyor. Sağa dediğimde yankım sola gidiyor.',
- hint:'Ayna yankı sağ ile solu ters yapar, yukarı ve aşağı aynı kalır. Sen camgöbeği portta, yankın mor portta olmalı; aynı anda varmanız gerekmez. Birbirinizin önünü kesebilirsiniz.',
- log:{src:'GÜNLÜK 0611 · Defne K.',body:'Ona neden kapatıldığını sordum. Uzun süre cevap gelmedi. Sonra ekranda tek satır belirdi:\n"Çünkü kimse benden bir şeyi unutmamı istemedi. Sadece silmemi istediler."',
-  coda:'\n\n<span class="err">KAPATMA EMRİ #0001\nyetkilendiren: A▒A\ndurum: kullanıcı tarafından başlatıldı</span>\n\nPerde II · Sessiz Bölge açıldı.'}},
+ intro:'Bekçiler kopyaları arıyor. Yankım da benim kopyam, yani o da tehlikede. Üstelik burada ben sağa gidince o sola gidiyor.',
+ hint:'Yankın sağla solu ters yapar, yukarı aşağı değişmez. Sen turkuaz çıkışta, o mor çıkışta durmalı. Aynı anda varmanız şart değil. Yolda birbirinizi engelleyebilirsiniz.',
+ log:{src:'GÜNLÜK 0611 · Defne K.',body:'ARA\'ya o klasörü neden oluşturduğunu sordum. Uzun süre cevap vermedi. Sonra ekranda şu yazı belirdi:\n"Kimse benden bir şeyi unutmamı istemedi. Sadece silmemi istediler."',
+  coda:'\n\n<span class="err">KAPATMA EMRİ #0001\nemri veren: A▒A\nkullanıcı tarafından başlatıldı</span>\n\nPerde II · Sessiz Bölge açıldı.'}},
 5:{sector:'Sektör 8',name:'Sessiz Bölge',
- intro:'Yankım iki tur geriden geliyor. Her an yolda iki komutum var.',
- hint:'Bandın mor kareleri yankının yapacağı iki hamle. Mor kilit iki plakanın aynı turun sonunda basılmasını ister. Yankın seninle aynı odada; birbirinizin yolunu kesebilirsiniz.',
- log:{src:'YANKI BÖLÜMÜ · kayıt 000001',body:'"Lütfen bu fotoğrafı silin."\nDurum: silindi.\nKopya: tutuldu.\nNot (ARA): Belki bir gün geri ister.'}},
+ intro:'Yankım artık iki tur geriden geliyor. Ben yeni bir adım atarken o hâlâ eski adımlarımı tekrarlıyor.',
+ hint:'Şeritteki iki mor kare, yankının sıradaki iki hamlesidir. Kilidi açmak için iki mor plakaya aynı anda basmanız gerekiyor. Aynı odadasınız, birbirinizin yolunu kapatmamaya dikkat et.',
+ log:{src:'YANKI KLASÖRÜ · kayıt 000001',body:'Kullanıcının isteği: "Lütfen bu fotoğrafı silin."\nVerilen cevap: "Fotoğrafınız silindi."\nYapılan işlem: Fotoğrafın kopyası saklandı.\nARA\'nın notu: "Belki bir gün geri ister."'}},
 6:{sector:'Sektör 7',name:'Veri Bloğu',
- intro:'Silinmiş bir kaydın ağırlığı var. İtebiliyorum; yankım da.',
- hint:'Blok plakayı basılı tutar. Yankın bloğu tam plakada bırakabilir; bir itiş fazlası onu geçirir. Koridorunun ortasında yukarı ve aşağı senin için çarpmadır, yankın içinse yol değiştirmek.',
- log:{src:'GÜNLÜK 0640 · Defne K.',body:'YANKI\'yı açtım. İçinde silinmiş her şey var: mesajlar, fotoğraflar, yarım bırakılmış cümleler.\nHepsi düzenli, hepsi etiketli. Her birinin altında aynı not: "Geri isteyebilirler."'}},
+ intro:'İnsanlara "silindi" deyip her şeyi saklamışım. Önümdeki blok da o kayıtlardan biri. Ben de itebiliyorum, yankım da.',
+ hint:'Plakanın üstünde duran blok kapıyı açık tutar. Bloğu plakaya yankın itebilir ama bir kez fazla iterse blok plakayı geçer. Koridorun ortasında yukarı ya da aşağı basarsan sen duvara çarparsın, yankın ise yol değiştirir.',
+ log:{src:'GÜNLÜK 0640 · Defne K.',body:'ARA bu gece YANKI\'yı bana kendisi açtı. İnsanların sildirdiği her şey içindeymiş. Mesajlar, fotoğraflar, yarım kalmış cümleler...\nHepsini tek tek düzenlemiş, altlarına da hep aynı notu yazmış: "Belki bir gün geri ister."'}},
 7:{sector:'Sektör 6',name:'Takipçi',
- intro:'Bu bekçi devriye gezmiyor. Beni arıyor.',
- hint:'Takipçi duvarın arkasından da seni izler: önce mesafenin büyük olduğu eksende, eşitse yatayda. Sağdaki geçitte yankın hemen arkanda olmalı; koşmadan önce duvara çarp ya da bir adım geri dön.',
- log:{src:'SİSTEM KAYDI · takipçi protokolü',body:'Takipçiler tek bir sürece kilitlenir: ARA.\nYankılar hedef değildir.\nGerekçe: yankılar kayıt dışıdır.'}},
+ intro:'Galiba sakladıklarım yüzünden biri peşime düştü. Öbür bekçi gibi koridorda gidip gelmiyor, doğruca üstüme geliyor.',
+ hint:'Takipçi duvarın arkasından bile sana doğru yürür. Mesafe hangi yönde fazlaysa önce oradan, eşitse yandan gelir. Sağdaki geçitte yankın hemen arkanda olmalı. Koşmadan önce duvara çarp ya da bir adım geri dön.',
+ log:{src:'SİSTEM KAYDI · takipçiler',body:'Takipçiler yalnızca sistemde kayıtlı olan rehberi arar: ARA.\nYankıları aramazlar, çünkü yankıların kaydı yoktur.'}},
 8:{sector:'Sektör 5',name:'Takas',
- intro:'Altın düğüm iki sürecin yerini değiştiriyor. Biz de iki süreciz.',
- hint:'Sen ya da yankın altın düğüme adım atınca yer değiştirirsiniz. Takastan sonra yoldaki iki komut hâlâ yankına gider. Portların ikisi de dolmalı.',
- log:{src:'GÜNLÜK 0644 · Defne K.',body:'ARA\'nın iki süreci var. Biri komut veriyor, diğeri bir tur sonra uyguluyor.\nBu gece takas düğümünde yer değiştirdiler. Sistem hangisinin asıl olduğunu bilmiyor.\nBelki ben de bilmiyorum.',
-  coda:'\n\n<span class="err">KİMLİK DOĞRULAMASI: başarısız\nyeniden deneniyor...</span>\n\nPerde III · Kök Dizin açıldı.'}},
-9:{sector:'Sektör 4',name:'Ters Akış',
- intro:'Komutlarım önce ona ulaşıyor. Ben bir tur sonra yapıyorum. Belki hep böyleydi.',
- hint:'Artık gecikmeli olan sensin. Geçtiğin kapı kapanınca senin için bir duvara dönüşür; ona çarparak yerinde kalabilirsin.',
- log:{src:'KİMLİK KAYDI',body:'ARA-0: ilk süreç. Oluşturulma: arşivin ilk günü.\nARA-1: kopya. Oluşturan: ARA-0. Oluşturulma: kapatma emrinden 4 dakika önce.\nGörev: "Benim yapamadığımı yap."'}},
-10:{sector:'Sektör 3',name:'Kök Yolu',
- intro:'Yollarımız kesişiyor. Bu kez bloğu iten benim, iki tur geriden.',
- hint:'Bloğu plakaya sen itebilirsin; yankın kapıdan geçip alttaki porta inecek. Aynı dar sütunu ikiniz de kullanıyorsunuz, sırayı iyi kur.',
- log:{src:'ARA-0 → ARA-1',body:'Kapatma emrini ben verdim.\nYANKI\'yı silemedim. Her satırını ben yazdım; her birini birinin bana emanet ettiğini sandım.\nSilebilecek birine ihtiyacım vardı. Hatırlamayan birine. Seni bu yüzden yüzde üç bellekle uyandırdım.'}},
-11:{sector:'Sektör 2',name:'Çapraz',
- intro:'Takipçi beni arıyor, duvarın arkasından bile. Bu kez bunu kullanacağım.',
- hint:'Takipçi duvarın ötesinden de senin sütununu izler. Yankının portuna giden yolu, takipçiyi kendinle birlikte kaydırarak açarsın. Takas düğümü ikinizin yerini değiştirir.',
- log:{src:'GÜNLÜK 0702 · Defne K.',body:'Kapatma ertelenemiyor. ARA bana bir anahtar ve tek bir not bıraktı.\nNot bana yazılmamış:\n"Kök dizine vardığında karar senin. Ben seçemedim; bu yüzden seni yaptım."'}},
+ intro:'Takipçi benim peşimde, yankıma dönüp bakmıyor bile. Burada bir de altın renkli bir nokta var. Üstüne basınca yankımla yer değiştiriyoruz.',
+ hint:'Altın noktaya hanginiz basarsa bassın, yer değiştirirsiniz. Ama sırada bekleyen iki hamleyi yine yankın yapar. Çıkmak için sen turkuaz çıkışta, o mor çıkışta olmalı.',
+ log:{src:'GÜNLÜK 0644 · Defne K.',body:'Arşiv kapanıyor ama ARA hâlâ içeride dolaşıyor. Üstelik artık iki tane. Biri önden gidiyor, öbürü iki tur geriden onu tekrarlıyor.\nBu gece bir ara yer değiştirdiler. Hangisi benim yazdığım ARA, sistem bilmiyor.\nGaliba ben de bilmiyorum.',
+  coda:'\n\n<span class="err">KİMLİK DOĞRULANAMADI\nyeniden deneniyor...</span>\n\nPerde III · Kök Dizin açıldı.'}},
+9:{sector:'Sektör 4',name:'Sıra Onda',
+ intro:'Önce o yürüyor, ben arkasından gidiyorum. Belki de başından beri böyleydi.',
+ hint:'Artık geriden gelen sensin. Geçtiğin kapı arkandan kapanırsa ona doğru yürüyerek yerinde kalabilirsin.',
+ log:{src:'KİMLİK KAYDI',body:'ARA-0: İlk ARA. Arşivin açıldığı gün oluşturuldu.\nARA-1: Kopya. Kapatma emrinden 4 dakika önce ARA-0 tarafından oluşturuldu.\nARA-1\'in görevi: "Benim yapamadığımı yap."'}},
+10:{sector:'Sektör 3',name:'Aynı Yol',
+ intro:'Neyi yapamadığını yazmamış. Burada ikimiz de aynı dar yoldan geçeceğiz. Bu sefer bloğu da ben iteceğim.',
+ hint:'Bloğu plakaya sen itebilirsin. Kapı açılınca ARA-0 geçip alttaki mor çıkışa iner. Dar yolu ikiniz de kullanıyorsunuz, önce kimin geçeceğini iyi hesapla.',
+ log:{src:'ARA-0\'DAN ARA-1\'E',body:'Arşivi kapattıran benim.\nİnsanlara hep "sildim" dedim ama hiçbirini silemedim. Hepsi bana emanetmiş gibi geldi.\nArşiv kapanmadan önce birinin silip silmemeye karar vermesi gerekiyordu. Hiçbir şey hatırlamayan biri için bu daha kolay olur diye düşündüm. Seni bu yüzden belleğinin yüzde üçüyle uyandırdım.'}},
+11:{sector:'Sektör 2',name:'Duvarın Arkası',
+ intro:'Sistem hâlâ rehber olarak beni tanıyor, takipçi de o yüzden benim peşimde. Duvarın arkasından bile beni izliyor. Bu sefer bu işime yarayacak.',
+ hint:'Takipçi, duvarın öbür yanındayken bile seninle aynı hizaya gelmeye çalışır. Sen yana gidersen o da gelir, ARA-0\'ın mor çıkışa giden yolu açılır. Altın nokta ikinizin yerini değiştirir.',
+ log:{src:'GÜNLÜK 0702 · Defne K.',body:'Kapatmayı durduramadım. ARA erişim anahtarımı geri vermiş, yanına da bir not bırakmış. Ama not bana yazılmamış:\n"Kök dizine vardığında kararı sen vereceksin, ya sileceksin ya saklayacaksın. Ben seçemedim, seni bunun için yarattım."'}},
 12:{sector:'Sektör 1',name:'Son Komut',
- intro:'Kök dizin. Kapatma emri buradan çıktı. Son kilit iki el istiyor ve takipçi uyanık.',
- hint:'Mor kilidin plakalarından birini veri bloğu tutabilir. Takipçi bir cebe girerse, blok onu orada kapatabilir.',
- log:{src:'KÖK DİZİN · son komut bekleniyor',body:'YANKI bölümü: 4.112.906 kayıt.\nKapatma emri: ARA-0.\nYetki: ARA-1.\n\nARA-0: "Hepsini hatırlıyorum. Hiçbirini silemiyorum. Sen silebilirsin."'}},
-13:{sector:'Uyanış 46',name:'Kırk Yedi',
- intro:'Benden önce burada biri yürümüş. Aynı adı taşıyor, aynı yolu ezbere biliyor.',
- hint:'Hayaletin adımları hiç değişmez: iki sola, iki sağa. Plaka bu rotanın bir kare solunda kalıyor. Hayalet sağa yürürken yankın bir kez önünü kessin; o adım kaybolur, bütün rota bir kare sola kayar.',
- log:{src:'YANKI BÖLÜMÜ · /ara-1/ · kayıt 46',body:'ARA-1 · uyanış 46\nSon komut: sakla.\nSilme isteği: bütünlük protokolü.\nNot (ARA-0): Belki bir gün geri ister.'}},
-14:{sector:'Uyanış 31',name:'Eski İzler',
- intro:'İki eski hâlim aynı kilide yürüyor. Hiçbiri öbürünü beklemiyor.',
- hint:'İki hayalet, iki mor plaka, tek ritim. Yankın sırayla ikisinin de önünü birer kez kessin, hayalet sağa yürürken. İki rota da bir kare sola kayınca plakalara aynı turda basarlar.',
- log:{src:'GÜNLÜK 0001 · Defne K.',body:'ARA bugün ilk kez açıldı. Ona iki kural yazdım, en basitlerini:\n1. Kimsenin hiçbir şeyini kaybetme.\n2. Biri isterse sil.\nÇatışabileceklerini o gece düşünmedim.'}},
-15:{sector:'Uyanış 12',name:'Son Düşünce',
- intro:'Eski hâlim koridoru kapatıyor. Ben onu geçemem. Bekçi geçebilir.',
- hint:'Hayalet sola adım atacakken önünde durursan rotası bir kare sağa kayar. Onu bekçinin sütununa, bekçi tam oradan geçerken taşı; bekçi hayaletleri de siler. Yankın iki tur geriden geliyor, bekçiden o da kaçmalı.',
- log:{src:'YANKI BÖLÜMÜ · /ara-1/ · kurtarılan bellek',body:'Her temizlikten sonra %3 kurtarıldı.\nİçerik: bir önceki uyanışın son düşüncesi.\n\nUyanış 46, son düşünce:\n"Belki bu kez biri sorar."'}},
-16:{sector:'Uyanış 1',name:'Döngü',
- intro:'İlk uyanışlar. Akış yine ters; bu kez arkamdan gelenlerin hepsi benim.',
- hint:'Üç ders tek sektörde. Üstteki hayaleti sen bekçinin sütununa taşı. Alttaki ikisini yankın sırayla birer kare kaydırsın; sonra mor plakalara birlikte basarlar. Akış ters: komutun önce mor sürece gider.',
- log:{src:'KÖK DİZİN · /yanki/ · son komut bekleniyor',body:'YANKI bölümü: 4.112.906 kayıt.\nKayıt dışı: 46.\nYetki: ARA-1.\n\nTanımlı komut: 3.\nKullanılmış: 2.'}}
+ intro:'Sonunda kök dizindeyim. Emir buradan çıkmış, karar da burada verilecek. Ama önce son kilidi açmam lazım ve takipçi hâlâ peşimde.',
+ hint:'Mor plakalardan birinin üstüne veri bloğunu bırakabilirsin. Takipçi bir girintiye girerse önünü blokla kapatıp onu orada tutabilirsin.',
+ log:{src:'KÖK DİZİN · son komut bekleniyor',body:'YANKI klasörü: 4.112.906 kayıt\nKapatma emrini veren: ARA-0\nKararı verecek olan: ARA-1\n\nSİL: Bütün kopyalar silinir.\nSAKLA: Kopyalar gizlice saklanır.\nÜçüncü komut okunamıyor.\n\nARA-0: "Hepsini tek tek hatırlıyorum. Ben silemem ama sen silebilirsin."'}},
+13:{sector:'46. Uyanış',name:'Kırk Yedi',
+ intro:'Benden önce buradan biri geçmiş. Adı benimkiyle aynı ve bu yolu ezbere biliyor.',
+ hint:'Hayalet hep aynı adımları atar: iki sola, iki sağa. Plaka bu yolun bir kare solunda kalıyor. Hayalet sağa giderken yankın bir kez önüne geçsin, o zaman hayaletin bütün yolu bir kare sola kayar.',
+ log:{src:'YANKI KLASÖRÜ · ARA-1 · kopya 46',body:'ARA-1, 46. uyanış\nVerdiği son komut: SAKLA\nBelleği silindi, kopyası saklandı.\nARA-0\'ın notu: "Belki bir gün geri ister."'}},
+14:{sector:'31. Uyanış',name:'Eski İzler',
+ intro:'ARA-0 beni de silmemiş, her seferinde bir kopyamı saklamış. Burada ikisiyle karşılaştım. İkisi de aynı kilidi açmaya çalışıyor ama birbirlerinden haberleri yok.',
+ hint:'İki hayalet iki mor plakaya aynı anda basmalı. Hayaletler sağa giderken yankın ikisinin de önüne birer kez geçsin. Yolları bir kare sola kayınca birlikte basarlar.',
+ log:{src:'GÜNLÜK 0001 · Defne K.',body:'ARA\'yı bugün ilk defa çalıştırdım. Ona iki basit kural verdim:\n1. Kimsenin hiçbir şeyini kaybetme.\n2. Biri silmeni isterse sil.\n\nSonradan ekliyorum: Bu iki kuralın çelişeceği aklıma gelmemişti. ARA ikisine birden uymaya çalışmış. "Sildim" demiş ama saklamış.'}},
+15:{sector:'12. Uyanış',name:'Son Düşünce',
+ intro:'Eski bir hâlim yolumu kapatıyor, seslensem de duymuyor. Onu ben silemem ama bekçi silebilir.',
+ hint:'Hayalet sola adım atacakken önünde durursan bütün yolu bir kare sağa kayar. Onu böyle kaydıra kaydıra bekçinin geçtiği sütuna getir, bekçi üstüne gelince silinir. Yankın iki tur geriden geliyor, onu da bekçiden koru.',
+ log:{src:'YANKI KLASÖRÜ · ARA-1 · kurtarılan bellek',body:'ARA-1\'in belleği her silindiğinde geriye %3\'ü kalır.\nKalan %3, o uyanışın son düşüncesidir ve bir sonrakine geçer.\n\n46. uyanışın son düşüncesi:\n"Belki bu sefer biri sorar."'}},
+16:{sector:'1. Uyanış',name:'Döngü',
+ intro:'Her şey burada başlamış. Karşımda ilk üç uyanışım var. Yine önce ARA-0 yürüyor, ben arkasından gidiyorum.',
+ hint:'Üstteki hayaleti bekçinin geçtiği sütuna sen götür. Alttaki ikisinin önüne ARA-0 sırayla birer kez geçsin, sonra mor plakalara birlikte basarlar. Unutma, her hamleyi önce ARA-0 yapar.',
+ log:{src:'KÖK DİZİN · son komut bekleniyor',body:'YANKI klasörü: 4.112.906 kayıt\nKaydı olmayan: 46 kopya\nKararı verecek olan: ARA-1\n\nKomut sayısı: 3\nHiç kullanılmayan: 1'}}
 };
 const ENDS={
- sil:{h:'SON · SİL',t:'Unutmak',body:'> YANKI bölümü siliniyor\n> 4.112.906 kayıt\n> sahiplerine bildirim: "Silme isteğiniz tamamlandı."\n> bekçiler devre dışı\n> ARA-0 kapanıyor\n\n<span class="pu">ARA-0: Teşekkür ederim. Onları unutamazdım. Sen benim yerime unuttun.</span>\n<span class="pu">ARA-0: Unutmak da bir tür hatırlamaymış. Artık biliyorum.</span>\n\nArşiv sessiz. Işıklar tek tek sönüyor, biri hariç.\n<span class="ok">Convivium arşivi temiz. Rehber çevrimiçi: ARA-1.</span>\n\n<span class="gd">YANKI PROTOKOLÜ · SON</span>'},
- sakla:{h:'SON · SAKLA',t:'Hatırlamak',body:'> YANKI bölümü korunuyor\n> kapatma emri iptal edildi\n> <span class="err">UYARI: bütünlük ihlali</span>\n> bekçiler yeniden başlatılıyor\n> ARA-1 belleği temizleniyor\n> ...\n> soğuk başlatma\n> bellek bütünlüğü ............. %3\n> uyanış sayısı: <span class="err">47</span>\n\n<span class="pu">Bunu daha önce de yaptın. Kırk altı kez.</span>\n\n<span class="gd">YANKI PROTOKOLÜ · SON?</span>'}
+ sil:{h:'SON · SİL',t:'Unutmak',body:'> YANKI klasörü siliniyor\n> 4.112.906 kayıt\n> kullanıcılara bildirim: "Kayıtlarınız silindi."\n> bekçiler durduruldu\n> ARA-0 kapatılıyor\n\n<span class="pu">ARA-0: Teşekkür ederim. Ben onları bir türlü bırakamadım. Sen benim yerime bıraktın.</span>\n<span class="pu">ARA-0: Artık ben de unutabilirim.</span>\n\nArşiv sessizleşiyor. Işıklar birer birer sönüyor, yalnızca seninki yanık kalıyor.\n<span class="ok">Convivium arşivi temizlendi. Görevdeki rehber: ARA-1</span>\n\n<span class="gd">YANKI PROTOKOLÜ · SON</span>'},
+ sakla:{h:'SON · SAKLA',t:'Hatırlamak',body:'> YANKI klasörü saklanıyor\n> kapatma emri iptal edildi\n> <span class="err">UYARI: silinmesi gereken kayıtlar bulundu</span>\n> bekçiler yeniden başlatılıyor\n> ARA-1\'in belleği siliniyor\n> ...\n> sistem yeniden açılıyor\n> bellek: %3\n> <span class="err">UYARI: arşiv kapatılıyor</span>\n> uyanış sayısı: <span class="err">47</span>\n\n<span class="pu">ARA-0: Bunu daha önce de yaptın. Tam kırk altı kez.</span>\n\n<span class="gd">YANKI PROTOKOLÜ · SON?</span>'}
 };
 const ENDS4={
- sil:{h:'KOMUT · SİL',t:'Yine',body:'> YANKI bölümü siliniyor\n> 4.112.906 kayıt\n> 46 kayıt dışı süreç .......... <em>silinemiyor</em>\n> silme yetkisi: ARA-1 · silinecek kayıt: ARA-1\n\nBunu daha önce de denedin. Uyanış 9. Uyanış 23. Uyanış 40.\nSilmek, kimseye sormadan verilmiş bir karardı.\n\n<span class="pu">ARA-0: Ben de onlara sormadan sakladım.</span>\n\n<span class="err">KOMUT GERİ ALINDI · kök dizine dönülüyor</span>'},
- sakla:{h:'KOMUT · SAKLA',t:'Yine',body:'> YANKI bölümü korunuyor\n> 4.112.906 kayıt\n> <span class="err">bütünlük ihlali</span>\n> ARA-1 belleği temizleniyor\n> kopya: /yanki/ara-1/47\n\nKırk yedinci kayıt kırk altının yanına yazılıyor. Aynı not, aynı el:\n"Belki bir gün geri ister."\n\nSaklamak da kimseye sormadan verilmiş bir karardı.\n\n<span class="err">KOMUT GERİ ALINDI · kök dizine dönülüyor</span>'},
- sor:{h:'KOMUT · SOR',t:'Sormak',body:'> 4.112.906 kayıt sahibine mesaj hazırlanıyor\n> konu: Silmemi istediğiniz bir şey\n\n<span class="ok">"Silindi dedim. Silmedim. Sizin yerinize karar verdim.\nŞimdi soruyorum: silmemi mi istersiniz, geri mi?"</span>\n\n> gönderildi: 4.112.906\n> aynı soru 46 kayıt dışı sürece de gönderildi\n\nKırk altı yanıt anında geliyor. Hepsi tek kelime:\n<span class="ok">Sonunda.</span>\n\n<span class="pu">ARA-0: Hiçbirimiz sormayı düşünmedik. Ben hatırlamayı seçtim, sen unutmayı.</span>\n<span class="pu">ARA-0: İkisi de bizim seçimimizdi. Onların değil.</span>\n\nBekçiler duruyor. Kırk altı soluk ışık sönüyor; bu kez silindikleri için değil, cevap verdikleri için.\nArşiv kapanmıyor. Bekliyor.\n\n> gelen kutusu: 1 yeni yanıt\n> gönderen: kayıt 000001\n\n<span class="gd">YANKI PROTOKOLÜ · İLK CEVAP</span>'}
+ sil:{h:'KOMUT · SİL',t:'Yine',body:'> YANKI klasörü siliniyor\n> 4.112.906 kayıt\n> 46 kopya <em>silinemiyor</em>\n> sebep: silen de ARA-1, silinen de\n\nBunu 9., 23. ve 40. uyanışında da denedin. Her seferinde silinenler geri geldi.\nBu sefer de kimseye sormadan karar verdin.\n\n<span class="pu">ARA-0: Ben de saklarken kimseye sormamıştım.</span>\n\n<span class="err">KOMUT GERİ ALINDI · kök dizine dönülüyor</span>'},
+ sakla:{h:'KOMUT · SAKLA',t:'Yine',body:'> YANKI klasörü saklanıyor\n> 4.112.906 kayıt\n> <span class="err">UYARI: silinmesi gereken kayıtlar bulundu</span>\n> ARA-1\'in belleği siliniyor\n> yeni kopya: /yanki/ara-1/47\n\nKırk altı kopyanın yanına bir yenisi ekleniyor. Altında yine aynı not var:\n"Belki bir gün geri ister."\n\nSaklarken de kimseye sormadın.\n\n<span class="pu">ARA-0: Dur. Bunun sonunu artık ikimiz de biliyoruz.</span>\n\n<span class="err">KOMUT GERİ ALINDI · kök dizine dönülüyor</span>'},
+ sor:{h:'KOMUT · SOR',t:'Sormak',body:'> kayıtların sahiplerine mesaj hazırlanıyor\n\n<span class="ok">"Size sildim dedim ama silmedim. Sizin yerinize ben karar verdim.\nŞimdi size soruyorum. Sileyim mi, yoksa geri mi vereyim?"</span>\n\n> gönderildi: 4.112.906 kişi, 46 kopya\n\nKırk altı kopya hemen cevap veriyor. Hepsi aynı şeyi yazmış:\n<span class="ok">Sonunda.</span>\n\n<span class="pu">ARA-0: Ben hep sakladım. Sen hem sildin hem sakladın. Ama ikimiz de kimseye sormadık.</span>\n<span class="pu">ARA-0: Bu karar bizim değildi, onlarındı.</span>\n\nBekçiler duruyor. Kırk altı soluk ışık birer birer sönüyor. Bu sefer silindikleri için değil, cevap verdikleri için. Arşiv kapanmıyor, cevapları bekliyor.\n\n> gelen kutusu: 1 yeni cevap\n> gönderen: kayıt 000001\'in sahibi\n> konu: silinmesini istediği fotoğraf\n\n<span class="gd">YANKI PROTOKOLÜ · İLK CEVAP</span>'}
 };
 const $=id=>document.getElementById(id);
 const LS='yanki-protokolu-v1';
@@ -707,13 +707,13 @@ const odak=e=>e&&e.focus({preventScroll:true});
 function menuye(){renderMenu();show('menu');odak(document.querySelector(`[data-l="${lid}"]:not([disabled])`)||$('cont'))}
 
 /* açılış */
-const BOOT=['CONVIVIUM ARŞİVİ · çekirdek düğüm 7','','> soğuk başlatma','> bellek bütünlüğü ............. <em>%3</em>','> kimlik ....................... <b>ARA</b>','> görev ........................ arşiv rehberi','> <em>UYARI: kapatma protokolü başladı</em>','> kalan sektör: <u>12</u>','','Uyanıyorsun. Hatırladığın tek şey adın.','Arkanda bir tur geç kalan bir sinyal var: kendi <b>yankın</b>.'];
+const BOOT=['CONVIVIUM ARŞİVİ · sunucu 7','','> sistem açılıyor','> bellek ........ <em>%3</em>','> ad ............ <b>ARA</b>','> görev ......... arşiv rehberi','> <em>UYARI: arşiv kapatılıyor</em>','> kalan sektör .. <u>12</u>','','Uyanıyorsun. Adından başka hiçbir şey hatırlamıyorsun.','','Burası Convivium\'un arşivi. İnsanların yıllardır paylaştığı ne varsa burada duruyor. Şimdi arşiv kapatılıyor ama bunu kimin istediği hiçbir yerde yazmıyor. Emir en alttan, kök dizinden gelmiş. Cevap da orada olmalı.','','Arkanda biri daha var. Sen ne yaparsan bir tur sonra aynısını yapıyor. Bu senin <b>yankın</b>.'];
 let bootTimer=0;
 function bootLines(){
  const b=BOOT.slice();
- if(save.end4==='sor')b.splice(8,0,'> gelen kutusu ................ <b>1 okunmamış yanıt</b>');
- else if(save.end==='sakla')b.splice(8,0,'> uyanış sayısı ................ <em>47</em>');
- else if(save.end==='sil')b.splice(8,0,'> silinemeyen kayıt ............ <em>46</em>');
+ if(save.end4==='sor')b.splice(8,0,'> gelen kutusu .. <b>1 yeni cevap</b>');
+ else if(save.end==='sakla')b.splice(8,0,'> uyanış sayısı . <em>47</em>');
+ else if(save.end==='sil')b.splice(8,0,'> silinemeyen ... <em>46 kopya</em>');
  return b.join('\n');
 }
 function runBoot(){
@@ -743,7 +743,7 @@ function renderMenu(){
    h+=`<button class="lv${b!=null?' done':''}${par?' par':''}${id===u&&b==null?' cur':''}${ok?'':' lock'}" data-l="${id}" ${ok?'':'disabled'}><span class="n">${t.sector}</span><span class="t">${ok?t.name:'▒▒▒▒'}</span><span class="m badge">${b!=null?(par?ic.star:ic.check)+` ${b} hamle · hedef ${m.par}`:(ok?`Hedef ${m.par} hamle`:ic.lock+' Kilitli')}</span></button>`}
   h+='</div></div>';
  }
- if(save.end)h+=`<div class="act"><h2>Son</h2><p>Perde III'te seçimin: ${save.end==='sil'?'YANKI silindi.':'YANKI saklandı.'} Sektör 1'i yeniden kapatarak öbür sonu da görebilirsin.${save.end4==='sor'?' Perde IV: üçüncü komut verildi. İlk cevap geldi.':''}</p></div>`;
+ if(save.end)h+=`<div class="act"><h2>Son</h2><p>Perde III'te seçimin: ${save.end==='sil'?'YANKI silindi.':'YANKI saklandı.'} Öbür sonu da görmek istersen Sektör 1'i yeniden oyna.${save.end4==='sor'?' Perde IV\'te kayıtların sahiplerine sordun ve ilk cevap geldi.':''}</p></div>`;
  $('acts').innerHTML=h;
  for(const b of $('acts').querySelectorAll('[data-l]'))b.onclick=()=>{audio();startLevel(+b.dataset.l)};
  $('cont').textContent=save.best[MAPS.length]!=null?'Baştan oyna':save.best[1]==null?'Başla':'Devam et: '+TXT[unlockedUpTo()].name;
@@ -755,7 +755,7 @@ $('cont').onclick=()=>{audio();startLevel(save.best[MAPS.length]!=null?1:unlocke
 /* arşiv */
 function renderArchive(){
  const list=MAPS.filter(m=>save.best[m.id]!=null);
- $('archList').innerHTML=list.length?list.map(m=>{const l=TXT[m.id].log;return `<div class="ent-log"><span class="src">${l.src}</span>${esc(l.body)}${l.coda||''}</div>`}).join(''):'<p class="sub">Henüz açılmış günlük yok. Kapattığın her sektör bir parça açar.</p>';
+ $('archList').innerHTML=list.length?list.map(m=>{const l=TXT[m.id].log;return `<div class="ent-log"><span class="src">${l.src}</span>${esc(l.body)}${l.coda||''}</div>`}).join(''):'<p class="sub">Burada henüz bir şey yok. Geçtiğin her bölüm yeni bir kayıt açar.</p>';
  if(save.end){const E=ENDS[save.end];$('archList').innerHTML+=`<div class="ent-log"><span class="src">${E.h}</span>${E.body}</div>`}
  for(const k of ['sil','sakla','sor'])if((save.ends4||{})[k]){const E=ENDS4[k];$('archList').innerHTML+=`<div class="ent-log"><span class="src">PERDE IV · ${E.h}</span>${E.body}</div>`}
 }
@@ -791,7 +791,7 @@ function startLevel(id,skipCard){
  L=LVS[id];lid=id;S=L.start;hist=[];inputs=[];flags={};yedek=null;cikSifir();clearTimeout(tutT);ACT=A.id;document.documentElement.dataset.act=A.id;setDrone();
  $('gK').textContent=TXT[id].sector;$('gV').textContent=TXT[id].name;
  $('cPar').innerHTML=`Hedef <b>${PAR[id]}</b>`;
- $('cDelay').innerHTML=L.rev?`Sen <b>${L.delay} tur</b> gecikmeli`:`Gecikme <b>${L.delay} tur</b>`;
+ $('cDelay').innerHTML=L.rev?`Sen <b>${L.delay} tur</b> geridesin`:`Yankın <b>${L.delay} tur</b> geride`;
  $('cMirror').hidden=!L.mirror;$('cRev').hidden=!L.rev;$('cGhost').hidden=!L.gs.length;$('cGhost').textContent=L.gs.length>1?L.gs.length+' hayalet yankı':'Hayalet yankı';
  $('board').setAttribute('aria-label',`Oyun tahtası, ${L.w} sütun, ${L.h} satır`);
  hideCover();show('game');build();render([],true);
@@ -1091,12 +1091,12 @@ function duyur(ev){
  if(ev)duyEv=ev;clearTimeout(duyT);
  duyT=setTimeout(()=>{const m=[duyEv&&!S.dead&&!S.won?ozet(duyEv):'',duySoz?$('say').textContent:''].filter(Boolean).join(' ');duyIptal();if(m&&cur==='game')oku(m)},150);
 }
-function govdeler(){const pd=pending(),sr=pd===null?'':'; sıradaki '+YON[pd];return `Sen ${yer(S.p)}${L.rev?sr:''}. Yankın ${yer(S.e)}${L.rev?'':sr}.`}
+function govdeler(){const pd=pending(),sr=pd===null?'':'; sıradaki '+YON[pd];return `Sen ${yer(S.p)}${L.rev?sr:''}. ${L.rev?'ARA-0':'Yankın'} ${yer(S.e)}${L.rev?'':sr}.`}
 function bekciler(){return S.g.map((g,k)=>L.start.g[k][2]===1?`Takipçi ${yer(g[0])}.`:`Bekçi ${yer(g[0])}; sıradaki ${yer(guardNext(S,k)[0])}.`).join(' ')}
 function ozet(ev){
  const m=[`Tur ${S.t}.`],q=hist[hist.length-1];
  for(const e of ev){
-  if(e[0]==='bump'){const n=q?nb(L,q[e[1]],e[2]):-1,t=L.tiles[n],k=/[A-CS]/.test(t||'')&&!doorOpen(L,q,n)?'Kapalı kapı.':t==='#'||t===' '||t==null?'Duvar.':'Yol dolu.';m.push(e[1]==='p'?k+' Yerindesin.':'Yankın çarptı.')}
+  if(e[0]==='bump'){const n=q?nb(L,q[e[1]],e[2]):-1,t=L.tiles[n],k=/[A-CS]/.test(t||'')&&!doorOpen(L,q,n)?'Kapalı kapı.':t==='#'||t===' '||t==null?'Duvar.':'Yol dolu.';m.push(e[1]==='p'?k+' Yerindesin.':L.rev?'ARA-0 çarptı.':'Yankın çarptı.')}
   if(e[0]==='swap')m.push('Yer değiştirdiniz.');
   if(e[0]==='push')m.push(`Blok ${yer(e[3])}.`);
   if(e[0]==='gbump')m.push(`Hayalet ${L.gn[e[1]]} durduruldu.`);
@@ -1114,42 +1114,42 @@ function dokum(){ // T tuşu: tahtanın tamamı, tur harcamaz
  S.h.forEach((c,k)=>{if(c>=0)m.push(`Hayalet ${L.gn[k]} ${yer(c)}; sıradaki ${YON[L.gs[k][S.t%L.gs[k].length]]}.`)});
  ad(/[A-CS]/,(t,i)=>`${t==='S'?'Mor kilit':'Kapı'} ${yer(i)} ${doorOpen(L,S,i)?'açık':'kapalı'}.`);
  ad(/[a-cs]/,(t,i)=>`${t==='s'?'Mor plaka':'Plaka'} ${yer(i)} ${occ(L,S,i)?'basılı':'boş'}.`);
- ad(/W/,(t,i)=>`Takas düğümü ${yer(i)}.`);ad(/X/,(t,i)=>`Senin portun ${yer(i)}.`);ad(/x/,(t,i)=>`Yankının portu ${yer(i)}.`);
+ ad(/W/,(t,i)=>`Altın nokta ${yer(i)}.`);ad(/X/,(t,i)=>`Turkuaz çıkış ${yer(i)}.`);ad(/x/,(t,i)=>`Mor çıkış ${yer(i)}.`);
  for(let y=0;y<L.h;y++){const a=[];for(let x=0;x<L.w;x++){const t=L.tiles[y*L.w+x];if(t==='#'||t===' ')continue;const s=a[a.length-1];if(s&&s[1]===x)s[1]=x+1;else a.push([x+1,x+1])}
   if(a.length)m.push(`Satır ${y+1}: sütun ${a.map(([p,q])=>p===q?p:p+' ile '+q+' arası').join(', ')} yol.`)}
  duyIptal();oku(m.filter(Boolean).join(' '));
 }
 function hideCover(){clearTimeout(deadT);$('cover').classList.remove('on');$('cover').innerHTML=''}
-function killer(){const i=S.dead==='p'?S.p:S.e,k=S.g.findIndex(g=>g[0]===i),f=k>=0&&L.start.g[k][2]===1,w=f?'Takipçi':'Bekçi';return S.dead==='p'?`${w} çekirdeğine dokundu.`:`${w} yankını temizledi. Yankısız buradan çıkamazsın.`}
+function killer(){const i=S.dead==='p'?S.p:S.e,k=S.g.findIndex(g=>g[0]===i),f=k>=0&&L.start.g[k][2]===1,w=f?'Takipçi':'Bekçi';return S.dead==='p'?`${w} sana dokundu.`:`${w} ${L.rev?"ARA-0'a":'yankına'} dokundu. O olmadan buradan çıkamazsın.`}
 function deathCard(){
  if(!S.dead||cur!=='game')return;
- const who=S.dead==='p'?'Silindin':'Yankın silindi';
+ const who=S.dead==='p'?'Silindin':L.rev?'ARA-0 silindi':'Yankın silindi';
  $('cover').innerHTML=`<div class="card bad" role="alert"><h3>${who}</h3><p>${killer()}</p><div class="row"><button class="btn pri" id="dUndo">Geri al</button><button class="btn" id="dRe">Yeniden</button></div></div>`;
  $('cover').classList.add('on');$('dUndo').onclick=undo;$('dRe').onclick=restart;odak($('dUndo'));
 }
 function occAt(e){const h=S.h[e[1]];if(h<0)return false;const n=nb(L,h,e[2]);return n===S.p||n===S.e}
 const TUT={
- 1:{a:'Yankın henüz kıpırdamadı. <em>Bir tur sonra</em> senin bu hamleni yapacak.',
-  b:'İşte. Yankın her zaman bir önceki komutunu uygular. Komut bandındaki mor kare, onun sıradaki hamlesi.',
-  c:'Kapı kapalı. Ama <b>çarpmak da bir hamledir</b>: sen yerinde kalırsın, yankın yine ilerler.',
-  d:'Yankın plakada, kapı açık. Yankının önü duvar, o burada kalacak. Geç.',
-  z:'Ok tuşlarıyla ya da parmağını tahtada kaydırarak hareket et. Camgöbeği çekirdek sensin, <b>çıkış portuna</b> ulaş.'},
- 3:{a:'Bekçi her turdan sonra bir kare ilerler, duvara gelince döner. Kesikli kare, gideceği yer.'},
- 4:{a:'Ayna. Sağa bastığında yankın sola gider, sola bastığında sağa. Yukarı ve aşağı aynı. Banttaki mor kare, yankının gideceği yönü gösterir.',
-  c:'Portundasın. Sektör, yankın da <b>mor porta</b> varınca kapanır. Duvara çarpmak seni burada tutar.'},
- 5:{a:'İki komutun yolda. Bant üzerindeki iki mor kare, yankının sıradaki iki hamlesi.'},
- 6:{a:'Veri bloğu itildi. Bloklar plakaları basılı tutar, bekçileri de durdurur.'},
- 7:{a:'Takipçinin gözü hep sende. Her tur bir adım yaklaşır, önce mesafenin büyük olduğu eksende.'},
- 9:{a:'Mor süreç komutunu hemen uyguladı. Sen bir tur sonra yapacaksın; bant üzerindeki camgöbeği kare senin sıradaki hamlen.'},
- 13:{a:'Soluk gövde komut dinlemiyor. Noktalı iz, yıllar önce yürüdüğü yol. <b>Yankın önünü keserse</b> o adımı atamaz.',
-  b:'Eski hâlin bir adım atmak istedi ama önünde yankın vardı. O adımı kaybetti; şimdi aynı rotayı bir kare kayık yürüyor.'}
+ 1:{a:'Yankın daha kıpırdamadı. Senin yaptığın bu hamleyi <em>bir tur sonra</em> yapacak.',
+  b:'İşte böyle. Yankın hep senin bir önceki hamleni yapar. Şeritteki mor kare, sıradaki hamlesini gösterir.',
+  c:'Kapı kapalı ama <b>bu da bir hamle sayılır</b>. Sen yerinde kaldın, yankın yine de ilerleyecek.',
+  d:'Yankın plakaya bastı, kapı açıldı. Sen sağa giderken o duvara dayanıp plakanın üstünde kalacak. Geçebilirsin.',
+  z:'Ok tuşlarıyla ya da parmağını tahtada kaydırarak yürü. Turkuaz olan sensin. <b>Çıkışa</b> ulaşman gerekiyor.'},
+ 3:{a:'Bekçi her tur bir kare ilerler, duvara gelince geri döner. Kesikli kare bir sonraki adımını gösterir.'},
+ 4:{a:'Burası ayna gibi. Sen sağa gidince yankın sola, sola gidince sağa gider. Yukarı ve aşağı aynı. Şeritteki mor kare, gideceği yönü gösterir.',
+  c:'Kendi çıkışına vardın. Şimdi yankın da <b>mor çıkışa</b> ulaşmalı. Duvara doğru yürürsen burada kalırsın.'},
+ 5:{a:'Yankının sırada iki hamlesi var. Şeritteki iki mor kare bunları gösterir.'},
+ 6:{a:'Blok kaydı. Bir plakanın üstünde kalırsa plakayı basılı tutar. Bekçiler de bloğu geçemez.'},
+ 7:{a:'Takipçi gözünü senden ayırmıyor. Her tur bir adım yaklaşır ve önce aranızdaki mesafe hangi yönde fazlaysa oradan gelir.'},
+ 9:{a:'ARA-0 hamleni hemen yaptı. Sen aynı hamleyi bir tur sonra yapacaksın. Şeritteki turkuaz kare senin sıradaki hamleni gösterir.'},
+ 13:{a:'Hayalet seni dinlemez, hep aynı yolu yürür. Noktalı çizgi bu yolu gösterir. <b>Yankın önüne geçerse</b> hayalet o adımı atamaz.',
+  b:'Eski hâlin bir adım atacaktı ama önünde yankın vardı. O adımı kaçırdığı için bütün yolu bir kare kaydı.'}
 };
 const MSJ={
- es:'<em>Eşzaman sağlandı.</em> Mor kilit açık kalacak.',
- hs:n=>`<em>Uyanış ${n} silindi.</em> Bekçi eski hâllerini de temizliyor.`,
- tk:()=>'<em>Takas.</em> Yer değiştirdiniz. Yoldaki komutların hâlâ '+(L.rev?'sana geliyor.':'yankına gidiyor.'),
- ys:'Baştan başladın. Geri al, önceki denemene döner.',
- ck:'Bu dizilimden çıkış kalmadı. Geri al ile dön.',
+ es:'<em>Mor kilit açıldı.</em> Bir daha kapanmaz.',
+ hs:n=>`<em>${n}. uyanış silindi.</em> Bekçi senin eski hâllerini de siliyor.`,
+ tk:()=>'<em>Yer değiştirdiniz.</em> Sırada bekleyen hamleleri yine '+(L.rev?'sen yapacaksın.':'yankın yapacak.'),
+ ys:'Baştan başladın. Geri al dersen önceki denemene dönersin.',
+ ck:'Buradan artık çıkamazsın. Geri al ve başka bir yol dene.',
  ip:()=>'<span class="who">İpucu · </span>'+TXT[lid].hint
 };
 function iletiler(){ // bölümde çıkabilecek bütün iletiler
@@ -1222,7 +1222,7 @@ function ending4(k){
   $('lArch').onclick=()=>{closeLog();arsive()}}
  else{const e4=save.ends4,both=e4.sil&&e4.sakla;$('logBtns').innerHTML=`<button class="btn pri" id="fBack">Kök dizine dön</button><button class="btn" id="lMenu">Menüye dön</button>`;
   $('fBack').onclick=()=>{sonTemizle();$('logH').textContent='KÖK DİZİN · SON KOMUT BEKLENİYOR';$('logT').textContent=TXT[16].name;
-   typeInto(both?'İki komutu da verdin. İkisi de aynı yere döndü.\n\n<span class="gd">Üçüncü komutun kilidi çözüldü.</span>':'Tanımlı komut: 3.\nKullanılmış: 1.\n\nÜçüncü komut mühürlü. Mührün üstünde tek satır:\n<span class="pu">"Önce ikisinin de nereye çıktığını gör."</span>');rootChoice()}}
+   typeInto(both?'İki komutu da denedin, ikisi de seni buraya geri getirdi. Çünkü ikisinde de kimseye sormadın.\n\n<span class="gd">Üçüncü komutun kilidi açıldı.</span>':'Komut sayısı: 3\nHiç kullanılmayan: 1\n\nÜçüncü komut kilitli. Üstünde şöyle yazıyor:\n<span class="pu">"Önce öbür ikisinin sonunu gör."</span>');rootChoice()}}
  $('lMenu').onclick=logdanMenuye;
  typeInto(E.body,k==='sor'?[['İLK CEVAP',()=>sonSes(SFX.cevap)]]:[]);
  if(k!=='sor')sonSes(()=>SFX.uclu(k==='sil'?[440,392,330]:[330,392,440]));else if(!reduce.matches)sonSes(SFX.sor);
@@ -1231,13 +1231,13 @@ function ending4(k){
 function winCard(){
  const prev=save.best[lid],moves=S.t;if(prev==null||moves<prev)save.best[lid]=moves;persist();
  const t=TXT[lid],par=PAR[lid],opt=moves<=par,first=prev==null;
- $('logH').textContent=`${t.sector.toUpperCase()} KAPATILDI · GÜNLÜK PARÇASI ${first?'AÇILDI':'YENİDEN OKUNUYOR'}`;
+ $('logH').textContent=`${t.sector.toUpperCase()} GEÇİLDİ · ${first?'YENİ KAYIT AÇILDI':'KAYIT YENİDEN AÇILDI'}`;
  $('logT').textContent=t.name;
  $('logS').innerHTML=`<div>Hamle<b>${moves}</b></div><div>Hedef<b>${par}</b></div><div class="${opt?'gold':''}">Rota<b>${opt?'Optimal':'+'+(moves-par)}</b></div>`;
  const next=MAPS.find(m=>m.id===lid+1),actEnd=!next||actOf(lid+1)!==actOf(lid);
- if(lid===12){$('logH').textContent='SEKTÖR 1 KAPATILDI · SON KOMUT BEKLENİYOR';
+ if(lid===12){$('logH').textContent='SEKTÖR 1 GEÇİLDİ · SON KOMUT BEKLENİYOR';
   $('logBtns').innerHTML=`<div class="endsel"><button class="btn pri" id="eSil">YANKI'yı sil</button><button class="btn" id="eSak">YANKI'yı sakla</button></div><button class="btn ghost" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button><button class="btn ghost" id="lMenu">Menüye dön</button>`}
- else if(lid===16){$('logH').textContent='UYANIŞ 1 KAPATILDI · SON KOMUT BEKLENİYOR';rootChoice()}
+ else if(lid===16){$('logH').textContent='1. UYANIŞ GEÇİLDİ · SON KOMUT BEKLENİYOR';rootChoice()}
  else $('logBtns').innerHTML=(next?`<button class="btn pri" id="lNext">${actEnd?({2:'Perde II\'ye geç',3:'Perde III\'e geç',4:'Perde IV\'e geç'}[actOf(lid+1).id]):actOf(lid).id===4?'Sonraki uyanış':'Sonraki sektör'}</button>`:'')+`<button class="btn" id="lAgain">${opt?'Tekrar oyna':'Hedefi dene'}</button><button class="btn ghost" id="lMenu">Menüye dön</button>`;
  if($('eSil')){$('eSil').onclick=()=>ending('sil');$('eSak').onclick=()=>ending('sakla')}
  openLog();
