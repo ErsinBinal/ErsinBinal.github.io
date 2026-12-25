@@ -4,6 +4,10 @@
  * This version does not use Web Audio. Every cue is rendered to a tiny WAV data
  * URI and played through HTMLAudioElement pools. The goal is predictable mobile
  * unlock behavior over theoretical low-latency graph scheduling.
+ *
+ * Exception: pages with <html data-sfx-fast> play cues through a Web Audio
+ * context that stays open, because HTMLAudio starts late on every tap. While
+ * that context is not running yet, the HTMLAudio path above is used.
  */
 (function () {
   'use strict';
@@ -256,8 +260,8 @@
     'app.reset': cue('ui', [tone(500, 0.050, { volume: 0.17 }), tone(260, 0.070, { at: 0.054, volume: 0.16 })]),
     'app.save': cue('ui', [tone(500, 0.040, { type: 'triangle', volume: 0.16 }), tone(750, 0.060, { at: 0.056, type: 'sine', volume: 0.15 })]),
     'app.denied': cue('ui', [tone(240, 0.070, { type: 'saw', volume: 0.20, slide: -80 }), noise(0.050, { volume: 0.16, seed: 26, band: 2 })]),
-    // Ok sisal tahtaya saplanır: uç tıkırtısı, tok gövde, kısa tel titreşimi.
-    'dart.hit': cue('game', [noise(0.008, { volume: 0.42, seed: 31, band: 1 }), noise(0.055, { volume: 0.30, seed: 32, band: 7, decay: 1 }), tone(185, 0.075, { type: 'sine', volume: 0.46, slide: -95, attack: 0.001 }), tone(92, 0.130, { type: 'sine', volume: 0.26, slide: -30, attack: 0.002 }), tone(2300, 0.035, { at: 0.004, type: 'sine', volume: 0.035 })]),
+    // Gerçek kayıt: ok dart tahtasına saplanır (kaynak ve lisans: assets/audio/dart/ok-KAYNAK.txt).
+    'dart.hit': { bus: 'game', files: ['/assets/audio/dart/ok-1.wav', '/assets/audio/dart/ok-2.wav'] },
     'oracle.choose': cue('ui', [tone(220, 0.050, { type: 'triangle', volume: 0.16 }), tone(330, 0.070, { at: 0.052, type: 'sine', volume: 0.14 })]),
     'oracle.draw': cue('ui', [noise(0.32, { volume: 0.13, seed: 27, band: 2 }), tone(130, 0.120, { type: 'sine', volume: 0.15 }), tone(260, 0.120, { at: 0.105, type: 'triangle', volume: 0.16 }), tone(520, 0.160, { at: 0.210, type: 'sine', volume: 0.14 })]),
     'oracle.stir': cue('ui', [noise(0.090, { volume: 0.18, seed: 28, band: 3 }), tone(180, 0.090, { type: 'triangle', volume: 0.17, slide: 110 })]),
@@ -313,6 +317,7 @@
   };
 
   const renderRecipe = (recipe) => {
+    if (recipe.files) return { bus: recipe.bus, files: recipe.files };
     let duration = 0.06;
     recipe.layers.forEach((layer) => {
       duration = Math.max(duration, layer.at + layer.dur + 0.05);
@@ -322,7 +327,8 @@
       if (layer.kind === 'tone') mixTone(samples, layer);
       else mixNoise(samples, layer);
     });
-    return { bus: recipe.bus, src: wavDataUri(samples) };
+    let src = null;
+    return { bus: recipe.bus, samples, get src() { return src || (src = wavDataUri(samples)); } };
   };
 
   const wavDataUri = (samples) => {
@@ -366,8 +372,8 @@
   const entryFor = (name) => {
     const key = keyFor(name);
     if (!recipes[key]) return null;
-    if (!cueCache[key]) cueCache[key] = renderRecipe(recipes[key]);
-    return { key, ...cueCache[key] };
+    if (!cueCache[key]) cueCache[key] = Object.assign(renderRecipe(recipes[key]), { key });
+    return cueCache[key];
   };
 
   const preloadCore = () => {
@@ -391,7 +397,8 @@
     const entry = entryFor(name);
     if (!entry) return null;
     if (!pools[entry.key]) {
-      pools[entry.key] = Array.from({ length: POOL_SIZE }, () => makeAudio(entry.src, entry.bus));
+      pools[entry.key] = Array.from({ length: entry.files ? entry.files.length * 2 : POOL_SIZE },
+        (_, i) => makeAudio(entry.files ? entry.files[i % entry.files.length] : entry.src, entry.bus));
     }
     return { entry, pool: pools[entry.key] };
   };
@@ -413,8 +420,79 @@
     }
   };
 
+  // --- Fast path (opt-in, see top of file) ---
+  const FastContext = document.documentElement.hasAttribute('data-sfx-fast')
+    ? window.AudioContext || window.webkitAudioContext
+    : null;
+  let fastCtx = null;
+  const fastBuffers = Object.create(null);
+
+  // Returns null while a recorded cue is still loading; the caller then uses HTMLAudio.
+  const fastBuffer = (entry) => {
+    if (entry.files) {
+      if (!fastBuffers[entry.key]) {
+        const list = fastBuffers[entry.key] = [];
+        entry.files.forEach((url) => {
+          fetch(url)
+            .then((response) => { if (!response.ok) throw new Error(response.status); return response.arrayBuffer(); })
+            .then((data) => new Promise((ok, no) => { fastCtx.decodeAudioData(data, ok, no); }))
+            .then((buffer) => list.push(buffer))
+            .catch(() => {});
+        });
+      }
+      const list = fastBuffers[entry.key];
+      if (!list.length) return null;
+      list.push(list.shift()); // sıradaki kayıt
+      return list[list.length - 1];
+    }
+    if (!fastBuffers[entry.key]) {
+      const buffer = fastCtx.createBuffer(1, entry.samples.length, SAMPLE_RATE);
+      buffer.getChannelData(0).set(entry.samples);
+      fastBuffers[entry.key] = buffer;
+    }
+    return fastBuffers[entry.key];
+  };
+
+  const wakeFast = () => {
+    if (!FastContext || !enabled) return;
+    try {
+      if (!fastCtx) {
+        // Keep sounding with the iPhone mute switch on, as HTMLAudio does.
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+        fastCtx = new FastContext({ latencyHint: 'interactive' });
+        ['dart.hit', 'ui.click', 'ui.nav', 'app.score', 'app.highScore', 'app.denied']
+          .forEach((name) => fastBuffer(entryFor(name)));
+      }
+      if (fastCtx.state !== 'running') fastCtx.resume().catch(() => {});
+    } catch { fastCtx = null; }
+  };
+
+  // Do not hold the audio device while the page is in the background.
+  document.addEventListener('visibilitychange', () => {
+    if (!fastCtx) return;
+    if (document.hidden) fastCtx.suspend().catch(() => {});
+    else wakeFast();
+  });
+
+  const playFast = (name) => {
+    if (!fastCtx || fastCtx.state !== 'running') return false;
+    const entry = entryFor(name);
+    if (!entry) return false;
+    const buffer = fastBuffer(entry);
+    if (!buffer) return false;
+    const source = fastCtx.createBufferSource();
+    const gain = fastCtx.createGain();
+    gain.gain.value = volumeFor(entry.bus);
+    source.buffer = buffer;
+    source.connect(gain);
+    gain.connect(fastCtx.destination);
+    source.start();
+    return true;
+  };
+
   const play = (name) => {
     if (!enabled) return false;
+    if (playFast(name)) return true;
     const item = poolFor(name);
     if (!item) return false;
     const { entry, pool } = item;
@@ -437,6 +515,7 @@
 
   const unlock = () => {
     if (!enabled) return;
+    wakeFast();
     const item = poolFor('ui.click');
     if (!item) return;
     const primary = item.pool[0];
@@ -521,6 +600,8 @@
 
   const injectToggle = () => {
     preloadCore();
+    if (FastContext) poolFor('dart.hit');
+    wakeFast();
     const existing = document.querySelector('[data-sfx-toggle]');
     if (existing) {
       bindToggles();

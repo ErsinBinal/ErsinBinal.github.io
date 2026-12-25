@@ -121,6 +121,8 @@ test('pub: spiker ve efektler calar', async ({ page }) => {
     window.__efekt = 0;
     const cal = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () { window.__efekt += 1; return cal.apply(this); };
+    const basla = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer.sampleRate === 22050) window.__efekt += 1; return basla.apply(this, a); };
   });
   await page.goto(SAYFA);
   await page.waitForFunction(() => window.ConviviumDartMatch);

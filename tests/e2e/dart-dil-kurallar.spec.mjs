@@ -11,7 +11,10 @@ async function ac(page, depo = {}) {
     for (const k in d) if (localStorage.getItem(k) === null) localStorage.setItem(k, d[k]);
     window.__efekt = [];
     const cal = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () { if (!this.muted) window.__efekt.push(this.src); return cal.apply(this); };
+    // Aynı ses iki yoldan da çalabilir (HTML ses öğesi, Web Audio); kaynağıyla ya da uzunluğuyla tanınır.
+    HTMLMediaElement.prototype.play = function () { if (!this.muted) window.__efekt.push(/ok-\d\.wav$/.test(this.src) ? 'ok' : this.src.length); return cal.apply(this); };
+    const basla = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a) { window.__efekt.push(Math.abs(this.buffer.duration - 0.3) < 0.001 ? 'ok' : this.buffer.length); window.__hizli = (window.__hizli || 0) + 1; return basla.apply(this, a); };
   }, { 'convivium.dart.spiker': 'off', 'convivium.dart.gorunum': 'pub', ...depo });
   await page.goto(SAYFA);
   await page.waitForFunction(() => window.ConviviumDartMatch);
@@ -138,13 +141,14 @@ test('pub ayar dugmeleri ok sesi cikarir, klasikte eski ses kalir', async ({ pag
   const ses = () => page.evaluate(() => window.__efekt.splice(0));
   await page.locator('[data-mode="atc"]').click();
   const [ok, ...fazla] = await ses();
-  expect(ok).toMatch(/^data:audio\/wav/);
+  expect(ok).toBe('ok');
   expect(fazla).toEqual([]); // üstüne başka efekt binmez
   for (const s of ['.dart-auth-red .pub-degistir', '#redCpuGrid [data-cpu-id="price"]', '[data-spiker="en"]', '.dart-rule-toggle', '#pubUzak', '.dart-status-panel [data-kural-ac]', '.dart-kurallar button', '#pubBasla']) {
     if (s === '.dart-rule-toggle') { await page.locator('[data-mode="x01"]').click(); await ses(); }
     await page.locator(s).click();
     expect(await ses(), s).toEqual([ok]);
   }
+  expect(await page.evaluate(() => window.__hizli)).toBeGreaterThan(5); // gecikmesiz yol kullanılıyor
   await page.locator('.pub-ayar').click();
   await page.locator('[data-gorunum-sec="klasik"]').click();
   await ses();
