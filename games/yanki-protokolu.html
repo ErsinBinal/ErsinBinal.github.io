@@ -158,7 +158,7 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
 .fx{z-index:9;pointer-events:none}
 .spark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:2px;background:currentColor;box-shadow:0 0 8px currentColor}
 #board.shake{animation:shake .32s}
-@keyframes shake{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+@keyframes shake{20%{translate:-6px 2px}40%{translate:5px -3px}60%{translate:-3px 1px}80%{translate:2px 0}}
 .dead svg{animation:glitch .5s steps(2) forwards}
 @keyframes glitch{0%{transform:translate(0)}30%{transform:translate(-4px,2px) skewX(20deg)}60%{transform:translate(4px,-2px) skewX(-20deg);opacity:.6}100%{transform:scale(1.4,.1);opacity:0}}
 .won svg{transition:transform .5s,opacity .5s;transform:scale(.2) rotate(180deg);opacity:0}
@@ -243,7 +243,7 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
 .ent.ghost{--glow:rgba(225,232,255,.55);color:#e6ebff;z-index:5;opacity:.9}
 .ghost .in{animation:gflk 3.2s steps(1) infinite}
 @keyframes gflk{0%,100%{opacity:1}47%{opacity:.55}49%{opacity:1}83%{opacity:.8}}
-.ghost .gn{position:absolute;inset:0;display:grid;place-items:center;font-size:max(10px,calc(var(--t)*.26));line-height:1;font-weight:700;color:#fff;text-shadow:0 0 6px rgba(200,210,255,.9)}
+.ghost .gn{position:absolute;inset:0;display:grid;place-items:center;font-size:max(11px,calc(var(--t)*.26));line-height:1;font-weight:700;color:#fff;text-shadow:0 0 6px rgba(200,210,255,.9)}
 .ghost .chev{opacity:0}.ghost.q .chev{opacity:.9}
 .ghost.gone{transition:opacity .45s,transform .13s;opacity:0}
 .chip.gh{border-color:rgba(214,222,255,.5);color:#eef1ff}
@@ -279,6 +279,20 @@ h1,#archive h2{font:700 clamp(38px,7vw,64px)/1.02 var(--disp);margin:0;letter-sp
 #logBody b{color:var(--cy);font-weight:600}#logBody em{color:var(--red);font-style:normal}#logBody u{color:#fff;text-decoration:none;font-weight:700;text-shadow:0 0 12px rgba(255,61,110,.7)}
 #logBody .ok{color:var(--cy)}#logBody .pu{color:#d7b0ff}#logBody .gd{color:var(--gold)}
 .endsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+/* derinlik */
+.ent .in{z-index:1;translate:0 -8%;scale:1 1.11;transform-origin:50% 80%;}
+.ent .chev{translate:0 19.0%}
+.ent::after{content:"";position:absolute;left:19%;top:72%;width:62%;height:21%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.95) 0 45%,rgba(0,0,0,.5) 72%,transparent);box-shadow:0 0 0 1px currentColor;opacity:.75;pointer-events:none}
+.ent.ghost::after{box-shadow:none;opacity:.6}
+.ent.dead::after,.ent.won::after{opacity:0}
+.door .bars{inset:2% 7% 0}
+.door .bars i{width:20%;border-radius:2px;background:linear-gradient(180deg,#5fe4f2 0 66%,#e9ffff 66% 69%,#1590a8 69%,#0a4654)}
+.door.v .bars{inset:4% 3% 3%}
+.door.v .bars i{height:27%;background:linear-gradient(180deg,#5fe4f2 0 42%,#e9ffff 42% 50%,#1590a8 50%,#0a4654)}
+.door.sync .bars i{background:linear-gradient(180deg,#c795ff 0 66%,#f6ecff 66% 69%,#7a35dd 69%,#35136b)}
+.door.sync.v .bars i{background:linear-gradient(180deg,#c795ff 0 42%,#f6ecff 42% 50%,#7a35dd 50%,#35136b)}
+.plate i{width:56%;height:56%}
+#board{transform:perspective(var(--pd,900px)) rotateX(var(--eg,26deg))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dead svg{opacity:0}}
 </style>
 </head>
@@ -819,15 +833,22 @@ function layout(){
  if(!L)return;
  const st=$('stage'),W=Math.min(st.clientWidth||innerWidth,980)-4,gm=$('game'),yat=YATAY.matches,sy=$('say'),olc=$('sayOlc');
  // metin alanı, bölümde çıkabilecek en uzun iletinin yüksekliğini baştan ayırır: tuşlar yerinden oynamaz
- let mx=0,Hmax=gm.clientHeight-16;
+ let mx=0,Hm=gm.clientHeight-16,ek=0;
  if(yat)sy.style.minHeight=sy.style.maxHeight='';
  else{
   olc.style.width=sy.offsetWidth+'px';for(const q of iletiler()){olc.innerHTML=q;mx=Math.max(mx,olc.offsetHeight)}olc.innerHTML='';
-  Hmax-=mx+6;for(const c of gm.children)if(c!==st&&c!==sy&&!('yok' in c.dataset))Hmax-=c.offsetHeight+6;
-  const ek=Math.min(mx-56,Math.max(0,Math.ceil(Math.min(26,W/L.w)*L.h-Hmax)));if(ek>0){mx-=ek;Hmax+=ek}
-  sy.style.minHeight=sy.style.maxHeight=mx+'px';
+  Hm-=mx+6;for(const c of gm.children)if(c!==st&&c!==sy&&!('yok' in c.dataset))Hm-=c.offsetHeight+6;
  }
- T=Math.max(22,Math.min(68,Math.floor(Math.min(W/L.w,Hmax/L.h))));solma();
+ // tahta, en arka sırası 24 px altına inmeyecek en dik açıyla yatar; hiçbiri yetmezse 16 derece
+ for(const aci of [26,20,16]){
+  EG=aci*Math.PI/180;const iz=izdusum(L.w,L.h),ky=iz.ust+iz.alt;
+  ek=yat?0:Math.max(0,Math.min(mx-56,Math.ceil(Math.min(26,W/iz.en)*ky-Hm)));
+  T=Math.max(22,Math.min(68,Math.floor(Math.min(W/iz.en,(Hm+ek)/ky))));
+  $('board').style.setProperty('--eg',aci+'deg');
+  if(T*arka(L.w,L.h)>=24)break;
+ }
+ if(!yat)sy.style.minHeight=sy.style.maxHeight=mx-ek+'px';
+ solma();
  const b=$('board');b.style.width=T*L.w+'px';b.style.height=T*L.h+'px';document.documentElement.style.setProperty('--t',T+'px');
  drawStatic();
  for(const d of [...els.doors,...els.plates,...els.portals,...els.swaps])place(d,+d.dataset.i);
@@ -836,34 +857,86 @@ function layout(){
 function solma(){const s=$('say');s.classList.toggle('sol',s.scrollHeight-s.clientHeight-s.scrollTop>2)}
 function place(el,i){el.style.transform=`translate(${(i%L.w)*T}px,${Math.floor(i/L.w)*T}px)`}
 function hash(i){let x=(i+1)*2654435761%4294967296;x^=x>>>13;return (x%1000)/1000}
-function drawStatic(){
- const c=$('cv'),dpr=Math.min(2,devicePixelRatio||1),W=T*L.w,H=T*L.h;c.width=W*dpr;c.height=H*dpr;
- const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
- const P=PAL[ACT],t=L.tiles,isW=i=>t[i]==='#',isVoid=i=>t[i]===' '||t[i]==null;
- g.fillStyle='#05040b';g.fillRect(0,0,W,H);
+// zemin: duvar yüksekliğinden bağımsız her şey (kareler, gömük yuvalar, duvar dibi gölgesi)
+const isW=i=>L.tiles[i]==='#',isVoid=i=>L.tiles[i]===' '||L.tiles[i]==null;
+const acik=i=>i>=0&&i<L.tiles.length&&!isW(i)&&!isVoid(i);
+function komsu(i){const w=L.w,cx=i%w;return {n:i>=w&&acik(i-w),s:i+w>=L.tiles.length||isVoid(i+w)||acik(i+w),w:cx>0&&acik(i-1),e:cx<w-1&&acik(i+1)}}
+function zemin(g){
+ const P=PAL[ACT],t=L.tiles,W=T*L.w,H=T*L.h;g.fillStyle='#05040b';g.fillRect(0,0,W,H);
  for(let i=0;i<t.length;i++){if(isW(i)||isVoid(i))continue;const x=(i%L.w)*T,y=Math.floor(i/L.w)*T;
   const gr=g.createLinearGradient(x,y,x+T,y+T);gr.addColorStop(0,P.f0);gr.addColorStop(1,P.f1);g.fillStyle=gr;g.fillRect(x,y,T,T);
-  g.strokeStyle=`rgba(${P.glow},.13)`;g.lineWidth=1;g.strokeRect(x+.5,y+.5,T-1,T-1);
-  g.fillStyle=`rgba(${P.tr},.25)`;g.fillRect(x+2,y+2,2,2);
-  const h=hash(i+ACT*31);if(h<.35){g.strokeStyle=`rgba(${P.tr},${ACT===4?.04:.09})`;g.lineWidth=1.5;g.beginPath();const a=T*(.25+h),b=T*(.6-h*.5);g.moveTo(x+a,y+T);g.lineTo(x+a,y+b);g.lineTo(x+T,y+b);g.stroke();g.fillStyle=`rgba(${P.tr},${ACT===4?.08:.18})`;g.beginPath();g.arc(x+a,y+b,2,0,7);g.fill()}
+  g.strokeStyle=`rgba(${P.glow},.2)`;g.lineWidth=1;g.strokeRect(x+.5,y+.5,T-1,T-1);
+  const h=hash(i+ACT*31);if(h<.35){g.strokeStyle=`rgba(${P.tr},${ACT===4?.04:.09})`;g.lineWidth=1.5;g.beginPath();const a=T*(.25+h),b=T*(.6-h*.5);g.moveTo(x+a,y+T);g.lineTo(x+a,y+b);g.lineTo(x+T,y+b);g.stroke()}
+  // gölge en çok 0,17 kare: plakanın, portun ve ok ucunun dışında kalır
+  const gl=(x0,y0,x1,y1,w,h2,o)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'rgba(0,0,0,'+o+')');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x,y,w,h2)};
+  if(i>=L.w&&isW(i-L.w))gl(x,y,x,y+T*.17,T,T*.17,.75);
+  if(i%L.w>0&&isW(i-1))gl(x,y,x+T*.15,y,T*.15,T,.6);
+  if(/[a-cs]/.test(t[i])){ // plaka yuvası zemine gömülü: kuzey iç yüzü görünür, güney dudağı ışık alır
+   const c=t[i]==='s'?'180,108,255':'62,242,255',r=T*.39,X=x+T/2,Y=y+T/2,yol=(dy=0)=>{g.beginPath();if(t[i]==='s')g.arc(X,Y+dy,r,0,7);else g.rect(X-r,Y-r+dy,2*r,2*r)};
+   g.save();yol();g.clip();g.fillStyle=`rgba(${c},.3)`;g.fillRect(x,y,T,T);yol(T*.09);g.fillStyle='#020107';g.fill();g.restore();
+   yol();g.strokeStyle='rgba(0,0,0,.8)';g.lineWidth=1.5;g.stroke();
+   g.save();g.beginPath();g.rect(x,Y+r*.55,T,T);g.clip();yol();g.strokeStyle=`rgba(${c},.55)`;g.lineWidth=1.5;g.stroke();g.restore()}
+  if(/[A-CS]/.test(t[i])){g.fillStyle=t[i]==='S'?'rgba(180,108,255,.12)':'rgba(62,242,255,.08)';g.fillRect(x+2,y+2,T-4,T-4)}
  }
- for(let i=0;i<t.length;i++){if(!isW(i))continue;const x=(i%L.w)*T,y=Math.floor(i/L.w)*T;
-  const gr=g.createLinearGradient(x,y,x,y+T);gr.addColorStop(0,P.w0);gr.addColorStop(1,P.w1);g.fillStyle=gr;g.fillRect(x,y,T,T);
-  g.fillStyle='rgba(255,255,255,.04)';g.fillRect(x+3,y+3,T-6,2);
-  g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=1;g.strokeRect(x+.5,y+.5,T-1,T-1);
-  if(hash(i+7)<.18){g.fillStyle=`rgba(${P.glow},.35)`;g.fillRect(x+T*.7,y+T*.72,T*.12,3)}
+}
+// duvar: fx/fy tabandaki bir çizginin duvar tepesinde göründüğü yeri verir.
+// Yüzler yalnız duvarın kendi karesine çizilir; oynanabilir kareye tek piksel taşmaz.
+function duvar(g,fx,fy,isik){
+ const P=PAL[ACT],t=L.tiles,n=L.w,yz=[],cz=[],gor=[];
+ const tepe=new Path2D();
+ for(let i=0;i<t.length;i++){if(!isW(i))continue;const cx=i%n,cy=Math.floor(i/n),x0=cx*T,x1=x0+T,y0=cy*T,y1=y0+T,k=komsu(i);
+  const X0=k.w?Math.max(x0,fx(x0)):x0,X1=k.e?Math.min(x1,fx(x1)):x1,Y0=k.n?Math.max(y0,fy(y0)):y0,Y1=k.s?Math.min(y1,fy(y1)):y1;
+  tepe.rect(X0,Y0,X1-X0,Y1-Y0);gor.push([x0,y0,x1,y1,i]);
+  const gy=isik?isik(x0+T/2,y0+T/2):1;
+  if(Y1<y1)yz.push([[x0,y1,x1,y1,X1,Y1,X0,Y1],'s',gy]);
+  if(Y0>y0)yz.push([[x0,y0,x1,y0,X1,Y0,X0,Y0],'n',gy]);
+  if(X0>x0)yz.push([[x0,y0,x0,y1,X0,Y1,X0,Y0],'w',gy]);
+  if(X1<x1)yz.push([[x1,y0,x1,y1,X1,Y1,X1,Y0],'e',gy]);
+  if(k.n)cz.push([X0,Y0,X1,Y0]);if(k.s&&cy<L.h-1)cz.push([X0,Y1,X1,Y1]);
+  if(k.w)cz.push([X0,Y0,X0,Y1]);if(k.e)cz.push([X1,Y0,X1,Y1]);
+  // iç köşeler: iki yüzün birleştiği çentik
+  for(const [dx,dy] of [[-1,1],[1,1],[-1,-1],[1,-1]]){
+   const c2=cx+dx,r2=cy+dy;if(c2<0||r2<0||c2>=n||r2>=L.h||!acik(r2*n+c2)||!isW(cy*n+c2)||!isW(r2*n+cx))continue;
+   const ax=dx<0?x0:x1,ay=dy<0?y0:y1,bx=dx<0?Math.max(ax,fx(ax)):Math.min(ax,fx(ax)),by=dy<0?Math.max(ay,fy(ay)):Math.min(ay,fy(ay));
+   if(bx!==ax&&by!==ay){yz.push([[ax,ay,bx,ay,bx,by],dx<0?'w':'e',gy]);yz.push([[ax,ay,ax,by,bx,by],dy<0?'n':'s',gy])}
+   else if(by!==ay)cz.push([ax,by,ax,ay]);
+   if(bx!==ax)cz.push([bx,by,bx,ay]);if(bx!==ax)cz.push([ax,by,bx,by]);
+  }
  }
- g.save();g.shadowColor=`rgba(${P.glow},.9)`;const soluk=ACT===2||ACT===4;g.shadowBlur=T*(soluk?.15:.25);g.strokeStyle=`rgba(${P.edge},${soluk?.55:.85})`;g.lineWidth=Math.max(1.5,T*.045);g.lineCap='round';
- const fl=i=>i>=0&&i<t.length&&!isW(i)&&!isVoid(i);
- for(let i=0;i<t.length;i++){if(!isW(i))continue;const x=(i%L.w)*T,y=Math.floor(i/L.w)*T,cx=i%L.w;
-  g.beginPath();
-  if(Math.floor(i/L.w)>0&&fl(i-L.w)){g.moveTo(x+1,y+1);g.lineTo(x+T-1,y+1)}
-  if(fl(i+L.w)){g.moveTo(x+1,y+T-1);g.lineTo(x+T-1,y+T-1)}
-  if(cx>0&&fl(i-1)){g.moveTo(x+1,y+1);g.lineTo(x+1,y+T-1)}
-  if(cx<L.w-1&&fl(i+1)){g.moveTo(x+T-1,y+1);g.lineTo(x+T-1,y+T-1)}
-  g.stroke()}
+ // tepe
+ for(const [x0,y0,x1,y1] of gor){g.fillStyle=P.w0;g.fillRect(x0,y0,T,T)}
+ g.save();g.clip(tepe);g.fillStyle=`rgba(${P.edge},.015)`;g.fillRect(0,0,T*n,T*L.h);
+ g.strokeStyle='rgba(0,0,0,.42)';g.lineWidth=1;g.beginPath();for(const [x0,y0,x1,y1,i] of gor){const a=fx(x0),b=fy(y0);g.rect(a+.5,b+.5,fx(x1)-a,fy(y1)-b)}g.stroke();
+ g.fillStyle='rgba(255,255,255,.05)';for(const [x0,y0,x1] of gor)g.fillRect(fx(x0)+3,fy(y0)+3,T-6,2);
+ g.fillStyle=`rgba(${P.glow},.35)`;for(const [x0,y0,,,i] of gor)if(hash(i+7)<.18)g.fillRect(fx(x0)+T*.7,fy(y0)+T*.5,T*.12,3);
  g.restore();
- for(let i=0;i<t.length;i++){if(!/[A-CS]/.test(t[i]))continue;const x=(i%L.w)*T,y=Math.floor(i/L.w)*T;g.fillStyle=t[i]==='S'?'rgba(180,108,255,.12)':'rgba(62,242,255,.08)';g.fillRect(x+2,y+2,T-4,T-4)}
+ // yüzler: tepeye yakın açık, zemine doğru koyu
+ for(const [p,y,m] of yz){
+  const yat=y==='w'||y==='e',a=yat?[p[0],0,p[4],0]:[0,p[1],0,p[5]],q=g.createLinearGradient(...a);if(a[0]===a[2]&&a[1]===a[3])continue;
+  const o=({s:.6,w:.46,e:.36,n:.2})[y]*m;q.addColorStop(0,`rgba(${P.edge},${(o*.22).toFixed(3)})`);q.addColorStop(1,`rgba(${P.edge},${o.toFixed(3)})`);
+  g.beginPath();for(let k=0;k<p.length;k+=2)g[k?'lineTo':'moveTo'](p[k],p[k+1]);g.closePath();g.fillStyle=P.w1;g.fill();g.fillStyle=q;g.fill();
+  if(p.length===8){g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[6],p[7]);g.stroke()}
+ }
+ // taban çizgisi kare sınırını, parlak dudak duvar tepesini gösterir (shadowBlur yok)
+ const yol=new Path2D();for(const c of cz){yol.moveTo(c[0],c[1]);yol.lineTo(c[2],c[3])}
+ g.save();g.beginPath();for(const [x0,y0] of gor)g.rect(x0,y0,T,T);g.clip();
+ const soluk=ACT===2||ACT===4;g.lineCap='round';
+ for(const [w,o] of [[.26,.07],[.13,.14]]){g.lineWidth=T*w;g.strokeStyle=`rgba(${P.glow},${o})`;g.stroke(yol)}
+ g.restore();g.lineCap='round';g.lineWidth=Math.max(1.5,T*.045);g.strokeStyle=`rgba(${P.edge},${soluk?.7:.9})`;g.stroke(yol);
+ g.lineWidth=1;g.strokeStyle=`rgba(${P.edge},.38)`;g.beginPath();
+ for(const [x0,y0,x1,y1,i] of gor){const k=komsu(i);if(k.s&&y1<T*L.h){g.moveTo(x0,y1-.5);g.lineTo(x1,y1-.5)}if(k.w){g.moveTo(x0+.5,y0);g.lineTo(x0+.5,y1)}if(k.e){g.moveTo(x1-.5,y0);g.lineTo(x1-.5,y1)}}
+ g.stroke();
+}
+function tuval(c,o=1){const r=Math.min(2,devicePixelRatio||1)*o,W=T*L.w,H=T*L.h;c.width=W*r;c.height=H*r;const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);return g}
+// tahta EG kadar yatık (açıyı layout seçer); göz tahtadan UZ*uzun kenar uzakta. Oranlar T'den bağımsız.
+let EG=26*Math.PI/180;const UZ=2.2,DY=.55;
+function izdusum(w,h){const d=UZ*Math.max(w,h),s=Math.sin(EG),c=Math.cos(EG),y=h/2;return {d,en:w*d/(d-y*s),ust:y*c*d/(d+y*s),alt:y*c*d/(d-y*s)}}
+// en arka oynanabilir sıranın ekrandaki yüksekliği, kare cinsinden
+function arka(w,h){const d=UZ*Math.max(w,h),s=Math.sin(EG),c=Math.cos(EG),q=y=>y*c*d/(d-y*s);return q(2-h/2)-q(1-h/2)}
+function drawStatic(){
+ const g=tuval($('cv'),1.25),W=T*L.w,H=T*L.h,z=izdusum(W,H),k=DY*T/(z.d*Math.cos(EG)-DY*T),X=W/2,Y=H/2+z.d*Math.sin(EG);
+ const b=$('board');b.style.setProperty('--pd',z.d+'px');b.style.margin=(z.ust-H/2).toFixed(2)+'px 0 '+(z.alt-H/2).toFixed(2)+'px';
+ zemin(g);duvar(g,x=>x+(x-X)*k,y=>y+(y-Y)*k);
 }
 // hayaletin izi: o anki karesinden ve sıradaki adımından bir tam döngü, kimse önünü kesmezse
 function trail(instant){
