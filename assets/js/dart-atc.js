@@ -85,6 +85,7 @@
       var hit = sec !== null && sec === target;
 
       state.dartsThisTurn += 1;
+      if (host.onDart) host.onDart({ segment: payload.segment, index: state.dartsThisTurn, slot: slot });
       state.darts[slot] += 1;
       if (payload.segment) state.segments[slot][payload.segment] = (state.segments[slot][payload.segment] || 0) + 1;
 
@@ -134,7 +135,7 @@
     }
 
     function scheduleCpu() {
-      if (state.isComplete) return;
+      if (state.isComplete || (host.isPaused && host.isPaused())) return;
       var slot = state.currentTurn;
       if (cpuHitChance(slot) === null) return;
       var token = ++cpuToken;
@@ -142,7 +143,7 @@
     }
 
     function playCpu(slot, token) {
-      if (token !== cpuToken) return;
+      if (token !== cpuToken || (host.isPaused && host.isPaused())) return;
       if (state.currentTurn !== slot || state.isComplete || state.dartsThisTurn >= 3) return;
       var chance = cpuHitChance(slot);
       if (chance === null) return;

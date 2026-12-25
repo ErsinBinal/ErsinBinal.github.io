@@ -54,6 +54,12 @@
   const cueUnlessSpoken = (name) => {
     if (!window.ConviviumDartSpiker?.isOn?.()) audioCue(name);
   };
+  // Görünüm katmanı (dart-gorunum.js) atılan oku tahtaya saplamak için dinler.
+  const announceDart = (detail) => {
+    window.dispatchEvent(new CustomEvent('convivium:dart', { detail }));
+  };
+  // Pub görünümünde maç kurulurken bilgisayar rakip atışa başlamaz.
+  const isPaused = () => document.documentElement.dataset.ekran === 'kur' && !onlineMode;
   const otherSlot = (slot) => (slot === 'RED' ? 'BLUE' : 'RED');
   const checkoutRoutes = {
     170: 'T20 - T20 - BULL',
@@ -408,6 +414,7 @@
     const nextScore = currentScore - numericValue;
     state.currentSetDarts.push(numericValue);
     const dartsInTurn = state.currentSetDarts.length;
+    announceDart({ value: numericValue, segment, index: dartsInTurn, slot });
     const rawTurnTotal = turnTotal();
 
     const doubleOut = state.rules.doubleOut;
@@ -818,7 +825,7 @@
 
   function playCpuDarts(slot, token) {
     if (gameMode !== 'x01') return;
-    if (token !== cpuTurnToken) return;
+    if (token !== cpuTurnToken || isPaused()) return;
     if (state.currentTurn !== slot || state.isComplete || state.isResolving) return;
     if (state.currentSetDarts.length >= 3) return;
 
@@ -839,7 +846,7 @@
   function scheduleCpuTurn() {
     if (gameMode !== 'x01') return; // ATC kendi CPU'sunu yonetir
     const slot = state.currentTurn;
-    if (!cpuConfig[slot] || state.isComplete) return;
+    if (!cpuConfig[slot] || state.isComplete || isPaused()) return;
     const token = ++cpuTurnToken;
     window.setTimeout(() => playCpuDarts(slot, token), 900);
   }
@@ -1002,15 +1009,21 @@
   els.blueForm.addEventListener('submit', handleSignIn);
   els.redSignOut.addEventListener('click', () => handleSignOut('RED'));
   els.blueSignOut.addEventListener('click', () => handleSignOut('BLUE'));
-  function newMatchForMode() {
+  function newMatchForMode(opts) {
     customPersistDone = false;
     const cm = customMode();
+    const rivals = { ...cpuConfig };
     if (cm) cm.newMatch();
     else startNewMatch();
+    if (opts && opts.keepRivals) {
+      ['RED', 'BLUE'].forEach((slot) => {
+        if (rivals[slot] && !cpuConfig[slot]) selectCpu(slot, rivals[slot].id);
+      });
+    }
     spiker('start', 'RED', displayName('RED'));
   }
-  els.newMatchButton.addEventListener('click', newMatchForMode);
-  els.overlayResetButton.addEventListener('click', newMatchForMode);
+  els.newMatchButton.addEventListener('click', () => newMatchForMode());
+  els.overlayResetButton.addEventListener('click', () => newMatchForMode({ keepRivals: document.documentElement.dataset.gorunum === 'pub' }));
   els.undoButton.addEventListener('click', undoLastAction);
   els.manualForm.addEventListener('submit', handleManualScore);
   els.keypad.addEventListener('click', (event) => {
@@ -1109,6 +1122,8 @@
       setBoardEnabled: (en) => { if (boardController) boardController.setEnabled(en); },
       setTurnText: (text) => { els.turnIndicator.textContent = text; },
       isOnline: () => onlineMode,
+      isPaused: isPaused,
+      onDart: announceDart,
       localSlot: () => localSlot,
       sendDart: (payload) => { if (online) online.sendDart(payload); },
       sendAction: (type, payload) => { if (online) online.sendAction(type, payload); },
@@ -1338,6 +1353,14 @@
   if (els.onlineLeave) {
     els.onlineLeave.addEventListener('click', () => { if (online) online.leave(); });
   }
+
+  window.ConviviumDartMatch = {
+    newMatch: newMatchForMode,
+    input: routeBoardInput,
+    resume: () => { const cm = customMode(); if (cm) cm.refresh(); else scheduleCpuTurn(); },
+    turnValues: () => (customMode() ? [] : state.currentSetDarts.slice()),
+    isOnline: () => onlineMode
+  };
 
   initBoard();
   initModes();

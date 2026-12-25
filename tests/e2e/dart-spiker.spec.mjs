@@ -30,7 +30,7 @@ async function ac(page, depo = {}) {
       const cal = ses.play;
       ses.play = (ad) => { window.__efekt.push(ad); return cal(ad); };
     });
-  }, depo);
+  }, { 'convivium.dart.gorunum': 'klasik', ...depo });
   await page.goto(SAYFA);
   await page.waitForFunction(() => window.ConviviumDartSpiker);
   return { kayit, hatalar };

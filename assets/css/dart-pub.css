@@ -1,0 +1,582 @@
+/* Dart skorbordu "Pub" görünümü. Yalnızca html[data-gorunum="pub"] altında çalışır;
+   klasik görünümde eklenen düğmeler gizli kalır. Yazı tipleri: assets/fonts/dart-pub/OFL.txt */
+@font-face { font-family: "Pub Tebesir"; src: url("/assets/fonts/dart-pub/fredericka-the-great.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pub El"; src: url("/assets/fonts/dart-pub/patrick-hand.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pub Tabela"; src: url("/assets/fonts/dart-pub/abril-fatface.woff2") format("woff2"); font-display: swap; }
+
+html:not([data-gorunum="pub"]) :is(.pub-basla, .pub-ayar, .pub-tezgah, .pub-degistir) { display: none; }
+
+[data-gorunum="pub"] {
+  --ahsap: url("/assets/images/dart-pub/ahsap.webp");
+  --tas: url("/assets/images/dart-pub/tas.webp");
+  --tebesir: #f3f0e4;
+  --pirinc: linear-gradient(180deg, #fbe7a8 0%, #d9a944 38%, #a87420 72%, #d3a245 100%);
+  --cerceve: inset 0 1px 0 rgba(255, 214, 150, 0.45), inset 0 -2px 3px rgba(0, 0, 0, 0.6), 0 2px 0 #1c0c03, 0 12px 24px rgba(0, 0, 0, 0.55);
+  --dart-text: var(--tebesir);
+  --dart-muted: #cfd0c4;
+  --dart-line: rgba(243, 240, 228, 0.28);
+  --dart-amber: #ffd36b;
+}
+
+[data-gorunum="pub"] .dart-page {
+  position: relative;
+  isolation: isolate;
+  background: #0b2118;
+}
+
+/* Duvar: üstte yeşil sıva ve lamba ışığı, altta lambri. */
+[data-gorunum="pub"] .dart-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 85% 62% at 50% -4%, rgba(255, 216, 130, 0.5), rgba(255, 190, 90, 0.13) 48%, transparent 74%),
+    radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(0, 0, 0, 0.66) 100%),
+    linear-gradient(180deg, transparent 0 calc(100% - 25vh), #c98c46 calc(100% - 25vh) calc(100% - 25vh + 2px), #5b2f12 0 calc(100% - 25vh + 9px), rgba(0, 0, 0, 0.75) 0 calc(100% - 25vh + 15px), transparent 0),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0 2px, rgba(255, 200, 130, 0.12) 2px 4px, transparent 4px 62px) 0 100% / 100% 25vh no-repeat,
+    linear-gradient(rgba(20, 8, 2, 0.35), rgba(8, 3, 0, 0.6)) 0 100% / 100% 25vh no-repeat,
+    var(--ahsap) 0 100% / 320px 25vh repeat-x,
+    url("/assets/images/dart-pub/duvar.webp") 0 0 / 420px;
+}
+
+/* --- Ortak yüzeyler --- */
+[data-gorunum="pub"] :is(.dart-status-panel, .dart-auth-card, .dart-online, .dart-controls, .dart-player, .atc-player, .cricket-head, .cricket-grid, .dart-overlay-card) {
+  border: 10px solid #5a2e12;
+  border-image: var(--ahsap) 60 / 10px stretch;
+  border-radius: 4px;
+  background: linear-gradient(rgba(8, 12, 14, 0.2), rgba(8, 12, 14, 0.42)), var(--tas) 0 0 / 360px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.7), inset 0 6px 16px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(20, 8, 2, 0.9), 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+[data-gorunum="pub"] .dart-page :is(button, .dart-nav a) {
+  border: 1px solid #1d0c03;
+  border-radius: 7px;
+  background: linear-gradient(rgba(255, 205, 140, 0.14), rgba(0, 0, 0, 0.42)), var(--ahsap) 0 0 / 240px;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 165, 0.5), inset 0 -2px 2px rgba(0, 0, 0, 0.45), 0 3px 0 #1a0a02, 0 6px 10px rgba(0, 0, 0, 0.45);
+  color: #fff3da;
+  text-shadow: 0 1px 2px #000;
+}
+
+[data-gorunum="pub"] .dart-page button:active { transform: translateY(2px); }
+
+[data-gorunum="pub"] .dart-page :is(button, a, input):focus-visible { outline: 3px solid #ffd36b; outline-offset: 2px; }
+
+[data-gorunum="pub"] .dart-page button:disabled { opacity: 0.55; }
+
+[data-gorunum="pub"] .dart-page :is(.pub-ana, #overlayResetButton) {
+  background: var(--pirinc);
+  color: #2a1603;
+  text-shadow: 0 1px 0 rgba(255, 244, 200, 0.7);
+  box-shadow: inset 0 1px 0 #fff6d2, inset 0 -2px 3px rgba(90, 50, 0, 0.6), 0 3px 0 #4d2f07, 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+[data-gorunum="pub"] .dart-page :is(.dart-status-panel .dart-mode-select, .dart-mode-select) {
+  border: 0;
+  overflow: visible;
+  gap: 8px;
+}
+
+[data-gorunum="pub"] .dart-page .dart-status-panel .dart-mode-btn { border-radius: 7px; }
+
+[data-gorunum="pub"] .dart-page .dart-status-panel .dart-mode-btn.is-active,
+[data-gorunum="pub"] .dart-page .dart-cpu-btn.is-active {
+  background: var(--pirinc);
+  color: #2a1603;
+  text-shadow: none;
+}
+
+[data-gorunum="pub"] .dart-cpu-btn.is-active * { color: #2a1603; }
+
+[data-gorunum="pub"] .dart-page input:not([type="checkbox"]) {
+  border: 1px solid rgba(243, 240, 228, 0.5);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 16px;
+}
+
+/* --- 1. ekran: maçı kur --- */
+[data-ekran="kur"] #dartApp > :is(.dart-board, .atc-board, .cricket-board, .dart-turn-panel, .dart-board-wrap, .dart-controls, .pub-tezgah, .pub-ayar) { display: none; }
+
+[data-ekran="kur"] .dart-shell { width: min(720px, 100%); max-width: 100%; }
+
+[data-ekran="kur"] .dart-page { padding: 0 14px 36px; }
+
+[data-ekran="kur"] .dart-topbar {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 88px 0 14px;
+}
+
+[data-ekran="kur"] .dart-topbar::before,
+[data-ekran="mac"] .dart-board-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 252px;
+  height: 84px;
+  background: url("/assets/images/dart-pub/lamba.svg") 50% 0 / contain no-repeat;
+  filter: drop-shadow(0 12px 26px rgba(255, 215, 130, 0.55));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+[data-ekran="kur"] .dart-topbar > div {
+  padding: 9px 30px 12px;
+  border: 1px solid #4d2f07;
+  border-radius: 6px;
+  background: var(--pirinc);
+  box-shadow: inset 0 0 0 3px rgba(92, 54, 8, 0.55), inset 0 1px 0 4px rgba(255, 246, 210, 0.45), 0 8px 18px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+[data-ekran="kur"] .dart-kicker { margin: 0; color: #4a2c05; letter-spacing: 0.06em; }
+
+[data-ekran="kur"] .dart-topbar h1 {
+  color: #2a1603;
+  font: 400 clamp(1.9rem, 8vw, 2.7rem)/1.05 "Pub Tabela", Georgia, serif;
+  text-shadow: 0 1px 0 rgba(255, 246, 210, 0.8);
+}
+
+[data-ekran="kur"] .dart-nav { flex-wrap: nowrap; justify-content: center; }
+
+[data-ekran="kur"] .dart-nav a { width: auto; min-height: 44px; padding: 8px 12px; font-size: 0.9rem; }
+
+[data-ekran="kur"] #newMatchButton { display: none; }
+
+[data-ekran="kur"] #turnIndicator { display: none; }
+
+[data-gorunum="pub"] .dart-setting-label,
+[data-ekran="kur"] .dart-card-head strong,
+[data-ekran="kur"] .dart-online-head strong {
+  color: var(--tebesir);
+  font: 400 1.35rem/1.15 "Pub El", system-ui, sans-serif;
+}
+
+[data-ekran="kur"] .dart-settings { grid-template-columns: 1fr; gap: 12px; }
+
+[data-ekran="kur"] .dart-auth-grid { gap: 12px; }
+
+[data-ekran="kur"] .dart-card-head { flex-direction: row; align-items: center; gap: 12px; margin: 0; }
+
+[data-ekran="kur"] .dart-card-head > span { flex: none; width: 13px; height: 40px; overflow: hidden; border-radius: 3px; background: #ee5a50; color: transparent; box-shadow: 0 0 10px rgba(238, 90, 80, 0.5); }
+
+[data-ekran="kur"] .dart-auth-blue .dart-card-head > span { background: #58b4ee; box-shadow: 0 0 10px rgba(88, 180, 238, 0.5); }
+
+[data-ekran="kur"] .dart-card-head strong { flex: 1; min-width: 0; }
+
+[data-gorunum="pub"] .pub-degistir { min-height: 44px; padding: 0 14px; font: inherit; font-weight: 700; cursor: pointer; }
+
+[data-ekran="kur"] .dart-auth-card:not(.is-acik) > :not(.dart-card-head) { display: none; }
+
+[data-ekran="kur"] .dart-auth-card.is-acik .dart-card-head { margin-bottom: 14px; }
+
+[data-ekran="kur"] #dartApp:not(.pub-uzak-acik) .dart-online { display: none; }
+
+[data-ekran="kur"] .dart-online { order: 3; }
+
+/* Başla düğmesi kurulum uzasa da elin altında kalır. */
+[data-ekran="kur"] .pub-basla { display: contents; }
+
+[data-ekran="kur"] #pubBasla { position: sticky; bottom: 14px; z-index: 5; }
+
+[data-ekran="mac"] .pub-basla { display: none; }
+
+[data-gorunum="pub"] :is(.pub-basla, .pub-tezgah) button,
+[data-gorunum="pub"] .pub-ayar { min-height: 50px; padding: 0 16px; font: inherit; font-weight: 800; cursor: pointer; }
+
+[data-gorunum="pub"] .pub-basla .pub-ana { min-height: 62px; font: 400 1.5rem/1 "Pub Tabela", Georgia, serif; }
+
+/* --- 2. ekran: maç. Skor, atılan oklar ve tahta tek ekranda. --- */
+[data-ekran="mac"] :is(.dart-topbar, .dart-auth-grid, .dart-online, .skip-link:not(:focus), footer, .dart-page > i) { display: none; }
+
+[data-ekran="mac"] .dart-page { min-height: 0; padding: 0; }
+
+[data-ekran="mac"] .dart-shell { width: 100%; max-width: 1280px; }
+
+[data-ekran="mac"] #dartApp {
+  display: grid;
+  grid-template: "cubuk cubuk" 48px "kir mav" auto "tur tur" auto "tahta tahta" minmax(0, 1fr) "alt alt" auto / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  padding: 6px 12px calc(12px + env(safe-area-inset-bottom));
+}
+
+[data-ekran="mac"] .pub-ayar { grid-area: cubuk; justify-self: start; z-index: 1; min-height: 44px; padding: 0 12px; }
+
+[data-ekran="mac"] .dart-status-panel {
+  grid-area: cubuk;
+  align-self: center;
+  justify-self: center;
+  max-width: calc(100% - 186px);
+  padding: 5px 14px;
+  border: 1px solid #4d2f07;
+  border-image: none;
+  border-radius: 5px;
+  background: var(--pirinc);
+  box-shadow: inset 0 0 0 2px rgba(92, 54, 8, 0.45), 0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+[data-ekran="mac"] :is(.dart-settings, #newMatchButton, #syncStatus) { display: none; }
+
+[data-ekran="mac"] #turnIndicator { color: #2a1603; font-size: 0.86rem; line-height: 1.2; text-align: center; }
+
+[data-ekran="mac"] :is(.dart-board, .atc-board):not([hidden]) { display: contents; }
+
+[data-ekran="mac"] :is(.dart-player, .atc-player) {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0;
+  min-height: 0;
+  padding: 4px 12px 8px;
+  text-align: left;
+  opacity: 1;
+}
+
+[data-ekran="mac"] :is(#cardRED, #atcRED) { grid-area: kir; }
+
+[data-ekran="mac"] :is(#cardBLUE, #atcBLUE) { grid-area: mav; }
+
+/* Sıradaki oyuncunun tahtası lamba altında; öteki gölgede. */
+[data-ekran="mac"] :is(.dart-player, .atc-player, .cricket-player)::after { content: ""; position: absolute; inset: 0; background: rgba(4, 6, 8, 0.36); pointer-events: none; }
+
+[data-ekran="mac"] :is(.dart-player, .atc-player, .cricket-player).is-active::after { background: radial-gradient(ellipse at 50% -10%, rgba(255, 220, 140, 0.34), transparent 70%); }
+
+[data-ekran="mac"] :is(.dart-player-meta, .atc-meta) { display: block; width: 100%; }
+
+[data-ekran="mac"] :is(.dart-player-meta > span, .atc-meta > span, .atc-target-label, .cricket-player > span) { display: none; }
+
+[data-ekran="mac"] :is(.dart-player-meta strong, .atc-meta strong, .cricket-player strong) {
+  display: block;
+  overflow: hidden;
+  color: var(--tebesir);
+  font: 400 1.18rem/1.25 "Pub El", system-ui, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-ekran="mac"] :is(#cardRED, #atcRED, #cricketHeadRED).is-active strong:first-of-type { color: #ff9b92; }
+
+[data-ekran="mac"] :is(#cardBLUE, #atcBLUE, #cricketHeadBLUE).is-active strong:first-of-type { color: #97d5ff; }
+
+[data-ekran="mac"] :is(.dart-score, .atc-target strong, .cricket-score) {
+  margin: 0;
+  color: var(--tebesir);
+  font: 400 clamp(3rem, 14.5vw, 4.4rem)/1 "Pub Tebesir", "Chalkduster", Georgia, serif;
+  letter-spacing: 0;
+  text-shadow: 0 0 9px rgba(255, 255, 255, 0.24);
+}
+
+/* Tebeşirle çekilmiş alt çizgi */
+[data-ekran="mac"] :is(.dart-player, .atc-player).is-active :is(.dart-score, .atc-target)::after {
+  content: "";
+  display: block;
+  height: 5px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #ff8a80;
+  opacity: 0.9;
+  transform: rotate(-1deg);
+}
+
+[data-ekran="mac"] :is(#cardBLUE, #atcBLUE).is-active :is(.dart-score, .atc-target)::after { background: #7cc8fb; }
+
+[data-ekran="mac"] .dart-checkout { order: 3; min-height: 1.35em; color: #ffe08a; font: 400 0.98rem/1.35 "Pub El", system-ui, sans-serif; }
+
+[data-ekran="mac"] .dart-metrics { display: none; }
+
+[data-ekran="mac"] .atc-progress { font: 400 1rem/1.3 "Pub El", system-ui, sans-serif; }
+
+[data-ekran="mac"] :is(.dart-turn-panel:not([hidden]), .atc-turn-strip, .cricket-turn-strip) {
+  grid-area: tur;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-ekran="mac"] #dartApp :is(.atc-turn-strip, .cricket-turn-strip) { justify-content: center; }
+
+[data-ekran="mac"] .dart-panel-label { display: none; }
+
+[data-ekran="mac"] :is(.dart-badges, .atc-badges) { display: flex; flex: none; flex-wrap: nowrap; gap: 8px; }
+
+/* Bardak altlığı üstünde atılan oklar */
+[data-ekran="mac"] :is(.dart-badge, .atc-pip) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f3e4c3 0 54%, #9d2a22 55% 63%, #f3e4c3 64% 72%, #9d2a22 73% 100%);
+  box-shadow: 0 1px 0 #cdb88d, 0 2px 0 #a48c5f, 0 5px 9px rgba(0, 0, 0, 0.6);
+  color: #54120d;
+  font: 700 1.02rem/1 system-ui, sans-serif;
+}
+
+[data-ekran="mac"] .atc-pip.is-hit { color: #0f5b35; }
+
+[data-ekran="mac"] .dart-turn-total { display: flex; align-items: baseline; gap: 7px; padding: 0; border: 0; }
+
+[data-ekran="mac"] .dart-turn-total span { font: 400 1.05rem/1 "Pub El", system-ui, sans-serif; }
+
+[data-ekran="mac"] .dart-turn-total strong { color: #ffd36b; font: 400 2.1rem/1 "Pub Tebesir", Georgia, serif; }
+
+[data-ekran="mac"] #undoButton { flex: none; width: auto; min-height: 46px; padding: 0 12px; }
+
+@media (max-width: 380px) {
+  [data-ekran="mac"] .dart-turn-total span { display: none; }
+
+  [data-ekran="mac"] :is(.dart-badges, .atc-badges) { gap: 5px; }
+
+  [data-ekran="mac"] #undoButton { padding: 0 9px; white-space: nowrap; }
+}
+
+[data-ekran="mac"] .dart-board-wrap {
+  position: relative;
+  grid-area: tahta;
+  display: block;
+  min-height: 0;
+}
+
+[data-ekran="mac"] .dart-board-wrap::before { display: none; }
+
+[data-ekran="mac"] .dart-board-hint { display: none; }
+
+[data-ekran="mac"] .dart-board-svg { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; overflow: visible; }
+
+[data-ekran="mac"] .dart-board-svg.is-disabled { opacity: 1; }
+
+[data-ekran="mac"] .pub-tezgah { grid-area: alt; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+[data-ekran="mac"] #dartApp:has(.dart-controls[hidden]) .pub-tezgah { grid-template-columns: 1fr; }
+
+[data-ekran="mac"] #dartApp:has(.dart-controls[hidden]) #pubTus { display: none; }
+
+[data-ekran="mac"] .dart-controls { grid-area: tahta; align-self: center; display: none; }
+
+[data-ekran="mac"] .pub-tus-acik .dart-controls:not([hidden]) { display: grid; }
+
+[data-ekran="mac"] .pub-tus-acik:has(.dart-controls:not([hidden])) .dart-board-wrap { display: none; }
+
+[data-ekran="mac"] .dart-keypad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+[data-gorunum="pub"] body > [data-sfx-toggle] {
+  top: 8px !important;
+  right: 12px !important;
+  bottom: auto !important;
+  min-height: 44px;
+  padding: 0 10px !important;
+  border: 1px solid #1d0c03 !important;
+  background: linear-gradient(rgba(255, 205, 140, 0.14), rgba(0, 0, 0, 0.42)), var(--ahsap) 0 0 / 240px !important;
+  color: #fff3da !important;
+  font: 700 0.78rem/1 system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  opacity: 1 !important;
+}
+
+/* --- Cricket: tek kara tahta --- */
+[data-ekran="mac"] #dartApp:has(.cricket-board:not([hidden])) { grid-template-rows: 48px auto auto minmax(0, 1fr) auto; }
+
+[data-ekran="mac"] .cricket-board:not([hidden]) { display: contents; }
+
+[data-ekran="mac"] .cricket-head { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 0; }
+
+[data-ekran="mac"] .cricket-player { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 10px; border: 0; background: none; box-shadow: none; }
+
+[data-ekran="mac"] .cricket-score { font-size: 2rem; }
+
+[data-ekran="mac"] .cricket-grid { grid-column: 1 / -1; grid-row: 3; gap: 0; margin-top: -8px; padding: 2px 8px; }
+
+[data-ekran="mac"] .cricket-row { grid-template-columns: 1fr 54px 1fr; gap: 0; border-bottom: 1px solid rgba(243, 240, 228, 0.16); }
+
+[data-ekran="mac"] :is(.cricket-mark, .cricket-label) { min-height: 0; border: 0; background: none; color: var(--tebesir); font: 400 1.05rem/1.36 "Pub El", system-ui, sans-serif; }
+
+[data-ekran="mac"] .cricket-mark-red.is-closed { color: #ff9b92; }
+
+[data-ekran="mac"] .cricket-mark-blue.is-closed { color: #97d5ff; }
+
+[data-ekran="mac"] #dartApp .cricket-turn-strip { grid-area: auto; grid-column: 1 / -1; grid-row: 5; justify-self: start; z-index: 1; }
+
+[data-ekran="mac"] #dartApp:has(.cricket-board:not([hidden])) .dart-board-wrap { grid-area: auto; grid-column: 1 / -1; grid-row: 4; }
+
+[data-ekran="mac"] #dartApp:has(.cricket-board:not([hidden])) .pub-tezgah { grid-area: auto; grid-column: 1 / -1; grid-row: 5; margin-left: 176px; }
+
+/* --- Tahtanın kendisi --- */
+[data-gorunum="pub"] .dart-board-svg .db-frame { fill: #0c0b0a; stroke: none; }
+
+[data-gorunum="pub"] .dart-board-svg [data-segment] { stroke: none; }
+
+[data-gorunum="pub"] .dart-board-svg .db-single.db-a { fill: #17140f; }
+
+[data-gorunum="pub"] .dart-board-svg .db-single.db-b { fill: #dcc695; }
+
+[data-gorunum="pub"] .dart-board-svg :is(.db-treble, .db-double).db-a { fill: #b8241f; }
+
+[data-gorunum="pub"] .dart-board-svg :is(.db-treble, .db-double).db-b { fill: #17693f; }
+
+[data-gorunum="pub"] .dart-board-svg .db-bull-outer { fill: url(#pBullD); }
+
+[data-gorunum="pub"] .dart-board-svg .db-bull-inner { fill: url(#pBullI); }
+
+[data-gorunum="pub"] .dart-board-svg .db-num {
+  fill: #eef0f0;
+  font: 400 19px/1 "Pub Tabela", Georgia, serif;
+  paint-order: stroke;
+  stroke: #000;
+  stroke-width: 2.5px;
+}
+
+.pub-ust, .pub-oklar, .pub-alt { pointer-events: none; }
+
+.pub-ust circle, .pub-ust path { fill: none; }
+
+.pub-ust circle[fill^="url"] { fill: revert-layer; }
+
+.pub-ust .t-g { stroke: #000; stroke-width: 1.7; opacity: 0.6; }
+
+.pub-ust .t-m { stroke: #8b9196; stroke-width: 1.35; }
+
+.pub-ust .t-p { stroke: #f4f7f8; stroke-width: 0.45; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pub-ok { animation: pub-saplan 150ms ease-out; transform-box: fill-box; transform-origin: 50% 0; }
+  @keyframes pub-saplan { from { opacity: 0; scale: 1.8; } }
+}
+
+[data-gorunum="pub"] .dart-overlay { background: rgba(4, 6, 5, 0.72); }
+
+[data-gorunum="pub"] .dart-overlay-card strong { font: 400 1.9rem/1.15 "Pub El", system-ui, sans-serif; }
+
+/* Kısa telefonlarda skorlar sıkışır, yer tahtaya kalır. */
+@media (max-width: 899px) and (max-height: 740px) {
+  [data-ekran="mac"] #dartApp { gap: 5px; padding-bottom: 8px; }
+
+  [data-ekran="mac"] :is(.dart-player, .atc-player) { padding: 0 8px 4px; border-width: 7px; border-image-width: 7px; }
+
+  [data-ekran="mac"] :is(.dart-score, .atc-target strong) { font-size: 2.7rem; }
+
+  [data-ekran="mac"] :is(.dart-player-meta strong, .atc-meta strong) { font-size: 1.05rem; line-height: 1.15; }
+
+  [data-ekran="mac"] .dart-checkout { position: absolute; right: 8px; bottom: 6px; width: 44%; min-height: 0; font-size: 0.86rem; line-height: 1.1; text-align: right; }
+
+  [data-ekran="mac"] :is(.dart-badge, .atc-pip) { width: 44px; height: 44px; }
+
+  [data-ekran="mac"] #undoButton, [data-ekran="mac"] .pub-tezgah button { min-height: 44px; }
+}
+
+/* Uzun telefonlarda boş kalan duvara lamba ve bardak yerleşir. */
+@media (max-width: 899px) and (min-height: 780px) {
+  [data-ekran="mac"] #dartApp:not(:has(.cricket-board:not([hidden]))) .dart-board-wrap::before { display: block; top: 4px; width: 200px; height: 68px; }
+
+  [data-ekran="mac"] .dart-board-wrap::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 60px;
+    height: 100px;
+    background: url("/assets/images/dart-pub/bira.svg") 50% 100% / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* --- Geniş ekran: açık dolap. Kapaklar kara tahta, ortada dart tahtası. --- */
+@media (min-width: 900px) {
+  [data-ekran="kur"] .dart-settings { grid-template-columns: 1fr 1fr; }
+
+  [data-ekran="mac"] #dartApp {
+    grid-template: "cubuk cubuk cubuk" 50px "kir tahta mav" minmax(0, 1fr) "tur tur tur" auto "alt alt alt" auto / minmax(0, 1fr) minmax(0, min(66vh, 640px)) minmax(0, 1fr);
+    gap: 12px 0;
+    min-height: 600px;
+    perspective: 1500px;
+  }
+
+  [data-ekran="mac"] .dart-board-wrap {
+    border: 18px solid #5a2e12;
+    border-image: var(--ahsap) 90 / 18px stretch;
+    background: radial-gradient(ellipse at 50% 0, rgba(255, 210, 120, 0.35), transparent 60%), linear-gradient(rgba(10, 4, 0, 0.55), rgba(10, 4, 0, 0.72)), var(--ahsap) 0 0 / 420px;
+    box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.85), inset 0 0 0 2px #1a0a02, 0 26px 46px rgba(0, 0, 0, 0.65);
+  }
+
+  [data-ekran="mac"] .dart-board-wrap::before { display: block; top: -74px; z-index: 1; width: 300px; height: 100px; }
+
+  [data-ekran="mac"] :is(.dart-player, .atc-player) { align-self: center; height: 82%; align-content: start; justify-items: center; padding: 24px 18px; border-width: 16px; border-image-width: 16px; text-align: center; }
+
+  /* Tabela lambanın solunda durur. */
+  [data-ekran="mac"] .dart-status-panel { justify-self: start; margin-left: 118px; max-width: calc(50% - 280px); }
+
+  [data-ekran="mac"] :is(#cardRED, #atcRED) { margin-left: 15%; transform-origin: 100% 50%; transform: rotateY(20deg); }
+
+  [data-ekran="mac"] :is(#cardBLUE, #atcBLUE) { margin-right: 15%; transform-origin: 0 50%; transform: rotateY(-20deg); }
+
+  [data-ekran="mac"] :is(.dart-player-meta strong, .atc-meta strong) { font-size: 1.9rem; }
+
+  [data-ekran="mac"] :is(.dart-score, .atc-target strong) { font-size: clamp(5rem, 9vw, 8rem); }
+
+  [data-ekran="mac"] .dart-checkout { order: 0; font-size: 1.4rem; }
+
+  [data-ekran="mac"] .dart-metrics { display: grid; grid-template-columns: 1fr; gap: 4px; width: 100%; margin-top: 18px; padding-top: 14px; border-top: 2px solid rgba(243, 240, 228, 0.35); }
+
+  [data-ekran="mac"] .dart-metrics span { display: flex; justify-content: space-between; border: 0; padding: 0 6px; background: none; color: var(--tebesir); font: 400 1.25rem/1.4 "Pub El", system-ui, sans-serif; }
+
+  [data-ekran="mac"] .dart-metrics strong { color: #ffe08a; font: inherit; }
+
+  [data-ekran="mac"] .dart-turn-panel:not([hidden]) { justify-content: center; gap: 28px; }
+
+  [data-ekran="mac"] #dartApp .atc-turn-strip { justify-content: center; }
+
+  /* Cricket'te tahta sağa geniş yerleşir, bardağa yer kalmaz. */
+  [data-ekran="mac"] .dart-page:has(.cricket-board:not([hidden]))::after { display: none; }
+
+  [data-ekran="mac"] .pub-tezgah { width: min(520px, 100%); justify-self: center; }
+
+  [data-ekran="mac"] .dart-controls { width: min(560px, 100%); justify-self: center; }
+
+  [data-ekran="mac"] .dart-page::after {
+    content: "";
+    position: fixed;
+    right: max(24px, calc(50vw - 560px));
+    bottom: 12px;
+    width: 84px;
+    height: 140px;
+    background: url("/assets/images/dart-pub/bira.svg") 50% 100% / contain no-repeat;
+    pointer-events: none;
+  }
+
+  [data-ekran="mac"] #dartApp:has(.cricket-board:not([hidden])) { grid-template: "cubuk cubuk" 50px "h t" auto "g t" minmax(0, 1fr) "s a" auto / minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 24px; padding-inline: 32px; }
+
+  [data-ekran="mac"] .cricket-head { grid-area: h; margin-top: 46px; }
+
+  [data-ekran="mac"] .cricket-player { padding: 10px 16px; }
+
+  [data-ekran="mac"] .cricket-player strong { font-size: 1.5rem; }
+
+  [data-ekran="mac"] .cricket-score { font-size: 3.6rem; }
+
+  [data-ekran="mac"] .cricket-grid { grid-area: g; align-self: start; margin-top: 0; padding: 8px 14px; }
+
+  [data-ekran="mac"] :is(.cricket-mark, .cricket-label) { font-size: 1.6rem; }
+
+  [data-ekran="mac"] #dartApp .cricket-turn-strip { grid-area: s; align-self: center; justify-self: center; }
+
+  [data-ekran="mac"] #dartApp:has(.cricket-board:not([hidden])) .dart-board-wrap { grid-area: t; margin: 46px 0 14px; }
+
+  [data-ekran="mac"] #dartApp:has(.cricket-board:not([hidden])) .pub-tezgah { grid-area: a; margin: 0; }
+}
