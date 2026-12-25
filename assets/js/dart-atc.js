@@ -13,6 +13,8 @@
 (function () {
   'use strict';
 
+  var yaz = window.ConviviumDartDil.yaz;
+
   // 1..20, ardindan 25 (bull).
   var TARGETS = [];
   for (var n = 1; n <= 20; n += 1) TARGETS.push(n);
@@ -99,7 +101,7 @@
           state.winner = slot;
           render();
           host.audioCue('game.win');
-          host.showOverlay('Tamamlandı', display(slot) + ' tüm hedefleri bitirdi.', true);
+          host.showOverlay('Tamamlandı', ['{0} tüm hedefleri bitirdi.', display(slot)], true);
           if (host.onComplete) host.onComplete(slot);
           return;
         }
@@ -175,33 +177,35 @@
     }
 
     function turnText() {
-      if (state.isComplete) return display(state.winner) + ' kazandı';
+      if (state.isComplete) return ['{0} kazandı', display(state.winner)];
       var slot = state.currentTurn;
-      var tgt = 'Hedef ' + labelOf(currentTarget(slot));
+      var tgt = labelOf(currentTarget(slot));
       if (isOnline()) {
-        return slot === host.localSlot() ? ('Sıra sende — ' + tgt) : ('Rakip oynuyor — ' + tgt);
+        return [slot === host.localSlot() ? 'Sıra sende — Hedef {0}' : 'Rakip oynuyor — Hedef {0}', tgt];
       }
-      if (cpuFor(slot)) return display(slot) + ' düşünüyor... (' + tgt + ')';
-      return 'Sıradaki: ' + display(slot) + ' — ' + tgt;
+      if (cpuFor(slot)) return ['{0} düşünüyor... (Hedef {1})', display(slot), tgt];
+      return ['Sıradaki: {0} — Hedef {1}', display(slot), tgt];
     }
 
     function render() {
       var els = host.els;
-      if (els.atcNameRED) els.atcNameRED.textContent = display('RED');
-      if (els.atcNameBLUE) els.atcNameBLUE.textContent = display('BLUE');
+      yaz(els.atcNameRED, '{0}', display('RED'));
+      yaz(els.atcNameBLUE, '{0}', display('BLUE'));
 
       ['RED', 'BLUE'].forEach(function (slot) {
         var done = state.pointers[slot] >= TARGETS.length;
         var targetEl = slot === 'RED' ? els.atcTargetRED : els.atcTargetBLUE;
         var progEl = slot === 'RED' ? els.atcProgRED : els.atcProgBLUE;
         var card = slot === 'RED' ? els.atcRED : els.atcBLUE;
-        if (targetEl) targetEl.textContent = done ? 'Bitti' : labelOf(currentTarget(slot));
+        yaz(targetEl, done ? 'Bitti' : labelOf(currentTarget(slot)));
         if (progEl) progEl.textContent = Math.min(state.pointers[slot], TARGETS.length) + ' / ' + TARGETS.length;
         if (card) card.classList.toggle('is-active', state.currentTurn === slot && !state.isComplete);
       });
 
       renderBadges();
       if (host.setTurnText) host.setTurnText(turnText());
+      // Sıradaki hedef tahtada parlar.
+      if (host.setTarget) host.setTarget(state.isComplete ? null : currentTarget(state.currentTurn));
 
       var myTurn = !isOnline() || state.currentTurn === host.localSlot();
       var cpuTurn = Boolean(cpuFor(state.currentTurn));

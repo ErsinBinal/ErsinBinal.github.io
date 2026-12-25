@@ -125,7 +125,7 @@
           channel.track({ name: selfName, slot: slot });
           cb.onState({ status: asHost ? 'waiting' : 'joined', code: code, slot: slot });
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          cb.onState({ status: 'error', message: 'Kanal bağlantısı kurulamadı (' + status + ').' });
+          cb.onState({ status: 'error', message: ['Kanal bağlantısı kurulamadı ({0}).', status] });
         }
       });
       return true;

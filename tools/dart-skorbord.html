@@ -39,9 +39,10 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
   <link rel="stylesheet" href="/assets/css/common.css">
-  <link rel="stylesheet" href="/assets/css/dart-skorbord.css?v=5">
-  <link rel="stylesheet" href="/assets/css/dart-pub.css?v=1">
-  <script src="/assets/js/dart-gorunum.js?v=1"></script>
+  <link rel="stylesheet" href="/assets/css/dart-skorbord.css?v=6">
+  <link rel="stylesheet" href="/assets/css/dart-pub.css?v=2">
+  <script src="/assets/js/dart-dil.js?v=2"></script>
+  <script src="/assets/js/dart-gorunum.js?v=2"></script>
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="dart-page">
@@ -71,7 +72,10 @@
       </div>
       <div class="dart-settings">
         <div class="dart-setting">
-          <span class="dart-setting-label" id="modeLabel">Oyun</span>
+          <div class="dart-setting-head">
+            <span class="dart-setting-label" id="modeLabel">Oyun</span>
+            <button type="button" class="dart-bilgi" data-kural-ac aria-label="Oyunun kuralları">?</button>
+          </div>
           <div class="dart-mode-select" role="group" aria-labelledby="modeLabel">
             <button type="button" class="dart-mode-btn is-active" data-mode="x01">501</button>
             <button type="button" class="dart-mode-btn" data-mode="atc">Around the Clock</button>
@@ -265,14 +269,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/dart-board-svg.js?v=3" defer></script>
-  <script src="/assets/js/dart-online.js?v=2" defer></script>
-  <script src="/assets/js/dart-atc.js?v=6" defer></script>
-  <script src="/assets/js/dart-cricket.js?v=5" defer></script>
+  <script src="/assets/js/dart-board-svg.js?v=4" defer></script>
+  <script src="/assets/js/dart-online.js?v=3" defer></script>
+  <script src="/assets/js/dart-atc.js?v=7" defer></script>
+  <script src="/assets/js/dart-cricket.js?v=6" defer></script>
+  <script src="/assets/js/dart-kurallar.js?v=2" defer></script>
   <script src="/assets/js/dart-spiker-adlar.js?v=1" defer></script>
-  <script src="/assets/js/dart-spiker.js?v=2" defer></script>
-  <script src="/assets/js/dart-skorbord.js?v=13" defer></script>
-  <script src="/assets/js/sfx.js?v=19" defer></script>
+  <script src="/assets/js/dart-spiker.js?v=3" defer></script>
+  <script src="/assets/js/dart-skorbord.js?v=14" defer></script>
+  <script src="/assets/js/sfx.js?v=20" defer></script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌​​​​‌‌​‌‌​​​‌‌​​‌​​‌​​​​​‌​​‌‌​‌‌​​​‌‌​​‌​​‌​​​‌​‌​​‌‌‌​​​​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>
   <script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/origin-beacon.js?v=1"></script>

@@ -11,12 +11,13 @@
 (function () {
   'use strict';
 
+  var dil = window.ConviviumDartDil;
   var PREF_KEY = 'convivium.dart.spiker';
   var BOGEY = { 159: 1, 162: 1, 163: 1, 165: 1, 166: 1, 168: 1, 169: 1 };
   var BASE = (window.DART_SPIKER_BASE || '/assets/audio/dart').replace(/\/$/, '');
   // Kaydı hazır adlar, dile göre. Yeni ad eklemek için kaydı koyup adı buraya yazmak yeter.
   var NAMES = window.DART_SPIKER_NAMES || { tr: [], en: [] };
-  var LABELS = { off: 'Kapalı', tr: 'Türkçe', en: 'English' };
+  var LABELS = { off: 'Spiker kapalı', tr: 'Türkçe', en: 'English' };
 
   var ctx = null, master = null, voiceBus = null, crowdBus = null;
   var buffers = {};
@@ -271,6 +272,7 @@
     if (!LABELS[next]) return;
     stop();
     lang = next;
+    dil.sec(next); // yazılar da aynı dile geçer; spiker kapanınca dil değişmez
     try { localStorage.setItem(PREF_KEY, next); } catch (e) { /* özel sekme */ }
     if (next === 'off') setAmbient(false);
     else if (ready()) preload(['s26', 's60', 'bust', 'win', 'salon/alkis', 'salon/coskun', 'salon/zafer', 'salon/uuu']);
@@ -278,11 +280,9 @@
   }
 
   // --- Seçim düğmeleri ---
-  var root = null, note = null;
+  var root = null;
   function paint() {
     if (!root) return;
-    note.textContent = 'Spikerin ve salonun sesi yapay zekâ ile üretildi.' +
-      (siteMuted && lang !== 'off' ? ' Site sesi kapalı olduğu için spiker de susuyor.' : '');
     root.querySelectorAll('button').forEach(function (b) {
       var on = b.dataset.spiker === lang;
       b.classList.toggle('is-active', on);
@@ -299,7 +299,7 @@
     var label = document.createElement('span');
     label.className = 'dart-setting-label';
     label.id = 'spikerLabel';
-    label.textContent = 'Spiker';
+    dil.yaz(label, 'Dil ve spiker');
     box.appendChild(label);
     box.appendChild(root);
     ['tr', 'en', 'off'].forEach(function (k) {
@@ -307,7 +307,7 @@
       b.type = 'button';
       b.className = 'dart-mode-btn';
       b.dataset.spiker = k;
-      b.textContent = LABELS[k];
+      dil.yaz(b, LABELS[k]);
       root.appendChild(b);
     });
     root.addEventListener('click', function (e) {
@@ -315,9 +315,11 @@
       if (b) setLang(b.dataset.spiker);
     });
     // Ses modelinin lisansı, sesin yapay zekâ üretimi olduğunun açıkça yazılmasını istiyor.
-    note = document.createElement('p');
-    note.className = 'dart-spiker-note';
-    box.appendChild(note);
+    // Ayarların arasında yer kaplamaz, sayfanın en altında durur.
+    var note = document.createElement('p');
+    note.className = 'dart-shell dart-spiker-note';
+    dil.yaz(note, 'Spikerin ve salonun sesi yapay zekâ ile üretildi.');
+    document.getElementById('dartApp').after(note);
     host.appendChild(box);
     paint();
   }

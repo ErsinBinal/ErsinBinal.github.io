@@ -41,7 +41,7 @@ html:not([data-gorunum="pub"]) :is(.pub-basla, .pub-ayar, .pub-tezgah, .pub-degi
 }
 
 /* --- Ortak yüzeyler --- */
-[data-gorunum="pub"] :is(.dart-status-panel, .dart-auth-card, .dart-online, .dart-controls, .dart-player, .atc-player, .cricket-head, .cricket-grid, .dart-overlay-card) {
+[data-gorunum="pub"] :is(.dart-status-panel, .dart-auth-card, .dart-online, .dart-controls, .dart-player, .atc-player, .cricket-head, .cricket-grid, .dart-overlay-card, .dart-kurallar) {
   border: 10px solid #5a2e12;
   border-image: var(--ahsap) 60 / 10px stretch;
   border-radius: 4px;
@@ -64,7 +64,7 @@ html:not([data-gorunum="pub"]) :is(.pub-basla, .pub-ayar, .pub-tezgah, .pub-degi
 
 [data-gorunum="pub"] .dart-page button:disabled { opacity: 0.55; }
 
-[data-gorunum="pub"] .dart-page :is(.pub-ana, #overlayResetButton) {
+[data-gorunum="pub"] .dart-page :is(.pub-ana, #overlayResetButton, .dart-kurallar button) {
   background: var(--pirinc);
   color: #2a1603;
   text-shadow: 0 1px 0 rgba(255, 244, 200, 0.7);
@@ -192,7 +192,7 @@ html:not([data-gorunum="pub"]) :is(.pub-basla, .pub-ayar, .pub-tezgah, .pub-degi
 [data-gorunum="pub"] .pub-basla .pub-ana { min-height: 62px; font: 400 1.5rem/1 "Pub Tabela", Georgia, serif; }
 
 /* --- 2. ekran: maç. Skor, atılan oklar ve tahta tek ekranda. --- */
-[data-ekran="mac"] :is(.dart-topbar, .dart-auth-grid, .dart-online, .skip-link:not(:focus), footer, .dart-page > i) { display: none; }
+[data-ekran="mac"] :is(.dart-spiker-note, .dart-topbar, .dart-auth-grid, .dart-online, .skip-link:not(:focus), footer, .dart-page > i) { display: none; }
 
 [data-ekran="mac"] .dart-page { min-height: 0; padding: 0; }
 
@@ -443,6 +443,8 @@ html:not([data-gorunum="pub"]) :is(.pub-basla, .pub-ayar, .pub-tezgah, .pub-degi
   stroke-width: 2.5px;
 }
 
+[data-gorunum="pub"] .dart-board-svg .db-num.is-hedef { fill: #ffd35c; font-size: 26px; }
+
 .pub-ust, .pub-oklar, .pub-alt { pointer-events: none; }
 
 .pub-ust circle, .pub-ust path { fill: none; }
@@ -459,6 +461,17 @@ html:not([data-gorunum="pub"]) :is(.pub-basla, .pub-ayar, .pub-tezgah, .pub-degi
   .pub-ok { animation: pub-saplan 150ms ease-out; transform-box: fill-box; transform-origin: 50% 0; }
   @keyframes pub-saplan { from { opacity: 0; scale: 1.8; } }
 }
+
+/* Kurallar: tebeşirle yazılmış kara tahta */
+[data-gorunum="pub"] .dart-page button.dart-bilgi { border: 1.5px solid currentColor; border-radius: 50%; background: none; box-shadow: none; color: #ffe08a; font: 400 1.05rem/1 "Pub El", system-ui, sans-serif; }
+
+[data-ekran="mac"] .dart-page button.pub-bilgi { position: absolute; top: 10px; left: 10px; z-index: 2; width: 32px; height: 32px; margin: 0; background: rgba(0, 0, 0, 0.35); font-size: 1.3rem; }
+
+[data-gorunum="pub"] .dart-kurallar { font: 400 1.14rem/1.35 "Pub El", system-ui, sans-serif; }
+
+[data-gorunum="pub"] .dart-kurallar h2 { font: 400 2rem/1.1 "Pub Tebesir", Georgia, serif; }
+
+[data-gorunum="pub"] .dart-kurallar h3 { font: inherit; font-size: 1.35rem; }
 
 [data-gorunum="pub"] .dart-overlay { background: rgba(4, 6, 5, 0.72); }
 

@@ -165,7 +165,30 @@
       }
     });
 
+    var hedefKat = el('g', { class: 'db-hedef', 'aria-hidden': 'true' });
+    svg.appendChild(hedefKat);
+
     return {
+      // Vurulacak sayıyı parlatır, geri kalanı karartır. 25 = bull, null = kapalı.
+      setTarget: function (number) {
+        var i = SECTOR_ORDER.indexOf(number);
+        var alan = number === 25
+          ? 'M0 -' + R.outerBull + 'A' + R.outerBull + ' ' + R.outerBull + ' 0 1 1 -.01 -' + R.outerBull + 'Z'
+          : i < 0 ? '' : wedgePath(R.outerBull, R.doubleOut, i * 18 - 9, i * 18 + 9);
+        if (hedefKat.dataset.alan === alan) return;
+        hedefKat.dataset.alan = alan;
+        hedefKat.replaceChildren();
+        svg.querySelectorAll('.db-num').forEach(function (n) {
+          n.classList.toggle('is-hedef', Boolean(alan) && n.textContent === String(number));
+        });
+        if (!alan) return;
+        var d = R.doubleOut;
+        hedefKat.appendChild(el('path', {
+          class: 'db-hedef-golge', 'fill-rule': 'evenodd',
+          d: 'M0 -' + d + 'A' + d + ' ' + d + ' 0 1 1 -.01 -' + d + 'Z' + alan
+        }));
+        hedefKat.appendChild(el('path', { class: 'db-hedef-alan', d: alan }));
+      },
       setEnabled: function (enabled) {
         svg.classList.toggle('is-disabled', !enabled);
       }

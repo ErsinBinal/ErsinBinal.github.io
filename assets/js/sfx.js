@@ -256,6 +256,8 @@
     'app.reset': cue('ui', [tone(500, 0.050, { volume: 0.17 }), tone(260, 0.070, { at: 0.054, volume: 0.16 })]),
     'app.save': cue('ui', [tone(500, 0.040, { type: 'triangle', volume: 0.16 }), tone(750, 0.060, { at: 0.056, type: 'sine', volume: 0.15 })]),
     'app.denied': cue('ui', [tone(240, 0.070, { type: 'saw', volume: 0.20, slide: -80 }), noise(0.050, { volume: 0.16, seed: 26, band: 2 })]),
+    // Ok sisal tahtaya saplanır: uç tıkırtısı, tok gövde, kısa tel titreşimi.
+    'dart.hit': cue('game', [noise(0.008, { volume: 0.42, seed: 31, band: 1 }), noise(0.055, { volume: 0.30, seed: 32, band: 7, decay: 1 }), tone(185, 0.075, { type: 'sine', volume: 0.46, slide: -95, attack: 0.001 }), tone(92, 0.130, { type: 'sine', volume: 0.26, slide: -30, attack: 0.002 }), tone(2300, 0.035, { at: 0.004, type: 'sine', volume: 0.035 })]),
     'oracle.choose': cue('ui', [tone(220, 0.050, { type: 'triangle', volume: 0.16 }), tone(330, 0.070, { at: 0.052, type: 'sine', volume: 0.14 })]),
     'oracle.draw': cue('ui', [noise(0.32, { volume: 0.13, seed: 27, band: 2 }), tone(130, 0.120, { type: 'sine', volume: 0.15 }), tone(260, 0.120, { at: 0.105, type: 'triangle', volume: 0.16 }), tone(520, 0.160, { at: 0.210, type: 'sine', volume: 0.14 })]),
     'oracle.stir': cue('ui', [noise(0.090, { volume: 0.18, seed: 28, band: 3 }), tone(180, 0.090, { type: 'triangle', volume: 0.17, slide: 110 })]),

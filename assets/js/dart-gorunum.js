@@ -13,6 +13,7 @@
   var ANAHTAR = 'convivium.dart.gorunum';
   var VARSAYILAN = 'pub';
   var kok = document.documentElement;
+  var yaz = window.ConviviumDartDil.yaz;
   var SVG = 'http://www.w3.org/2000/svg';
   var SIRA = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
 
@@ -55,6 +56,11 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', String(on));
       });
+      // Pub ayar ekranındaki her düğme, tahtaya saplanan ok gibi ses çıkarır.
+      document.querySelectorAll('.dart-topbar a, .dart-status-panel button, .dart-auth-grid button, .dart-online button, .pub-basla button').forEach(function (b) {
+        if (kok.dataset.gorunum === 'pub') b.dataset.sfx = 'dart.hit';
+        else delete b.dataset.sfx;
+      });
     }
     kutu.addEventListener('click', function (e) {
       var b = e.target.closest('[data-gorunum-sec]');
@@ -75,7 +81,7 @@
       b.addEventListener('click', function () {
         var acik = kart.classList.toggle('is-acik');
         b.setAttribute('aria-expanded', String(acik));
-        b.textContent = acik ? 'Kapat' : 'Değiştir';
+        yaz(b, acik ? 'Kapat' : 'Değiştir');
       });
     });
 
@@ -90,11 +96,14 @@
     var tezgah = yap('div', { 'class': 'pub-tezgah' },
       '<button type="button" id="pubIska">Iska</button>' +
       '<button type="button" id="pubTus" aria-expanded="false">Tuşlarla gir</button>');
+    // Maçta kurallar tahtanın boş köşesinden açılır; düğmelerin yerini değiştirmez.
+    document.querySelector('.dart-board-wrap').appendChild(
+      yap('button', { type: 'button', 'class': 'dart-bilgi pub-bilgi', 'data-kural-ac': '', 'aria-label': 'Oyunun kuralları' }, '?'));
     uygulama.appendChild(tezgah);
     var $ = function (i) { return document.getElementById(i); };
 
     function macDugmeleri() {
-      $('pubBasla').textContent = basladi && !mac.isOnline() ? 'Yeni maça başla' : 'Maça başla';
+      yaz($('pubBasla'), basladi && !mac.isOnline() ? 'Yeni maça başla' : 'Maça başla');
       $('pubDon').hidden = !basladi || mac.isOnline();
     }
     function ekran(ad) {
@@ -105,7 +114,7 @@
     }
     $('pubBasla').addEventListener('click', function () {
       ekran('mac');
-      if (!mac.isOnline()) { basladi = true; mac.newMatch({ keepRivals: true }); }
+      if (!mac.isOnline()) { basladi = true; mac.newMatch({ keepRivals: true, quiet: true }); }
       ayar.focus({ preventScroll: true });
     });
     $('pubDon').addEventListener('click', function () { ekran('mac'); mac.resume(); });
@@ -120,7 +129,7 @@
     $('pubTus').addEventListener('click', function () {
       var acik = uygulama.classList.toggle('pub-tus-acik');
       this.setAttribute('aria-expanded', String(acik));
-      this.textContent = acik ? 'Tahtaya dön' : 'Tuşlarla gir';
+      yaz(this, acik ? 'Tahtaya dön' : 'Tuşlarla gir');
     });
 
     // --- Pub tahtası ---
@@ -181,6 +190,7 @@
         '<circle r="197" fill="none" stroke="url(#pCember)" stroke-width="2.6"/>' +
         '<circle r="198" fill="url(#pIsik)"/>';
       svg.appendChild(ustKat);
+      svg.appendChild(svg.querySelector('.db-hedef')); // hedef vurgusu dokunun üstünde, okların altında
       okKat = s('g', { 'class': 'pub-oklar', 'aria-hidden': 'true' });
       svg.appendChild(okKat);
       oklar.forEach(function (o) { okKat.appendChild(okCiz(o)); });
@@ -244,8 +254,14 @@
     ['newMatchButton', 'overlayResetButton', 'pubBasla'].forEach(function (i) { $(i).addEventListener('click', temizle, true); });
     document.querySelector('.dart-mode-select').addEventListener('click', temizle);
 
+    // Double-out bir düğme değil; aynı sesi burada alır.
+    $('doubleOutToggle').addEventListener('change', function () {
+      if (kok.dataset.ekran === 'kur' && window.ConviviumAudio) window.ConviviumAudio.play('dart.hit');
+    });
+
     tahtayiKur();
     boya();
     macDugmeleri();
+    window.ConviviumDartDil.tara(document.body);
   });
 })();

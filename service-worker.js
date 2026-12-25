@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v296';
+const CACHE_NAME = 'convivium-v297';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -49,7 +49,7 @@ const PRECACHE_ASSETS = [
   '/assets/css/dart-dashboard.css?v=6',
   '/assets/css/dashboard.css?v=1',
   '/assets/css/articles.css?v=8',
-  '/assets/css/dart-skorbord.css?v=5',
+  '/assets/css/dart-skorbord.css?v=6',
   '/assets/css/arcade-kit.css?v=36',
   '/assets/css/neon-sheep.css?v=30',
   '/assets/css/bugy-v4.css?v=7',
@@ -108,7 +108,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/home/chat.js?v=5',
   '/assets/js/home/chat-symbols.js?v=1',
   '/assets/js/home/chat-deck.js?v=8',
-  '/assets/js/sfx.js?v=19',
+  '/assets/js/sfx.js?v=20',
   '/assets/js/home-protocol.js?v=113',
   '/assets/js/bugy-studio.js?v=6',
   '/assets/js/service-worker-register.js?v=4',
@@ -126,11 +126,11 @@ const PRECACHE_ASSETS = [
   '/assets/css/crude-buster.css?v=2',
   '/assets/js/crude-buster-net.js?v=2',
   '/assets/js/crude-buster.js?v=12',
-  '/assets/js/dart-board-svg.js?v=3',
-  '/assets/js/dart-online.js?v=2',
-  '/assets/js/dart-atc.js?v=6',
-  '/assets/js/dart-cricket.js?v=5',
-  '/assets/js/dart-skorbord.js?v=13',
+  '/assets/js/dart-board-svg.js?v=4',
+  '/assets/js/dart-online.js?v=3',
+  '/assets/js/dart-atc.js?v=7',
+  '/assets/js/dart-cricket.js?v=6',
+  '/assets/js/dart-skorbord.js?v=14',
   '/assets/js/moto-data.js?v=1',
   '/assets/js/moto-metrics.js?v=1',
   '/assets/js/demir-at.js?v=1',

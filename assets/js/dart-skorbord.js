@@ -43,7 +43,12 @@
     if (gameMode === 'cricket') return cricket;
     return null;
   }
+  // Arayüz dili (dart-dil.js): metni yazar, dil değişince kendisi yeniler.
+  const yaz = window.ConviviumDartDil.yaz;
+  // Pub ayar ekranında yalnızca düğmelerin ok sesi duyulur (dart-gorunum.js).
+  let cuesMuted = false;
   const audioCue = (name) => {
+    if (cuesMuted || document.documentElement.dataset.ekran === 'kur') return;
     window.ConviviumAudio?.play?.(name);
   };
   // Sesli spiker (dart-spiker.js). Yüklenmediyse sessizce atlanır.
@@ -58,8 +63,9 @@
   const announceDart = (detail) => {
     window.dispatchEvent(new CustomEvent('convivium:dart', { detail }));
   };
-  // Pub görünümünde maç kurulurken bilgisayar rakip atışa başlamaz.
-  const isPaused = () => document.documentElement.dataset.ekran === 'kur' && !onlineMode;
+  // Pub görünümünde maç kurulurken ve kurallar okunurken bilgisayar rakip atmaz.
+  const isPaused = () => !onlineMode &&
+    (document.documentElement.dataset.ekran === 'kur' || document.documentElement.dataset.kural === 'acik');
   const otherSlot = (slot) => (slot === 'RED' ? 'BLUE' : 'RED');
   const checkoutRoutes = {
     170: 'T20 - T20 - BULL',
@@ -246,31 +252,31 @@
 
   function setSlotStatus(slot, message) {
     const target = slot === 'RED' ? els.redAuthStatus : els.blueAuthStatus;
-    target.textContent = message;
+    yaz(target, message);
   }
 
   function updateSyncStatus(message) {
     if (message) {
-      els.syncStatus.textContent = message;
+      yaz(els.syncStatus, message);
       return;
     }
 
     if (!backend || !backend.isConfigured()) {
-      els.syncStatus.textContent = 'Supabase bağlantısı yok. Skorbord misafir modunda çalışır.';
+      yaz(els.syncStatus, 'Supabase bağlantısı yok. Skorbord misafir modunda çalışır.');
       return;
     }
 
     if (slotAuth.RED.user && slotAuth.BLUE.user && slotAuth.RED.user.id === slotAuth.BLUE.user.id) {
-      els.syncStatus.textContent = 'İki farklı hesap gerekli. Aynı hesapla oynanan maç kaydedilmez.';
+      yaz(els.syncStatus, 'İki farklı hesap gerekli. Aynı hesapla oynanan maç kaydedilmez.');
       return;
     }
 
     if (hasTwoDistinctUsers()) {
-      els.syncStatus.textContent = 'Veritabanı modu aktif. Maç bitince detaylı atışlar iki panele yazılır.';
+      yaz(els.syncStatus, 'Veritabanı modu aktif. Maç bitince detaylı atışlar iki panele yazılır.');
       return;
     }
 
-    els.syncStatus.textContent = 'Misafir modu aktif. İki oyuncu giriş yaparsa maç istatistikleri kaydedilir.';
+    yaz(els.syncStatus, 'Misafir modu aktif. İki oyuncu giriş yaparsa maç istatistikleri kaydedilir.');
   }
 
   async function refreshSlotSession(slot) {
@@ -285,9 +291,9 @@
       const signedIn = Boolean(auth.user);
       const nameEl = slot === 'RED' ? els.redAuthName : els.blueAuthName;
       const signOutButton = slot === 'RED' ? els.redSignOut : els.blueSignOut;
-      nameEl.textContent = auth.label;
+      yaz(nameEl, '{0}', auth.label);
       signOutButton.disabled = !signedIn;
-      setSlotStatus(slot, signedIn ? `Aktif: ${auth.user.email || auth.user.id}` : 'Misafir.');
+      setSlotStatus(slot, signedIn ? ['Aktif: {0}', auth.user.email || auth.user.id] : 'Misafir.');
     } catch (error) {
       auth.user = null;
       auth.label = SLOT_NAMES[slot];
@@ -470,7 +476,7 @@
       render();
       cueUnlessSpoken('game.win');
       spiker('win', slot, displayName(slot));
-      showOverlay('Leg kazanıldı', `${displayName(slot)} maçı bitirdi.`, true);
+      showOverlay('Leg kazanıldı', ['{0} maçı bitirdi.', displayName(slot)], true);
       persistCompletedMatch(slot);
       return;
     }
@@ -483,11 +489,11 @@
       spiker('score', scored, state.scores[otherSlot(slot)]);
       if (scored >= 100) {
         cueUnlessSpoken(scored === 180 ? 'app.highScore' : 'game.power');
-        resolveTurn(scored === 180 ? 'Perfect 180' : 'Harika set', `Set toplamı: ${scored}`, false);
+        resolveTurn(scored === 180 ? 'Perfect 180' : 'Harika set', ['Set toplamı: {0}', scored], false);
       } else if (scored <= 40) {
-        resolveTurn('Düşük set', `Set toplamı: ${scored}`, false);
+        resolveTurn('Düşük set', ['Set toplamı: {0}', scored], false);
       } else if (!cpuConfig[slot] && (cpuConfig.RED || cpuConfig.BLUE)) {
-        resolveTurn('Set', `${scored} puan`, false, 900);
+        resolveTurn('Set', ['{0} puan', scored], false, 900);
       } else {
         advanceTurn();
       }
@@ -557,8 +563,8 @@
   }
 
   function showOverlay(title, text, showReset) {
-    els.overlayTitle.textContent = title;
-    els.overlayText.textContent = text;
+    yaz(els.overlayTitle, title);
+    yaz(els.overlayText, text);
     els.overlayResetButton.hidden = !showReset;
     els.overlay.hidden = false;
   }
@@ -681,7 +687,7 @@
       updateSyncStatus('Maç kaydedildi.');
       render();
     } catch (error) {
-      updateSyncStatus(`Dart kaydı tamamlanamadı: ${error.message || error}`);
+      updateSyncStatus(['Dart kaydı tamamlanamadı: {0}', error.message || error]);
     }
   }
 
@@ -782,7 +788,7 @@
       updateSyncStatus('Maç kaydedildi.');
     } catch (error) {
       customPersistDone = false;
-      updateSyncStatus(`Dart kaydı tamamlanamadı: ${error.message || error}`);
+      updateSyncStatus(['Dart kaydı tamamlanamadı: {0}', error.message || error]);
     }
   }
 
@@ -863,7 +869,7 @@
     cpuConfig[slot] = cpu;
     audioCue('app.notify');
     const nameEl = slot === 'RED' ? els.redAuthName : els.blueAuthName;
-    nameEl.textContent = cpu.name;
+    yaz(nameEl, '{0}', cpu.name);
     setSlotStatus(slot, `CPU · ${cpu.year} · ${cpu.nick}`);
 
     const grid = document.getElementById(slot === 'RED' ? 'redCpuGrid' : 'blueCpuGrid');
@@ -882,9 +888,9 @@
     cpuConfig[slot] = null;
     audioCue('app.undo');
     const nameEl = slot === 'RED' ? els.redAuthName : els.blueAuthName;
-    nameEl.textContent = slotAuth[slot].label || SLOT_NAMES[slot];
+    yaz(nameEl, '{0}', slotAuth[slot].label || SLOT_NAMES[slot]);
     const auth = slotAuth[slot];
-    setSlotStatus(slot, auth.user ? `Aktif: ${auth.user.email || auth.user.id}` : 'Misafir.');
+    setSlotStatus(slot, auth.user ? ['Aktif: {0}', auth.user.email || auth.user.id] : 'Misafir.');
     const grid = document.getElementById(slot === 'RED' ? 'redCpuGrid' : 'blueCpuGrid');
     grid.querySelectorAll('.dart-cpu-btn').forEach((btn) => btn.classList.remove('is-active'));
     render();
@@ -908,11 +914,11 @@
     const score = state.scores[slot];
     const target = slot === 'RED' ? els.checkoutRED : els.checkoutBLUE;
     if (checkoutRoutes[score]) {
-      target.textContent = checkoutRoutes[score];
+      yaz(target, checkoutRoutes[score]);
     } else if (score <= 170 && score > 1) {
-      target.textContent = 'Setup shot düşünün';
+      yaz(target, 'Setup shot düşünün');
     } else {
-      target.textContent = '';
+      yaz(target, '');
     }
   }
 
@@ -935,20 +941,16 @@
     if (cm) { cm.refresh(); return; }
     const isCpuTurn = Boolean(cpuConfig[state.currentTurn]);
     if (onlineMode) {
-      els.turnIndicator.textContent = state.isComplete
-        ? `${displayName(state.currentTurn)} kazandı`
-        : (state.currentTurn === localSlot
-            ? 'Sıra sende'
-            : `Rakip oynuyor: ${displayName(state.currentTurn)}`);
+      yaz(els.turnIndicator, state.isComplete
+        ? '{0} kazandı'
+        : (state.currentTurn === localSlot ? 'Sıra sende' : 'Rakip oynuyor: {0}'), displayName(state.currentTurn));
     } else {
-      els.turnIndicator.textContent = isCpuTurn
-        ? `${displayName(state.currentTurn)} düşünüyor...`
-        : `Sıradaki: ${displayName(state.currentTurn)}`;
+      yaz(els.turnIndicator, isCpuTurn ? '{0} düşünüyor...' : 'Sıradaki: {0}', displayName(state.currentTurn));
     }
     els.scoreRED.textContent = state.scores.RED;
     els.scoreBLUE.textContent = state.scores.BLUE;
-    els.labelRED.textContent = displayName('RED');
-    els.labelBLUE.textContent = displayName('BLUE');
+    yaz(els.labelRED, '{0}', displayName('RED'));
+    yaz(els.labelBLUE, '{0}', displayName('BLUE'));
     els.cardRED.classList.toggle('is-active', state.currentTurn === 'RED' && !state.isComplete);
     els.cardBLUE.classList.toggle('is-active', state.currentTurn === 'BLUE' && !state.isComplete);
     els.avgRED.textContent = statAverage('RED');
@@ -1011,6 +1013,7 @@
   els.blueSignOut.addEventListener('click', () => handleSignOut('BLUE'));
   function newMatchForMode(opts) {
     customPersistDone = false;
+    cuesMuted = Boolean(opts && opts.quiet);
     const cm = customMode();
     const rivals = { ...cpuConfig };
     if (cm) cm.newMatch();
@@ -1020,6 +1023,7 @@
         if (rivals[slot] && !cpuConfig[slot]) selectCpu(slot, rivals[slot].id);
       });
     }
+    cuesMuted = false;
     spiker('start', 'RED', displayName('RED'));
   }
   els.newMatchButton.addEventListener('click', () => newMatchForMode());
@@ -1075,6 +1079,7 @@
   // --- Mod yonetimi ---
   function applyModeVisibility() {
     const isX01 = gameMode === 'x01';
+    if (gameMode !== 'atc' && boardController) boardController.setTarget(null);
     if (els.boardSection) els.boardSection.hidden = !isX01;
     if (els.turnPanel) els.turnPanel.hidden = !isX01;
     if (els.controlsSection) els.controlsSection.hidden = !isX01;
@@ -1120,7 +1125,8 @@
       showOverlay: showOverlay,
       hideOverlay: hideOverlay,
       setBoardEnabled: (en) => { if (boardController) boardController.setEnabled(en); },
-      setTurnText: (text) => { els.turnIndicator.textContent = text; },
+      setTurnText: (text) => yaz(els.turnIndicator, text),
+      setTarget: (number) => { if (boardController) boardController.setTarget(number); },
       isOnline: () => onlineMode,
       isPaused: isPaused,
       onDart: announceDart,
@@ -1250,19 +1256,19 @@
     if (!els.onlineStatus) return;
     switch (info.status) {
       case 'connecting':
-        els.onlineStatus.textContent = 'Bağlanıyor...';
+        yaz(els.onlineStatus, 'Bağlanıyor...');
         break;
       case 'waiting':
         enterOnlineFresh('RED');
-        els.onlineStatus.textContent = 'Oda kodu: ' + info.code + ' — rakip bekleniyor.';
+        yaz(els.onlineStatus, 'Oda kodu: {0} — rakip bekleniyor.', info.code);
         if (els.onlineCode) els.onlineCode.textContent = info.code;
         break;
       case 'joined':
         enterOnlineFresh('BLUE');
-        els.onlineStatus.textContent = 'Odaya katıldınız. Rakip senkronu bekleniyor...';
+        yaz(els.onlineStatus, 'Odaya katıldınız. Rakip senkronu bekleniyor...');
         break;
       case 'ready':
-        els.onlineStatus.textContent = 'Rakip bağlandı. İyi oyunlar!';
+        yaz(els.onlineStatus, 'Rakip bağlandı. İyi oyunlar!');
         if (online && online.isHost()) {
           const cmReady = customMode();
           if (cmReady) cmReady.newMatch({ remote: true });
@@ -1271,14 +1277,14 @@
         }
         break;
       case 'opponent-left':
-        els.onlineStatus.textContent = 'Rakip ayrıldı. Yeniden bağlanmasını bekleyin.';
+        yaz(els.onlineStatus, 'Rakip ayrıldı. Yeniden bağlanmasını bekleyin.');
         break;
       case 'closed':
         exitOnline();
-        els.onlineStatus.textContent = 'Online oturum kapatıldı.';
+        yaz(els.onlineStatus, 'Online oturum kapatıldı.');
         return;
       case 'error':
-        els.onlineStatus.textContent = info.message || 'Online bağlantı hatası.';
+        yaz(els.onlineStatus, info.message || 'Online bağlantı hatası.');
         break;
     }
     updateOnlineUi();
@@ -1309,7 +1315,7 @@
 
   function setupOnline() {
     if (!backend || !backend.isConfigured() || !window.ConviviumDartOnline) {
-      if (els.onlineStatus) els.onlineStatus.textContent = 'Online için Supabase yapılandırması gerekli.';
+      if (els.onlineStatus) yaz(els.onlineStatus, 'Online için Supabase yapılandırması gerekli.');
       updateOnlineUi();
       return;
     }
@@ -1344,7 +1350,7 @@
       if (!online) return;
       const code = ((els.onlineCodeInput && els.onlineCodeInput.value) || '').trim().toUpperCase();
       if (!code) {
-        if (els.onlineStatus) els.onlineStatus.textContent = 'Oda kodu girin.';
+        if (els.onlineStatus) yaz(els.onlineStatus, 'Oda kodu girin.');
         return;
       }
       online.join(code, localDisplayName('Misafir'));

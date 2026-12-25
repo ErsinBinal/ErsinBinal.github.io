@@ -61,7 +61,6 @@ test('audio off spikeri susturur, yeniden acilinca doner', async ({ page }) => {
   await page.waitForTimeout(800); // düğmenin çift dokunma koruması
   await dugme.click();
   await expect(dugme).toHaveText('audio off');
-  await expect(page.locator('.dart-spiker-note')).toContainText('Site sesi kapalı');
   await expect.poll(() => page.evaluate(() => window.__dongu.biten)).toBe(1);
   kayit.length = 0;
   await at(page, 'T20', 'S20', 'S20');

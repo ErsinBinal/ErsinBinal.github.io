@@ -12,6 +12,8 @@
 (function () {
   'use strict';
 
+  var yaz = window.ConviviumDartDil.yaz;
+
   // Goruntuleme sirasi: yuksekten dusuge, en sonda bull.
   var NUMBERS = [20, 19, 18, 17, 16, 15, 25];
   var MARK_SYMBOLS = ['', '/', '✕', '⊗'];
@@ -83,7 +85,7 @@
       render();
       host.audioCue('game.win');
       var msg = winnerSlot
-        ? display(winnerSlot) + ' kazandı (' + state.scores[winnerSlot] + ' puan).'
+        ? ['{0} kazandı ({1} puan).', display(winnerSlot), state.scores[winnerSlot]]
         : 'Berabere.';
       host.showOverlay('Cricket bitti', msg, true);
       if (host.onComplete) host.onComplete(winnerSlot);
@@ -148,14 +150,11 @@
     // --- CPU ---
     function cpuTarget(slot) {
       var opp = other(slot);
-      var i;
-      for (i = 0; i < NUMBERS.length; i += 1) {
-        if (state.marks[slot][NUMBERS[i]] < 3) return NUMBERS[i];
-      }
-      for (i = 0; i < NUMBERS.length; i += 1) {
-        if (state.marks[opp][NUMBERS[i]] < 3) return NUMBERS[i];
-      }
-      return null;
+      var open = NUMBERS.filter(function (n) { return state.marks[slot][n] < 3; });
+      var scoring = NUMBERS.filter(function (n) { return state.marks[slot][n] >= 3 && state.marks[opp][n] < 3; });
+      // Önde değilse kapattığı sayıdan puan toplar, öndeyse yeni sayı kapatır.
+      if (scoring.length && state.scores[slot] <= state.scores[opp]) return scoring[0];
+      return open.length ? open[0] : scoring.length ? scoring[0] : null;
     }
 
     function cpuPick(slot) {
@@ -237,19 +236,19 @@
     }
 
     function turnText() {
-      if (state.isComplete) return state.winner ? (display(state.winner) + ' kazandı') : 'Berabere';
+      if (state.isComplete) return state.winner ? ['{0} kazandı', display(state.winner)] : 'Berabere';
       var slot = state.currentTurn;
-      if (isOnline()) return slot === host.localSlot() ? 'Sıra sende' : ('Rakip oynuyor: ' + display(slot));
-      if (cpuFor(slot)) return display(slot) + ' düşünüyor...';
-      return 'Sıradaki: ' + display(slot);
+      if (isOnline()) return slot === host.localSlot() ? 'Sıra sende' : ['Rakip oynuyor: {0}', display(slot)];
+      if (cpuFor(slot)) return ['{0} düşünüyor...', display(slot)];
+      return ['Sıradaki: {0}', display(slot)];
     }
 
     function render() {
       var els = host.els;
       if (!cells) buildGrid();
 
-      if (els.cricketNameRED) els.cricketNameRED.textContent = display('RED');
-      if (els.cricketNameBLUE) els.cricketNameBLUE.textContent = display('BLUE');
+      yaz(els.cricketNameRED, '{0}', display('RED'));
+      yaz(els.cricketNameBLUE, '{0}', display('BLUE'));
       if (els.cricketScoreRED) els.cricketScoreRED.textContent = state.scores.RED;
       if (els.cricketScoreBLUE) els.cricketScoreBLUE.textContent = state.scores.BLUE;
       if (els.cricketHeadRED) els.cricketHeadRED.classList.toggle('is-active', state.currentTurn === 'RED' && !state.isComplete);
