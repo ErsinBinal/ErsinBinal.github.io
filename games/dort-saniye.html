@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+-->
+<meta name="author" content="Ersin Binal">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dört Saniye | Convivium</title>
+<meta name="description" content="Yaptığın her şeyi dört saniye sonra tekrarlayan yankınla, dilimleri dönen bir küpün üzerinde oynanan 3B bulmaca.">
+<link rel="canonical" href="https://ersinbinal.github.io/games/dort-saniye.html">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self';">
+<meta property="og:site_name" content="Convivium">
+<meta property="og:title" content="Dört Saniye | Convivium">
+<meta property="og:description" content="Yaptığın her şeyi dört saniye sonra tekrarlayan yankınla, dilimleri dönen bir küpün üzerinde oynanan 3B bulmaca.">
+<meta property="og:type" content="game">
+<meta property="og:url" content="https://ersinbinal.github.io/games/dort-saniye.html">
+<meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dört Saniye | Convivium">
+<meta name="twitter:description" content="Yaptığın her şeyi dört saniye sonra tekrarlayan yankınla, dilimleri dönen bir küpün üzerinde oynanan 3B bulmaca.">
+<meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+<meta name="theme-color" content="#0b0e12">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--ink:#f3f1ea;--mut:#b9c0c7;--cy:#5fe9ff;--go:#ffb52e;--re:#ff4a3d}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#0b0e12;color:var(--ink);font:500 16px/1.4 "Chakra Petch",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:#1b2229d9;border-radius:10px;min-height:44px;padding:0 14px}button:hover{background:#2d3843}button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+#hud{position:fixed;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:10px}
+#hud>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#hud button{pointer-events:auto}
+#can{display:flex;gap:5px}#can i{width:22px;height:22px;background:var(--re);clip-path:path("M11 20 2 11C-2 5 6-1 11 5c5-6 13 0 9 6z")}#can i.y{background:#4a525b}
+#cek{font-weight:700;font-size:22px;text-shadow:0 1px 6px #000}
+#say{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 32px));text-align:center;background:#0b0e12c4;padding:8px 16px;border-radius:10px;transition:opacity .4s;pointer-events:none}#say.g{opacity:0}
+#yan{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);color:var(--mut);font-size:14px;pointer-events:none;white-space:nowrap;text-shadow:0 1px 4px #000}
+.dg{position:fixed;border-radius:50%;padding:0;font-weight:700;touch-action:none}
+#fi{right:26px;bottom:30px;width:96px;height:96px;background:radial-gradient(circle at 38% 28%,#ff9a7d,#e2382b 55%,#8e1710);box-shadow:0 6px 0 #4d0d09}
+#sp{right:126px;bottom:92px;width:76px;height:76px;background:radial-gradient(circle at 38% 28%,#ffe2a0,var(--go) 55%,#a7650b);color:#2a1700;box-shadow:0 5px 0 #5b3706;font-size:13px;overflow:hidden}
+#sp i{position:absolute;inset:0;background:#0009;transform-origin:bottom;transform:scaleY(0)}
+#joy{position:fixed;left:26px;bottom:26px;width:128px;height:128px;border-radius:50%;background:#1b222999;border:2px solid #ffffff2e;pointer-events:none}#joy b{position:absolute;left:34px;top:34px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#e8edf1,#8d99a5);box-shadow:0 4px 10px #000a}
+@media(hover:hover) and (pointer:fine){#joy{display:none}}@media not all and (hover:hover) and (pointer:fine){#yan{display:none}}
+#hr{position:fixed;right:16px;top:68px;width:226px;height:170px;background:#0b0e12b8;border-radius:10px;padding:8px;pointer-events:none}@media(max-width:560px){#hr{top:164px;right:10px;width:166px;height:126px;padding:6px}}
+[hidden]{display:none!important}
+body:has(#pan:not([hidden])) #say{opacity:0}
+#pan{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#0b0e1266,#0b0e12d9);padding:16px;overflow:auto}
+#pan>div{width:min(620px,100%);text-align:center}h1{font-weight:700;font-size:clamp(36px,8vw,52px);line-height:1.05;margin:0 0 6px;text-shadow:0 2px 20px #000}#pan p{margin:0 auto 18px;max-width:48ch;font-size:17px;text-shadow:0 1px 6px #000}
+#lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}#lv button{min-height:62px;line-height:1.2}#lv button.on{background:var(--cy);color:#08222a}#lv small{display:block;font-size:13px;opacity:.8}
+#ev{display:inline-block;margin-top:16px;padding:10px 14px;color:var(--mut);text-underline-offset:4px}#ev:hover{color:var(--ink)}#ev:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+#git{background:var(--go);color:#2a1700;font-weight:700;font-size:20px;min-height:54px;padding:0 34px}#git:hover{background:#ffc75c}
+@media(max-width:560px){#lv{grid-template-columns:repeat(2,minmax(0,1fr))}#say{top:104px;font-size:15px}#hud button{padding:0 8px;font-size:13px}#hud{left:10px;right:10px}#hud>div:last-child{flex-wrap:nowrap;gap:5px}#hud>div:first-child{gap:4px}#cek{font-size:17px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Oyun alanı"></canvas>
+<div id="hud"><div><span id="can" role="img" aria-label="Can"></span><span id="cek"></span></div><div><button id="ip">İpucu</button><button id="so" aria-pressed="true">Ses açık</button><button id="me">Bölümler</button></div></div>
+<div id="say" role="status" class="g"></div>
+<canvas id="hr" width="376" height="282" aria-hidden="true" hidden></canvas>
+<div id="yan"></div><div id="joy" aria-hidden="true"><b></b></div>
+<button id="sp" class="dg"><span></span><i></i></button><button id="fi" class="dg">Ateş</button>
+<div id="pan"><div><h1 id="pb">Dört Saniye</h1><p id="pt">Yükleniyor…</p><div id="lv"></div><button id="git" hidden>Başla</button><br><a id="ev" href="/#lab">Convivium’a dön</a></div></div>
+<noscript><p style="position:fixed;bottom:0;padding:16px">Bu oyun JavaScript ister.</p></noscript>
+<script>
+// Betik ya da ekran kartı açılamazsa oyuncu boş ekranla kalmasın.
+addEventListener('error',function(){if(!window.__dortSaniye)document.getElementById('pt').textContent='Oyun açılamadı. Tarayıcın WebGL desteklemiyor ya da bağlantı koptu. Sayfayı yenile ya da başka bir tarayıcı dene.'},true);
+</script>
+<script src="/assets/js/three.min.js?v=1"></script>
+<script src="/assets/js/dort-saniye-mantik.js?v=1"></script>
+<script src="/assets/js/dort-saniye-bolumler.js?v=1"></script>
+<script src="/assets/js/dort-saniye.js?v=1"></script>
+</body>
+</html>

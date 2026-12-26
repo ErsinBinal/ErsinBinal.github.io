@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v299';
+const CACHE_NAME = 'convivium-v300';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -18,6 +18,8 @@ const PRECACHE_ASSETS = [
   // yarar. Calisma ani cache'i (stale-while-revalidate) ilk oynayista zaten
   // saklar, yani cevrimdisi oynanabilirlik ilk oynayistan sonra korunur.
   // Hic oynamayan 1,2 MB indirmez.
+  // Dort Saniye'nin three.js'i ve dokulari (~1 MB) da ayni nedenle precache disi.
+  '/games/dort-saniye.html',
   '/games/cyberpunk-logic-game.html',
   '/games/neon-river.html',
   '/games/neon-serpent.html',

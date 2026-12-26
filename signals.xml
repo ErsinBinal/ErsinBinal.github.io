@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 17:35:59 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 07:46:26 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Yeni oyun: Dört Saniye</title>
+      <link>https://ersinbinal.github.io/games/dort-saniye.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-26-yeni-oyun-dort-saniye</guid>
+      <pubDate>Sat, 26 Dec 2026 07:46:26 +0000</pubDate>
+      <description>Üç boyutlu yeni bir bulmaca. Tik adlı uçan bilgisayarı bir küpün üzerinde yönetiyorsun, yankın dört saniye geriden gelip yaptığın her şeyi tekrarlıyor. Sekiz bölümde küpün dilimlerini döndürüyor, kabloları birleştiriyor, mayını öbür yüze yolluyor ve sonunda Bekçi ile karşılaşıyorsun. Bilgisayarda ve telefonda, giriş yapmadan oynanır.</description>
+    </item>
     <item>
       <title>Dart: daha tok ok sesi</title>
       <link>https://ersinbinal.github.io/tools/dart-skorbord.html</link>

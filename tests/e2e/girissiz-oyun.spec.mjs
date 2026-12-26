@@ -5,7 +5,7 @@ const SAYFALAR = [
   '/games/ash-runner.html', '/games/ash-runner-2.html', '/games/crude-buster.html',
   '/games/cyberpunk-logic-game.html', '/games/neon-river.html', '/games/neon-serpent.html',
   '/games/three-body-signal.html', '/games/universe-2.html',
-  '/games/yanki-protokolu.html',
+  '/games/yanki-protokolu.html', '/games/dort-saniye.html',
   '/tools/barista.html', '/tools/bartender.html', '/tools/dart-skorbord.html',
   '/tools/demir-at.html', '/tools/ekol-aynasi.html', '/tools/paradox-terminal.html',
   '/tools/the-realists-bar.html'
