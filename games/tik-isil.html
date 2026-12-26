@@ -43,6 +43,7 @@ button,input{font:inherit;color:inherit;touch-action:manipulation}button{cursor:
 #ks{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;text-shadow:0 1px 6px #0009}#ks::before{content:"";width:18px;height:18px;background:var(--al);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
 #ad{font-size:18px;text-shadow:0 1px 6px #0009}#kim:empty{display:none}#kim{padding:2px 12px;border-radius:99px;color:#1d1226;background:var(--tu)}#kim.isil{background:var(--al)}
 #say{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:max-content;max-width:min(600px,calc(100vw - 32px));text-align:center;background:#241630d9;padding:9px 18px;border-radius:14px;transition:opacity .4s;pointer-events:none}#say.g,body:not([data-k=""]) #say{opacity:0}
+#boss{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 1px 8px #000}#boss b{display:block;font-size:20px;margin-bottom:5px}#boss span{display:flex;gap:6px;justify-content:center}#boss i{width:46px;height:9px;border-radius:9px;background:#ff6a4a;box-shadow:0 0 12px #ff5a3a99;transition:background .5s,box-shadow .5s}#boss i.y{background:#ffffff30;box-shadow:none}body:not([data-k=""]) #boss{visibility:hidden}
 #yan{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:14px;color:var(--ink);pointer-events:none;white-space:nowrap;background:#24163099;padding:4px 14px;border-radius:99px}
 .dg{position:fixed;border-radius:50%;padding:0;font-weight:700;color:#1d1226;touch-action:none;box-shadow:0 5px 0 #0005}.dg:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}
 #ey{right:24px;bottom:30px;width:100px;height:100px;font-size:18px;background:radial-gradient(circle at 38% 28%,#d6f7ff,var(--tu) 60%,#2794b8)}#ey[data-b=isil]{background:radial-gradient(circle at 38% 28%,#fff0d2,var(--al) 60%,#cf7324)}
@@ -56,12 +57,13 @@ h1{font:800 clamp(42px,9vw,76px)/1 "Baloo 2",system-ui,sans-serif;margin:0 0 10p
 .bb{background:var(--al);color:#2a1408;font-size:20px;min-height:56px;padding:0 34px;font-weight:700}.bb:hover{background:#ffc983}
 .st{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}#ogir{width:9.5em;text-align:center;text-transform:uppercase;letter-spacing:.12em;background:#241630e6;border:2px solid #fff6;border-radius:14px;min-height:48px;user-select:text;-webkit-user-select:text}#ogir::placeholder{letter-spacing:0;text-transform:none;color:var(--mut)}#okod{display:block;font:800 60px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:.14em;margin:0 0 10px .14em;user-select:text;-webkit-user-select:text}[aria-pressed=true][data-b]{background:var(--tu);color:#0f2730}[aria-pressed=true][data-b=isil]{background:var(--al);color:#2a1408}
 #ev{display:inline-block;padding:10px;color:var(--ink);text-underline-offset:4px}#bek{position:fixed;inset:0;display:grid;place-items:center;background:#241a33;font-size:20px}
-@media(max-width:560px){.sr{grid-template-columns:1fr}.sr button{min-height:66px}#hud{left:10px;right:10px}#hud button{padding:0 10px;font-size:14px}#ad{display:none}#say{top:66px;font-size:15px}#lv{grid-template-columns:1fr 1fr}#pan p{font-size:17px}}
+@media(max-width:560px){#boss{bottom:auto;top:62px}#boss:not([hidden])+#say{top:112px}#boss i{width:34px;height:7px}#boss b{font-size:17px;margin-bottom:3px}.sr{grid-template-columns:1fr}.sr button{min-height:66px}#hud{left:10px;right:10px}#hud button{padding:0 10px;font-size:14px}#ad{display:none}#say{top:66px;font-size:15px}#lv{grid-template-columns:1fr 1fr}#pan p{font-size:17px}}
 </style>
 </head>
 <body data-k="menu">
 <canvas id="c" aria-label="Oyun alanı"></canvas>
 <div id="hud"><div><span id="ks" aria-label="Parıltı">0/3</span><span id="kim"></span><span id="ad"></span></div><div><button id="ip">İpucu</button><button id="so">Ses açık</button><button id="me">Mola</button></div></div>
+<div id="boss" hidden><b></b><span><i></i><i></i><i></i><i></i><i></i></span></div>
 <div id="say" role="status" class="g"></div><div id="yan"></div><div id="joy" aria-hidden="true"><b></b></div>
 <button id="deg" class="dg">Değiş</button><button id="isa" class="dg" hidden>İşaret</button><button id="ey" class="dg"></button>
 <div id="pan" hidden><div>
@@ -82,10 +84,10 @@ addEventListener('error',function(e){if(!window.__tikIsil&&!/supabase/.test((e.t
 <script src="/assets/js/supabase-config.js"></script>
 <script src="/assets/js/supabase-client.js?v=46"></script>
 <script src="/assets/js/three.min.js?v=1"></script>
-<script src="/assets/js/tik-isil-mantik.js?v=1"></script>
-<script src="/assets/js/tik-isil-bolumler.js?v=1"></script>
+<script src="/assets/js/tik-isil-mantik.js?v=2"></script>
+<script src="/assets/js/tik-isil-bolumler.js?v=2"></script>
 <script src="/assets/js/tik-isil-ag.js?v=1"></script>
-<script src="/assets/js/tik-isil-cizim.js?v=1"></script>
-<script src="/assets/js/tik-isil.js?v=1"></script>
+<script src="/assets/js/tik-isil-cizim.js?v=2"></script>
+<script src="/assets/js/tik-isil.js?v=2"></script>
 </body>
 </html>

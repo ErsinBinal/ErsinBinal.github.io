@@ -3,10 +3,12 @@
 // Eksenler: x sağ, z ekrana doğru (güney), y yukarı.
 const DT = 1 / 60;
 const YUK = { '.': 0, ',': 0, '=': 0, a: .25, b: .5, c: .75, 1: 1, d: 1.25, e: 1.5, f: 1.75, 2: 2, 3: 3, '#': 1.6, I: 0 };
-const KATI = new Set(['ayna', 'kristal', 'fener', 'alici', 'kol', 'sus']);      // Tik'in içinden geçemediği nesneler
-const GIRILIR = new Set(['soket', 'dumen', 'mil', 'fener']);                     // Işıl'ın içine girebildiği nesneler
+const KATI = new Set(['ayna', 'kristal', 'fener', 'alici', 'kol', 'sus', 'lamba', 'yuva']);      // Tik'in içinden geçemediği nesneler
+const GIRILIR = new Set(['soket', 'dumen', 'mil', 'fener', 'lamba', 'yuva']);                     // Işıl'ın içine girebildiği nesneler
 const aci = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 const uz = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+
+const BOSS_AG = ['x', 'z', 'y', 'f', 'hal', 'sure', 'can', 'hx', 'hz', 'hf', 'es', 'aci', 'tur', 'v', 'hedef'];
 
 class Oyun {
   constructor(B) {
@@ -19,7 +21,7 @@ class Oyun {
       p.rot = p.hedef = (b.rot || 0) * Math.PI / 2; p.m = b.m.map((r) => r.padEnd(en)); this.par.push(p);
       p.m.forEach((r, j) => [...r].forEach((ch, k) => {
         const n = b.n && b.n[ch]; if (!n) return;
-        const o = { ...n, id: this.nes.length, p, lx: k - p.ox, lz: j - p.oz, h: n.h || 0 };
+        const o = { ...n, ch, id: this.nes.length, p, lx: k - p.ox, lz: j - p.oz, h: n.h || 0 };
         if (o.t === 'tik' || o.t === 'isil') { this[o.t] = this.kisi(o.t, p, o.lx, o.lz, o.h); return; }
         if (o.t === 'kutu') { this.kutu.push({ id: this.kutu.length, p, lx: o.lx, lz: o.lz, h: o.h, s: 1 }); return; }
         if (o.t === 'golge') { const w = this.dunya(p, o.lx, o.lz); this.golge.push({ id: this.golge.length, ev: w, x: w.x, z: w.z, y: p.y + o.h, can: 1, bekle: 0 }); return; }
@@ -28,6 +30,7 @@ class Oyun {
       }));
     });
     this.toplam = this.toplam || 0;
+    if (B.boss) { const c = B.boss.ev[0]; this.sirt = this.par.find((p) => p.b.sirt); this.boss = { can: 5, hal: 'gez', sure: 6, aci: 3, x: c.x, z: c.z - 22, y: 5, f: Math.PI, hx: 0, hz: 0, hf: 0, es: 0, tur: 0, v: 0 }; this.sirtla(); }
     this.kayit = { p: this.tik.p, lx: this.tik.lx, lz: this.tik.lz };
     for (const p of this.par) this.kos(p, 0);
     for (const o of [this.tik, this.isil]) this.tasi(o);
@@ -53,10 +56,11 @@ class Oyun {
     for (const p of this.par) {
       const l = this.yerel(p, x, z), ch = this.kare(p, l.lx + p.ox, l.lz + p.oz); if (!ch) continue;
       const n = p.b.n && p.b.n[ch]; let t = p.y + (n ? n.h || 0 : YUK[ch] || 0);
+      if ((p.b.sirt && !p.acik) || (p.b.kay && p.b.kay.dus && p.k > .08)) continue;
       if (p.b.kay && p.b.kay.gizli && p.k < .85) continue; // batık köprü daha basılacak yerde değil
       if (ch === 'I' && kim !== 'isil') t += 1.6;
       if (n && n.t === 'kalkan' && kim === 'isil' && !this.ac(n.s)) t += 3;
-      if (n && KATI.has(n.t) && kim !== 'isil') t += 1;
+      if (n && KATI.has(n.t) && kim !== 'isil' && !(n.diken && this.nes.some((o) => o.p === p && o.ch === ch && o.vur))) t += 1;
       if (t > y + cik) { if (p.y - (p.b.kalin || .6) < y + 1) engel = true; } else if (t > h) { h = t; P = p; }
     }
     return { h, p: P, engel };
@@ -131,11 +135,12 @@ class Oyun {
       else if (o.t === 'soket') a = this.isil.ic === o.id;
       else if (o.t === 'kristal') { if (o.sure && o.kal > 0) { o.kal -= DT; a = o.kal > 0; } else a = !!o.vur && !o.sure; }
       else if (o.t === 'alici') { a = !!o.isik || !!(o.kalici && o.a); }
-      else if (o.t === 'kol') a = !!o.cek;
+      else if (o.t === 'kol') { if (o.sure && o.cek && (o.kal = (o.kal || 0) - DT) <= 0) o.cek = false; a = !!o.cek; }
       else continue;
       if (a !== !!o.a) { o.a = a; if (this.t) this.emit(a ? 'yandi' : 'sondu', { ...w, t: o.t }); }
       if (o.s) s[o.s] = s[o.s] || a;
     }
+    if (this.boss) { s.b1 = this.boss.can < 5; s.b2 = this.boss.can < 4; }
     this.sig = s;
   }
   isinla() {
@@ -147,7 +152,7 @@ class Oyun {
       const o = this.nes.find((k) => k !== son && (k.t === 'ayna' || k.t === 'alici' || k.t === 'kristal' || k.t === 'fener') && Math.abs(k.p.y + k.h - y) < .6 && uz(this.yer(k), q) < .16);
       if (o) { const w = this.yer(o); this.isin.push({ x: w.x, z: w.z, y }); son = o; if (o.t === 'alici') { o.isik = 1; return; } if (o.t !== 'ayna') return; const m = o.yon * Math.PI / 4 - o.p.rot, N = { x: Math.cos(m), z: Math.sin(m) }, k = d.x * N.x + d.z * N.z; d = { x: d.x - 2 * k * N.x, z: d.z - 2 * k * N.z }; q = { x: w.x, z: w.z }; continue; }
       for (const g of this.golge) if (g.can > 0 && uz(g, q) < .5) this.erit(g, .05);
-      if (this.kutuVar(q.x, q.z, y) || this.par.some((p) => { const l = this.yerel(p, q.x, q.z), r = p.m[Math.round(l.lz + p.oz)], ch = r && r[Math.round(l.lx + p.ox)]; return ch && ch !== ' ' && !(p.b.n && p.b.n[ch]) && ch !== 'I' && p.y + (YUK[ch] || 0) > y + .55 && p.y - .6 < y; })) break;
+      if (this.kutuVar(q.x, q.z, y) || this.par.some((p) => { if (p.b.sirt || (p.b.kay && p.b.kay.dus && p.k > .08)) return false; const l = this.yerel(p, q.x, q.z), r = p.m[Math.round(l.lz + p.oz)], ch = r && r[Math.round(l.lx + p.ox)]; return ch && ch !== ' ' && !(p.b.n && p.b.n[ch]) && ch !== 'I' && p.y + (YUK[ch] || 0) > y + .55 && p.y - .6 < y; })) break;
     }
     this.isin.push({ ...q, y });
   }
@@ -155,12 +160,13 @@ class Oyun {
   // --- eylemler
   eylemTik(o) {
     const n = this.nes.filter((k) => (k.t === 'ayna' || k.t === 'kol') && Math.abs(k.p.y + k.h - o.y) < .6 && uz(this.yer(k), o) < 1.35).sort((a, b) => uz(this.yer(a), o) - uz(this.yer(b), o))[0];
-    if (n) { if (n.t === 'ayna') n.yon = (n.yon + 1) % 4; else n.cek = !n.cek; this.taze = this.t; this.emit(n.t, this.yer(n)); return; }
+    if (n) { if (n.t === 'ayna') n.yon = (n.yon + 1) % 4; else if (n.sure) { if (n.cek) return; n.cek = true; n.kal = n.sure; if (this.boss) this.can(); } else n.cek = !n.cek; this.taze = this.t; this.emit(n.t, this.yer(n)); return; }
     if (!this.B.ates || o.ates > 0) return; o.ates = .35; let f = o.f, eb = .55;
-    for (const k of this.nes) if (k.t === 'kristal') { const w = this.yer(k), u = uz(w, o), a = Math.atan2(w.x - o.x, -(w.z - o.z)), s = Math.abs(aci(a - o.f)); if (u < 11 && s < eb) { eb = s; f = a; } }
-    this.mermi.push({ x: o.x, z: o.z, y: o.y, dx: Math.sin(f), dz: -Math.cos(f), t: 1.05 }); this.emit('ates', o);
+    for (const k of this.nes) if (k.t === 'kristal' && !(k.diken && (k.vur || o.p !== this.sirt))) { const w = this.yer(k), u = uz(w, o), a = Math.atan2(w.x - o.x, -(w.z - o.z)), s = Math.abs(aci(a - o.f)); if (u < 11 && s < eb) { eb = s; f = a; } }
+    if (this.boss && this.boss.hal === 'kon') { const b = this.bas(), a = Math.atan2(b.x - o.x, -(b.z - o.z)); if (uz(b, o) < 11 && Math.abs(aci(a - o.f)) < eb) f = a; }
+    this.mermi.push({ x: o.x, z: o.z, y: o.y, dx: Math.sin(f), dz: -Math.cos(f), t: 1.05 }); if (o.p === this.sirt) { const m = this.mermi[this.mermi.length - 1], g = f + o.p.rot; Object.assign(m, { p: o.p, ...this.yerel(o.p, o.x, o.z), ex: Math.sin(g), ez: -Math.cos(g) }); } this.emit('ates', o);
   }
-  yakin(o) { return this.nes.filter((k) => GIRILIR.has(k.t) && Math.abs(k.p.y + k.h - o.y) < 1.4 && uz(this.yer(k), o) < 1.25).sort((a, b) => uz(this.yer(a), o) - uz(this.yer(b), o))[0]; }
+  yakin(o) { return this.nes.filter((k) => GIRILIR.has(k.t) && (k.t !== 'yuva' || this.ac(k.s)) && Math.abs(k.p.y + k.h - o.y) < 1.4 && uz(this.yer(k), o) < 1.25).sort((a, b) => uz(this.yer(a), o) - uz(this.yer(b), o))[0]; }
   eylemIsil(o) {
     if (o.ic !== null) { o.ic = null; o.en = 1; this.emit('cikti', o); return; }
     const n = this.yakin(o); if (n) { o.ic = n.id; o.vx = o.vz = 0; this.emit('girdi', this.yer(n)); return; }
@@ -185,7 +191,8 @@ class Oyun {
       const m = this.bak(I.x, I.z, I.y, 'isil'); I.ust = !!m.p && m.h > I.y - 6; if (I.ust) { I.y += (m.h - I.y) * .12; I.en = Math.min(1, I.en + DT * 2.4); } else { I.en -= DT / 1.9; if (I.en <= 0) this.donIsil(); }
     }
     for (const k of this.kutu) if (k.s < 1) k.s = Math.min(1, k.s + DT * 4.5);
-    this.isinla(); this.sinyal(); this.fuze(); this.golgeler();
+    this.isinla(); this.sinyal(); this.fuze(); this.golgeler(); if (this.boss) this.guve();
+    if (!T.uzak && T.p.b.kay && T.p.b.kay.dus && T.p.k > .08) this.donTik();
     for (const o of this.nes) {
       if (o.al) continue; const w = this.yer(o), y = (k) => uz(k, w) < .75 && Math.abs(k.y - w.y) < 1.1;
       if (o.t === 'parilti' && (y(T) || (I.ic === null && y(I)))) { o.al = 1; this.toplanan++; this.emit('parilti', w); }
@@ -198,8 +205,9 @@ class Oyun {
   donTik() { const T = this.tik, k = this.kayit; Object.assign(T, { p: k.p, lx: k.lx, lz: k.lz, vx: 0, vz: 0, inv: 2 }); this.tasi(T); T.y = k.p.y + .3; T.y = this.yukseklik(T); this.emit('geldi', T); }
   fuze() {
     for (const m of this.mermi) {
-      m.t -= DT; m.x += m.dx * 10 * DT; m.z += m.dz * 10 * DT; const o = this.nes.find((k) => k.t === 'kristal' && uz(this.yer(k), m) < .5 && Math.abs(k.p.y + k.h - m.y) < 1.3);
-      if (o) { m.t = 0; o.vur = 1; o.kal = o.sure || 0; this.emit('vurdu', this.yer(o)); continue; }
+      m.t -= DT; if (m.p) { m.lx += m.ex * 10 * DT; m.lz += m.ez * 10 * DT; Object.assign(m, this.dunya(m.p, m.lx, m.lz)); m.y = m.p.y; } else { m.x += m.dx * 10 * DT; m.z += m.dz * 10 * DT; } const o = this.nes.find((k) => k.t === 'kristal' && !(k.diken && (k.vur || m.p !== this.sirt)) && uz(this.yer(k), m) < .5 && Math.abs(k.p.y + k.h - m.y) < 1.3);
+      if (o && o.kalk && !this.ac(o.kalk)) { m.t = 0; this.emit('zirh', m); continue; } else if (o) { m.t = 0; o.vur = 1; o.kal = o.sure || 0; this.emit('vurdu', this.yer(o)); continue; }
+      const G = this.boss; if (G && G.hal === 'kon' && uz(this.bas(), m) < 1.15) { m.t = 0; if (G.can === 5 && Math.abs(m.dx * Math.sin(G.f) - m.dz * Math.cos(G.f)) < .9) this.yarala(); else this.emit('zirh', m); continue; }
       const b = this.bak(m.x, m.z, m.y + .3, 'mermi'); if (b.engel || this.kutuVar(m.x, m.z, m.y)) { m.t = 0; this.emit('sek', m); }
     }
     this.mermi = this.mermi.filter((m) => m.t > 0);
@@ -216,13 +224,58 @@ class Oyun {
       if (h < .62 && T.inv <= 0 && Math.abs(T.y - g.y) < .8) { g.can = 0; g.bekle = 12; this.emit('carpti', T); this.donTik(); }
     }
   }
+  // --- boss: dev gece güvesi. G.x, G.z gövdenin ortası; G.y sırtın yüksekliği; başı 6 birim önde.
+  // can 5: lambaya konar, başı yandan vurulur. can 4: ışının vardığı tüneğe konar, çan iner. can 3-1: sırtına çıkılır, uçarken üç diken sökülür. can 0: yuvasına iner.
+  get faz() { const c = this.boss.can; return c === 5 ? 0 : c === 4 ? 1 : c > 0 ? 2 : 3; }
+  bas(G = this.boss) { return { x: G.x + Math.sin(G.f) * 6, z: G.z - Math.cos(G.f) * 6, y: 0 }; }
+  siper(o) { // rüzgâr baştan kuyruğa eser; önünde boynuz plakası olan korunur
+    const p = this.sirt, l = this.yerel(p, o.x, o.z);
+    return p.m.some((r, j) => [...r].some((ch, i) => ch === '#' && Math.abs(i - p.ox - l.lx) < .8 && l.lz - j + p.oz > .3 && l.lz - j + p.oz < 4.5));
+  }
+  yarala() { const G = this.boss; G.can--; G.hal = 'sars'; G.sure = 2.2; if (this.isil.ic !== null && !this.isil.uzak) this.eylemIsil(this.isil); this.emit('guveVur', { ...G }); }
+  can() { const G = this.boss; this.emit('can', this.yer(this.nes.find((o) => o.tunek))); if (G.can === 4 && G.hal === 'kon') this.yarala(); }
+  yem() { // güveyi çeken ışık: Işıl'ın girdiği lamba ya da ışının vardığı tünek
+    const G = this.boss, D = this.nes[this.isil.ic]; let o = null;
+    if (G.can === 5 && D && D.t === 'lamba') o = D; if (G.can === 4) o = this.nes.find((k) => k.tunek && k.isik); if (!o) return null;
+    const w = this.yer(o), [a, b] = o.kon; return { x: w.x + a * 7.3, z: w.z + b * 7.3, f: Math.atan2(-a, b) };
+  }
+  guve() {
+    const G = this.boss, B = this.B.boss, T = this.tik, I = this.isil, p = this.sirt, E = B.ev[Math.min(1, this.faz)], y = this.yem(); G.sure -= DT;
+    const git = (x, z, Y, v, f) => { const dx = x - G.x, dz = z - G.z, l = Math.hypot(dx, dz), k = Math.min(1, v * DT / (l || 1)); G.x += dx * k; G.z += dz * k; G.y += (Y - G.y) * .05; G.f += aci((f !== undefined && l < 5 ? f : l > .3 ? Math.atan2(dx, -dz) : G.f) - G.f) * .07; return l; };
+    const hal = (h, s) => { G.hal = h; G.sure = s; this.emit('guve', { ...G }); };
+    if (G.can < 4 && G.can > 0) { const n = 3 - this.nes.filter((o) => o.diken && o.vur).length; if (n < G.can) { G.can = n; this.emit('guveVur', { ...G }); if (!n) hal('in', 9); } }
+    if (G.hal === 'sars') { git(E.x, E.z - 17, 3, 9); G.f += DT * 3; if (G.sure <= 0) hal(this.faz === 2 ? 'cok' : 'gez', 5); }
+    else if (G.hal === 'cok') { if (git(B.iskele.x, B.iskele.z, 0, 9, 0) < .05 && Math.abs(G.y) < .03) { G.x = B.iskele.x; G.z = B.iskele.z; G.f += aci(-G.f) * .1; if (Math.abs(aci(G.f)) < .01) { G.y = G.f = 0; hal('yat', 1.4); } } }
+    else if (G.hal === 'yat') { if (T.p !== p || I.p !== p) G.sure = 1.4; else if (G.sure <= 0) { G.tur = 0; this.kayit = { p, lx: 0, lz: 4 }; hal('uc', 3); } }
+    else if (G.hal === 'uc' || G.hal === 'in') { // fenerin çevresinde uçuş
+      const R = B.tur, in_ = G.hal === 'in', son = (Math.floor(((G.tur || 0) - Math.PI) / 6.2832 + (G.hedef ? 0 : 1)) * 6.2832) + Math.PI; if (in_ && !G.hedef) G.hedef = son - G.tur < .5 ? son + 6.2832 : son;
+      const kalan = in_ ? G.hedef - G.tur : 9, v = in_ ? Math.min(17, .25 + kalan * 20) : 6.5; G.v = (G.v || 0) + (v - (G.v || 0)) * (in_ && kalan < .7 ? .2 : .012); G.tur += Math.min(kalan, G.v * DT / R);
+      G.x = B.iskele.x - R + Math.cos(G.tur) * R; G.z = B.iskele.z - Math.sin(G.tur) * R; G.f = -G.tur; const Y = in_ && kalan < .6 ? Math.max(0, kalan * 10) : 6 + Math.sin(G.tur * 5) * .8; G.y += (Y - G.y) * (in_ && kalan < .6 ? .12 : .012);
+      if (in_) { G.es = 0; if (kalan < .002 && G.y < .03) { G.y = 0; G.tur = G.hedef; G.x = B.iskele.x - 2 * R; G.z = B.iskele.z; G.f = -G.hedef; hal('yuva', 0); } }
+      else if (G.sure <= 0) { G.es = G.es ? 0 : 1; G.sure = G.es ? 2.6 : 3.2; this.emit(G.es ? 'ruzgar' : 'dindi', { ...G }); }
+    } else if (G.hal === 'yuva') { const D = this.nes[I.ic]; if (D && D.t === 'yuva' && !this.son) { this.son = 'kazandi'; this.emit('kazandi', this.yer(D)); } }
+    else if (y && G.hal !== 'dalis') { // ışığa gel
+      if (G.hal === 'gez') hal('gel', 9);
+      if (G.hal === 'gel') { if (git(y.x, y.z, 2.2, 9.5, y.f) < .15 && Math.abs(aci(y.f - G.f)) < .02) hal('kon', 5); }
+      else { git(y.x, y.z, 1.9, 2, y.f); if (G.can === 5 && G.sure <= 0) { hal('gez', 4); if (I.ic !== null && !I.uzak) this.eylemIsil(I); this.emit('cirpti', { ...G }); } }
+    } else if (G.hal === 'gel' || G.hal === 'kon') hal('gez', 3.5);
+    else if (G.hal === 'gez') { G.aci += DT * .5; git(E.x + Math.sin(G.aci) * 13, E.z - 17 + Math.cos(G.aci) * 3, 4, 8); if (G.sure <= 0) { if (uz(T, E) < 10 && T.inv <= 0 && this.t > 7) { G.hx = T.x; G.hz = T.z; G.hf = Math.atan2(T.x - G.x, -(T.z - G.z)); G.vur = 0; hal('dalis', 1.9); } else G.sure = 1; } }
+    else if (G.hal === 'dalis') { // yerdeki halka kapanınca başını oraya indirir
+      const u = G.sure > .45; git(G.hx - Math.sin(G.hf) * (u ? 9 : 6), G.hz + Math.cos(G.hf) * (u ? 9 : 6), u ? 5.5 : 2, u ? 12 : 14, G.hf); if (!u) G.y += (2 - G.y) * .12;
+      if (G.sure <= 0 && !G.vur) { G.vur = 1; this.emit('indi', { x: G.hx, y: 0, z: G.hz }); if (!T.uzak && T.inv <= 0 && uz(T, { x: G.hx, z: G.hz }) < 1.5) { this.emit('carpti', T); this.donTik(); } }
+      if (G.sure <= -.8) hal('gez', 6.5);
+    }
+    this.sirtla();
+    if (G.es && !T.uzak && T.p === p && !this.siper(T)) { const s = 6 * DT; T.esti = .2; this.yuru(T, -Math.sin(G.f) * s, Math.cos(G.f) * s); }
+  }
+  sirtla() { const G = this.boss, p = this.sirt; const dy = G.y - p.y; p.x = G.x; p.z = G.z; p.y = G.y; for (const o of [this.tik, this.isil]) if (o.p === p && p.acik) { o.y += dy; if (o.zemin !== undefined) o.zemin += dy; } p.rot = p.hedef = -G.f; p.acik = ['yat', 'uc', 'in', 'yuva'].includes(G.hal); }
   // --- ağ: konumlar parçaya göre yollanır, böylece hareketli zeminde kayma olmaz
   kisiYaz(o) { const r = (a) => Math.round(a * 1000) / 1000; return [o.p.i, r(o.lx), r(o.lz), r(o.y), r(o.f), o.ic, r(o.en), r(o.vx), r(o.vz)]; }
   kisiOku(o, a) { const p = this.par[a[0]], ic = o.ic; o.uzak = 1; o.hp = { p, lx: a[1], lz: a[2], y: a[3], f: a[4] }; o.ic = a[5]; o.en = a[6]; o.vx = a[7]; o.vz = a[8]; if (ic !== o.ic) this.emit(o.ic === null ? 'cikti' : 'girdi', o); }
   uzakYurut(o) { const h = o.hp; if (!h || o.ic !== null) return; const w = this.dunya(h.p, h.lx, h.lz), u = Math.hypot(w.x - o.x, w.z - o.z), k = u > 3 ? 1 : .2; o.x += (w.x - o.x) * k; o.z += (w.z - o.z) * k; o.y += (h.y - o.y) * .3; o.f += aci(h.f - o.f) * .25; this.bagla(o, h.p); }
   yaz() {
     const r = (a) => Math.round(a * 1000) / 1000;
-    return { t: r(this.t), p: this.par.filter((p) => p.b.kay || p.b.don || p.b.sur).map((p) => [p.i, r(p.x), r(p.z), r(p.rot), r(p.hedef), r(p.k)]), n: this.nes.map((o) => (o.t === 'ayna' ? o.yon : o.t === 'kristal' ? (o.sure ? r(o.kal || 0) : o.vur || 0) : o.t === 'kol' ? +!!o.cek : o.t === 'plaka' || o.t === 'alici' ? +!!o.a : o.al || 0)), k: this.kutu.map((k) => [k.p.i, k.lx, k.lz, k.h]), g: this.golge.map((g) => [r(g.x), r(g.z), r(g.can), r(g.bekle)]), c: this.toplanan, y: [this.kayit.p.i, this.kayit.lx, this.kayit.lz], s: this.son };
+    return { t: r(this.t), p: this.par.filter((p) => p.b.kay || p.b.don || p.b.sur).map((p) => [p.i, r(p.x), r(p.z), r(p.rot), r(p.hedef), r(p.k)]), n: this.nes.map((o) => (o.t === 'ayna' ? o.yon : o.t === 'kristal' ? (o.sure ? r(o.kal || 0) : o.vur || 0) : o.t === 'kol' ? +!!o.cek : o.t === 'plaka' || o.t === 'alici' ? +!!o.a : o.al || 0)), k: this.kutu.map((k) => [k.p.i, k.lx, k.lz, k.h]), g: this.golge.map((g) => [r(g.x), r(g.z), r(g.can), r(g.bekle)]), b: this.boss ? BOSS_AG.map((k) => { const v = this.boss[k]; return typeof v === 'number' ? r(v) : v || 0; }) : 0, c: this.toplanan, y: [this.kayit.p.i, this.kayit.lx, this.kayit.lz], s: this.son };
   }
   oku(a) {
     const taze = this.t - (this.taze || -9) < .7;
@@ -230,6 +283,10 @@ class Oyun {
     this.nes.forEach((o, i) => { const v = a.n[i]; if (taze && (o.t === 'ayna' || o.t === 'kol')) return; if (o.t === 'ayna') o.yon = v; else if (o.t === 'kristal') { if (o.sure) o.kal = v; else o.vur = v; } else if (o.t === 'kol') o.cek = !!v; else if (o.t === 'plaka' || o.t === 'alici') { if (o.kalici) o.a = !!v; } else { if (v && !o.al) this.emit(o.t, this.yer(o)); o.al = v; } });
     a.k.forEach((q, i) => { const k = this.kutu[i]; if (k.p.i !== q[0] || k.lx !== q[1] || k.lz !== q[2]) { const w = this.yer(k); k.ox = w.x; k.oz = w.z; k.s = 0; k.p = this.par[q[0]]; k.lx = q[1]; k.lz = q[2]; k.h = q[3]; } });
     a.g.forEach((q, i) => { const g = this.golge[i]; const u = Math.hypot(q[0] - g.x, q[1] - g.z) > 1.5 ? 1 : .3; g.x += (q[0] - g.x) * u; g.z += (q[1] - g.z) * u; g.can = q[2]; g.bekle = q[3]; });
+    if (a.b && this.boss) { // akan değerler yumuşatılır, durum değişimi olduğu gibi alınır
+      const G = this.boss, b = Object.fromEntries(BOSS_AG.map((k, i) => [k, a.b[i]])), u = Math.hypot(b.x - G.x, b.z - G.z) > 5 ? 1 : .25, yeni = b.hal !== G.hal || b.can !== G.can; if (b.can < G.can) this.emit('guveVur', b);
+      for (const k of ['x', 'z', 'y', 'tur', 'v', 'aci']) b[k] = G[k] + (b[k] - G[k]) * u; b.f = G.f + aci(b.f - G.f) * u; if (yeni && G.hal === 'kon' && !this.isil.uzak && this.isil.ic !== null && this.nes[this.isil.ic].t === 'lamba') this.eylemIsil(this.isil); if (yeni) G.vur = b.sure <= 0 ? 1 : 0; else if (Math.abs(b.sure - G.sure) < .3) b.sure = G.sure; Object.assign(G, b); this.sirtla();
+    }
     this.toplanan = a.c; this.kayit = { p: this.par[a.y[0]], lx: a.y[1], lz: a.y[2] }; if (a.s && !this.son) { this.son = a.s; this.emit('kazandi', this.tik); }
   }
 }

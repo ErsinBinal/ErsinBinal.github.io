@@ -21,7 +21,7 @@ for (const [ad, ekran] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       if (ad === 'mobil') await expect(page.locator('#m2')).toBeHidden();
       await page.locator('#m1').click();
-      await expect(page.locator('#lv button')).toHaveCount(5);
+      await expect(page.locator('#lv button')).toHaveCount(6);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
       await expect(page.locator('#pb')).toHaveText('Uyanış');
@@ -45,6 +45,22 @@ for (const [ad, ekran] of [
     });
   });
 }
+
+test('boss bolumu acilir: can gostergesi ve ilk asama gorunur', async ({ page }) => {
+  const hatalar = [];
+  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 4: { t: 30, c: 0 } }, ses: 0 })));
+  await ac(page, hatalar);
+  await page.locator('#m1').click();
+  await page.locator('#lv button').nth(5).click();
+  await expect(page.locator('#pb')).toHaveText('Gece Güvesi');
+  await page.locator('#git').click();
+  await expect(page.locator('#boss')).toBeVisible();
+  await expect(page.locator('#boss i:not(.y)')).toHaveCount(5);
+  await page.evaluate(() => window.__tikIsil.S.yarala());
+  await expect(page.locator('#boss i:not(.y)')).toHaveCount(4);
+  await expect(page.locator('#say')).toContainText('çanın altındaki');
+  expect(hatalar).toEqual([]);
+});
 
 // Supabase kanalinin yerine ayni tarayicidaki iki sayfayi baglayan sahte kanal:
 // test gercek servise baglanmaz.

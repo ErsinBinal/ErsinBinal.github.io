@@ -66,7 +66,7 @@ const BOLUM = [
   {
     ad: 'Fener', ozet: 'Kulenin çevresinden yukarı çıkın, feneri birlikte yakın.', gok: 'gunbatimi', ates: 1, kule: 1,
     giris: 'Kule. Merdivenleri kopmuş, asansörleri durmuş. En tepede, camların arkasında, karanlık bir fener bekliyor.',
-    son: 'Işıl fenere girdi, Tik merceği çevirdi. Işık bütün adaların üzerinden geçti. Rıhtımda, çarklarda, bahçede birer lamba yandı. Işıl feneri bırakıp Tik’in yanına döndü. Fener bu kez sönmedi.',
+    son: 'Işıl fenere girdi, Tik merceği çevirdi. Işık bütün adaların üzerinden geçti. Rıhtımda, çarklarda, bahçede birer lamba yandı. Işıl feneri bırakıp Tik’in yanına döndü. Fener bu kez sönmedi.', sonBas: 'Fener yandı',
     ipucu: 'Asansörlerin yuvaları kulenin dışındaki adacıklarda. Kuzeydeki köprü kristali vurunca kısa süre açık kalır. Batıdaki salı Işıl sürer.',
     parca: [
       { x: -6, z: 4, m: ['..,......abc1', '.......T.abc1', '.,.....Y.abc1'], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
@@ -83,6 +83,24 @@ const BOLUM = [
       { x: 1, z: 9, y: 3.6, m: ['.S.'], n: { S: { t: 'soket', s: 'a2' } } },
       { x: -3, z: -3, y: 4.9, kalin: 7, m: ['.......', '.......', '.......', '...X...', '.......', '.......', '.......'], n: { X: { t: 'cikis', fener: 1 } }, govde: 1 },
       { x: 9, z: 3, y: 1, m: ['.o'], n: { o: P } }, { x: -1, z: -11, y: 2.6, m: ['o,'], n: { o: P } }, { x: -10, z: 1, y: 3, m: [',o'], n: { o: P } }
+    ]
+  },
+  {
+    ad: 'Gece Güvesi', ozet: 'Güve ışığa gelir. Işıl onu lambaya çeksin, Tik başını yandan vursun.', gok: 'gece', karanlik: 1, ates: 1,
+    boss: { ev: [{ x: 6, z: 18 }, { x: 6, z: 5 }], iskele: { x: 6, z: -7.5 }, tur: 34 },
+    asama: ['Güve ışığa gelir. Işıl onu lambaya çeksin, Tik başını yandan vursun.', 'Işını aynalarla çanın altındaki tüneğe taşıyın. Güve konunca Tik kolu çeksin.', 'Güve yere serildi. İkiniz de sırtına çıkın.', 'Işıl kora girince bir dikenin kalkanı düşer. Tik o dikeni vursun, rüzgârda plakaların arkasına saklansın.', 'Güve yuvasına indi. Tik plakaya bassın, Işıl yuvadaki lambayı yaksın.'],
+    giris: 'Fenerin ışığı yalnız adaları uyandırmadı. Karanlıktan, ada kadar büyük bir güve havalandı. Sırtına üç kara diken saplanmış. Canı yanıyor ve gördüğü her ışığa saldırıyor.',
+    son: 'Son diken de söküldü. Işıl yuvadaki eski lambayı yaktı, güve kanatlarını indirdi. O geceden sonra feneri üçü birlikte bekledi.', sonBas: 'Güve dindi',
+    ipucu: 'Önden atılan ışık güvenin alnından seker, lambanın kuzeyine ya da güneyine geçip yandan vurun. Yerde halka görünce kaçın. Sırtındayken Işıl plakaların dışından uçup öne geçebilir.',
+    parca: [
+      { x: 0, z: 14, m: ['   .......   ', '   .....,.#  ', '...,..S...,  ', 'L...........M', '.....,....#..', '..,...C...,..', ' ..,.T.Y.... ', '  ..,......  '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, C: { t: 'kayit' }, S: { t: 'sus' }, L: { t: 'lamba', kon: [-1, 0] }, M: { t: 'lamba', kon: [1, 0] } } },
+      { x: 0, z: 14, m: [' ..', '.,.'], kay: { s: 'b1', y: -26, sure: 2.4, dus: 1 } }, { x: 11, z: 14, m: ['. ', ',.', '..'], kay: { s: 'b1', y: -26, sure: 2.8, dus: 1 } },
+      { x: 5, z: 11, y: -3, m: ['===', '===', '==='], kay: { s: 'b1', y: 3, sure: 1, gizli: 1 } },
+      { x: 0, z: 0, m: ['  .........  ', ' ,.........  ', '..,....V..,..', '..R......A...', '.,...........', '......S......', '..,...C...,..', ' ..........., ', '.F.......B.,.'], n: { V: { t: 'kol', s: 'cn', sure: 2 }, R: { t: 'alici', s: 'tn', tunek: 1, kon: [-1, 0] }, A: { t: 'ayna', yon: 0 }, B: { t: 'ayna', yon: 3 }, S: { t: 'sus' }, C: { t: 'kayit' }, F: { t: 'fener', yon: 1 } } },
+      { x: 1, z: 9, m: ['.,..   ...,', '  ..   ..  '], kay: { s: 'b2', y: -26, sure: 2.4, dus: 1 } }, { x: 5, z: 9, m: ['...', '...'], kay: { s: 'b2', y: -26, sure: 3, dus: 1 } },
+      { sirt: 1, x: 3, z: -14, m: ['  .3.  ', ' ..... ', ' ..#.. ', '...F...', '###2###', '.......', '.#...#.', '.......', '###1###', '.......', '..#.#..', '...E...', ' .G... ', '  ...  '], n: { 1: { t: 'kristal', diken: 1, kalk: 'e1' }, 2: { t: 'kristal', diken: 1, kalk: 'e2' }, 3: { t: 'kristal', diken: 1, kalk: 'e3' }, E: { t: 'soket', s: 'e1', kor: 1 }, F: { t: 'soket', s: 'e2', kor: 1 }, G: { t: 'soket', s: 'e3', kor: 1 } } },
+      { x: -66, z: 0, m: ['  .....  ', ' .,...P. ', '....,....', ' ,..Y..  ', '  .,...  '], n: { P: { t: 'plaka', s: 'yv' }, Y: { t: 'yuva', s: 'yv' } } },
+      { x: -5, z: 21, y: .4, m: ['.o', ',.'], n: { o: P } }, { x: 15, z: 7, y: .5, m: ['o,'], n: { o: P } }, { x: 17, z: 20, y: .3, m: ['o.'], n: { o: P } }
     ]
   }
 ];
