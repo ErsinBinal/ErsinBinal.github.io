@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 15:54:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 16:17:08 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: Dipteki Dev'e fırtına</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-26-tik-ile-isil-dipteki-dev-e-firtina</guid>
+      <pubDate>Sat, 26 Dec 2026 16:17:08 +0000</pubDate>
+      <description>Gemiye binerken fırtına çıkıyor: gök kararıyor, deniz kabarıyor, yağmur ve gök gürültüsü başlıyor. Adaya yükselirken fırtına diniyor.</description>
+    </item>
     <item>
       <title>Tik ile Işıl: Dipteki Dev</title>
       <link>https://ersinbinal.github.io/games/tik-isil.html</link>

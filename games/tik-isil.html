@@ -45,6 +45,7 @@ button,input{font:inherit;color:inherit;touch-action:manipulation}button{cursor:
 #say{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:max-content;max-width:min(600px,calc(100vw - 32px));text-align:center;background:#241630d9;padding:9px 18px;border-radius:14px;transition:opacity .4s;pointer-events:none}#say.g,body:not([data-k=""]) #say{opacity:0}
 #boss{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 1px 8px #000}#boss b{display:block;font-size:20px;margin-bottom:5px}#boss span{display:flex;gap:6px;justify-content:center}#boss i{width:46px;height:9px;border-radius:9px;background:#ff6a4a;box-shadow:0 0 12px #ff5a3a99;transition:background .5s,box-shadow .5s}#boss i.y{background:#ffffff30;box-shadow:none}body:not([data-k=""]) #boss{visibility:hidden}
 #halat{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);width:min(320px,70vw);height:16px;border-radius:99px;background:#241630cc;border:2px solid #fff6;overflow:hidden;pointer-events:none}#halat i{display:block;height:100%;background:var(--mut)}#halat[data-g="1"] i{background:var(--al)}#halat[data-g="2"]{border-color:#fff}#halat[data-g="2"] i{background:#6dff9a}
+#kas{position:fixed;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#070c1400 38%,#070c14b8 100%),#0a121c2e}
 #halatY{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:17px;pointer-events:none;background:#241630cc;padding:2px 14px;border-radius:99px}body:not([data-k=""]) :is(#halat,#halatY){visibility:hidden}
 body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#0b0710;transition:height .5s;pointer-events:none;z-index:1}.sinema #ey{z-index:2}body::before{top:0}body::after{bottom:0}body.sinema::before,body.sinema::after{height:9vh}.sinema :is(#hud,#boss,#yan,#say,#joy,#deg,#isa){visibility:hidden}@media(prefers-reduced-motion:reduce){body::before,body::after{transition:none}}
 #yan{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:14px;color:var(--ink);pointer-events:none;white-space:nowrap;background:#24163099;padding:4px 14px;border-radius:99px}
@@ -66,6 +67,7 @@ h1{font:800 clamp(42px,9vw,76px)/1 "Baloo 2",system-ui,sans-serif;margin:0 0 10p
 </head>
 <body data-k="menu">
 <canvas id="c" aria-label="Oyun alanı"></canvas>
+<div id="kas" aria-hidden="true"></div>
 <div id="hud"><div><span id="ks" aria-label="Parıltı">0/3</span><span id="yk" aria-label="Yürek" hidden></span><span id="kim"></span><span id="ad"></span></div><div><button id="ip">İpucu</button><button id="so">Ses açık</button><button id="me">Mola</button></div></div>
 <div id="boss" hidden><b></b><span><i></i><i></i><i></i><i></i><i></i></span></div>
 <div id="halatY" hidden></div>
@@ -96,7 +98,7 @@ addEventListener('error',function(e){if(!window.__tikIsil&&!/supabase/.test((e.t
 <script src="/assets/js/tik-isil-bolumler.js?v=4"></script>
 <script src="/assets/js/tik-isil-ag.js?v=1"></script>
 <script src="/assets/js/tik-isil-muzik.js?v=2"></script>
-<script src="/assets/js/tik-isil-cizim.js?v=4"></script>
-<script src="/assets/js/tik-isil.js?v=4"></script>
+<script src="/assets/js/tik-isil-cizim.js?v=5"></script>
+<script src="/assets/js/tik-isil.js?v=5"></script>
 </body>
 </html>

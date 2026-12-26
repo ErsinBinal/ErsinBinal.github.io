@@ -100,7 +100,7 @@ test('ikinci boss: dev denizden cikar, eylem tusu sekansi gecer, sesler yuklenir
   await page.keyboard.press('Space');
   await expect.poll(hal, { timeout: 30000 }).not.toBe('dogus');
   await expect(page.locator('#boss i:not(.y)')).toHaveCount(5);
-  await expect.poll(() => sesler.length).toBe(7);
+  await expect.poll(() => sesler.length).toBe(8);
   expect(sesler.every((k) => k === 200)).toBe(true);
   expect(hatalar).toEqual([]);
 });
