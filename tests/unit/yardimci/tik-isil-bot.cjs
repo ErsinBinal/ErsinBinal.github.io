@@ -2,8 +2,8 @@
 const { Oyun, DT, uz } = require('../../../assets/js/tik-isil-mantik.js'); const { BOLUM } = require('../../../assets/js/tik-isil-bolumler.js');
 // tek: tek kişilik oyundaki gibi, yönetilmeyen Işıl Tik'in peşinden gelir.
 function kos(i, plan, log, tek) {
-  const o = new Oyun(BOLUM[i]), rec = []; const a = { tik: 0, isil: 0 };
-  const adim = (g = {}) => { if (tek && !g.isil && o.isil.ic === null) { const I = o.isil, t = o.tik, d = Math.hypot(t.x - I.x, t.z - I.z); if (d > 1.5) g = { ...g, isil: { x: (t.x - I.x) / d * Math.min(1, d - 1.2), z: (t.z - I.z) / d * Math.min(1, d - 1.2) } }; } const G = { tik: { x: 0, z: 0, ...g.tik, a: a.tik }, isil: { x: 0, z: 0, ...g.isil, a: a.isil } }; o.step(G); rec.push([G.tik.x, G.tik.z, G.tik.a, G.isil.x, G.isil.z, G.isil.a].map((v) => +v.toFixed(i > 4 ? 6 : 2))); if (log) for (const e of o.ev) if (!['ates', 'it'].includes(e.k)) log(o.t.toFixed(1), e.k, e.t || ''); o.ev = []; };
+  const o = new Oyun(BOLUM[i]), rec = []; const a = { tik: 0, isil: 0 }, y2 = { tik: 0, isil: 0 };
+  const adim = (g = {}) => { if (tek && !g.isil && o.isil.ic === null) { const I = o.isil, t = o.tik, d = Math.hypot(t.x - I.x, t.z - I.z); if (d > 1.5) g = { ...g, isil: { x: (t.x - I.x) / d * Math.min(1, d - 1.2), z: (t.z - I.z) / d * Math.min(1, d - 1.2) } }; } const G = { tik: { x: 0, z: 0, ...g.tik, a: a.tik, b: y2.tik }, isil: { x: 0, z: 0, ...g.isil, a: a.isil, b: y2.isil } }; o.step(G); rec.push([G.tik.x, G.tik.z, G.tik.a, G.isil.x, G.isil.z, G.isil.a, G.tik.b, G.isil.b].map((v) => +v.toFixed(i > 4 ? 6 : 2))); if (log) for (const e of o.ev) if (!['ates', 'it'].includes(e.k)) log(o.t.toFixed(1), e.k, e.t || ''); o.ev = []; };
   const a2 = { tik: () => a.tik++ }; const A = {
     o, adim, a2,
     yol(kim, X, Z) { // yarım karelik ızgarada en kısa yol; Tik için basamak yüksekliği izlenir
@@ -14,7 +14,9 @@ function kos(i, plan, log, tek) {
       return null; },
     git(kim, X, Z, sure = 15) { const T = o.t + sure; while (!o.son) { const k = o[kim]; if (Math.hypot(k.x - X, k.z - Z) < .16) return; const y = A.yol(kim, X, Z); if (o.t > T) throw Error(kim + ' gidemedi ' + X + ',' + Z + ' yer ' + k.x.toFixed(1) + ',' + k.z.toFixed(1) + ' y' + k.y.toFixed(2)); if (!y) { adim(); continue; } let n = y[Math.min(1, y.length - 1)]; if (y.length < 3) n = { x: X, z: Z }; const l = Math.hypot(n.x - k.x, n.z - k.z) || 1, v = Math.min(1, l * 3 + .25); adim({ [kim]: { x: (n.x - k.x) / l * v, z: (n.z - k.z) / l * v } }); } },
     yon(kim, x, z, s) { const T = o.t + s; while (o.t < T && !o.son) adim({ [kim]: { x, z } }); },
-    bas(kim) { a[kim]++; adim(); }, bekle(s) { A.yon('tik', 0, 0, s); }, kadar(f, s = 8) { const T = o.t + s; while (!f(o) && !o.son) { if (o.t > T) throw Error('beklenen olmadı ' + f); adim(); } },
+    bas(kim) { a[kim]++; adim(); }, yet(kim) { A.kadar(() => o[kim].sog <= 0, 3); y2[kim]++; adim(); },
+    filiz(X, Z) { A.git('isil', X, Z); A.yet('isil'); },
+    atil(x, z) { A.yon('tik', x, z, .22); A.yet('tik'); if (!o.tik.uc) throw Error('itki olmadı ' + o.tik.x.toFixed(1) + ',' + o.tik.z.toFixed(1)); A.kadar(() => !o.tik.uc, 2); A.bekle(.05); }, bekle(s) { A.yon('tik', 0, 0, s); }, kadar(f, s = 8) { const T = o.t + s; while (!f(o) && !o.son) { if (o.t > T) throw Error('beklenen olmadı ' + f); adim(); } },
     gir(x, z) { A.git('isil', x, z); A.bas('isil'); if (o.isil.ic === null) throw Error('giremedi ' + x + ',' + z); }, cik() { if (o.isil.ic !== null) A.bas('isil'); },
     sur(p, X, Z, s = 15) { const T = o.t + s, q = () => [X + p.ox - p.x, Z + p.oz - p.z]; while (Math.hypot(...q()) > .04) { if (o.t > T) throw Error('sal gidemedi ' + p.x + ',' + p.z); const [x, z] = q(), l = Math.hypot(x, z); adim({ isil: l < .45 ? {} : { x: Math.abs(x) < .1 ? 0 : x / l, z: Math.abs(z) < .1 ? 0 : z / l } }); } },
     cevir(n, y = 1) { for (let i = 0; i < n; i++) { adim(); adim({ isil: { x: y, z: 0 } }); adim(); A.kadar((o) => o.par.every((p) => p.rot === p.hedef)); } }
@@ -68,6 +70,18 @@ const PLAN = [
       o.demir = 0; A.cik(); };
     cek(1, [[19.5, 0.5]], -6, -20); A.kadar(() => G.hal === 'acik', 5); cek(0, [[20, 6], [26, 5], [28, -2], [34, -6], [39.6, -6.5]], 60, -10);
     A.kadar(() => G.hal === 'dip', 20); A.git('tik', 34, 13); A.git('tik', 34, 11.6); al(27, 8); A.git('isil', 28, 10.4); A.bas('isil'); A.git('tik', 34, 9.3); A.git('isil', 40, 8); A.bas('isil'); A.git('tik', 34, 6.9); A.git('isil', 36.4, 5.6); A.bas('isil'); A.git('tik', 34, 4.1); A.bas('tik'); A.kadar(() => G.can === 0, 2);
-    A.git('tik', 34, 4.4); A.git('isil', 35, 4); A.kadar(() => G.hal === 'yuva', 20); A.git('tik', 34, -10); A.git('tik', 34.4, -11); A.git('isil', 33, -11); A.bas('tik'); A.gir(33.5, -13.5); }
+    A.git('tik', 34, 4.4); A.git('isil', 35, 4); A.kadar(() => G.hal === 'yuva', 20); A.git('tik', 34, -10); A.git('tik', 34.4, -11); A.git('isil', 33, -11); A.bas('tik'); A.gir(33.5, -13.5); },
+  // Pembe Işık
+  (A, o) => { A.git('isil', -5, 11); A.git('isil', 2, 12); A.yet('isil'); A.kadar((o) => o.par[2].k === 1); A.git('tik', 3, 4); A.git('tik', 1, 1); A.git('tik', 7, 2); A.atil(1, 0); A.git('tik', 13, 1); A.git('isil', 7, 2); A.filiz(12, 1); A.kadar((o) => o.par[5].k === 1); A.git('tik', 17, 1); A.atil(1, 0); A.git('tik', 22, -1); A.atil(0, -1); A.kadar((o) => o.sig.k1, 1); A.git('tik', 22, -5.4); A.git('isil', 17, 1); A.git('isil', 21, 0); A.git('isil', 22, -5.6); },
+  // Dev Sap
+  (A, o) => { const mantar = (X, Z, y) => { // ikisi de sırayla mantara çıkar; kapandıysa Işıl yeniden açar
+      const M = o.nes.find((n) => n.t === 'mantar' && uz(o.yer(n), { x: X, z: Z }) < .1), yuz = (kim) => { const T = o.t + 12; while (o[kim].y < y - .2 || o[kim].uc) { if (o.t > T) throw Error(kim + ' mantara çıkamadı'); const k = o[kim], x = X - k.x, z = Z - k.z, l = Math.hypot(x, z) || 1; if (k.uc || !(M.kal > 0)) { if (!k.uc && kim === 'isil' && o.isil.sog <= 0) { A.yet('isil'); continue; } A.adim(); continue; } A.adim({ [kim]: { x: x / l * Math.min(1, l * 3), z: z / l * Math.min(1, l * 3) } }); } };
+      A.yet('isil'); yuz('tik'); yuz('isil'); };
+    A.git('isil', 2, 7); mantar(3, 6, 2.4); A.filiz(6, 1); A.kadar((o) => o.par[3].k === 1); A.git('tik', 5.2, -4.4); A.atil(-1, 0); A.git('tik', 1.6, -5); A.atil(-1, 0); A.kadar((o) => o.sig.k1, 1); A.git('tik', -1, -5); A.git('isil', 5, -3); A.git('isil', 0, -5); A.git('isil', -1.6, -4.6); mantar(-1, -6, 4.8);
+    A.git('isil', -7, 0); A.yet('isil'); A.kadar((o) => o.par[6].k === 1); A.git('tik', -7, 2.5); A.filiz(-9, 4.6); A.kadar((o) => o.par[7].k === 1); A.git('tik', -5.2, 4.4); A.atil(1, 0); A.git('tik', -1, 6); A.git('isil', -1, 6); mantar(1, 5, 7.2);
+    A.filiz(7, -1); A.gir(10, -4); A.kadar((o) => o.par[11].k === 1 && o.par[13].k === 1); A.git('tik', 5.2, -4.5); A.atil(-1, 0); A.git('tik', .8, -4.5); A.atil(-1, 0); A.cik(); A.git('tik', -3, -5); if (o.isil.y < 7) A.kadar(() => o.isil.y > 7, 5); A.git('isil', 7, -2); A.git('isil', 3, -4); A.git('isil', -3, -5); mantar(-4, -6, 9.6); A.git('tik', 0, .5); A.git('isil', 0, -.8); },
+  // Tırtıl
+  (A, o) => { const p = o.par.find((q) => q.id === 'tir'), dur = (n) => A.kadar(() => p.td === n && p.th < 0, 20), ac = (X, Z) => { A.git('isil', X, Z); A.yet('isil'); }, ust = (lx, lz) => { const w = o.dunya(p, lx, lz); A.git('tik', w.x, w.z); };
+    A.git('tik', 5, 2); ac(8, -3.6); dur(1); ac(1, -11); dur(2); ust(0, -2.2); A.yon('tik', 0, -1, .1); A.atil(0, -1); A.kadar((o) => o.sig.k1); A.git('isil', 5, -17); ac(8, -19.4); dur(4); A.git('isil', 5, -26); ac(9.4, -25.4); dur(5); ust(0, 0); A.git('tik', 10, -29); A.atil(0, -1); A.git('tik', 10, -32); A.bas('tik'); A.atil(0, 1); ust(0, -2.2); A.atil(1, 0); A.kadar((o) => o.sig.k2); A.git('isil', 14, -26); ac(16.4, -25.2); dur(6); A.git('tik', 26.4, -28); A.git('isil', 24, -28); A.git('isil', 27, -27); }
 ];
 module.exports = { kos, PLAN, BOLUM };

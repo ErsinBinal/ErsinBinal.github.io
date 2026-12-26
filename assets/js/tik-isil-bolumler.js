@@ -5,8 +5,8 @@ const P = { t: 'parilti' };
 const BOLUM = [
   {
     ad: 'Uyanış', ozet: 'Işıl yuvaya girince köprü kalkar. Çıkış lambasına birlikte varın.', gok: 'safak',
-    giris: 'Fenere giden köprüler inmiş, kapılar kapanmış. İlk köprüyü Işıl kaldıracak, ilk plakaya Tik basacak.',
-    son: 'Son kapı da açıldı. Işıl Tik’in çevresinde bir tur attı. Fener çok yukarıda, ama artık iki kişiler.',
+    giris: '“Köprü inik, kapı kilitli. Harika bir başlangıç,” dedi Işıl. “Ben şu yuvaya girip köprüyü kaldırayım, sen de plakaya bas. Ağırsın ya, işe yarar.”',
+    son: 'Kapı gıcırdayarak açıldı. Işıl sevinçten Tik’in çevresinde bir tur attı. “Gördün mü, iki kişi olunca oluyormuş.” Tik biraz düşündü. “Olur,” dedi.',
     ipucu: 'Işıl boşluğun üstünden uçar ama orada yavaş yavaş söner. Tik ağırdır, plakalara basabilir. Parmaklıktan yalnız Işıl geçer.',
     parca: [
       { x: 1, z: 11, m: ['.......', '.,,..,.', ',,T.Y..', '.,.....', ' .,... '], n: { T: { t: 'tik' }, Y: { t: 'isil' } }, sus: 'rihtim' },
@@ -20,8 +20,8 @@ const BOLUM = [
   },
   {
     ad: 'Sal', ozet: 'Işıl dümene girince salı sürer. Sandığı karşı kıyıdaki plakaya götürün.', gok: 'sabah', ates: 1,
-    giris: 'Rıhtımın ötesinde yol yok, yalnız eski bir taşıma salı var. Motoru ölü. Işıl içine girince titredi.',
-    son: 'Sal kıyıya yanaştı. Tik ilk kez bir şeyi tek başına kaldıramayacağını, birlikte ise taşıyabildiklerini gördü.',
+    giris: 'Rıhtım bitti, yol da bitti. Kenarda eski bir sal duruyor, motoru çoktan ölmüş. “İçine bir gireyim mi?” dedi Işıl. Sal öksürdü, titredi, uyandı.',
+    son: 'Sal kıyıya yaslandı. Tik sandığa baktı, sonra Işıl’a. Tek başına olsa hâlâ öbür kıyıda dikiliyor olurdu. Bunu söylemedi tabii, ama Işıl anladı.',
     ipucu: 'Önce kuzeydeki kristali vurup sandığın kapısını açın. Tik sandığı sala doğru iter. Dümeni bırakınca sal en yakın yere kendiliğinden oturur.',
     parca: [
       { x: 0, z: 6, m: ['..,....', '.,.....', '.T.Y...', '.....,.', ' .,... '], n: { T: { t: 'tik' }, Y: { t: 'isil' } }, sus: 'rihtim' },
@@ -39,8 +39,8 @@ const BOLUM = [
   },
   {
     ad: 'Çarklar', ozet: 'Işıl çarkın miline girip döndürür. Tik’e yol açın, kolu çekip kuzeye çıkın.', gok: 'ikindi',
-    giris: 'Fenerin eski saat odası gökyüzüne dağılmış. Dört büyük çark hâlâ yerinde. İkisi birbirine bağlı, biri dönünce öteki ters döner.',
-    son: 'Son çark yerine oturdu. Yıllar sonra ilk kez, uzaktaki kulede bir dişli kıpırdadı.',
+    giris: 'Burası fenerin saat odasıymış eskiden. Şimdi çarklar gökyüzünde öyle asılı kalmış. “Bunu çevirince öteki de dönüyor. Ama ters!” Işıl’ın pek hoşuna gitti.',
+    son: 'Son çark da yerine oturdu: tak. Uzaktaki kulede, yıllardır kıpırdamayan bir dişli kıpırdadı. İkisi de duydu, ikisi de bir şey demedi.',
     ipucu: 'Tik çarkın üstündeyken de döndürebilirsiniz. Işıl milin içindeyken sağa ya da sola bastıkça çark çeyrek tur döner. Kol doğudaki adada.',
     parca: [
       { x: 1, z: 7, m: ['  .  ', '.,...', '.T.Y.', ',..,.', ' ... '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
@@ -57,8 +57,8 @@ const BOLUM = [
   },
   {
     ad: 'Karanlık Bahçe', ozet: 'Işıl lambaya girince ışın yanar. Tik aynaları çevirip ışını alıcıya ulaştırsın.', gok: 'gece', karanlik: 1,
-    giris: 'Kulenin eteğinde bir bahçe vardı. Fener sönünce gölgeler oraya yerleşti. Işıl’ın ışığından korkuyorlar, Tik’ten korkmuyorlar.',
-    son: 'Işın bahçenin öbür ucuna ulaştı. Gölgeler duvarların içine çekildi. Yukarıda, kulenin kapısı aralandı.',
+    giris: 'Güzel bir bahçeymiş burası. Fener sönünce gölgeler taşınmış. “Benden korkuyorlar,” dedi Işıl gururla. “Benden korkmuyorlar,” dedi Tik.',
+    son: 'Işın bahçeyi boydan boya geçti, gölgeler duvarların içine kaçıştı. Yukarıda, kulenin kapısı aralandı. “Orada biri mi var?” “Yok,” dedi Tik. “Bizi bekliyor.”',
     ipucu: 'Tik aynanın yanında düğmeye bastıkça ayna döner. Yoldaki sandığı itin. Gölgeler Işıl’a yaklaşınca erir, ama Işıl lambadayken Tik yalnız kalır.',
     parca: [
       { x: 0, z: 0, m: ['..,.......,#...', '..,A....R....X.', '.,.........#..,', '......G..,.####', '...A.........F.', '..,..,C....,..G', '#######.#######', '.,.........,...', '...L......,A.,.', '..,....B.......', '.T...,.........', '..Y..,.....R1..'.replace('R1', 'Q.'), ' .,.....,..... '],
@@ -70,8 +70,8 @@ const BOLUM = [
   },
   {
     ad: 'Fener', ozet: 'Kulenin çevresinden yukarı çıkın, feneri birlikte yakın.', gok: 'gunbatimi', ates: 1, kule: 1,
-    giris: 'Kule. Merdivenleri kopmuş, asansörleri durmuş. En tepede, camların arkasında, karanlık bir fener bekliyor.',
-    son: 'Işıl fenere girdi, Tik merceği çevirdi. Işık bütün adaların üzerinden geçti. Rıhtımda, çarklarda, bahçede birer lamba yandı. Işıl feneri bırakıp Tik’in yanına döndü. Fener bu kez sönmedi.', sonBas: 'Fener yandı',
+    giris: 'İşte kule. Merdiven yok, asansörler bozuk. Tik yukarı baktı, baktı, baktı. “Yüksek,” dedi. Işıl güldü. “Sen sadece aşağı bakma.”',
+    son: 'Işıl fenere girdi, Tik merceği çevirdi. Işık bütün adaların üstünden geçti. Rıhtımda bir lamba yandı, çarklarda bir tane, bahçede bir tane daha. Işıl orada kalabilirdi, orası onun eviydi. Ama çıkıp Tik’in yanına döndü. Fener bu kez sönmedi.', sonBas: 'Fener yandı',
     ipucu: 'Asansörlerin yuvaları kulenin dışındaki adacıklarda. Kuzeydeki köprü kristali vurunca kısa süre açık kalır. Batıdaki salı Işıl sürer.',
     parca: [
       { x: -6, z: 4, m: ['..,......abc1', '.......T.abc1', '.,.....Y.abc1'], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
@@ -95,8 +95,8 @@ const BOLUM = [
     ad: 'Gece Güvesi', ozet: 'Güve ışığa gelir. Işıl onu lambaya çeksin, Tik başını yandan vursun.', gok: 'gece', karanlik: 1, ates: 1,
     boss: { ev: [{ x: 6, z: 18 }, { x: 6, z: 5 }], iskele: { x: 6, z: -7.5 }, tur: 34 },
     asama: ['Güve ışığa gelir. Işıl onu lambaya çeksin, Tik başını yandan vursun.', 'Işını aynalarla çanın altındaki tüneğe taşıyın. Güve konunca Tik kolu çeksin.', 'Güve yere serildi. İkiniz de sırtına çıkın.', 'Işıl kora girince bir dikenin kalkanı düşer. Tik o dikeni vursun, rüzgârda plakaların arkasına saklansın.', 'Güve yuvasına indi. Tik plakaya bassın, Işıl yuvadaki lambayı yaksın.'],
-    giris: 'Fenerin ışığı yalnız adaları uyandırmadı. Karanlıktan, ada kadar büyük bir güve havalandı. Sırtına üç kara diken saplanmış. Canı yanıyor ve gördüğü her ışığa saldırıyor.',
-    son: 'Son diken de söküldü. Işıl yuvadaki eski lambayı yaktı, güve kanatlarını indirdi. O geceden sonra feneri üçü birlikte bekledi.', sonBas: 'Güve dindi',
+    giris: 'Fener yanınca uyanan yalnız adalar değilmiş. Karanlıktan ada kadar bir güve havalandı. Sırtına üç kara diken batmış. “Kızgın değil o,” dedi Işıl. “Canı yanıyor.”',
+    son: 'Son diken de çıktı. Güve uzun uzun soludu, sonra kanatlarını yere serdi. Tik elini yavaşça uzatıp başına koydu. O geceden sonra feneri üçü bekledi.', sonBas: 'Güve dindi',
     ipucu: 'Önden atılan ışık güvenin alnından seker, lambanın kuzeyine ya da güneyine geçip yandan vurun. Yerde halka görünce kaçın. Sırtındayken Işıl plakaların dışından uçup öne geçebilir.',
     parca: [
       { x: 0, z: 14, m: ['   .......   ', '   .....,.#  ', '...,..S...,  ', 'L...........M', '.....,....#..', '..,...C...,..', ' ..,.T.Y.... ', '  ..,......  '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, C: { t: 'kayit' }, S: { t: 'sus' }, L: { t: 'lamba', kon: [-1, 0] }, M: { t: 'lamba', kon: [1, 0] } } },
@@ -113,8 +113,8 @@ const BOLUM = [
   // --- 2. gezegen: Gelgit
   {
     ad: 'Kıyı', gez: 1, ozet: 'Ay taşı denizi kabartır. Yüksek su Tik’i kaldırır, alçak su Işıl’a yol açar.', gok: 'mercan', su: { y: -1.35, kat: { s1: -.35 }, v: .55 },
-    giris: 'Fenere yanıt veren mavi ışık bu denizden gelmişti. Güve ikisini kıyıya bıraktı. Su kıpırdamıyor, ama kıyıdaki ay taşı hâlâ sıcak.',
-    son: 'Ay taşına dokununca deniz bir soluk aldı ve geri çekildi. Burada fener yok, ama biri ışıkla onları çağırmıştı.',
+    giris: 'Güve ikisini kuma bıraktı. Karşıda deniz var ama kıpırdamıyor, tabaktaki çorba gibi. Işıl kıyıdaki taşa dokundu. “Aa, bu hâlâ sıcak!”',
+    son: 'Deniz derin bir soluk aldı ve geri çekildi. “Burada fener yok,” dedi Tik. “Yok,” dedi Işıl. “Ama biri bize ışıkla el salladı. Bulalım onu.”',
     ipucu: 'Işıl ay taşındayken su yükselir, yüzen yapraklar da onunla kalkar. Işıl çıkınca su çekilir ve alçaktaki kayalar görünür. Su altındaki yuvaya girilemez.',
     parca: [
       { x: 0, z: 6, m: ['..,....', '.,...,.', '.T.Y...', ',....,.', ' .,... '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
@@ -132,8 +132,8 @@ const BOLUM = [
   },
   {
     ad: 'Yengeç Körfezi', gez: 1, ozet: 'Yengeç ışığın peşinden gider. Işıl onu plakaya çeksin, Tik suyu yükseltsin.', gok: 'mercan', su: { y: -1.35, kat: { k: -.35 }, v: .6 },
-    giris: 'Körfezin dibinde kaya kadar yengeçler yaşıyor. Karanlıktan sıkılmış olmalılar, gördükleri ilk ışığın peşine takılıyorlar.',
-    son: 'Su çekilince yengeçler yine kıpırdadı. En büyüğü kıskacını kaldırdı. Tik de kolunu kaldırdı.',
+    giris: 'Kaya sandıkları şey yürüdü. Yengeçmiş. Işıl sağa uçtu, yengeç sağa gitti. Işıl sola uçtu, yengeç sola. “Tik! Galiba bir arkadaşım oldu.”',
+    son: 'Su çekilince yengeçler yine kıpırdandı. En büyüğü kıskacını kaldırdı. Tik de kolunu kaldırdı. Öylece durdular biraz. İki ağır, iki sessiz.',
     ipucu: 'Yengeçler su altında kalınca olduğu yerde uyur. Kolun biri çekilince ötekisi de döner. Işıl duvar oyuğundaki lambaya girerse yengeç önünde bekler.',
     parca: [
       { x: 0, z: 8, m: ['..,....', '.,...V.', '.T.Y.,.', ',......', ' .,... '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, V: { t: 'kol', s: 'k' } } },
@@ -150,8 +150,8 @@ const BOLUM = [
   },
   {
     ad: 'Batık', gez: 1, ozet: 'Sandığı alçak suda hendeğin ucuna itin. Su yükselince sandık yüzer, plakaya çıkarın.', gok: 'firtina', ates: 1, su: { y: -1.35, kat: { m: -.12, p: -.12 }, v: .6 },
-    giris: 'Kuma oturmuş eski bir gemi. Yelkeni yamalı, dümeni sağlam. Çağıran ışık, resiflerin ötesinden bir kez daha yandı.',
-    son: 'Işıl dümeni bıraktı. Gemi yıllar sonra bir kıyıya yanaşmıştı. Güverteye bir kabuk düştü, içinde küçük bir ay ışığı vardı.',
+    giris: 'Kuma oturmuş koca bir gemi. Yelkeni yamalı ama dümeni sağlam. Uzakta mavi ışık bir daha yandı. “Kaptan kim olacak?” dedi Işıl ve cevabı beklemedi.',
+    son: 'Gemi yıllar sonra bir kıyıya yanaştı. Güverteye tık diye bir kabuk düştü. İçinde küçücük bir ay ışığı vardı. Işıl onu Tik’e uzattı. “Senin olsun. Ben zaten parlıyorum.”',
     ipucu: 'Tik doğudaki rampadan hendeğe iner ve sandığı batıya iter. Tik yukarı çıktıktan sonra Işıl ay taşına girsin. Denizde kapıların zincir kristallerini Tik vurur, ikincisi kısa süre açık kalır.',
     parca: [
       { x: 0, z: 6, m: ['.....,....', '.,..C...,.', '..T.Y.,...', ',......,..', ' .,....., '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, C: { t: 'kayit' } } },
@@ -172,8 +172,8 @@ const BOLUM = [
   },
   {
     ad: 'Ay Kuyusu', gez: 1, ozet: 'Su kat kat yükselecek. Her katta bir mühür açın, yükselmeden önce Tik salda olsun.', gok: 'firtina', ates: 1, kuyu: 1, su: { y: -1.45, kat: { a: -.25, l: -.25, b: 1.25, c: 2.75 }, v: .5 },
-    giris: 'Işık buradan geliyormuş. Denizin ortasında dibi görünmeyen bir kuyu, en tepesinde sönük bir ay küresi. Ay sönünce deniz de durmuş.',
-    son: 'Küre yandı. Işığı denizin üzerinden geçti, ardından gökyüzündeki ay kıpırdadı. Kuyunun duvarlarında binlerce küçük ışık yandı. Onları çağıranlar bunlardı.', sonBas: 'Deniz uyandı',
+    giris: 'Işık buradan geliyormuş meğer. Dibi görünmeyen bir kuyu, en tepede sönük bir ay. “Ay uyuyunca deniz de uyumuş,” dedi Işıl. “Hadi, uyandıralım şunları.”',
+    son: 'Ay yandı, deniz kıpırdadı, kuyunun duvarlarında binlerce minik ışık belirdi. Hepsi birden göz kırptı. Işıl fısıldadı: “Bizi çağıranlar bunlarmış. Tik, bunlar bebek!”', sonBas: 'Deniz uyandı',
     ipucu: 'Birinci kat: Işıl ay taşında beklerken Tik kolu çekip suyu kilitler. İkinci kat: Tik aynayı çevirir, sala döner, Işıl en son lambaya girer. Üçüncü kat: Işıl yuvaya girince kristalin kapağı iner, Tik saldan vurur.',
     parca: [
       { x: -2, z: -2, y: -1.3, m: ['=====', '=====', '=====', '=====', '====='], yuz: .15, yuvar: 1 },
@@ -195,8 +195,8 @@ const BOLUM = [
   // --- gizli bölümler: gezegenin üç anahtarı bulununca açılır
   {
     ad: 'Kayıp Atölye', gizli: 0, odul: 'altin', ozet: 'Ortadaki çarkın aynası ışını iki alıcıya da göndersin. Çarkı Işıl döndürür, aynayı Tik.', gok: 'gece', atolye: 1,
-    giris: 'Üç anahtar da aynı kapıya aitmiş. İçeride toz, durmuş bir çark ve raflarda sıra sıra uyuyan makineler var. Hepsi Tik’e benziyor.',
-    son: 'Işın son alıcıya da değdi. Raflardaki ekranlar birer birer yandı. Tik uzun süre hiçbir şey yapmadan onlara baktı.', sonBas: 'Atölye uyandı',
+    giris: 'Üç anahtar, tek kapı. İçerisi toz içinde, raflarda sıra sıra makineler uyuyor. Hepsi Tik’e benziyor. Tik kapıda kalakaldı.',
+    son: 'Raflardaki ekranlar birer birer yandı. Tik uzun uzun baktı onlara. Işıl ilk kez hiç konuşmadı, yanına gelip durdu yalnızca. Sonra Tik, “Kardeşler,” dedi.', sonBas: 'Atölye uyandı',
     ipucu: 'Mil çarkı uzaktan döndürür. Tik çarkın göbeğine çıkıp aynayı çevirebilir. Çark dönünce ayna da döner. Alıcılar bir kez yanınca yanık kalır.',
     parca: [
       { x: 0, z: 7, m: ['..,...,..', '.,..F..,.', '.T.Y..M..', ',......,.', ' .,..... '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, F: { t: 'fener', yon: 0 }, M: { t: 'mil', hedef: 'q' } } },
@@ -208,8 +208,8 @@ const BOLUM = [
   },
   {
     ad: 'Ayın Arkası', gizli: 1, odul: 'kutup', ozet: 'Sekiz parıltının hepsini toplayın, kapı açılsın.', gok: 'ay', ay: 1,
-    giris: 'Son anahtar bir kapıyı değil, gökyüzünü açtı. Şimdi ayın öbür yüzündeler. Gelgit aşağıda, mavi bir bilye kadar.',
-    son: 'Sekiz parıltı bir araya geldi ve gökyüzüne yazıldı. Artık oradan bakan herkes iki küçük yıldız görecek, yan yana.', sonBas: 'Yan yana iki yıldız',
+    giris: 'Son anahtar kapı değil, gökyüzünü açtı. Şimdi ayın arkasındalar. Aşağıda Gelgit, avuca sığacak mavi bir bilye. “Bağırsam duyarlar mı?” dedi Işıl. “Hayır,” dedi Tik. Işıl yine de bağırdı.',
+    son: 'Sekiz parıltı bir araya geldi, gökyüzüne yapıştı kaldı. Artık oradan bakan herkes iki küçük yıldız görecek, yan yana. Biri biraz fazla kırpışıyor. Hangisi olduğunu biliyorsunuz.', sonBas: 'Yan yana iki yıldız',
     ipucu: 'Uzak kayalara yalnız Işıl varır, aralarda durup enerjisini doldursun. Batıdaki kalkanı Tik plakada durarak açar. Doğudaki yuvaya Işıl girince basamak yükselir.',
     parca: [
       { x: 0, z: 0, m: ['   ..,...,..   ', '  ...... .....  '.slice(0, 15), '.o... ...,.....', '......   ......', '..,......P..o..', '.....,.........', '..   ....T.Y...', '.     ..,....,.', '..   ..........', ' ....,....,....', '   ........    '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, P: { t: 'plaka', s: 'p1' }, o: P } },
@@ -224,8 +224,8 @@ const BOLUM = [
     ad: 'Dipteki Dev', gez: 1, ozet: 'Kol Tik’in durduğu yere iner. Işıl mengenenin yuvasına girince kolu kıstırır.', gok: 'firtina', su: { y: -6.4, ilk: -.35, kat: { dolu: -.35 }, v: .8 },
     boss: { ahtapot: 1, ev: { x: 7, z: -9 }, orta: { x: 34, z: 4 }, sinir: [0, 14], zincir: [{ x: 43, z: -1 }, { x: 24, z: -2 }], iner: { x: 34, z: 16 }, dip: { z: 0 }, kol: [{ x: 28, z: 10.4 }, { x: 40, z: 8 }, { x: 36, z: 5.6 }], yuva: { y: 4, z: -7 } },
     asama: ['Tik mengenenin hizasında dursun, gölge belirince yana kaçsın. Işıl yuvadayken inen kol kıstırılır, Tik de kilidi açar.', 'Ada batıyor. İkiniz de gemiye binin.', 'Işıl gemiyi zincirli kayaya yanaştırsın. Tik zıpkının başına geçip zincire nişan alsın ve atsın. Saplanınca Tik asılsın, Işıl gemiyi kayadan uzağa sürsün. Kol inerken gemi yana kaysın, kol boşa insin. Gerilim dolunca zincir kopar.', 'Deniz çekildi, dev kuma oturdu. Artık saldırmıyor. Işıl kolların ışıklı ucunda parlasın, Tik altından geçip son kilide varsın.', 'Dev avucunu açtı, ikiniz de üstüne çıkın. Yukarıda Tik kolu çeksin, Işıl soluk yumurtaya girsin.'],
-    giris: 'Ay yanınca deniz uyandı. Dipte uyuyan da. Kolları ada boyunda, üstlerinde batık gemilerin zincirleri var. Kuyuya, küçük ışıklara doğru geliyor.',
-    son: 'Kuyudaki küçük ışıklar onun yavrularıymış. Tik ile Işıl’ı da annelerinin zincirlerini açsınlar diye çağırmışlar. Işıl en soluk yumurtaya dokundu, hepsi birden yandı. Dev, gözünü ilk kez kapattı.', sonBas: 'Dev uyudu',
+    giris: 'Ay yanınca deniz uyandı. Dipte uyuyan da. Kolları ada boyunda, her birine batık gemilerin zinciri dolanmış. “Kuyuya geliyor,” dedi Işıl. “Bebeklerin olduğu yere!”',
+    son: 'Meğer bebekler onunmuş. Tik ile Işıl’ı da bunun için çağırmışlar: anneleri zincirlerinden kurtulsun diye. Işıl en soluk yumurtaya dokundu, hepsi birden ışıdı. Dev de yıllar sonra ilk kez gözünü kapatıp uyudu.', sonBas: 'Dev uyudu',
     ipucu: 'Dev, Tik’in ağır adımlarını duyar, Işıl’ı fark etmez. Yerdeki kolun içinden geçilmez, kilide iki yanından da uzanılır. Girdabın ortasına yaklaşmayın.',
     parca: [
       { x: 0, z: 0, m: [' U,.,. ...,.U. ', '.,,...,,....,,.', '..,.....,......', '...K..,,...K..,', ',,......,,.....', '.,,,....,....,,', '.....T..Y...,,.', '.S..,,...,,..U.', ' .,,.... ..,.. '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, K: { t: 'mengene' }, U: { t: 'sus' }, S: { t: 'soket', s: 'm1' } } },
@@ -239,8 +239,67 @@ const BOLUM = [
       { x: -4, z: 7, y: .1, m: ['i,'], n: { i: { t: 'iz', s: 'z1' } } }, { x: -8, z: 8, m: [' ,.. ', '.,G.,', ' ,.. '], n: { G: { t: 'gorunum', g: 'kaptan' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
       { x: 3, z: 12, y: .2, m: ['.o'], n: { o: P } }, { x: -5, z: 1, y: .3, m: ['o,'], n: { o: P } }, { x: 16, z: 11, y: .2, m: ['Y.'], n: { Y: { t: 'yurek' } } }
     ]
+  },
+  // --- üçüncü gezegen: Çiçek Dünyası. bahce: bitkiler ve yetenekler. yet: baştan açık yetenekler, evre: Işıl'ın bölüm başındaki biçimi.
+  // tohum: Işıl filizlendirir, sure saniye açık kalır. mantar: açılınca üstündekini git noktasına fırlatır. kabuk: Tik itkiyle kırar. bitki: filizle büyüyen parça.
+  {
+    ad: 'Pembe Işık', bahce: 1, evre: 0, ozet: 'Çiçekteki ışık Işıl’ı bekliyor. Tik’in payı da kuzeydeki eski istasyonda.', gok: 'cicek',
+    giris: 'Güve ikisini yumuşacık bir yere bıraktı. Toprak pembe, hava bal gibi kokuyor. Batıdaki çiçeğin içinde bir ışık kıpırdıyor. “Tik,” dedi Işıl, “o ışık benim adımı biliyor.”',
+    son: '“Sen az önce uçtun mu?” dedi Işıl. “Atladım,” dedi Tik. “Uçtun!” “Hızlı atladım.” Işıl yeni kanatlarını çırptı. İkisinin de içinde bir şey değişmişti ve ikisi de bundan biraz korkuyordu. Ama güzel bir korkuydu bu.',
+    ipucu: 'Işıl batıdaki çiçeğe uçsun. Filiz, yakındaki tohumları büyütür, kimi yapraklar bir süre sonra solar. Tik itkiyle iki karelik boşluğu aşar, kuru kabukları da kırar. Karşıya yetişeceği yerde halka belirir.',
+    parca: [
+      { x: 0, z: 10, m: ['  ...  ', ' .,f,. ', '.,,T,,.', '.,,,Y,.', ' .,.,. ', '  .g.  '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, f: { t: 'tohum', s: 'f1', kalici: 1 }, g: { t: 'tohum', s: 'f0', sure: 8 } } },
+      { x: -6, z: 10, y: .2, m: [' , ', ',q,', ' , '], n: { q: { t: 'yetenek', kim: 'isil' } } },
+      { x: 2, z: 6, m: [',,,', ',,,', ',,,', ',,,'], kay: { s: 'f1', y: 0, sure: .9, gizli: 1 }, bitki: 1 },
+      { x: -1, z: -1, m: [' .,,,,.  ', '.,,,,,,. ', '.,U,,,,,.', 'h,,,,,,,.', ' ,,,,,,. ', '  .,,,.  ', '   ,,,   '], n: { U: { t: 'yetenek', kim: 'tik' }, h: { t: 'tohum', s: 'f3', sure: 6 } } },
+      { x: 10, z: 0, m: ['.,,.,', ',,,,.', ',,,f,', '.,,..'], n: { f: { t: 'tohum', s: 'f2', sure: 7 } } },
+      { x: 15, z: 1, m: [',,,', ',,,'], kay: { s: 'f2', y: 0, sure: .6, gizli: 1 }, bitki: 1 },
+      { x: 20, z: -1, m: ['#,,,#', '.,,,.', '.,,,.', '.,,,.', ' ,., '] },
+      { x: 20, z: -7, m: ['.,,,.', '.,X,.', '.,,,.', '#,,,#', '##K##', '#,,,#'], n: { X: { t: 'cikis' }, K: { t: 'kabuk', s: 'k1' } } },
+      { x: 8, z: 7, y: .3, m: ['.o', ',.'], n: { o: P } }, { x: 27, z: 0, y: .1, m: [',o', '.,'], n: { o: P } },
+      { x: -3, z: 1, m: [',,', ',,'], kay: { s: 'f3', y: 0, sure: .6, gizli: 1 }, bitki: 1 }, { x: -7, z: 1, m: ['o,', ',.'], n: { o: P } },
+      { x: 2, z: 16, m: [',,,', ',,,'], kay: { s: 'f0', y: 0, sure: .6, gizli: 1 }, bitki: 1 }, { x: 2, z: 20, m: ['.,.', ',H,'], n: { H: { t: 'yurek' } } }
+    ]
+  },
+  {
+    ad: 'Dev Sap', bahce: 1, evre: 1, yet: { tik: 1, isil: 1 }, kule: 1, ozet: 'Mantarı Işıl açsın, Tik üstüne çıkıp yukarı fırlasın. Tepedeki çiçeğe kadar tırmanın.', gok: 'cicek',
+    giris: 'Fener kulesi kadar kalın bir sap. Tepesinde, bulutların üstünde koca bir çiçek. “Bir daha tırmanıyoruz demek,” dedi Işıl. Tik itkilerini ısıttı. “Bu kez ben de zıplıyorum.”',
+    son: 'Tepeye varınca ikisi de çiçeğin ortasına uzandı. Aşağıda bütün orman nefes alıp veriyordu. “Tik,” dedi Işıl, “ben büyüyorum galiba.” Tik ona baktı. “Fark ettim,” dedi. “Yakışıyor.”', sonBas: 'Bulutların üstünde',
+    ipucu: 'Mantar açıkken üstüne çıkan fırlar. Yapraklar solmadan Tik ucuna koşup itkiyle karşıya geçsin. Üst katta Işıl önce tohumu açsın, sonra hemen dışarıdaki yuvaya girsin, ortadaki taş o zaman yükselir.',
+    parca: [
+      { x: -2, z: 5, m: [' .,,,, ', ',,,,,M,', '.,T,Y,.', ' .,,,. '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, M: { t: 'mantar', sure: 7, git: [6, 1, 2.4] } } },
+      { x: -3, z: -3, y: 9.6, kalin: 12, m: [' ..... ', '.,,,,,.', '.,,,,,.', '.,,X,,.', '.,,,,,.', '.,,,,,.', ' ..... '], n: { X: { t: 'cikis' } }, sap: 1 },
+      { x: 5, z: -1, y: 2.4, m: [',,,.', ',s,,', ',,,,', '.,,.'], n: { s: { t: 'tohum', s: 'a1', sure: 6 } } },
+      { x: 5, z: -5, y: 2.4, m: [',,,', ',,,', ',,,', ',,,'], kay: { s: 'a1', y: 0, sure: .6, gizli: 1 }, bitki: 1 },
+      { x: -2, z: -7, y: 2.4, m: [' ,K,.', ',M#,,', ',,K,,', ' ,K,,'], n: { K: { t: 'kabuk', s: 'k1' }, M: { t: 'mantar', sure: 7, git: [-6, -1, 4.8] } } },
+      { x: -8, z: -2, y: 4.8, m: ['.,,.', ',,,,', ',s,,', ',,,.'], n: { s: { t: 'tohum', s: 'a2', sure: 6.5 } } },
+      { x: -8, z: 2, y: 4.8, m: [',,,', ',,,'], kay: { s: 'a2', y: 0, sure: .6, gizli: 1 }, bitki: 1 }, { x: -7, z: 4, y: 4.8, m: [',,,', ',,,'], kay: { s: 'a3', y: 0, sure: .6, gizli: 1 }, bitki: 1 },
+      { x: -10, z: 5, y: 4.8, m: ['s'], n: { s: { t: 'tohum', s: 'a3', sure: 6 } } },
+      { x: -2, z: 4, y: 4.8, m: ['.,,,.', ',,,M,', ',,,,,', ' ,,, '], n: { M: { t: 'mantar', sure: 7, git: [6, 0, 7.2] } } },
+      { x: 5, z: -2, y: 7.2, m: [',,,.', ',,s,', ',,,,', ',,,,', ' ,,.'], n: { s: { t: 'tohum', s: 'a4', sure: 9 } } },
+      { x: 5, z: -5, y: 7.2, m: [',,,', ',,,', ',,,'], kay: { s: 'a4', y: 0, sure: .6, gizli: 1 }, bitki: 1 },
+      { x: 10, z: -4, y: 7.2, m: ['S,'], n: { S: { t: 'soket', s: 'r' } } }, { x: 1, z: -5, y: 4.6, m: ['..', '..'], kay: { s: 'r', y: 2.6, sure: .9, gizli: 1 } },
+      { x: -5, z: -7, y: 7.2, m: [' ,,,', ',M,,', ',,,,', '.,,.'], n: { M: { t: 'mantar', sure: 7, git: [-2, 0, 9.6] } } },
+      { x: 11, z: 0, y: 2.4, m: ['o,', ',.'], n: { o: P } }, { x: -12, z: -1, y: 4.8, m: [',o', '.,'], n: { o: P } }, { x: 0, z: 11, m: ['o,', ',.'], n: { o: P } }, { x: -1, z: 10, y: 4.8, m: [',,', 'C,'], n: { C: { t: 'gorunum', g: 'gul' } } }
+    ]
+  },
+  {
+    ad: 'Tırtıl', bahce: 1, evre: 1, yet: { tik: 1, isil: 1 }, buyut: 2, ozet: 'Tırtıl açık çiçeğe yürür. Işıl çiçekleri açıp onu yönlendirsin, Tik sırtından inmesin.', gok: 'cicekaksam',
+    giris: 'Yolun kenarında otobüs kadar bir tırtıl uyukluyor. Karnı gurulduyor, sesi ta buradan duyuluyor. “Çiçek kokusu alırsa yürür,” dedi Işıl. “Sen bin, ben mutfağa bakıyorum.”',
+    son: 'Tırtıl son çiçeği de yedi, bir güzel geğirdi, sonra kendine ipekten bir yatak örmeye başladı. “Uyanınca bizi tanır mı?” diye sordu Işıl. “Tanır,” dedi Tik. “Kanatları olacak ama yine o olacak.”', sonBas: 'İyi uykular',
+    ipucu: 'Tırtıl ancak Tik sırtındayken yürür. Yolu kapatan kuru kabuğa Tik tırtılın başından itkiyle çarpsın. Kökten kapı için yandaki adaya atlayıp kolu çekin. Kavşakta hangi çiçek açıksa oraya döner.',
+    parca: [
+      { x: -1, z: -1, m: ['.,,,.', ',,,,,', ',,,,,', ',T,Y,', ',,,,,', ' .,. '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { x: 4, z: 0, m: [',,,', ',,,', ',,,', ',,,', ',,,'], id: 'tir', tirtil: { v: 2.2, yol: [[5, 2], [5, -8], [5, -17], [15, -8], [5, -28], [10, -28], [21, -28]], git: { 0: [{ s: 'c1', n: 1 }], 1: [{ s: 'c2', n: 2 }, { s: 'c3', n: 3 }], 3: [{ s: 'c1', n: 1 }], 2: [{ s: 'k1+c4', n: 4 }], 4: [{ s: 'c5', n: 5 }], 5: [{ s: 'k2+g1+c6', n: 6 }] } } },
+      { x: 8, z: -5, m: ['s,', ',,'], n: { s: { t: 'tohum', s: 'c1', sure: 9, yem: 1 } } }, { x: 0, z: -14, m: [',,', ',s'], n: { s: { t: 'tohum', s: 'c2', sure: 9, yem: 1 } } }, { x: 11, z: -4, m: ['s,'], n: { s: { t: 'tohum', s: 'c3', sure: 9, yem: 1 } } },
+      { x: 13, z: -13, m: ['.C,.', ',,,o'], n: { C: { t: 'gorunum', g: 'bahar' }, o: P } }, { x: 9, z: -15, m: [',o', ',,'], n: { o: P } }, { x: -5, z: 1, m: ['o,', ',.'], n: { o: P } },
+      { x: 4, z: -22, m: ['KKK'], n: { K: { t: 'kabuk', s: 'k1' } }, kay: { s: 'k1', y: -4, sure: .8 }, kok: 1 }, { x: 8, z: -21, m: ['s,'], n: { s: { t: 'tohum', s: 'c4', sure: 9, yem: 1 } } },
+      { x: -1, z: -29, m: ['.,.', ',H,', ' , '], n: { H: { t: 'yurek' } } }, { x: 11, z: -25, m: ['s,'], n: { s: { t: 'tohum', s: 'c5', sure: 9, yem: 1 } } },
+      { x: 9, z: -34, m: [' , ', ',L,', ',,,'], n: { L: { t: 'kol', s: 'g1' } } }, { x: 15, z: -29, m: ['K', 'K', 'K'], n: { K: { t: 'kabuk', s: 'k2' } }, kay: { s: 'k2', y: -4, sure: .8 }, kok: 1 }, { x: 17, z: -29, m: ['#', '#', '#'], kay: { s: 'g1', y: -4, sure: .9 }, kok: 2 },
+      { x: 18, z: -25, m: ['s,'], n: { s: { t: 'tohum', s: 'c6', sure: 9, yem: 1 } } }, { x: 24, z: -31, m: [' .,,. ', '.,,,,.', ',,,,,,', ',,,X,,', ',,,,,,', '.,,,,.', ' .,,. '], n: { X: { t: 'cikis' } } }
+    ]
   }
 ];
 // Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
-const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }];
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15] }];
 if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };

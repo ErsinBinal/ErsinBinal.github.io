@@ -21,7 +21,10 @@ window.TikIsilMuzik = (function () {
     { bpm: 118, kok: 33, mod: DOR, akor: [0, 3, 5, 6], v: DUZ, bas: '0-.0-.0-..0-.0..0-.0-.0-..4-.6..', nota: '7.9.11.14.11.9.7.9.7.9.11.14.16.14.11.9.', asit: '0.0.7.0.0.5.0.7.0.0.9.0.7.5.3.5.', kes: 1300, ortam: 'dalga', ton: .8 },
     { bpm: 70, kok: 34, mod: LID, akor: [0, 5, 1, 4], v: KALP, bas: '0-------....4---1-------........', nota: '9.11.14...11.9...7.9.11...14.16...', asit: 0, kes: 700, ortam: 'atolye', ton: .6 },
     { bpm: 88, kok: 40, mod: LID, akor: [0, 1, 0, 5], v: SAAT, bas: '0-------0---4---1-------5---4---', nota: '7.11.14.11.16.14.11.9.7.11.14.18.16.14.11.9.', asit: 0, kes: 1700, ortam: 'uzay', ton: .9 },
-    { bpm: 98, kok: 31, mod: FRI, akor: [0, 0, 3, 1], v: { k: 'x.....x.x...x...x.....x.x..x..o.', s: '........x..o............x..o..xo', h: 'x..xx..xx..xx.x.x..xx..xx..xx.xx' }, bas: '0---..0-1-..0-..0---..0-3-..1-..', nota: '7.....8.....7.......10......8...', asit: '0..0..1..0..3.0.0..0..1..0..7.5.', kes: 850, ortam: 'dalga', ton: .4 }
+    { bpm: 98, kok: 31, mod: FRI, akor: [0, 0, 3, 1], v: { k: 'x.....x.x...x...x.....x.x..x..o.', s: '........x..o............x..o..xo', h: 'x..xx..xx..xx.x.x..xx..xx..xx.xx' }, bas: '0---..0-1-..0-..0---..0-3-..1-..', nota: '7.....8.....7.......10......8...', asit: '0..0..1..0..3.0.0..0..1..0..7.5.', kes: 850, ortam: 'dalga', ton: .4 },
+    { bpm: 80, kok: 41, mod: MAJ, akor: [0, 3, 5, 4], v: AGIR, bas: '0-----..0-.4-...3-----..4-.2-...', nota: '7...9...11..9...7...4...7..9....', asit: 0, kes: 1600, ortam: 'orman', ton: .7 },
+    { bpm: 102, kok: 38, mod: LID, akor: [0, 1, 4, 1], v: KIRIK, bas: '0-.0..0-..4-....1-.1..1-..4-.2-.', nota: '7.9.11..14..11..9.11.9..7...4...', asit: '0...4...7...4...1...5...8...5...', kes: 1700, ortam: 'orman', ton: .8 },
+    { bpm: 92, kok: 36, mod: DOR, akor: [0, 0, 3, 4], v: { k: 'x...o.x...x.....x...o.x...x..o..', s: '....x..o....x.......x..o....x.o.', h: 'x.xox.xox.xox.xox.xox.xox.xox.xo' }, bas: '0.0-..3.4-..0...0.0-..3.6-5-4-3-', nota: '4...7...9.7.....4...7...11..9...', asit: '0..0..4.0..0..7.0..0..4.3..2..1.', kes: 1300, ortam: 'orman', ton: .6 }
   ];
   // "7.9.11.9." gibi iki haneli dereceleri de tek adım sayar
   const coz = (s) => { const r = []; if (!s) return r; const iki = /\d\d/.test(s) && s.length > 32; for (const m of iki ? s.matchAll(/\d+|\.\.?/g) : s.matchAll(/./g)) r.push(m[0]); while (r.length % 16) r.push('.'); return r; };
@@ -66,7 +69,7 @@ window.TikIsilMuzik = (function () {
     }
     function karis(t, h = .35) { // katmanların yüksekliği
       const x = gg, o = { ortam: kapali ? .8 : 1, ped: .6 + .5 * kis(x, .1, .5), bas: bitti ? .28 : (.4 - .06 * x) * kis(x, .12, .34), davul: bitti ? 0 : .62 * kis(x, .24, .5) + .26 * kis(x, .55, .9), zil: bitti ? 0 : 1.35 * kis(x, .36, .65), nota: .75 - .3 * kis(x, .6, 1), asit: bitti ? 0 : 1.7 * kis(x, .52, .85), citir: P.bpm < 95 ? .09 : .03 }; for (const k in o) K[k].gain.setTargetAtTime(yalin && k !== 'ortam' ? 0 : o[k], t, h);
-      perde.frequency.setTargetAtTime(kapali ? 620 : 2600 + 15000 * kis(x, .1, .55), t, .4); const z = P.ortam; ru.gain.setTargetAtTime({ ruzgar: .34, dalga: .12, atolye: .05, uzay: .02 }[z], t, 1); rt.gain.setTargetAtTime({ ruzgar: .5, dalga: .1, atolye: .3, uzay: .5 }[z] * (.4 + x), t, 1); dl.forEach((p, i) => p.setTargetAtTime(z === 'dalga' ? [.75, .22][i] * (1 + deniz * 1.4) : 0, t, .8));
+      perde.frequency.setTargetAtTime(kapali ? 620 : 2600 + 15000 * kis(x, .1, .55), t, .4); const z = P.ortam; ru.gain.setTargetAtTime({ orman: .2, ruzgar: .34, dalga: .12, atolye: .05, uzay: .02 }[z], t, 1); rt.gain.setTargetAtTime({ orman: .16, ruzgar: .5, dalga: .1, atolye: .3, uzay: .5 }[z] * (.4 + x), t, 1); dl.forEach((p, i) => p.setTargetAtTime(z === 'dalga' ? [.75, .22][i] * (1 + deniz * 1.4) : 0, t, .8));
     }
     return {
       PARCA, get g() { return gg; }, get i() { return pi; },

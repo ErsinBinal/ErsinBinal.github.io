@@ -32,7 +32,7 @@ for (const [ad, ekran] of [
       await expect.poll(async () => (await sahne()).i).toBeGreaterThan(0);
       await page.locator('#shg').click();
       await expect(page.locator('#sahne')).toBeHidden();
-      await expect(page.locator('#lv button')).toHaveCount(13);
+      await expect(page.locator('#lv button')).toHaveCount(16);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
       await expect(page.locator('#pb')).toHaveText('Uyanış');
@@ -62,6 +62,7 @@ test('gelgit, gizli bolum ve dolap: kayittaki ilerlemeye gore acilir', async ({ 
   await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 0 } }, a: { 0: 1, 2: 1, 4: 1 }, g: { pas: 1 }, y: 2, ses: 0, h: { 0: 1 } })));
   await ac(page, hatalar);
   await page.locator('#mdol').click();
+  await page.locator('#sek [data-s=tik]').click();
   await page.locator('#dotik [data-id=pas]').click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('tik-isil.v1')).s.tik)).toBe('pas');
   await page.locator('#geri').click();
@@ -113,6 +114,34 @@ test('ikinci boss: dev denizden cikar, eylem tusu sekansi gecer, sesler yuklenir
   await expect(page.locator('#boss i:not(.y)')).toHaveCount(5);
   await expect.poll(() => sesler.length).toBe(8);
   expect(sesler.every((k) => k === 200)).toBe(true);
+  expect(hatalar).toEqual([]);
+});
+
+test('cicek dunyasi: gecis sahnesi, karakter secimi ve yetenek alma', async ({ page }) => {
+  const hatalar = [];
+  await page.addInitScript(() => {
+    if (localStorage.getItem('tik-isil.v1')) return;
+    localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 4: { t: 30, c: 3 }, 5: { t: 30, c: 3 }, 12: { t: 30, c: 3 } }, g: { gul: 1 }, e: { tik: 2, isil: 2 }, ses: 0, h: { 0: 1, 1: 1 } }));
+  });
+  await ac(page, hatalar);
+  const kayit = () => page.evaluate(() => JSON.parse(localStorage.getItem('tik-isil.v1')));
+  await page.locator('#mdol').click();
+  await page.locator('#sek [data-s=isil]').click();
+  await page.locator('#doisil [data-id=gul]').click();
+  await page.locator('#dokanat [data-v=buz]').click();
+  await page.locator('#dosac [data-v=gece]').click();
+  await expect.poll(async () => { const k = await kayit(); return [k.s.isil, k.o.kanat, k.o.sac]; }).toEqual(['gul', 'buz', 'gece']);
+  await page.locator('#sek [data-s=yet]').click();
+  await page.locator('#doyet [data-u]').first().click();
+  await expect.poll(async () => Object.values((await kayit()).u)).toEqual([1]);
+  await page.locator('#geri').click();
+  await page.locator('#m1').click();
+  await page.locator('#lv button', { hasText: 'Pembe Işık' }).click();
+  await expect.poll(() => page.evaluate(() => window.__tikIsil.sahne && window.__tikIsil.sahne.n)).toBe(2);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#pb')).toHaveText('Pembe Işık');
+  await page.locator('#git').click();
+  await expect(page.locator('#pan')).toBeHidden();
   expect(hatalar).toEqual([]);
 });
 

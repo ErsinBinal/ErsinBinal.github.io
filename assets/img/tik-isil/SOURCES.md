@@ -15,7 +15,7 @@ Bu klasördeki JPEG'ler ambientCG'nin CC0 (kamu malı) yüzey dokularından kü�
 
 `assets/js/three.min.js`: three.js 0.160.0, MIT lisansı, https://github.com/mrdoob/three.js
 
-Karakterler, makineler ve adalar `assets/js/tik-isil-cizim.js` içinde kodla üretilir; hazır model kullanılmaz.
+Tik, makineler ve adalar `assets/js/tik-isil-cizim.js` içinde kodla üretilir. Işıl'ın gövdesi MakeHuman temel modelinden (CC0 1.0, https://github.com/makehumancommunity/makehuman) uyarlandı; yüz boyası, saç, giysiler ve anka kuşu kodla üretilir.
 Müzik ve ortam sesleri `assets/js/tik-isil-muzik.js` içinde Web Audio ile anında üretilir.
 
 `assets/audio/tik-isil/*.wav` darbe, su ve zincir sesleri iki CC0 1.0 paketindeki kayıtların yavaşlatılıp üst üste bindirilmesiyle hazırlandı: https://opengameart.org/content/100-cc0-sfx ve https://opengameart.org/content/40-cc0-water-splash-slime-sfx
