@@ -15,7 +15,7 @@ const BOSS_AG = ['x', 'z', 'y', 'f', 'hal', 'sure', 'can', 'hx', 'hz', 'hf', 'es
 class Oyun {
   constructor(B) {
     this.B = B; this.t = 0; this.ev = []; this.sig = {}; this.son = null; this.toplanan = 0;
-    this.par = []; this.nes = []; this.yt = { tik: 0, isil: 0, ...B.yet }; this.gel = {}; this.kutu = []; this.golge = []; this.mermi = []; this.isin = []; this.su = B.su ? B.su.ilk ?? B.su.y : -99; this.yurek = 0; for (const p of B.parca) if (p.kay && p.kay.gizli && p.y === undefined) p.y = 0;
+    this.par = []; this.nes = []; this.yt = { tik: 0, isil: 0, ...B.yet }; this.gel = {}; this.cek = ''; this.kutu = []; this.golge = []; this.mermi = []; this.isin = []; this.su = B.su ? B.su.ilk ?? B.su.y : -99; this.yurek = 0; for (const p of B.parca) if (p.kay && p.kay.gizli && p.y === undefined) p.y = 0;
     B.parca.forEach((b, i) => {
       const en = Math.max(...b.m.map((r) => r.length));
       const p = { i, id: b.id || 'p' + i, b, ox: (en - 1) / 2, oz: (b.m.length - 1) / 2, rot: 0, hedef: 0, k: b.kay && b.kay.ters ? 1 : 0, vx: 0, vz: 0 };
@@ -217,7 +217,7 @@ class Oyun {
     return duz;
   }
   itki(o) {
-    if (o.uc || o.sog > 0) return; const h = this.itkiHedef(o); o.sog = [1, .65, .4][this.gel.sogut || 0]; if (!h) { this.emit('itkiYok', o); return; }
+    if (o.uc || o.sog > 0) return; const h = this.itkiHedef(o); o.sog = [1, .65, .4][this.gel.sogut || 0] * (this.cek === 'simsek' ? .7 : 1); if (!h) { this.emit('itkiYok', o); return; }
     if (h.kabuk) this.kir(h.kabuk); this.ucur(o, h, .1 + h.u * .075, h.bos ? .45 : .12); o.f = h.f; this.emit('itki', { x: o.x, y: o.y, z: o.z, f: o.f, bos: h.bos });
   }
   kir(K) { for (const k of this.nes) if (k.t === 'kabuk' && k.s === K.s) k.vur = 1; this.taze = this.t; this.emit('kirildi', this.yer(K)); }
@@ -246,7 +246,7 @@ class Oyun {
     for (const p of this.par) if (p.b.sur && !(this.kafa && this.boss.hal === 'girdap')) { const b = D && D.t === 'dumen' && D.p === p && (p.b.yuz === undefined || p.y > p.y0 + .05) && this.ac(p.b.sur.s); this.sur(p, b ? sx : 0, b ? sz : 0, DT); }
     if (D && D.t === 'mil') { const y = Math.abs(sx) > .55 ? Math.sign(sx) : 0; if (y && !I.mil) this.cevir(D.hedef ? this.par.find((p) => p.id === D.hedef) : D.p, -y); I.mil = y; } else I.mil = 1;
     for (const o of [T, I]) { o.sog -= DT; const r = o.p.rot; if (o.r0 !== undefined && o.r0p === o.p) o.f -= r - o.r0; o.r0 = r; o.r0p = o.p; if (o.ad === 'isil' && o.ic !== null) { const w = this.yer(D); o.p = D.p; o.lx = D.lx; o.lz = D.lz; o.x = w.x; o.z = w.z; o.y = o.zemin = w.y; } else if (o.uc) this.ucus(o); else { this.tasi(o); if (o.ad === 'tik') o.y = this.yukseklik(o); else if (o.p.b.tirtil) o.zemin = o.p.y; } }
-    for (const [o, g, v] of [[T, gt, 3.5], [I, gi, 4.4]]) {
+    for (const [o, g, v] of [[T, gt, this.cek === 'kalp' ? 3.8 : 3.5], [I, gi, 4.4]]) {
       o.inv -= DT; o.ates -= DT; if (o.parla > 0) o.parla -= DT; let x = g.x || 0, z = g.z || 0; const l = Math.hypot(x, z); if (l > 1) { x /= l; z /= l; }
       if (o.uzak) { this.uzakYurut(o); if (o.ad === 'tik' && l > .3) { const m = this.sigar(o, o.x + x * .3, o.z + z * .3); if (m && m.kutu) this.it(o, m.kutu, x * .06, z * .06); } continue; } const dur = (o.ad === 'isil' && o.ic !== null) || o.uc;
       if (!dur) { o.vx += (x * v - o.vx) * .22; o.vz += (z * v - o.vz) * .22; if (l > .15) o.f += aci(Math.atan2(x, -z) - o.f) * .25; if (Math.hypot(o.vx, o.vz) > .05) { if (!this.yuru(o, o.vx * DT, o.vz * DT)) { o.vx *= .6; o.vz *= .6; } } if (l < .1) o.it = 0; }
@@ -256,13 +256,13 @@ class Oyun {
     if (this.B.bahce) this.bitkiler(); if (this.B.su) this.islan();
     // Işıl boşlukta sönmeye başlar
     if (I.ic === null && !I.uzak && !I.uc) {
-      const m = this.bak(I.x, I.z, I.y, 'isil'); I.ust = !!m.p && m.h > I.y - (this.B.bahce ? 1.7 : 6); /* çiçek dünyasında alçaktaki yaprak onu aşağı çekmez */ if (I.ust) { I.y += (m.h - I.y) * .12; I.en = Math.min(1, I.en + DT * 2.4); } else { I.en -= DT / (1.9 * (1 + .25 * (this.gel.nefes || 0))); if (I.en <= 0) this.donIsil(); }
+      const m = this.bak(I.x, I.z, I.y, 'isil'); I.ust = !!m.p && m.h > I.y - (this.B.bahce ? 1.7 : 6); /* çiçek dünyasında alçaktaki yaprak onu aşağı çekmez */ if (I.ust) { I.y += (m.h - I.y) * .12; I.en = Math.min(1, I.en + DT * 2.4); } else { I.en -= DT / (1.9 * (1 + .25 * (this.gel.nefes || 0) + (this.cek === 'yildiz' && uz(I, T) < 4 ? .35 : 0))); if (I.en <= 0) this.donIsil(); }
     }
     for (const k of this.kutu) if (k.s < 1) k.s = Math.min(1, k.s + DT * 4.5);
     this.isinla(); this.sinyal(); this.fuze(); this.golgeler(); if (this.kafa) this.ahtapot(); else if (this.agac) this.sogut(); else if (this.boss) this.guve();
     if (!T.uzak && T.p.b.kay && T.p.b.kay.dus && T.p.k > .08) this.donTik();
     for (const o of this.nes) {
-      if (o.al || (o.p.b.kay && o.p.b.kay.gizli && o.p.k < .85)) continue; const w = this.yer(o), cek = o.t === 'parilti' ? .75 + .6 * (this.gel.mikna || 0) : .75, y = (k) => uz(k, w) < cek && Math.abs(k.y - w.y) < 1.1;
+      if (o.al || (o.p.b.kay && o.p.b.kay.gizli && o.p.k < .85)) continue; const w = this.yer(o), cek = o.t === 'parilti' ? .75 + .6 * (this.gel.mikna || 0) : .75, y = (k) => uz(k, w) < cek + (k === T && this.cek === 'ay' ? .9 : 0) && Math.abs(k.y - w.y) < 1.1;
       if (o.t === 'parilti' && (y(T) || (I.ic === null && y(I)))) { o.al = 1; this.toplanan++; this.emit('parilti', w); }
       if ((o.t === 'anahtar' || o.t === 'gorunum' || o.t === 'yurek') && (y(T) || (I.ic === null && y(I)))) { o.al = 1; if (o.t === 'yurek') this.yurek = Math.min(3, this.yurek + 1); this.emit(o.t, { ...w, g: o.g }); }
       if (o.t === 'yetenek') { const k = this[o.kim]; if (y(k) && k.ic === null) { o.al = 1; this.yt[o.kim] = 1; this.emit('yetenek', { ...w, kim: o.kim }); } }
@@ -284,7 +284,7 @@ class Oyun {
     let e = 1e9, q = null; for (const p of this.par) { if (p.b.kay || p.b.kaya) continue; p.m.forEach((r, j) => [...r].forEach((ch, i) => { const n = p.b.n && p.b.n[ch]; if (ch === ' ' || ch === '#' || ch === 'I' || (n && KATI.has(n.t))) return; const y = p.y + (n ? n.h || 0 : YUK[ch] || 0), w = this.dunya(p, i - p.ox, j - p.oz), u = Math.hypot(w.x - x, w.z - z); if (y > this.su - .1 && u < e && !this.kutuVar(w.x, w.z, y)) { e = u; q = { p, lx: i - p.ox, lz: j - p.oz, y }; } })); }
     if (q) { const T = this.tik; Object.assign(T, { ...q, vx: 0, vz: 0, inv: 2 }); this.tasi(T); this.emit('geldi', T); } else this.donTik();
   }
-  kurtul(o) { if (this.yurek < 1) return false; this.yurek--; o.yh = (o.yh || 0) + 1; o.inv = 2.6; this.emit('kurtuldu', o); return true; }
+  kurtul(o) { if (this.yurek < 1) return false; this.yurek--; o.yh = (o.yh || 0) + 1; o.inv = o === this.tik && this.cek === 'cicek' ? 5.2 : 2.6; this.emit('kurtuldu', o); return true; }
   carp(T) { this.emit('carpti', T); if (!T.uzak && !this.kurtul(T)) this.donTik(); }
   yukseklik(o) { const m = this.bak(o.x, o.z, o.y + .3, 'tik'); return m.p === o.p || (m.p && Math.abs(m.h - o.y) < .4) ? m.h : o.y; }
   donIsil() { const I = this.isil, T = this.tik; this.emit('dondu', { x: I.x, z: I.z, y: I.y }); I.x = T.x; I.z = T.z; I.y = T.y; this.bagla(I, T.p); I.vx = I.vz = 0; I.en = 1; this.emit('geldi', I); }
@@ -493,7 +493,7 @@ class Oyun {
   siperde() { const T = this.tik, I = this.isil, a = I.z - T.z; return a > .2 && a < 2.6 && Math.abs(I.x - T.x) < 1.15; }
   // Rüzgârla yuvarlanan diken topları: her birinin sırası ve evresi sabittir
   toplar() { const G = this.boss, Y = this.B.boss.yol; if (G.hal !== 'esinti') return []; return [0, 1, 2].map((k) => { const u = (G.aci * .19 + k / 3) % 1, n = Math.floor(G.aci * .19 + k / 3); return { x: Y.x + [-1.5, 1.4, -.2, 1.6, -1.2, .5][(n * 2 + k) % 6], z: Y.z[0] + (Y.z[1] - Y.z[0]) * u, u }; }); }
-  savur(T, x, z) { T.vx = x; T.vz = z; T.sersem = .45; T.inv = 1.3; this.emit('savurdu', T); }
+  savur(T, x, z) { T.vx = x; T.vz = z; T.sersem = .45; T.inv = T === this.tik && this.cek === 'cicek' ? 2.6 : 1.3; this.emit('savurdu', T); }
   sogut() {
     const G = this.boss, B = this.B.boss, T = this.tik, I = this.isil, A = this.par.find((p) => p.b.meydan), ev = !this.misafir; G.sure -= DT; if (T.sersem > 0) { T.sersem -= DT; if (!T.uzak && !T.uc) this.yuru(T, T.vx * DT * .6, T.vz * DT * .6); }
     const git = (x, z, v) => { const a = x - G.x, b = z - G.z, l = Math.hypot(a, b), k = Math.min(1, v * DT / (l || 1)); G.x += a * k; G.z += b * k; };

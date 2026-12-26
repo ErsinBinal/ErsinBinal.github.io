@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 20:42:53 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 22:19:23 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: Tik'in üç biçimi ve Işıl'ın yeni giysileri</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-26-tik-ile-isil-tik-in-uc-bicimi-ve-isil-in-yeni-giysileri</guid>
+      <pubDate>Sat, 26 Dec 2026 22:19:23 +0000</pubDate>
+      <description>Tik baştan tasarlandı: pistonları, fanları, soğutucuları, devreleri ve iticileri çalışan bir makine. Hikâye ilerledikçe uçan yük robotundan öncü meke, oradan insansı bir makineye dönüşüyor. Yedi serisinin her biri ayrı donanım taşıyor. Göğüs çekirdeğindeki beş modül artık oyunda iş görüyor: koruma, hız, çekim, itki ve ışık. Işıl'ın tanrıça hâli yeni çizildi, giysileri birbirinden farklı tarzlara kavuştu.</description>
+    </item>
     <item>
       <title>Tik ile Işıl: Ağlayan Söğüt</title>
       <link>https://ersinbinal.github.io/games/tik-isil.html</link>

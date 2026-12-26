@@ -139,3 +139,15 @@ test('çevrim içi: çiçek dünyasında konuk Tik kendi dönüş noktasını ko
   konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
   assert.deepEqual([konuk.kayit.p.i, konuk.kayit.lx], [1, 0.5]);
 });
+
+test('göğüs çekirdeği modülleri oyunda etki eder', () => {
+  const kur = (i, cek) => { const S = new Oyun(BOLUM[i]); S.cek = cek; return S; };
+  const yol = (cek) => { const S = kur(0, cek), x = S.tik.x, z = S.tik.z; for (let i = 0; i < 30; i++) S.step({ tik: { x: 1, z: 0 }, isil: {} }); return Math.hypot(S.tik.x - x, S.tik.z - z); };
+  assert.ok(yol('kalp') > yol('yok') * 1.04, 'Devir hızlandırır');
+  const koru = (cek) => { const S = kur(0, cek); S.yurek = 1; S.kurtul(S.tik); return S.tik.inv; };
+  assert.equal(koru('cicek'), koru('yok') * 2);
+  const bekle = (cek) => { const S = kur(13, cek); S.itki(S.tik); return S.tik.sog; };
+  assert.ok(bekle('simsek') < bekle('yok'));
+  const topla = (cek) => { const S = kur(0, cek), o = S.nes.find((n) => n.t === 'parilti'), w = S.yer(o); Object.assign(S.tik, { x: w.x, z: w.z + 1.3, y: w.y }); S.isil.x = w.x + 9; const l = S.yerel(S.tik.p, S.tik.x, S.tik.z); Object.assign(S.tik, { lx: l.lx, lz: l.lz }); S.step({ tik: {}, isil: {} }); return S.toplanan; };
+  assert.equal(topla('yok'), 0); assert.equal(topla('ay'), 1);
+});
