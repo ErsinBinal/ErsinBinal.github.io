@@ -1,5 +1,6 @@
 // Tik ile Işıl: bölümler. Her parça: x,z sol üst karenin yeri, y yüksekliği, m haritası, n haritadaki harflerin nesneleri.
 // Zemin: '.' taş  ',' yosun  '=' tahta  'a b c 1' çeyrek çeyrek yükselen basamak  '#' duvar  'I' parmaklık (Işıl geçer)
+// Deniz (yalnız Gelgit): su: { y: alçak su, kat: { sinyal: yüksek su } }. yuz: yüzen parça, suyun bu kadar üstünde durur. iz: Işıl yakınında parlayınca uyanan gizli iz.
 const P = { t: 'parilti' };
 const BOLUM = [
   {
@@ -13,6 +14,7 @@ const BOLUM = [
       { x: 3, z: 8, y: -3, m: ['==', '==', '=='], kay: { s: 's1', y: 3, sure: 1, gizli: 1 } },
       { x: -1, z: -1, m: ['.,.........', '.....X...,.', '..,......o.', '#####.#I###', '#...#......', '#.S.#...,..', '##K##...P..', '.,.......,.', ' ......... '], n: { X: { t: 'cikis' }, S: { t: 'soket', s: 's2' }, K: { t: 'kalkan', s: 'p1' }, P: { t: 'plaka', s: 'p1', kalici: 1 }, o: P } },
       { x: 4, z: 2, m: ['#'], kay: { s: 's2', y: -1.7, sure: .6, kapi: 1 } },
+      { x: 5, z: 17, y: -.1, m: ['i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: 1, z: 16, m: ['  =  ', '  =  ', ' .,. ', '.,A..', ' ... '], n: { A: { t: 'anahtar' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
       { x: -5, z: 10, y: .4, m: ['.,', 'o.'], n: { o: P } }, { x: 12, z: 2, y: .3, m: ['.o', ',.'], n: { o: P } }
     ]
   },
@@ -31,6 +33,7 @@ const BOLUM = [
       { x: 19, z: -8, y: .2, m: ['22', '32', ',2', '23', '32', '22', '2,', '32', '22'], kaya: 1 },
       { x: 23, z: 2, m: ['..,.#,..', '....#...', '.,..#...', '.P....X.', '....#.,.', '.,..#...', '...,#...'], n: { P: { t: 'plaka', s: 'p1' }, X: { t: 'cikis' } } },
       { x: 27, z: 5, m: ['#'], kay: { s: 'p1', y: -1.7, sure: .6, kapi: 1 } },
+      { x: 28, z: -4, m: ['.i,', ' . '], n: { i: { t: 'iz', s: 'z1' } } }, { x: 33, z: -6, y: .1, m: [' ,.. ', '..G..', ' .,Y '], n: { G: { t: 'gorunum', g: 'pas' }, Y: { t: 'yurek' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
       { x: 16, z: 13, m: ['.o'], n: { o: P } }, { x: 15, z: -8, m: ['o,'], n: { o: P } }
     ]
   },
@@ -48,6 +51,7 @@ const BOLUM = [
       { x: 14, z: 1, m: [' .,.', '...o', '..L.', ',...', ' .. '], n: { L: { t: 'kol', s: 'k' }, o: P } },
       { x: 0, z: -12, m: ['.,.....', '...X.,.', '###.###', '.......', ' ,...  '], n: { X: { t: 'cikis' } } },
       { x: 3, z: -10, m: ['#'], kay: { s: 'k', y: -1.7, sure: .6, kapi: 1 } },
+      { x: -3, z: 2, m: ['.i', '.,', ',.'], n: { i: { t: 'iz', s: 'z1' } } }, { x: -7, z: 2, m: [' ,..', 'A.,.', ' ...'], n: { A: { t: 'anahtar' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
       { x: -4, z: -5, m: ['.,', ',o'], n: { o: P } }, { x: 16, z: -5, y: .5, m: ['o.', '.,'], n: { o: P } }
     ]
   },
@@ -60,6 +64,7 @@ const BOLUM = [
       { x: 0, z: 0, m: ['..,.......,#...', '..,A....R....X.', '.,.........#..,', '......G..,.####', '...A.........F.', '..,..,C....,..G', '#######.#######', '.,.........,...', '...L......,A.,.', '..,....B.......', '.T...,.........', '..Y..,.....R1..'.replace('R1', 'Q.'), ' .,.....,..... '],
         n: { T: { t: 'tik' }, Y: { t: 'isil' }, L: { t: 'fener', yon: 1 }, A: { t: 'ayna', yon: 0 }, Q: { t: 'alici', s: 'r1', kalici: 1 }, R: { t: 'alici', s: 'r2', kalici: 1 }, F: { t: 'fener', yon: 3 }, C: { t: 'kayit' }, G: { t: 'golge' }, X: { t: 'cikis' }, B: { t: 'sus' } } },
       { x: 7, z: 6, m: ['#'], kay: { s: 'r1', y: -1.7, sure: .8, kapi: 1 } }, { x: 11, z: 1, m: ['#'], kay: { s: 'r2', y: -1.7, sure: .8, kapi: 1 } },
+      { x: -2, z: 12, m: ['i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: -5, z: 9, m: [' .,..', '.G.,.', ' ,...'], n: { G: { t: 'gorunum', g: 'ay' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
       { x: -4, z: 3, m: ['.o', ',.'], n: { o: P } }, { x: 17, z: 9, m: [',.', 'o.'], n: { o: P } }, { x: 4, z: 15, m: ['.o.'], n: { o: P } }
     ]
   },
@@ -82,6 +87,7 @@ const BOLUM = [
       { x: 0, z: 4, y: 3.5, m: ['===', '===', '==='], kay: { s: 'a2', y: 1.4, sure: 1.6 } },
       { x: 1, z: 9, y: 3.6, m: ['.S.'], n: { S: { t: 'soket', s: 'a2' } } },
       { x: -3, z: -3, y: 4.9, kalin: 7, m: ['.......', '.......', '.......', '...X...', '.......', '.......', '.......'], n: { X: { t: 'cikis', fener: 1 } }, govde: 1 },
+      { x: -12, z: 8, y: .2, m: ['i,'], n: { i: { t: 'iz', s: 'z1' } } }, { x: -13, z: 3, y: .3, m: [' Y. ', '.,A.', ' .. '], n: { A: { t: 'anahtar' }, Y: { t: 'yurek' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
       { x: 9, z: 3, y: 1, m: ['.o'], n: { o: P } }, { x: -1, z: -11, y: 2.6, m: ['o,'], n: { o: P } }, { x: -10, z: 1, y: 3, m: [',o'], n: { o: P } }
     ]
   },
@@ -100,8 +106,121 @@ const BOLUM = [
       { x: 1, z: 9, m: ['.,..   ...,', '  ..   ..  '], kay: { s: 'b2', y: -26, sure: 2.4, dus: 1 } }, { x: 5, z: 9, m: ['...', '...'], kay: { s: 'b2', y: -26, sure: 3, dus: 1 } },
       { sirt: 1, x: 3, z: -14, m: ['  .3.  ', ' ..... ', ' ..#.. ', '...F...', '###2###', '.......', '.#...#.', '.......', '###1###', '.......', '..#.#..', '...E...', ' .G... ', '  ...  '], n: { 1: { t: 'kristal', diken: 1, kalk: 'e1' }, 2: { t: 'kristal', diken: 1, kalk: 'e2' }, 3: { t: 'kristal', diken: 1, kalk: 'e3' }, E: { t: 'soket', s: 'e1', kor: 1 }, F: { t: 'soket', s: 'e2', kor: 1 }, G: { t: 'soket', s: 'e3', kor: 1 } } },
       { x: -66, z: 0, m: ['  .....  ', ' .,...P. ', '....,....', ' ,..Y..  ', '  .,...  '], n: { P: { t: 'plaka', s: 'yv' }, Y: { t: 'yuva', s: 'yv' } } },
+      { x: 16, z: 15, y: .2, m: ['Y.'], n: { Y: { t: 'yurek' } } }, { x: 6, z: 23, m: ['i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: 3, z: 25, m: [' .,.. ', '..G.,.', '  ..  '], n: { G: { t: 'gorunum', g: 'guve' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
       { x: -5, z: 21, y: .4, m: ['.o', ',.'], n: { o: P } }, { x: 15, z: 7, y: .5, m: ['o,'], n: { o: P } }, { x: 17, z: 20, y: .3, m: ['o.'], n: { o: P } }
+    ]
+  },
+  // --- 2. gezegen: Gelgit
+  {
+    ad: 'Kıyı', gez: 1, ozet: 'Ay taşı denizi kabartır. Yüksek su Tik’i kaldırır, alçak su Işıl’a yol açar.', gok: 'mercan', su: { y: -1.35, kat: { s1: -.35 }, v: .55 },
+    giris: 'Fener yandıktan sonra uzaktan bir ışık yanıt verdi. Güve ikisini sırtına aldı, bütün gece uçtu. Sabah bir denizin kıyısındaydılar. Deniz kıpırdamıyordu.',
+    son: 'Ay taşına dokununca deniz bir soluk aldı ve geri çekildi. Burada fener yok, ama biri ışıkla onları çağırmıştı.',
+    ipucu: 'Işıl ay taşındayken su yükselir, yüzen yapraklar da onunla kalkar. Işıl çıkınca su çekilir ve alçaktaki kayalar görünür. Su altındaki yuvaya girilemez.',
+    parca: [
+      { x: 0, z: 6, m: ['..,....', '.,...,.', '.T.Y...', ',....,.', ' .,... '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { x: 2, z: -2, y: -1, m: [',.,', '.,,', ',,.', ',.,', ',,,', 'aaa', 'bbb', 'ccc'] },
+      { x: 2, z: -5, y: -1, m: ['===', '===', '==='], yuz: .15 },
+      { x: 8, z: -1, y: .1, m: ['.S', ',.'], n: { S: { t: 'soket', s: 's1', ay: 1 } } },
+      { x: 1, z: -10, m: ['.,...,', '......', '..C.,.', ',.....', '.,..,.'], n: { C: { t: 'kayit' } } },
+      { x: 7, z: -9, y: -2.4, m: ['===', '===', '==='], yuz: .15 }, { x: 10, z: -10, y: -2.4, m: ['===', '===', '==='], yuz: .15 }, { x: 13, z: -9, y: -2.4, m: ['==', '=='], yuz: .15 },
+      { x: 12, z: -5, y: -1, m: [',S,', ' , '], n: { S: { t: 'soket', s: 's2' } } },
+      { x: 15, z: -12, m: ['...#...', '.,.#.,.', ',.....X', '...#...', '.,.#,..', '...###.'], n: { X: { t: 'cikis' } } },
+      { x: 18, z: -10, m: ['#'], kay: { s: 's2', y: -1.7, sure: .6, kapi: 1 } },
+      { x: 0, z: 0, y: -1, m: ['i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: -5, z: -2, y: -1, m: [' ,.,  ', ',.A,,,', ' ,,.  '], n: { A: { t: 'anahtar' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
+      { x: 9, z: 5, y: .2, m: ['.o'], n: { o: P } }, { x: 12, z: -14, y: -1, m: ['o,'], n: { o: P } }, { x: 19, z: -4, y: .3, m: ['o.', '.,'], n: { o: P } }
+    ]
+  },
+  {
+    ad: 'Yengeç Körfezi', gez: 1, ozet: 'Yengeç ışığın peşinden gider. Işıl onu plakaya çeksin, Tik suyu yükseltsin.', gok: 'mercan', su: { y: -1.35, kat: { k: -.35 }, v: .6 },
+    giris: 'Körfezin dibinde kaya kadar yengeçler yaşıyor. Karanlıktan sıkılmış olmalılar, gördükleri ilk ışığın peşine takılıyorlar.',
+    son: 'Su çekilince yengeçler yine kıpırdadı. En büyüğü kıskacını kaldırdı. Tik de kolunu kaldırdı.',
+    ipucu: 'Yengeçler su altında kalınca olduğu yerde uyur. Kolun biri çekilince ötekisi de döner. Işıl duvar oyuğundaki lambaya girerse yengeç önünde bekler.',
+    parca: [
+      { x: 0, z: 8, m: ['..,....', '.,...V.', '.T.Y.,.', ',......', ' .,... '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, V: { t: 'kol', s: 'k' } } },
+      { x: 0, z: -3, y: -1, m: ['          #L# ', '  ,,,.,.,,.,, ', ' ,.,,,,,,,,P,,', ',,,.,,G,,,,,,,', '.,,,,,,.,,,,.,', ',,,.,,,,,,.,,,', ',,.,,,,,,,,,, ', ',,,.,,.,,,,,, ', ',,aaa,,,,,,,, ', ',,bbb,,.,,,,  ', ',,ccc,,,,,,   '], n: { L: { t: 'lamba', kon: [0, 1] }, P: { t: 'plaka', s: 'p1' }, G: { t: 'golge', tur: 'yengec' } } },
+      { x: 7, z: 8, y: -1.2, m: ['===', '===', '==='], yuz: .15 }, { x: 10, z: 8, y: -1.2, m: ['===', '===', '==='], yuz: .15 }, { x: 13, z: 8, y: -1.2, m: ['==', '=='], yuz: .15 },
+      { x: 15, z: 2, m: ['..,..,.', '..V....', '.,...,.', ',.,....', '###.###', '..,....', '.,.C..,', '....,..', ' .,... '], n: { V: { t: 'kol', s: 'k' }, C: { t: 'kayit' } } },
+      { x: 18, z: 6, m: ['#'], kay: { s: 'p1', y: -1.7, sure: .7, kapi: 1 } },
+      { x: 12, z: -9, y: -1, m: ['          #L#', '   ,,.,,,,,,,', ',cba,,,,,,.,,'.replace(',cba', 'cba,'), 'cba,,,.,,G,,,', 'cba,.,,,,,,,,', '   ,,,,,,.,,,', '   ,,.,,,,,, ', '    ,,,,,,,  ', '     aaa,,   ', '     bbb,    ', '     ccc     '], n: { L: { t: 'lamba', kon: [0, 1] }, G: { t: 'golge', tur: 'yengec' } } },
+      { x: 5, z: -9, m: [' .,... ', '..X..,.', '.,.....', ',....,.', ' ..,.. '], n: { X: { t: 'cikis' } } },
+      { x: -2, z: 12, y: .1, m: ['i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: -7, z: 9, m: ['  ,,.  ', ' ,G.,,,', '  ,,,, '], n: { G: { t: 'gorunum', g: 'dalgic' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
+      { x: 25, z: 5, y: .3, m: ['.Y'], n: { Y: { t: 'yurek' } } },
+      { x: -3, z: 2, y: -.6, m: ['o,'], n: { o: P } }, { x: 10, z: 14, y: .3, m: ['.o'], n: { o: P } }, { x: 8, z: -14, y: .2, m: ['o.'], n: { o: P } }
+    ]
+  },
+  {
+    ad: 'Batık', gez: 1, ozet: 'Sandığı alçak suda hendeğin ucuna itin. Su yükselince sandık yüzer, plakaya çıkarın.', gok: 'firtina', ates: 1, su: { y: -1.35, kat: { m: -.12, p: -.12 }, v: .6 },
+    giris: 'Kuma oturmuş eski bir gemi. Yelkeni çürümüş, dümeni sağlam. Çağıran ışık, resiflerin ötesinden bir kez daha yandı.',
+    son: 'Işıl dümeni bıraktı. Gemi yıllar sonra bir kıyıya yanaşmıştı. Güverteye bir kabuk düştü, içinde küçük bir ay ışığı vardı.',
+    ipucu: 'Tik doğudaki rampadan hendeğe iner ve sandığı batıya iter. Tik yukarı çıktıktan sonra Işıl ay taşına girsin. Denizde kapıların zincir kristallerini Tik vurur, ikincisi kısa süre açık kalır.',
+    parca: [
+      { x: 0, z: 6, m: ['.....,....', '.,..C...,.', '..T.Y.,...', ',......,..', ' .,....., '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, C: { t: 'kayit' } } },
+      { x: 1, z: 5, y: -1, m: [',,.B,abc'], n: { B: { t: 'kutu' } } },
+      { x: -3, z: 1, m: ['###...', '#Y#.,.', '#.Z..,', '####P.'], n: { P: { t: 'plaka', s: 'p' }, Z: { t: 'catlak' }, Y: { t: 'yurek' } } },
+      { x: -4, z: 7, y: .1, m: ['.', 'S', ','], n: { S: { t: 'soket', s: 'm', ay: 1 } } },
+      { x: 10, z: 4, y: -1.1, m: [' = ', '===', '=D=', '===', '===', '===', '==='], n: { D: { t: 'dumen' } }, yuz: .15, sur: { x: [10, 25], z: [-29, 5], v: 4 }, gemi: 1 },
+      { x: 5, z: -4, y: -1.2, m: ['3,232', ' 32  ', ' 2   '], kaya: 1 }, { x: 14, z: -4, y: -1.2, m: ['23223322332323', ' 3223  3223 32', '  2     2    '], kaya: 1 },
+      { x: 10, z: -4, m: ['####'], kay: { s: 'k1', y: -2.4, sure: .8, kapi: 1 } }, { x: 9, z: -1, y: .1, m: ['K'], n: { K: { t: 'kristal', s: 'k1' } } },
+      { x: 6, z: -15, y: -1.2, m: [' 2', '32', '23', '32', '2 ', '3 '], kaya: 1 }, { x: 13, z: -15, y: -1.2, m: ['223 ', '3232'], kaya: 1 },
+      { x: 9, z: -20, y: -1.2, m: ['32322322', ' 2232232', '  32  2 '], kaya: 1 }, { x: 22, z: -20, y: -1.2, m: ['232323', '3223 2', ' 22   '], kaya: 1 },
+      { x: 17, z: -20, m: ['#####'], kay: { s: 'k2', y: -2.4, sure: .6, kapi: 1 } }, { x: 23, z: -16, y: .1, m: ['K'], n: { K: { t: 'kristal', s: 'k2', sure: 9 } } },
+      { x: 15, z: -33, m: ['..,....,.', '.,..X....', '.....,...', ',...C..,.'], n: { X: { t: 'cikis' }, C: { t: 'kayit' } } },
+      { x: 26, z: -9, y: .1, m: ['i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: 28, z: -11, m: [' ,.,.', '.,A.,', ' ,,. '], n: { A: { t: 'anahtar' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
+      { x: 3, z: -8, y: .1, m: ['i'], n: { i: { t: 'iz', s: 'z2' } } }, { x: -3, z: -11, m: [' ,,. ', ',G.,,', ' ,,, '], n: { G: { t: 'gorunum', g: 'medusa' } }, kay: { s: 'z2', y: 0, sure: 1, gizli: 1 } },
+      { x: 15, z: 9, y: .2, m: ['.o'], n: { o: P } }, { x: 3, z: -13, y: .1, m: ['o,'], n: { o: P } }, { x: 27, z: -23, y: .2, m: ['.o'], n: { o: P } }
+    ]
+  },
+  {
+    ad: 'Ay Kuyusu', gez: 1, ozet: 'Su kat kat yükselecek. Her katta bir mühür açın, yükselmeden önce Tik salda olsun.', gok: 'firtina', ates: 1, kuyu: 1, su: { y: -1.45, kat: { a: -.25, l: -.25, b: 1.25, c: 2.75 }, v: .5 },
+    giris: 'Işık buradan geliyormuş. Denizin ortasında dibi görünmeyen bir kuyu, en tepesinde sönük bir ay küresi. Ay sönünce deniz de durmuş.',
+    son: 'Küre yandı. Işığı denizin üzerinden geçti, ardından gökyüzündeki ay kıpırdadı. Kuyunun duvarlarında binlerce küçük ışık yandı. Onları çağıranlar bunlardı.', sonBas: 'Deniz uyandı',
+    ipucu: 'Birinci kat: Işıl ay taşında beklerken Tik kolu çekip suyu kilitler. İkinci kat: Tik aynayı çevirir, sala döner, Işıl en son lambaya girer. Üçüncü kat: Işıl yuvaya girince kristalin kapağı iner, Tik saldan vurur.',
+    parca: [
+      { x: -2, z: -2, y: -1.3, m: ['=====', '=====', '=====', '=====', '====='], yuz: .15, yuvar: 1 },
+      { x: -6, z: 1, y: -1.2, m: ['.,. ', 'T.Y.', '.,..', '.C,.', ' ...'], n: { T: { t: 'tik' }, Y: { t: 'isil' }, C: { t: 'kayit' } } },
+      { x: 3, z: 0, y: -.4, m: ['.,.', '.S.', ',..'], n: { S: { t: 'soket', s: 'a', ay: 1 } } },
+      { x: -2, z: -5, m: ['..,V.', '.C...', ',...,'], n: { V: { t: 'kol', s: 'l' }, C: { t: 'kayit' } } },
+      { x: 3, z: -6, m: ['.,..,.', '..,.A.', '.....,', '.  ...'], n: { A: { t: 'ayna', yon: 0 } } },
+      { x: -7, z: -6, m: ['.,.. ', '.R,..', '.,...', ' ....'], n: { R: { t: 'alici', s: 'b', kalici: 1 } } },
+      { x: 6, z: -2, m: ['..,', '.F.', ',..'], n: { F: { t: 'fener', yon: 0 } } },
+      { x: -5, z: -2, y: 1.5, m: ['.,.', '.C.', ',..', '...'], n: { C: { t: 'kayit' } } },
+      { x: 4, z: 3, y: 1.6, m: ['.S.', ' , '], n: { S: { t: 'soket', s: 'c1' } } },
+      { x: 0, z: 8, y: 1.4, m: ['K'], n: { K: { t: 'kristal', s: 'c' } } }, { x: -1, z: 6, y: 1.4, m: ['###'], kay: { s: 'c1', y: -1.9, sure: .5, kapi: 1 } },
+      { x: 3, z: -6, y: 3, m: ['.,  ', ',.  ', '..,.', '.,P.', '...,', '.,..'], n: { P: { t: 'plaka', s: 'pp', kalici: 1 } } },
+      { x: -4, z: -11, y: 3, m: ['..,...,', '...X...', '.,.....', '###.###', '..,.,..', '.,...,.'], n: { X: { t: 'cikis', ay: 1 } } }, { x: -1, z: -8, y: 3, m: ['#'], kay: { s: 'pp', y: -1.7, sure: .7, kapi: 1 } },
+      { x: 5, z: 6, y: -1.2, m: [',i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: 1, z: 7, y: -1.2, m: [' ,.. ', '.A.,,', ' ,.. '], n: { A: { t: 'anahtar' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
+      { x: -10, z: 0, y: -1, m: ['o.'], n: { o: P } }, { x: 11, z: -4, y: .2, m: ['.o'], n: { o: P } }, { x: -9, z: -3, y: 2.8, m: ['o.'], n: { o: P } }
+    ]
+  },
+  // --- gizli bölümler: gezegenin üç anahtarı bulununca açılır
+  {
+    ad: 'Kayıp Atölye', gizli: 0, odul: 'altin', ozet: 'Ortadaki çarkın aynası ışını iki alıcıya da göndersin. Çarkı Işıl döndürür, aynayı Tik.', gok: 'gece', atolye: 1,
+    giris: 'Üç anahtar da aynı kapıya aitmiş. İçeride toz, durmuş bir çark ve raflarda sıra sıra uyuyan makineler var. Hepsi Tik’e benziyor.',
+    son: 'Işın son alıcıya da değdi. Raflardaki ekranlar birer birer yandı. Tik uzun süre hiçbir şey yapmadan onlara baktı.', sonBas: 'Atölye uyandı',
+    ipucu: 'Mil çarkı uzaktan döndürür. Tik çarkın göbeğine çıkıp aynayı çevirebilir. Çark dönünce ayna da döner. Alıcılar bir kez yanınca yanık kalır.',
+    parca: [
+      { x: 0, z: 7, m: ['..,...,..', '.,..F..,.', '.T.Y..M..', ',......,.', ' .,..... '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, F: { t: 'fener', yon: 0 }, M: { t: 'mil', hedef: 'q' } } },
+      { id: 'q', x: 1, z: 0, rot: 1, m: ['       ', '       ', '  ===  ', '  =A===', '  ===  ', '   =   ', '   =   '], n: { A: { t: 'ayna', yon: 0 } }, don: {}, cark: 1 },
+      { x: -4, z: 1, m: ['.,.', '...', '.R.', ',..', '...'], n: { R: { t: 'alici', s: 'r1', kalici: 1 } } }, { x: 10, z: 1, m: ['.,.', '...', '.R.', ',..', '...'], n: { R: { t: 'alici', s: 'r2', kalici: 1 } } },
+      { x: 0, z: -6, m: ['.,.....,.', '...,X....', '.,.....,.', '####.####', '..,...,..', '.,.....,.'], n: { X: { t: 'cikis' } } }, { x: 4, z: -3, m: ['#'], kay: { s: 'r1+r2', y: -1.7, sure: 1, kapi: 1 } },
+      { x: -5, z: 10, m: ['.o'], n: { o: P } }, { x: 12, z: -4, m: ['o,'], n: { o: P } }, { x: -4, z: -4, m: ['o.'], n: { o: P } }
+    ]
+  },
+  {
+    ad: 'Ayın Arkası', gizli: 1, odul: 'kutup', ozet: 'Sekiz parıltının hepsini toplayın, kapı açılsın.', gok: 'ay', ay: 1,
+    giris: 'Son anahtar bir kapıyı değil, gökyüzünü açtı. Şimdi ayın öbür yüzündeler. Gelgit aşağıda, mavi bir bilye kadar.',
+    son: 'Sekiz parıltı bir araya geldi ve gökyüzüne yazıldı. Artık oradan bakan herkes iki küçük yıldız görecek, yan yana.', sonBas: 'Yan yana iki yıldız',
+    ipucu: 'Uzak kayalara yalnız Işıl varır, aralarda durup enerjisini doldursun. Batıdaki kalkanı Tik plakada durarak açar. Doğudaki yuvaya Işıl girince basamak yükselir.',
+    parca: [
+      { x: 0, z: 0, m: ['   ..,...,..   ', '  ...... .....  '.slice(0, 15), '.o... ...,.....', '......   ......', '..,......P..o..', '.....,.........', '..   ....T.Y...', '.     ..,....,.', '..   ..........', ' ....,....,....', '   ........    '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, P: { t: 'plaka', s: 'p1' }, o: P } },
+      { x: -4, z: 3, m: ['###', '#oK', '###'], n: { K: { t: 'kalkan', s: 'p1' }, o: P } }, { x: -1, z: 4, m: ['.'] },
+      { x: 15, z: 4, y: -.02, m: ['==', '=='], kay: { s: 's1', y: 1.6, sure: 1.2 } }, { x: 17, z: 3, y: 1.6, m: [' .,', '.o.', '.. '], n: { o: P } }, { x: 17, z: 9, y: .2, m: ['.S'], n: { S: { t: 'soket', s: 's1' } } },
+      { x: 3, z: -5, y: .3, m: ['.,', '..'] }, { x: -1, z: -8, y: .5, m: ['o.'], n: { o: P } }, { x: 11, z: -5, y: .4, m: ['.o'], n: { o: P } },
+      { x: 2, z: 14, y: .2, m: ['.,'] }, { x: -3, z: 17, y: .4, m: ['o.'], n: { o: P } }, { x: 12, z: 14, y: .3, m: ['.o'], n: { o: P } },
+      { x: 5, z: -4, m: [' ... ', '..X..', ' ... '], n: { X: { t: 'cikis' } } }, { x: 7, z: -1, m: ['#'], kay: { s: 'hepsi', y: -1.7, sure: 1, kapi: 1 } }, { x: 6, z: -1, m: ['# #'] }
     ]
   }
 ];
-if (typeof module !== 'undefined') module.exports = { BOLUM };
+// Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9], gizli: 11 }];
+if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };

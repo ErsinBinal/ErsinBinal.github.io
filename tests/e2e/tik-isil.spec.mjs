@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// GitHub kosucusu 3B sahneyi yazilimla cizer; varsayilan 45 sn orada yetmiyor.
+test.setTimeout(150000);
+
 const ac = async (page, hatalar, kanca = '') => {
   page.on('pageerror', (e) => hatalar.push(e.message));
   page.on('console', (m) => { if (/Content Security Policy/.test(m.text())) hatalar.push(m.text()); });
@@ -21,7 +24,7 @@ for (const [ad, ekran] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       if (ad === 'mobil') await expect(page.locator('#m2')).toBeHidden();
       await page.locator('#m1').click();
-      await expect(page.locator('#lv button')).toHaveCount(6);
+      await expect(page.locator('#lv button')).toHaveCount(12);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
       await expect(page.locator('#pb')).toHaveText('Uyanış');
@@ -45,6 +48,25 @@ for (const [ad, ekran] of [
     });
   });
 }
+
+test('gelgit, gizli bolum ve dolap: kayittaki ilerlemeye gore acilir', async ({ page }) => {
+  const hatalar = [];
+  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 0 } }, a: { 0: 1, 2: 1, 4: 1 }, g: { pas: 1 }, y: 2, ses: 0 })));
+  await ac(page, hatalar);
+  await page.locator('#mdol').click();
+  await page.locator('#dotik [data-id=pas]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('tik-isil.v1')).s.tik)).toBe('pas');
+  await page.locator('#geri').click();
+  await page.locator('#m1').click();
+  await expect(page.locator('#lv button').nth(6)).toBeEnabled();
+  await expect(page.locator('#lv button').nth(11)).toBeDisabled();
+  await page.locator('#lv button').nth(7).click();
+  await expect(page.locator('#pb')).toHaveText('Kıyı');
+  await page.locator('#git').click();
+  await expect(page.locator('#yk')).toHaveText('2');
+  expect(await page.evaluate(() => typeof window.__tikIsil.S.su)).toBe('number');
+  expect(hatalar).toEqual([]);
+});
 
 test('boss bolumu acilir: can gostergesi ve ilk asama gorunur', async ({ page }) => {
   const hatalar = [];

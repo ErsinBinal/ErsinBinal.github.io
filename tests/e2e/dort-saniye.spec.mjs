@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// GitHub kosucusu 3B sahneyi yazilimla cizer; varsayilan 45 sn orada yetmiyor.
+test.setTimeout(150000);
+
 for (const [ad, ekran] of [
   ['masaustu', { viewport: { width: 1280, height: 800 } }],
   ['mobil', { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true }]

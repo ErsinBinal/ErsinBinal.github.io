@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 11:11:30 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:52:46 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: ikinci gezegen, sırlar ve müzik</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-26-tik-ile-isil-ikinci-gezegen-sirlar-ve-muzik</guid>
+      <pubDate>Sat, 26 Dec 2026 12:52:46 +0000</pubDate>
+      <description>Tik ile Işıl denize iniyor. Yeni gezegen Gelgit'te dört bölüm var: su yükselip alçaldıkça harita değişiyor, ışığın peşinden giden dev bir yengeç ve sürülecek bir gemi sizi bekliyor. Bölümlere gizli anahtarlar, kıyafetler ve ek can veren yürekler saklandı; bir gezegenin üç anahtarını bulan gizli bölümü açıyor. Her bölümün artık kendi müziği var.</description>
+    </item>
     <item>
       <title>Tik ile Işıl: ilk boss, Gece Güvesi</title>
       <link>https://ersinbinal.github.io/games/tik-isil.html</link>

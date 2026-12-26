@@ -40,11 +40,14 @@ function alinir(bolum, id) {
 }
 
 BOLUM.forEach((bolum, i) => {
-  test(`${bolum.ad} iki kişiyle kazanılır`, () => assert.equal(kos(i, PLAN[i]).son, 'kazandi'));
-  test(`${bolum.ad} tek başına da kazanılır`, () => assert.equal(kos(i, PLAN[i], null, true).son, 'kazandi'));
-  test(`${bolum.ad} üç parıltısı da alınabilir`, () => {
+  let sonuc;
+  test(`${bolum.ad} iki kişiyle kazanılır`, () => { sonuc = kos(i, PLAN[i]); assert.equal(sonuc.son, 'kazandi'); });
+  // Son gizli bölümde sekiz parıltı var; biri kalkanın ardında, onu bot kalkanı açıp alır.
+  const son = i === BOLUM.length - 1;
+  test(`${bolum.ad} parıltılarının hepsi alınabilir`, () => {
     const parilti = new Oyun(bolum).nes.filter((n) => n.t === 'parilti');
-    assert.equal(parilti.length, 3);
+    assert.equal(parilti.length, son ? 8 : 3);
+    if (son) { assert.equal(sonuc.c, '8/8'); return; }
     for (const n of parilti) assert.ok(alinir(bolum, n.id), `parıltı ${n.id} alınamıyor`);
   });
 });

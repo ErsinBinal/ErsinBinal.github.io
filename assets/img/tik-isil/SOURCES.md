@@ -9,7 +9,11 @@ Bu klasördeki JPEG'ler ambientCG'nin CC0 (kamu malı) yüzey dokularından kü�
 | `yosun-*.jpg` (yosun) | https://ambientcg.com/view?id=Moss002 | CC0 1.0 |
 | `tahta-*.jpg` (sal, köprü, çark) | https://ambientcg.com/view?id=Planks023A | CC0 1.0 |
 | `tugla-*.jpg` (duvar, kule) | https://ambientcg.com/view?id=Bricks076A | CC0 1.0 |
+| `kum-*.jpg` (kumsal) | https://ambientcg.com/view?id=Ground080 | CC0 1.0 |
+| `bazalt-*.jpg` (kıyı kayası) | https://ambientcg.com/view?id=Rock062 | CC0 1.0 |
+| `levha-*.jpg` (kuyu ve tapınak taşı) | https://ambientcg.com/view?id=PavingStones128 | CC0 1.0 |
 
 `assets/js/three.min.js`: three.js 0.160.0, MIT lisansı, https://github.com/mrdoob/three.js
 
 Karakterler, makineler ve adalar `assets/js/tik-isil-cizim.js` içinde kodla üretilir; hazır model kullanılmaz.
+Müzik ve ortam sesleri `assets/js/tik-isil-muzik.js` içinde Web Audio ile anında üretilir; hazır kayıt ya da örnek ses kullanılmaz.
