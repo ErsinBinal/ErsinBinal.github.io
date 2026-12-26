@@ -1,0 +1,15 @@
+# Tik ile Işıl: doku ve kütüphane kaynakları
+
+Bu klasördeki JPEG'ler ambientCG'nin CC0 (kamu malı) yüzey dokularından küçültüldü. `kaya-Color.jpg` ayrıca açıldı.
+
+| Dosyalar | Kaynak | Lisans |
+| --- | --- | --- |
+| `tas-*.jpg` (taş zemin) | https://ambientcg.com/view?id=PavingStones070 | CC0 1.0 |
+| `kaya-*.jpg` (ada altı, kayalık) | https://ambientcg.com/view?id=Rock035 | CC0 1.0 |
+| `yosun-*.jpg` (yosun) | https://ambientcg.com/view?id=Moss002 | CC0 1.0 |
+| `tahta-*.jpg` (sal, köprü, çark) | https://ambientcg.com/view?id=Planks023A | CC0 1.0 |
+| `tugla-*.jpg` (duvar, kule) | https://ambientcg.com/view?id=Bricks076A | CC0 1.0 |
+
+`assets/js/three.min.js`: three.js 0.160.0, MIT lisansı, https://github.com/mrdoob/three.js
+
+Karakterler, makineler ve adalar `assets/js/tik-isil-cizim.js` içinde kodla üretilir; hazır model kullanılmaz.

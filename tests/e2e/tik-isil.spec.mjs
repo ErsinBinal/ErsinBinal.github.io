@@ -1,0 +1,109 @@
+import { test, expect } from '@playwright/test';
+
+const ac = async (page, hatalar, kanca = '') => {
+  page.on('pageerror', (e) => hatalar.push(e.message));
+  page.on('console', (m) => { if (/Content Security Policy/.test(m.text())) hatalar.push(m.text()); });
+  await page.goto('/games/tik-isil.html' + kanca);
+  await expect(page.locator('#bek')).toBeHidden({ timeout: 30000 });
+};
+
+for (const [ad, ekran] of [
+  ['masaustu', { viewport: { width: 1280, height: 800 } }],
+  ['mobil', { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true }]
+]) {
+  test.describe(`Tik ile Isil — ${ad}`, () => {
+    test.use(ekran);
+
+    test('tek basina: bolum acilir, karakter degisir, mola calisir', async ({ page }) => {
+      const hatalar = [];
+      await ac(page, hatalar);
+      await expect(page.locator('#ev')).toHaveAttribute('href', '/#lab');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      if (ad === 'mobil') await expect(page.locator('#m2')).toBeHidden();
+      await page.locator('#m1').click();
+      await expect(page.locator('#lv button')).toHaveCount(5);
+      await expect(page.locator('#lv button').nth(1)).toBeDisabled();
+      await page.locator('#lv button').first().click();
+      await expect(page.locator('#pb')).toHaveText('Uyanış');
+      await page.locator('#git').click();
+      await expect(page.locator('#pan')).toBeHidden();
+      if (ad === 'masaustu') {
+        const x = () => page.evaluate(() => window.__tikIsil.S.tik.x);
+        const once = await x();
+        await page.keyboard.down('KeyD');
+        await expect.poll(x).toBeGreaterThan(once + 0.3);
+        await page.keyboard.up('KeyD');
+        await page.keyboard.press('KeyQ');
+      } else {
+        await page.locator('#deg').tap();
+      }
+      await expect(page.locator('#kim')).toHaveText('Işıl');
+      await expect(page.locator('#ey')).toHaveText('Parla');
+      await page.locator('#me').click();
+      await expect(page.locator('#pb')).toHaveText('Mola');
+      expect(hatalar).toEqual([]);
+    });
+  });
+}
+
+// Supabase kanalinin yerine ayni tarayicidaki iki sayfayi baglayan sahte kanal:
+// test gercek servise baglanmaz.
+const sahteKanal = () => {
+  const getClient = () => ({
+    channel(ad, { config }) {
+      const bc = new BroadcastChannel(ad);
+      const ben = config.presence.key;
+      const kisi = {};
+      const dinle = {};
+      const haber = () => dinle.sync && dinle.sync();
+      bc.onmessage = ({ data: m }) => {
+        if (m.t === 'v') { dinle.v(m); return; }
+        if (m.t === 'git') { delete kisi[m.k]; haber(); return; }
+        const yeni = !kisi[m.k];
+        kisi[m.k] = [{}];
+        if (yeni) { bc.postMessage({ t: 'var', k: ben }); haber(); }
+      };
+      return {
+        on(tur, f, cb) { dinle[f.event] = cb; return this; },
+        subscribe(cb) { setTimeout(() => cb('SUBSCRIBED')); return this; },
+        track() { kisi[ben] = [{}]; bc.postMessage({ t: 'var', k: ben }); haber(); },
+        presenceState: () => kisi,
+        send(m) { bc.postMessage({ t: 'v', payload: m.payload }); },
+        unsubscribe() { bc.postMessage({ t: 'git', k: ben }); bc.close(); }
+      };
+    },
+    removeChannel() {}
+  });
+  Object.defineProperty(window, 'ConviviumBackend', { get: () => ({ getClient }), set() {} });
+};
+
+test('cevrim ici oda: iki sayfa ayni dunyayi gorur', async ({ context }) => {
+  const hatalar = [];
+  await context.addInitScript(sahteKanal);
+  const ev = await context.newPage();
+  await ac(ev, hatalar);
+  await ev.locator('#m3').click();
+  await ev.locator('#okurb').click();
+  await expect(ev.locator('#okod')).toHaveText(/^[A-Z2-9]{5}$/);
+  const konuk = await context.newPage();
+  await ac(konuk, hatalar, '#oda-' + await ev.locator('#okod').textContent());
+  await expect(ev.locator('#obas')).toBeVisible();
+  await expect(konuk.locator('#obas')).toBeHidden();
+  await ev.locator('#obas').click();
+  await ev.locator('#lv button').first().click();
+  await expect(konuk.locator('#pb')).toHaveText('Uyanış');
+  await konuk.locator('#git').click();
+  await expect(ev.locator('#pan')).toBeHidden();
+  expect(await konuk.evaluate(() => window.__tikIsil.ben)).toBe('isil');
+
+  // Konuk Isil'i yurutur, oda sahibi onun yeni yerini gorur.
+  const x = () => window.__tikIsil.S.isil.x;
+  await konuk.bringToFront();
+  const once = await konuk.evaluate(x);
+  await konuk.keyboard.down('KeyD');
+  await expect.poll(() => konuk.evaluate(x)).toBeGreaterThan(once + 1);
+  await konuk.keyboard.up('KeyD');
+  await ev.bringToFront();
+  await expect.poll(() => ev.evaluate(x)).toBeGreaterThan(once + 0.8);
+  expect(hatalar).toEqual([]);
+});

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+-->
+<meta name="author" content="Ersin Binal">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tik ile Işıl | Convivium</title>
+<meta name="description" content="Ağır bakım makinesi Tik ile enerji ruhu Işıl, yüzen adalarda sönen feneri birlikte yakıyor. Tek başına, aynı klavyede ya da çevrim içi iki kişi oynanan 3B bulmaca.">
+<link rel="canonical" href="https://ersinbinal.github.io/games/tik-isil.html">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co;">
+<meta property="og:site_name" content="Convivium">
+<meta property="og:title" content="Tik ile Işıl | Convivium">
+<meta property="og:description" content="Ağır bakım makinesi Tik ile enerji ruhu Işıl, yüzen adalarda sönen feneri birlikte yakıyor. Tek başına, aynı klavyede ya da çevrim içi iki kişi oynanan 3B bulmaca.">
+<meta property="og:type" content="game">
+<meta property="og:url" content="https://ersinbinal.github.io/games/tik-isil.html">
+<meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tik ile Işıl | Convivium">
+<meta name="twitter:description" content="Ağır bakım makinesi Tik ile enerji ruhu Işıl, yüzen adalarda sönen feneri birlikte yakıyor. Tek başına, aynı klavyede ya da çevrim içi iki kişi oynanan 3B bulmaca.">
+<meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+<meta name="theme-color" content="#241a33">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--ink:#fff6e6;--mut:#e2d3c0;--al:#ffb45a;--tu:#59dcff;--ko:#241630}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:#241a33;color:var(--ink);font:600 16px/1.45 "Baloo 2",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,input{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:0;background:#241630cc;border-radius:14px;min-height:44px;padding:0 16px}button:hover{background:#3b2749}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tu);outline-offset:2px}
+#hud{position:fixed;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}#hud>div{display:flex;gap:8px;align-items:center}#hud button{pointer-events:auto}
+#ks{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;text-shadow:0 1px 6px #0009}#ks::before{content:"";width:18px;height:18px;background:var(--al);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+#ad{font-size:18px;text-shadow:0 1px 6px #0009}#kim:empty{display:none}#kim{padding:2px 12px;border-radius:99px;color:#1d1226;background:var(--tu)}#kim.isil{background:var(--al)}
+#say{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:max-content;max-width:min(600px,calc(100vw - 32px));text-align:center;background:#241630d9;padding:9px 18px;border-radius:14px;transition:opacity .4s;pointer-events:none}#say.g,body:not([data-k=""]) #say{opacity:0}
+#yan{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:14px;color:var(--ink);pointer-events:none;white-space:nowrap;background:#24163099;padding:4px 14px;border-radius:99px}
+.dg{position:fixed;border-radius:50%;padding:0;font-weight:700;color:#1d1226;touch-action:none;box-shadow:0 5px 0 #0005}.dg:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}
+#ey{right:24px;bottom:30px;width:100px;height:100px;font-size:18px;background:radial-gradient(circle at 38% 28%,#d6f7ff,var(--tu) 60%,#2794b8)}#ey[data-b=isil]{background:radial-gradient(circle at 38% 28%,#fff0d2,var(--al) 60%,#cf7324)}
+#deg,#isa{right:132px;bottom:24px;width:72px;height:72px;font-size:15px;background:radial-gradient(circle at 38% 28%,#fff,#e8d9c4 60%,#b29c82)}
+#joy{position:fixed;left:24px;bottom:24px;width:128px;height:128px;border-radius:50%;background:#24163066;border:2px solid #fff5;pointer-events:none}#joy b{position:absolute;left:34px;top:34px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#fff,#d9c7b0)}
+@media(hover:hover) and (pointer:fine){#joy{display:none}}@media not all and (hover:hover) and (pointer:fine){#yan,#m2{display:none}}body:not([data-k=""]) :is(#joy,#ey,#deg,#isa,#yan,#hud){visibility:hidden}
+#pan{position:fixed;inset:0;display:grid;place-items:center;padding:18px;overflow:auto;background:linear-gradient(#24163033,#241630d9 75%)}#pan>div{width:min(640px,100%);text-align:center}
+h1{font:800 clamp(42px,9vw,76px)/1 "Baloo 2",system-ui,sans-serif;margin:0 0 10px;text-shadow:0 4px 0 #0004,0 2px 26px #0008}#pan p{margin:0 auto 18px;max-width:46ch;font-size:18px;text-shadow:0 1px 8px #000a;text-wrap:pretty}
+.sr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.sr button{min-height:92px;line-height:1.2;font-size:18px;padding:10px}.sr small,#lv small{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:3px}
+#lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}#lv button{min-height:70px;line-height:1.2}
+.bb{background:var(--al);color:#2a1408;font-size:20px;min-height:56px;padding:0 34px;font-weight:700}.bb:hover{background:#ffc983}
+.st{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}#ogir{width:9.5em;text-align:center;text-transform:uppercase;letter-spacing:.12em;background:#241630e6;border:2px solid #fff6;border-radius:14px;min-height:48px;user-select:text;-webkit-user-select:text}#ogir::placeholder{letter-spacing:0;text-transform:none;color:var(--mut)}#okod{display:block;font:800 60px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:.14em;margin:0 0 10px .14em;user-select:text;-webkit-user-select:text}[aria-pressed=true][data-b]{background:var(--tu);color:#0f2730}[aria-pressed=true][data-b=isil]{background:var(--al);color:#2a1408}
+#ev{display:inline-block;padding:10px;color:var(--ink);text-underline-offset:4px}#bek{position:fixed;inset:0;display:grid;place-items:center;background:#241a33;font-size:20px}
+@media(max-width:560px){.sr{grid-template-columns:1fr}.sr button{min-height:66px}#hud{left:10px;right:10px}#hud button{padding:0 10px;font-size:14px}#ad{display:none}#say{top:66px;font-size:15px}#lv{grid-template-columns:1fr 1fr}#pan p{font-size:17px}}
+</style>
+</head>
+<body data-k="menu">
+<canvas id="c" aria-label="Oyun alanı"></canvas>
+<div id="hud"><div><span id="ks" aria-label="Parıltı">0/3</span><span id="kim"></span><span id="ad"></span></div><div><button id="ip">İpucu</button><button id="so">Ses açık</button><button id="me">Mola</button></div></div>
+<div id="say" role="status" class="g"></div><div id="yan"></div><div id="joy" aria-hidden="true"><b></b></div>
+<button id="deg" class="dg">Değiş</button><button id="isa" class="dg" hidden>İşaret</button><button id="ey" class="dg"></button>
+<div id="pan" hidden><div>
+<h1 id="pb">Tik ile Işıl</h1><p id="pt"></p>
+<div class="sr" data-g="menu"><button id="m3">Çevrim içi<small>Oda kur, arkadaşını çağır</small></button><button id="m2">Aynı ekran<small>Bir klavye, iki kişi</small></button><button id="m1">Tek başıma<small>İkisini sırayla yönet</small></button></div>
+<div data-g="oda"><p id="od" role="status"></p><div id="okur"><div class="st"><button id="okurb" class="bb">Oda kur</button></div><div class="st"><input id="ogir" maxlength="5" placeholder="Oda kodu" aria-label="Oda kodu" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="okatb">Katıl</button></div></div>
+<div id="ovar"><strong id="okod"></strong><div class="st"><button id="okop">Bağlantıyı kopyala</button><button id="ocik">Odadan çık</button></div><div id="osec"><p>Oda sahibi hangisi olacağını seçer.</p><div class="st"><button data-b="tik">Tik</button><button data-b="isil">Işıl</button></div></div><div class="st"><button id="obas" class="bb">Bölüm seç</button></div></div></div>
+<div id="lv" data-g="bolum"></div><p id="ps" data-g="son"></p>
+<div class="st"><button id="git" class="bb" data-g="giris son dur">Başla</button><button id="bas2" data-g="dur">Baştan başla</button><button id="geri" data-g="oda bolum dur son">Geri</button></div>
+<a id="ev" data-g="menu" href="/#lab">Convivium’a dön</a>
+</div></div><div id="bek" role="status">Adalar yükleniyor…</div>
+<noscript><p style="position:fixed;bottom:0;padding:16px">Bu oyun JavaScript ister.</p></noscript>
+<script>
+// Betik ya da ekran kartı açılamazsa oyuncu yükleme yazısında kalmasın.
+addEventListener('error',function(e){if(!window.__tikIsil&&!/supabase/.test((e.target&&e.target.src)||''))document.getElementById('bek').textContent='Oyun açılamadı. Tarayıcın WebGL desteklemiyor ya da bağlantı koptu. Sayfayı yenile ya da başka bir tarayıcı dene.'},true);
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous"></script>
+<script src="/assets/js/supabase-config.js"></script>
+<script src="/assets/js/supabase-client.js?v=46"></script>
+<script src="/assets/js/three.min.js?v=1"></script>
+<script src="/assets/js/tik-isil-mantik.js?v=1"></script>
+<script src="/assets/js/tik-isil-bolumler.js?v=1"></script>
+<script src="/assets/js/tik-isil-ag.js?v=1"></script>
+<script src="/assets/js/tik-isil-cizim.js?v=1"></script>
+<script src="/assets/js/tik-isil.js?v=1"></script>
+</body>
+</html>

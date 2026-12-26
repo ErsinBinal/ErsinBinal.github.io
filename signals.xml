@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 07:46:26 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:35:05 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Yeni oyun: Tik ile Işıl</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-26-yeni-oyun-tik-ile-isil</guid>
+      <pubDate>Sat, 26 Dec 2026 09:35:05 +0000</pubDate>
+      <description>İki kişilik yeni bir bulmaca. Tik ağır bir bakım makinesi, Işıl uçan bir enerji ruhu; sönen feneri yalnız birlikte yakabiliyorlar. Yüzen adalarda geçen beş bölümde köprü kaldırıyor, sal sürüyor, dev çarkları döndürüyor ve ışığı aynalarla yönlendiriyorsunuz. Arkadaşınla çevrim içi odada, aynı klavyede ya da tek başına, giriş yapmadan oynanır.</description>
+    </item>
     <item>
       <title>Yeni oyun: Dört Saniye</title>
       <link>https://ersinbinal.github.io/games/dort-saniye.html</link>
