@@ -24,7 +24,7 @@ for (const [ad, ekran] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       if (ad === 'mobil') await expect(page.locator('#m2')).toBeHidden();
       await page.locator('#m1').click();
-      await expect(page.locator('#lv button')).toHaveCount(12);
+      await expect(page.locator('#lv button')).toHaveCount(13);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
       await expect(page.locator('#pb')).toHaveText('Uyanış');
@@ -59,7 +59,7 @@ test('gelgit, gizli bolum ve dolap: kayittaki ilerlemeye gore acilir', async ({ 
   await page.locator('#geri').click();
   await page.locator('#m1').click();
   await expect(page.locator('#lv button').nth(6)).toBeEnabled();
-  await expect(page.locator('#lv button').nth(11)).toBeDisabled();
+  await expect(page.locator('#lv button').nth(12)).toBeDisabled();
   await page.locator('#lv button').nth(7).click();
   await expect(page.locator('#pb')).toHaveText('Kıyı');
   await page.locator('#git').click();
@@ -81,6 +81,27 @@ test('boss bolumu acilir: can gostergesi ve ilk asama gorunur', async ({ page })
   await page.evaluate(() => window.__tikIsil.S.yarala());
   await expect(page.locator('#boss i:not(.y)')).toHaveCount(4);
   await expect(page.locator('#say')).toContainText('çanın altındaki');
+  expect(hatalar).toEqual([]);
+});
+
+test('ikinci boss: dev denizden cikar, eylem tusu sekansi gecer, sesler yuklenir', async ({ page }) => {
+  const hatalar = [];
+  const sesler = [];
+  page.on('response', (r) => { if (/audio\/tik-isil/.test(r.url())) sesler.push(r.status()); });
+  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 0 }, 9: { t: 30, c: 0 } } })));
+  await ac(page, hatalar);
+  await page.locator('#m1').click();
+  await page.locator('#lv button', { hasText: 'Dipteki Dev' }).click();
+  await expect(page.locator('#pb')).toHaveText('Dipteki Dev');
+  await page.locator('#git').click();
+  const hal = () => page.evaluate(() => window.__tikIsil.S.boss.hal);
+  await expect.poll(hal, { timeout: 60000 }).toBe('dogus');
+  await expect(page.locator('#ey')).toHaveText('Geç', { timeout: 30000 });
+  await page.keyboard.press('Space');
+  await expect.poll(hal, { timeout: 30000 }).not.toBe('dogus');
+  await expect(page.locator('#boss i:not(.y)')).toHaveCount(5);
+  await expect.poll(() => sesler.length).toBe(7);
+  expect(sesler.every((k) => k === 200)).toBe(true);
   expect(hatalar).toEqual([]);
 });
 

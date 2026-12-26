@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 12:52:46 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 15:54:03 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: Dipteki Dev</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-26-tik-ile-isil-dipteki-dev</guid>
+      <pubDate>Sat, 26 Dec 2026 15:54:03 +0000</pubDate>
+      <description>Gelgit gezegeninin dev bölümü açıldı. Tik zıpkınla zincire nişan alır, Işıl yelkenliyi inen koldan kaçırır. Tek başına, aynı klavyede ya da çevrim içi iki kişi oynanır.</description>
+    </item>
     <item>
       <title>Tik ile Işıl: ikinci gezegen, sırlar ve müzik</title>
       <link>https://ersinbinal.github.io/games/tik-isil.html</link>

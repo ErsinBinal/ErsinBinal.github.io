@@ -20,7 +20,8 @@ window.TikIsilMuzik = (function () {
     { bpm: 112, kok: 38, mod: MIN, akor: [0, 5, 6, 4], v: KIRIK, bas: '0-.0-.0.5-.5-.5.6-.6-.6.4-.4-.4.', nota: '7...9...11......9...7...4.......', asit: '0.7.0.5.0.7.9.7.0.7.0.5.4.5.7.9.', kes: 1400, ortam: 'dalga', ton: .7 },
     { bpm: 118, kok: 33, mod: DOR, akor: [0, 3, 5, 6], v: DUZ, bas: '0-.0-.0-..0-.0..0-.0-.0-..4-.6..', nota: '7.9.11.14.11.9.7.9.7.9.11.14.16.14.11.9.', asit: '0.0.7.0.0.5.0.7.0.0.9.0.7.5.3.5.', kes: 1300, ortam: 'dalga', ton: .8 },
     { bpm: 70, kok: 34, mod: LID, akor: [0, 5, 1, 4], v: KALP, bas: '0-------....4---1-------........', nota: '9.11.14...11.9...7.9.11...14.16...', asit: 0, kes: 700, ortam: 'atolye', ton: .6 },
-    { bpm: 88, kok: 40, mod: LID, akor: [0, 1, 0, 5], v: SAAT, bas: '0-------0---4---1-------5---4---', nota: '7.11.14.11.16.14.11.9.7.11.14.18.16.14.11.9.', asit: 0, kes: 1700, ortam: 'uzay', ton: .9 }
+    { bpm: 88, kok: 40, mod: LID, akor: [0, 1, 0, 5], v: SAAT, bas: '0-------0---4---1-------5---4---', nota: '7.11.14.11.16.14.11.9.7.11.14.18.16.14.11.9.', asit: 0, kes: 1700, ortam: 'uzay', ton: .9 },
+    { bpm: 98, kok: 31, mod: FRI, akor: [0, 0, 3, 1], v: { k: 'x.....x.x...x...x.....x.x..x..o.', s: '........x..o............x..o..xo', h: 'x..xx..xx..xx.x.x..xx..xx..xx.xx' }, bas: '0---..0-1-..0-..0---..0-3-..1-..', nota: '7.....8.....7.......10......8...', asit: '0..0..1..0..3.0.0..0..1..0..7.5.', kes: 850, ortam: 'dalga', ton: .4 }
   ];
   // "7.9.11.9." gibi iki haneli dereceleri de tek adım sayar
   const coz = (s) => { const r = []; if (!s) return r; const iki = /\d\d/.test(s) && s.length > 32; for (const m of iki ? s.matchAll(/\d+|\.\.?/g) : s.matchAll(/./g)) r.push(m[0]); while (r.length % 16) r.push('.'); return r; };

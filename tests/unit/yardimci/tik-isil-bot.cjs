@@ -4,8 +4,8 @@ const { Oyun, DT, uz } = require('../../../assets/js/tik-isil-mantik.js'); const
 function kos(i, plan, log, tek) {
   const o = new Oyun(BOLUM[i]), rec = []; const a = { tik: 0, isil: 0 };
   const adim = (g = {}) => { if (tek && !g.isil && o.isil.ic === null) { const I = o.isil, t = o.tik, d = Math.hypot(t.x - I.x, t.z - I.z); if (d > 1.5) g = { ...g, isil: { x: (t.x - I.x) / d * Math.min(1, d - 1.2), z: (t.z - I.z) / d * Math.min(1, d - 1.2) } }; } const G = { tik: { x: 0, z: 0, ...g.tik, a: a.tik }, isil: { x: 0, z: 0, ...g.isil, a: a.isil } }; o.step(G); rec.push([G.tik.x, G.tik.z, G.tik.a, G.isil.x, G.isil.z, G.isil.a].map((v) => +v.toFixed(i > 4 ? 6 : 2))); if (log) for (const e of o.ev) if (!['ates', 'it'].includes(e.k)) log(o.t.toFixed(1), e.k, e.t || ''); o.ev = []; };
-  const A = {
-    o, adim,
+  const a2 = { tik: () => a.tik++ }; const A = {
+    o, adim, a2,
     yol(kim, X, Z) { // yarım karelik ızgarada en kısa yol; Tik için basamak yüksekliği izlenir
       const k = o[kim], q = [{ x: Math.round(X * 2) / 2, z: Math.round(Z * 2) / 2 }], g = new Map(), K = (x, z) => x + ',' + z, S = { x: Math.round(k.x * 2) / 2, z: Math.round(k.z * 2) / 2 };
       const A2 = [{ ...S, y: k.y }]; g.set(K(S.x, S.z), null);
@@ -19,7 +19,7 @@ function kos(i, plan, log, tek) {
     sur(p, X, Z, s = 15) { const T = o.t + s, q = () => [X + p.ox - p.x, Z + p.oz - p.z]; while (Math.hypot(...q()) > .04) { if (o.t > T) throw Error('sal gidemedi ' + p.x + ',' + p.z); const [x, z] = q(), l = Math.hypot(x, z); adim({ isil: l < .45 ? {} : { x: Math.abs(x) < .1 ? 0 : x / l, z: Math.abs(z) < .1 ? 0 : z / l } }); } },
     cevir(n, y = 1) { for (let i = 0; i < n; i++) { adim(); adim({ isil: { x: y, z: 0 } }); adim(); A.kadar((o) => o.par.every((p) => p.rot === p.hedef)); } }
   };
-  plan(A, o); return { son: o.son, t: +o.t.toFixed(1), c: o.toplanan + '/' + o.toplam, rec };
+  A.tek = tek; plan(A, o); return { son: o.son, t: +o.t.toFixed(1), c: o.toplanan + '/' + o.toplam, rec };
 }
 const PLAN = [
   (A) => { A.gir(11, 10); A.bekle(1.2); A.git('tik', 3.5, 6); A.cik(); A.git('tik', 7, 5); A.git('isil', 1, 6); A.gir(1, 4); A.kadar((o) => o.par[4].k === 1); A.git('tik', 4, 0.6); A.cik(); A.git('isil', 6, 3.5); A.git('isil', 5, 1); },
@@ -52,6 +52,22 @@ const PLAN = [
   // Kayıp Atölye
   (A, o) => { const ac = (X, Z) => { A.gir(6, 9); for (let k = 0; k < 4 && !A.yol('tik', X, Z); k++) A.cevir(1, 1); if (!A.yol('tik', X, Z)) throw Error('çark yolu açılmadı'); A.cik(); }; ac(5, 4); A.git('tik', 4.8, 3.8); A.gir(4, 8); for (let k = 0; k < 5 && !(o.sig.r1 && o.sig.r2); k++) { A.bekle(.2); if (!(o.sig.r1 && o.sig.r2)) A.bas('tik'); } A.cik(); ac(4, -1); A.git('tik', 4, -3.4); A.git('tik', 4, -4.6); A.git('isil', 4, 3.8); A.git('isil', 4, -2); A.git('isil', 4, -4.8); },
   // Ayın Arkası
-  (A, o) => { const al = (kim, X, Z) => { const n = o.toplanan; A.git(kim, X, Z); A.kadar((o) => o.toplanan > n, 1); }; A.git('tik', 9, 4); A.git('isil', 0, 4); al('isil', -2.6, 4); A.git('isil', 0, 3); al('isil', 1, 2); A.git('isil', 3.5, -4); al('isil', -.6, -7.8); A.git('isil', 3.5, -4); A.git('isil', 6, 0); A.git('isil', 9, 0); al('isil', 11.6, -5); A.git('isil', 9, 0); A.git('isil', 13, 6); al('isil', 12, 4); A.git('tik', 14, 4); A.git('tik', 15.4, 4.5); A.gir(18, 9); A.kadar((o) => o.par[3].k === 1); al('tik', 18, 4); A.git('tik', 15.5, 4.5); A.cik(); A.git('isil', 13, 7); A.git('tik', 13, 5); A.git('isil', 11, 9); al('isil', 12.8, 14); A.git('isil', 8, 10); A.git('isil', 2.6, 14); al('isil', -2.6, 17); A.git('isil', 2.6, 14); A.git('isil', 6, 10); A.git('tik', 7, 0); A.kadar((o) => o.par.find((p) => p.b.kay && p.b.kay.s === 'hepsi').k === 1); A.git('tik', 7, -2.6); A.git('isil', 7, 0); A.git('isil', 7, -2.8); }
+  (A, o) => { const al = (kim, X, Z) => { const n = o.toplanan; A.git(kim, X, Z); A.kadar((o) => o.toplanan > n, 1); }; A.git('tik', 9, 4); A.git('isil', 0, 4); al('isil', -2.6, 4); A.git('isil', 0, 3); al('isil', 1, 2); A.git('isil', 3.5, -4); al('isil', -.6, -7.8); A.git('isil', 3.5, -4); A.git('isil', 6, 0); A.git('isil', 9, 0); al('isil', 11.6, -5); A.git('isil', 9, 0); A.git('isil', 13, 6); al('isil', 12, 4); A.git('tik', 14, 4); A.git('tik', 15.4, 4.5); A.gir(18, 9); A.kadar((o) => o.par[3].k === 1); al('tik', 18, 4); A.git('tik', 15.5, 4.5); A.cik(); A.git('isil', 13, 7); A.git('tik', 13, 5); A.git('isil', 11, 9); al('isil', 12.8, 14); A.git('isil', 8, 10); A.git('isil', 2.6, 14); al('isil', -2.6, 17); A.git('isil', 2.6, 14); A.git('isil', 6, 10); A.git('tik', 7, 0); A.kadar((o) => o.par.find((p) => p.b.kay && p.b.kay.s === 'hepsi').k === 1); A.git('tik', 7, -2.6); A.git('isil', 7, 0); A.git('isil', 7, -2.8); },
+  // Dipteki Dev
+  (A, o) => { const G = o.boss, g = o.gemi, a2 = A.a2, al = (X, Z) => { const n = o.toplanan; A.git('isil', X, Z); A.kadar((o) => o.toplanan > n, 1); };
+    const kistir = (X, i) => { A.kadar(() => G.hal === 'nisan' && Math.abs(G.hx - X) < 1, 15); A.git('tik', X + 1.6, 4.6); A.kadar(() => G.hal === 'tut', 4); A.git('tik', X + 1.4, 3.6); A.bas('tik'); };
+    A.kadar(() => G.hal === 'bekle', 9); A.git('tik', 3, 4.5); A.gir(1, 7); kistir(3); A.cik(); A.git('isil', 4, 8.2); al(4, 12); A.git("isil", 0, 2); al(-5, 1); A.git("isil", 0, 2); A.git('isil', 11, 8); A.git('tik', 11, 4.5); A.gir(12, 11); kistir(11); A.cik();
+    A.kadar(() => G.hal === 'gec', 5); A.git('tik', 14, 5); A.git('tik', 16, 6); A.git('isil', 15, 4); if (o.isil.p !== g) A.git('isil', 16, 5); A.git('tik', 16, 6.6); A.kadar(() => G.hal === 'acik', 9);
+    const sur = (X, Z, bit, s = 25) => { const T = o.t + s; while (!bit()) { if (o.t > T) throw Error('gemi gidemedi ' + g.x.toFixed(1) + ',' + g.z.toFixed(1) + ' ' + G.hal + ' ' + G.v.toFixed(2)); const x = X - g.x, z = Z - g.z, l = Math.hypot(x, z) || 1, k = {}; if (G.hedef < 1.4 && Math.abs(o.tik.lz - G.hz) < 1.1) k.tik = { x: 0, z: G.hz > 0 ? -1 : 1 }; else if (Math.abs(o.tik.lz - 1.6) > .3) k.tik = { x: 0, z: Math.sign(1.6 - o.tik.lz) * .6 }; A.adim({ isil: { x: x / l, z: z / l }, ...k }); } };
+    const SOLO = !!A.tek, kac = () => G.hedef < 1.4 && Math.abs(o.tik.lz - G.hz) < 1.1, cek = (i, yol, X, Z) => { // Tik zıpkını atar, ikisi birden asılır; kol inerken Tik bırakıp kaçar
+      A.gir(g.x, g.z - 1); for (const [x, z] of yol) sur(x, z, () => Math.hypot(x - g.x, z - g.z) < 1); sur(...yol[yol.length - 1], () => o.kancaYeri() === i && !(G.hedef < 1.6) && Math.abs(o.tik.lz - 1.6) < .4); o.demir = SOLO; const n = G.can, c = o.B.boss.zincir[i], T = o.t + 40, isil = () => { if (SOLO) return {}; const x = X - g.x, z = Z - g.z, l = Math.hypot(x, z); return { x: x / l, z: z / l }; }; let uz2 = 0;
+      while (G.can === n) { if (o.t > T) throw Error('zıpkın olmadı ' + G.hal + ' ' + G.v.toFixed(2) + ' ' + G.nis + ' ' + g.x.toFixed(1) + ',' + g.z.toFixed(1)); const w = o.zipkin(), ad = o.kolEylem(o.tik, 1), k = {}; const bas = () => { if (o.t - uz2 > .15) { uz2 = o.t; a2.tik(); } };
+        if (G.hal === 'acik') { if (!G.nis) { if (ad) bas(); else k.tik = { x: 0, z: Math.sign(1.6 - o.tik.lz) * .6 }; } else { const x = c.x - w.x, z = c.z - w.z, l = Math.hypot(x, z); k.tik = { x: x / l, z: z / l }; if (o.nisanda() === i && !G.ok) bas(); } if (!SOLO && Math.hypot(c.x - g.x, c.z - g.z) > 5.8) { const x = c.x - g.x, z = c.z - g.z, l = Math.hypot(x, z); k.isil = { x: x / l * .4, z: z / l * .4 }; } }
+        else { k.isil = isil(); if (G.v >= 1 && G.nis) bas(); else if (G.hedef < 1.4) { const y = o.kacYon(); if (SOLO) k.tik = y; else { k.isil = y; k.tik = y; } } else if (!G.nis) { if (G.hedef > 1.4) { if (ad) bas(); else k.tik = { x: 0, z: Math.sign(1.6 - o.tik.lz) }; } } else { const x = g.x - c.x, z = g.z - c.z, l = Math.hypot(x, z); k.tik = { x: x / l, z: z / l }; } }
+        A.adim(k); }
+      o.demir = 0; A.cik(); };
+    cek(1, [[19.5, 0.5]], -6, -20); A.kadar(() => G.hal === 'acik', 5); cek(0, [[20, 6], [26, 5], [28, -2], [34, -6], [39.6, -6.5]], 60, -10);
+    A.kadar(() => G.hal === 'dip', 20); A.git('tik', 34, 13); A.git('tik', 34, 11.6); al(27, 8); A.git('isil', 28, 10.4); A.bas('isil'); A.git('tik', 34, 9.3); A.git('isil', 40, 8); A.bas('isil'); A.git('tik', 34, 6.9); A.git('isil', 36.4, 5.6); A.bas('isil'); A.git('tik', 34, 4.1); A.bas('tik'); A.kadar(() => G.can === 0, 2);
+    A.git('tik', 34, 4.4); A.git('isil', 35, 4); A.kadar(() => G.hal === 'yuva', 20); A.git('tik', 34, -10); A.git('tik', 34.4, -11); A.git('isil', 33, -11); A.bas('tik'); A.gir(33.5, -13.5); }
 ];
 module.exports = { kos, PLAN, BOLUM };

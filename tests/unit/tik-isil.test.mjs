@@ -43,11 +43,54 @@ BOLUM.forEach((bolum, i) => {
   let sonuc;
   test(`${bolum.ad} iki kişiyle kazanılır`, () => { sonuc = kos(i, PLAN[i]); assert.equal(sonuc.son, 'kazandi'); });
   // Son gizli bölümde sekiz parıltı var; biri kalkanın ardında, onu bot kalkanı açıp alır.
-  const son = i === BOLUM.length - 1;
+  const son = bolum.ad === 'Ayın Arkası';
   test(`${bolum.ad} parıltılarının hepsi alınabilir`, () => {
     const parilti = new Oyun(bolum).nes.filter((n) => n.t === 'parilti');
     assert.equal(parilti.length, son ? 8 : 3);
     if (son) { assert.equal(sonuc.c, '8/8'); return; }
+    // Devin bölümünde ada batar, deniz boşalır; parıltıları bot yolda toplar.
+    if (bolum.boss?.ahtapot) { assert.equal(sonuc.c, '3/3'); return; }
     for (const n of parilti) assert.ok(alinir(bolum, n.id), `parıltı ${n.id} alınamıyor`);
   });
+});
+
+// Zıpkın saplı, gemi zincire bağlı. oyna(o) her karede oyuncunun girdisini verir.
+function zincir(oyna, tek) {
+  const o = new Oyun(BOLUM.find((b) => b.boss?.ahtapot));
+  const G = o.boss;
+  const g = o.gemi;
+  Object.assign(G, { can: 3, hal: 'cek', es: 0, nis: 1, hedef: 3.4 });
+  Object.assign(g, { x: 39, z: 3 });
+  o.demir = tek;
+  o.kayit = { p: g, lx: 0, lz: 1 };
+  for (const [k, lz] of [[o.tik, 1.9], [o.isil, -1]]) { Object.assign(k, { p: g, lx: 0, lz, y: g.y }); o.tasi(k); }
+  o.isil.ic = o.nes.find((n) => n.t === 'dumen' && n.p === g).id;
+  const c = o.B.boss.zincir[0];
+  let carpti = 0;
+  let kare = 0;
+  for (; kare < 60 * 30 && G.hal === 'cek'; kare++) {
+    const u = Math.hypot(g.x - c.x, g.z - c.z) || 1;
+    const q = oyna(o, { x: (g.x - c.x) / u, z: (g.z - c.z) / u }, Math.floor(kare / 12));
+    o.step({ tik: { x: 0, z: 0, a: 0, ...q.tik }, isil: { x: 0, z: 0, a: 0, ...q.isil } });
+    carpti += o.ev.filter((e) => e.k === 'carpti').length;
+    o.ev = [];
+  }
+  return { koptu: G.can === 2, carpti };
+}
+
+test('zincir: yalnız tuşa basan ya da kaçmayan oyuncu da sonunda koparır', () => {
+  assert.ok(zincir((o, d, a) => ({ tik: { a } }), true).koptu);
+  assert.ok(zincir((o, d) => ({ tik: d }), true).koptu);
+  assert.ok(zincir((o, d) => ({ tik: d, isil: d }), false).koptu);
+});
+
+test('zincir: kol inerken gemi yana kayarsa kol boşa iner', () => {
+  const kac = (o, d) => (o.boss.hedef < 0.9 ? o.kacYon() : d);
+  assert.deepEqual(zincir((o, d) => ({ tik: kac(o, d) }), true), { koptu: true, carpti: 0 });
+  assert.deepEqual(zincir((o, d) => ({ tik: d, isil: kac(o, d) }), false), { koptu: true, carpti: 0 });
+});
+
+test('zincir: iki kişilik oyunda tek kişi koparamaz', () => {
+  assert.equal(zincir((o, d, a) => ({ tik: { ...d, a } }), false).koptu, false);
+  assert.equal(zincir((o, d) => ({ isil: d }), false).koptu, false);
 });

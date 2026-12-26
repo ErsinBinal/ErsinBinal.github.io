@@ -150,7 +150,7 @@ const BOLUM = [
   },
   {
     ad: 'Batık', gez: 1, ozet: 'Sandığı alçak suda hendeğin ucuna itin. Su yükselince sandık yüzer, plakaya çıkarın.', gok: 'firtina', ates: 1, su: { y: -1.35, kat: { m: -.12, p: -.12 }, v: .6 },
-    giris: 'Kuma oturmuş eski bir gemi. Yelkeni çürümüş, dümeni sağlam. Çağıran ışık, resiflerin ötesinden bir kez daha yandı.',
+    giris: 'Kuma oturmuş eski bir gemi. Yelkeni yamalı, dümeni sağlam. Çağıran ışık, resiflerin ötesinden bir kez daha yandı.',
     son: 'Işıl dümeni bıraktı. Gemi yıllar sonra bir kıyıya yanaşmıştı. Güverteye bir kabuk düştü, içinde küçük bir ay ışığı vardı.',
     ipucu: 'Tik doğudaki rampadan hendeğe iner ve sandığı batıya iter. Tik yukarı çıktıktan sonra Işıl ay taşına girsin. Denizde kapıların zincir kristallerini Tik vurur, ikincisi kısa süre açık kalır.',
     parca: [
@@ -219,8 +219,28 @@ const BOLUM = [
       { x: 2, z: 14, y: .2, m: ['.,'] }, { x: -3, z: 17, y: .4, m: ['o.'], n: { o: P } }, { x: 12, z: 14, y: .3, m: ['.o'], n: { o: P } },
       { x: 5, z: -4, m: [' ... ', '..X..', ' ... '], n: { X: { t: 'cikis' } } }, { x: 7, z: -1, m: ['#'], kay: { s: 'hepsi', y: -1.7, sure: 1, kapi: 1 } }, { x: 6, z: -1, m: ['# #'] }
     ]
+  },
+  {
+    ad: 'Dipteki Dev', gez: 1, ozet: 'Kol Tik’in durduğu yere iner. Işıl mengenenin yuvasına girince kolu kıstırır.', gok: 'firtina', su: { y: -6.4, ilk: -.35, kat: { dolu: -.35 }, v: .8 },
+    boss: { ahtapot: 1, ev: { x: 7, z: -9 }, orta: { x: 34, z: 4 }, sinir: [0, 14], zincir: [{ x: 43, z: -1 }, { x: 24, z: -2 }], iner: { x: 34, z: 16 }, dip: { z: 0 }, kol: [{ x: 28, z: 10.4 }, { x: 40, z: 8 }, { x: 36, z: 5.6 }], yuva: { y: 4, z: -7 } },
+    asama: ['Tik mengenenin hizasında dursun, gölge belirince yana kaçsın. Işıl yuvadayken inen kol kıstırılır, Tik de kilidi açar.', 'Ada batıyor. İkiniz de gemiye binin.', 'Işıl gemiyi zincirli kayaya yanaştırsın. Tik zıpkının başına geçip zincire nişan alsın ve atsın. Saplanınca Tik asılsın, Işıl gemiyi kayadan uzağa sürsün. Kol inerken gemi yana kaysın, kol boşa insin. Gerilim dolunca zincir kopar.', 'Deniz çekildi, dev kuma oturdu. Artık saldırmıyor. Işıl kolların ışıklı ucunda parlasın, Tik altından geçip son kilide varsın.', 'Dev avucunu açtı, ikiniz de üstüne çıkın. Yukarıda Tik kolu çeksin, Işıl soluk yumurtaya girsin.'],
+    giris: 'Ay yanınca deniz uyandı. Dipte uyuyan da. Kolları ada boyunda, üstlerinde batık gemilerin zincirleri var. Kuyuya, küçük ışıklara doğru geliyor.',
+    son: 'Kuyudaki küçük ışıklar onun yavrularıymış. Tik ile Işıl’ı da annelerinin zincirlerini açsınlar diye çağırmışlar. Işıl en soluk yumurtaya dokundu, hepsi birden yandı. Dev, gözünü ilk kez kapattı.', sonBas: 'Dev uyudu',
+    ipucu: 'Dev, Tik’in ağır adımlarını duyar, Işıl’ı fark etmez. Yerdeki kolun içinden geçilmez, kilide iki yanından da uzanılır. Girdabın ortasına yaklaşmayın.',
+    parca: [
+      { x: 0, z: 0, m: [' U,.,. ...,.U. ', '.,,...,,....,,.', '..,.....,......', '...K..,,...K..,', ',,......,,.....', '.,,,....,....,,', '.....T..Y...,,.', '.S..,,...,,..U.', ' .,,.... ..,.. '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, K: { t: 'mengene' }, U: { t: 'sus' }, S: { t: 'soket', s: 'm1' } } },
+      { x: 11, z: 10, y: .1, m: [' . ', '.S,', ' , '], n: { S: { t: 'soket', s: 'm2' } } },
+      { x: 5, z: 9, m: ['.,.,.', ' ... '], kay: { s: 'b1', y: -26, sure: 2.6, dus: 1 } }, { x: -1, z: 2, m: ['.', ',', '.', '.'], kay: { s: 'b1', y: -26, sure: 3, dus: 1 } },
+      { x: 15, z: 2, y: -6, m: [' = ', '===', '=D=', '===', '=H=', '===', '==='], n: { D: { t: 'dumen' }, H: { t: 'kanca' } }, yuz: .15, sur: { x: [15, 50], z: [-9, 20], v: 4.6, s: 'b2' }, gemi: 1 },
+      { x: 42, z: -2, y: -1.2, m: ['232', '333', '23 '], kaya: 1 }, { x: 23, z: -3, y: -1.2, m: ['323', '333', ' 32'], kaya: 1 },
+      { cukur: 1, x: 26, z: -2, y: -6, m: ['    ,,,,,,,,,    ', '  ,,,,,,,,,,,,,  ', ' ,,,,,,,,,,,,,,, ', ' ,,,,,,,,,,,,,,, ', ',,,,,,,,,,,,,,,,,', ',,,,,,,,L,,,,,,,,', ',,,,,,,,,,,,,,,,,', ',,,,,,,,,,,,,,,,,', ',,,,,,,,,,,,,,,,,', ',,,,,,,,,,,,,,,,,', ',o,,,,,,,,,,,,,,,', ',,,,,,,,,,,,,,,,,', ',,,,,,,,,,,,,,,, ', ' ,,,,,,,,,,,,,,, ', '  ,,,,,,,,,,,,,  '], n: { L: { t: 'kilit' }, o: P } },
+      { el: 1, x: 32, z: 2, y: -5.75, m: [' ... ', '.....', '.....', '.....', ' ... '] },
+      { x: 30, z: -16, y: 4, kalin: 11, yuvasi: 1, m: ['  ..,..  ', ' .,...,. ', '....Y....', '.,......,', '.....V...', ',..,...,.', ' ..,.... '], n: { Y: { t: 'yuva', s: 'yv', yumurta: 1 }, V: { t: 'kol', s: 'yv' } } },
+      { x: -4, z: 7, y: .1, m: ['i,'], n: { i: { t: 'iz', s: 'z1' } } }, { x: -8, z: 8, m: [' ,.. ', '.,G.,', ' ,.. '], n: { G: { t: 'gorunum', g: 'kaptan' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } },
+      { x: 3, z: 12, y: .2, m: ['.o'], n: { o: P } }, { x: -5, z: 1, y: .3, m: ['o,'], n: { o: P } }, { x: 16, z: 11, y: .2, m: ['Y.'], n: { Y: { t: 'yurek' } } }
+    ]
   }
 ];
 // Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
-const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9], gizli: 11 }];
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }];
 if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };
