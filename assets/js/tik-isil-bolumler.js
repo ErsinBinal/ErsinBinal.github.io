@@ -5,8 +5,8 @@ const P = { t: 'parilti' };
 const BOLUM = [
   {
     ad: 'Uyanış', ozet: 'Işıl yuvaya girince köprü kalkar. Çıkış lambasına birlikte varın.', gok: 'safak',
-    giris: 'Gökyüzünün feneri söndü. Işığından geriye tek bir kıvılcım kaldı: Işıl. Rıhtımda uyuyan son bakım makinesini, Tik’i uyandırdı.',
-    son: 'Tik’in ekranı yandı. Işıl çevresinde bir tur attı. Fener çok yukarıda, ama artık iki kişiler.',
+    giris: 'Fenere giden köprüler inmiş, kapılar kapanmış. İlk köprüyü Işıl kaldıracak, ilk plakaya Tik basacak.',
+    son: 'Son kapı da açıldı. Işıl Tik’in çevresinde bir tur attı. Fener çok yukarıda, ama artık iki kişiler.',
     ipucu: 'Işıl boşluğun üstünden uçar ama orada yavaş yavaş söner. Tik ağırdır, plakalara basabilir. Parmaklıktan yalnız Işıl geçer.',
     parca: [
       { x: 1, z: 11, m: ['.......', '.,,..,.', ',,T.Y..', '.,.....', ' .,... '], n: { T: { t: 'tik' }, Y: { t: 'isil' } }, sus: 'rihtim' },
@@ -113,7 +113,7 @@ const BOLUM = [
   // --- 2. gezegen: Gelgit
   {
     ad: 'Kıyı', gez: 1, ozet: 'Ay taşı denizi kabartır. Yüksek su Tik’i kaldırır, alçak su Işıl’a yol açar.', gok: 'mercan', su: { y: -1.35, kat: { s1: -.35 }, v: .55 },
-    giris: 'Fener yandıktan sonra uzaktan bir ışık yanıt verdi. Güve ikisini sırtına aldı, bütün gece uçtu. Sabah bir denizin kıyısındaydılar. Deniz kıpırdamıyordu.',
+    giris: 'Fenere yanıt veren mavi ışık bu denizden gelmişti. Güve ikisini kıyıya bıraktı. Su kıpırdamıyor, ama kıyıdaki ay taşı hâlâ sıcak.',
     son: 'Ay taşına dokununca deniz bir soluk aldı ve geri çekildi. Burada fener yok, ama biri ışıkla onları çağırmıştı.',
     ipucu: 'Işıl ay taşındayken su yükselir, yüzen yapraklar da onunla kalkar. Işıl çıkınca su çekilir ve alçaktaki kayalar görünür. Su altındaki yuvaya girilemez.',
     parca: [

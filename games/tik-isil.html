@@ -46,6 +46,8 @@ button,input{font:inherit;color:inherit;touch-action:manipulation}button{cursor:
 #boss{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 1px 8px #000}#boss b{display:block;font-size:20px;margin-bottom:5px}#boss span{display:flex;gap:6px;justify-content:center}#boss i{width:46px;height:9px;border-radius:9px;background:#ff6a4a;box-shadow:0 0 12px #ff5a3a99;transition:background .5s,box-shadow .5s}#boss i.y{background:#ffffff30;box-shadow:none}body:not([data-k=""]) #boss{visibility:hidden}
 #halat{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);width:min(320px,70vw);height:16px;border-radius:99px;background:#241630cc;border:2px solid #fff6;overflow:hidden;pointer-events:none}#halat i{display:block;height:100%;background:var(--mut)}#halat[data-g="1"] i{background:var(--al)}#halat[data-g="2"]{border-color:#fff}#halat[data-g="2"] i{background:#6dff9a}
 #kas{position:fixed;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#070c1400 38%,#070c14b8 100%),#0a121c2e}
+#per{position:fixed;inset:0;background:#07050b;opacity:0;pointer-events:none}body[data-k=sahne]::before,body[data-k=sahne]::after{height:9vh}#sahne{position:fixed;inset:0;z-index:2;pointer-events:none}#shg{position:absolute;right:16px;top:calc(9vh + 12px);pointer-events:auto}
+#shy{position:absolute;left:50%;bottom:calc(9vh + 18px);transform:translateX(-50%);width:min(680px,calc(100vw - 36px));margin:0;text-align:center;font-size:22px;line-height:1.35;text-wrap:balance;text-shadow:0 2px 3px #000c,0 0 18px #000c;animation:shy .7s both}#shy::before{content:"";position:absolute;inset:-26px -60px;z-index:-1;background:radial-gradient(closest-side,#07050b80,#07050b00)}#shk{display:block;font:800 52px/1.1 "Baloo 2",system-ui,sans-serif}#shk.tik{color:var(--tu)}#shk.isil{color:var(--al)}@keyframes shy{from{opacity:0}}
 #halatY{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:17px;pointer-events:none;background:#241630cc;padding:2px 14px;border-radius:99px}body:not([data-k=""]) :is(#halat,#halatY){visibility:hidden}
 body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#0b0710;transition:height .5s;pointer-events:none;z-index:1}.sinema #ey{z-index:2}body::before{top:0}body::after{bottom:0}body.sinema::before,body.sinema::after{height:9vh}.sinema :is(#hud,#boss,#yan,#say,#joy,#deg,#isa){visibility:hidden}@media(prefers-reduced-motion:reduce){body::before,body::after{transition:none}}
 #yan{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:14px;color:var(--ink);pointer-events:none;white-space:nowrap;background:#24163099;padding:4px 14px;border-radius:99px}
@@ -62,12 +64,14 @@ h1{font:800 clamp(42px,9vw,76px)/1 "Baloo 2",system-ui,sans-serif;margin:0 0 10p
 .bb{background:var(--al);color:#2a1408;font-size:20px;min-height:56px;padding:0 34px;font-weight:700}.bb:hover{background:#ffc983}
 .st{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}#ogir{width:9.5em;text-align:center;text-transform:uppercase;letter-spacing:.12em;background:#241630e6;border:2px solid #fff6;border-radius:14px;min-height:48px;user-select:text;-webkit-user-select:text}#ogir::placeholder{letter-spacing:0;text-transform:none;color:var(--mut)}#okod{display:block;font:800 60px/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:.14em;margin:0 0 10px .14em;user-select:text;-webkit-user-select:text}[aria-pressed=true][data-b]{background:var(--tu);color:#0f2730}[aria-pressed=true][data-b=isil]{background:var(--al);color:#2a1408}
 #ev{display:inline-block;padding:10px;color:var(--ink);text-underline-offset:4px}#bek{position:fixed;inset:0;display:grid;place-items:center;background:#241a33;font-size:20px}
-@media(max-width:560px){#boss{bottom:auto;top:62px}#boss:not([hidden])~#say{top:118px}#halat{bottom:168px}#halatY{bottom:192px;font-size:15px}#boss i{width:34px;height:7px}#boss b{font-size:17px;margin-bottom:3px}.sr{grid-template-columns:1fr}.sr button{min-height:66px}#hud{left:10px;right:10px}#hud button{padding:0 10px;font-size:14px}#ad{display:none}#say{top:66px;font-size:15px}#lv{grid-template-columns:1fr 1fr}#pan p{font-size:17px}}
+@media(max-width:560px){#shy{font-size:18px}#shk{font-size:42px}#boss{bottom:auto;top:62px}#boss:not([hidden])~#say{top:118px}#halat{bottom:168px}#halatY{bottom:192px;font-size:15px}#boss i{width:34px;height:7px}#boss b{font-size:17px;margin-bottom:3px}.sr{grid-template-columns:1fr}.sr button{min-height:66px}#hud{left:10px;right:10px}#hud button{padding:0 10px;font-size:14px}#ad{display:none}#say{top:66px;font-size:15px}#lv{grid-template-columns:1fr 1fr}#pan p{font-size:17px}}
 </style>
 </head>
 <body data-k="menu">
 <canvas id="c" aria-label="Oyun alanı"></canvas>
 <div id="kas" aria-hidden="true"></div>
+<div id="per" aria-hidden="true"></div>
+<div id="sahne" hidden><p id="shy" role="status"><b id="shk" hidden></b><span id="shm"></span></p><button id="shg">Sahneyi geç</button></div>
 <div id="hud"><div><span id="ks" aria-label="Parıltı">0/3</span><span id="yk" aria-label="Yürek" hidden></span><span id="kim"></span><span id="ad"></span></div><div><button id="ip">İpucu</button><button id="so">Ses açık</button><button id="me">Mola</button></div></div>
 <div id="boss" hidden><b></b><span><i></i><i></i><i></i><i></i><i></i></span></div>
 <div id="halatY" hidden></div>
@@ -77,12 +81,12 @@ h1{font:800 clamp(42px,9vw,76px)/1 "Baloo 2",system-ui,sans-serif;margin:0 0 10p
 <div id="pan" hidden><div>
 <h1 id="pb">Tik ile Işıl</h1><p id="pt"></p>
 <div class="sr" data-g="menu"><button id="m3">Çevrim içi<small>Oda kur, arkadaşını çağır</small></button><button id="m2">Aynı ekran<small>Bir klavye, iki kişi</small></button><button id="m1">Tek başıma<small>İkisini sırayla yönet</small></button></div>
-<div class="st" data-g="menu"><button id="mdol">Dolap</button></div>
-<div id="dol" data-g="dolap"><h2>Tik</h2><div id="dotik"></div><h2>Işıl</h2><div id="doisil"></div></div>
+<div class="st" data-g="menu"><button id="mdol">Dolap</button><button id="mhik">Hikâye</button></div>
+<div id="hik" class="sr" data-g="hikaye"></div><div id="dol" data-g="dolap"><h2>Tik</h2><div id="dotik"></div><h2>Işıl</h2><div id="doisil"></div></div>
 <div data-g="oda"><p id="od" role="status"></p><div id="okur"><div class="st"><button id="okurb" class="bb">Oda kur</button></div><div class="st"><input id="ogir" maxlength="5" placeholder="Oda kodu" aria-label="Oda kodu" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="okatb">Katıl</button></div></div>
 <div id="ovar"><strong id="okod"></strong><div class="st"><button id="okop">Bağlantıyı kopyala</button><button id="ocik">Odadan çık</button></div><div id="osec"><p>Oda sahibi hangisi olacağını seçer.</p><div class="st"><button data-b="tik">Tik</button><button data-b="isil">Işıl</button></div></div><div class="st"><button id="obas" class="bb">Bölüm seç</button></div></div></div>
 <div id="lv" data-g="bolum"></div><p id="ps" data-g="son"></p>
-<div class="st"><button id="git" class="bb" data-g="giris son dur">Başla</button><button id="bas2" data-g="dur">Baştan başla</button><button id="muz" data-g="dur">Müzik açık</button><button id="geri" data-g="oda bolum dur son dolap">Geri</button></div>
+<div class="st"><button id="git" class="bb" data-g="giris son dur">Başla</button><button id="bas2" data-g="dur">Baştan başla</button><button id="muz" data-g="dur">Müzik açık</button><button id="geri" data-g="oda bolum dur son dolap hikaye">Geri</button></div>
 <a id="ev" data-g="menu" href="/#lab">Convivium’a dön</a>
 </div></div><div id="bek" role="status">Adalar yükleniyor…</div>
 <noscript><p style="position:fixed;bottom:0;padding:16px">Bu oyun JavaScript ister.</p></noscript>
@@ -95,10 +99,10 @@ addEventListener('error',function(e){if(!window.__tikIsil&&!/supabase/.test((e.t
 <script src="/assets/js/supabase-client.js?v=46"></script>
 <script src="/assets/js/three.min.js?v=1"></script>
 <script src="/assets/js/tik-isil-mantik.js?v=4"></script>
-<script src="/assets/js/tik-isil-bolumler.js?v=4"></script>
+<script src="/assets/js/tik-isil-bolumler.js?v=5"></script>
 <script src="/assets/js/tik-isil-ag.js?v=1"></script>
 <script src="/assets/js/tik-isil-muzik.js?v=2"></script>
 <script src="/assets/js/tik-isil-cizim.js?v=5"></script>
-<script src="/assets/js/tik-isil.js?v=5"></script>
+<script src="/assets/js/tik-isil.js?v=6"></script>
 </body>
 </html>

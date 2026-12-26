@@ -23,7 +23,15 @@ for (const [ad, ekran] of [
       await expect(page.locator('#ev')).toHaveAttribute('href', '/#lab');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       if (ad === 'mobil') await expect(page.locator('#m2')).toBeHidden();
+      // Ilk giriste acilis sahnesi oynar: dokunma ilerletir, dugme gecer.
       await page.locator('#m1').click();
+      const sahne = () => page.evaluate(() => window.__tikIsil.sahne);
+      await expect.poll(sahne).toEqual({ n: 0, i: 0 });
+      await expect(page.locator('#shm')).toContainText('fener');
+      await page.locator('#c').click({ position: { x: 150, y: 300 } });
+      await expect.poll(async () => (await sahne()).i).toBeGreaterThan(0);
+      await page.locator('#shg').click();
+      await expect(page.locator('#sahne')).toBeHidden();
       await expect(page.locator('#lv button')).toHaveCount(13);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
@@ -51,7 +59,7 @@ for (const [ad, ekran] of [
 
 test('gelgit, gizli bolum ve dolap: kayittaki ilerlemeye gore acilir', async ({ page }) => {
   const hatalar = [];
-  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 0 } }, a: { 0: 1, 2: 1, 4: 1 }, g: { pas: 1 }, y: 2, ses: 0 })));
+  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 0 } }, a: { 0: 1, 2: 1, 4: 1 }, g: { pas: 1 }, y: 2, ses: 0, h: { 0: 1 } })));
   await ac(page, hatalar);
   await page.locator('#mdol').click();
   await page.locator('#dotik [data-id=pas]').click();
@@ -60,7 +68,10 @@ test('gelgit, gizli bolum ve dolap: kayittaki ilerlemeye gore acilir', async ({ 
   await page.locator('#m1').click();
   await expect(page.locator('#lv button').nth(6)).toBeEnabled();
   await expect(page.locator('#lv button').nth(12)).toBeDisabled();
+  // Yeni gezegenin ilk bolumunden once gecis sahnesi oynar.
   await page.locator('#lv button').nth(7).click();
+  await expect.poll(() => page.evaluate(() => window.__tikIsil.sahne && window.__tikIsil.sahne.n)).toBe(1);
+  await page.keyboard.press('Escape');
   await expect(page.locator('#pb')).toHaveText('Kıyı');
   await page.locator('#git').click();
   await expect(page.locator('#yk')).toHaveText('2');
@@ -70,7 +81,7 @@ test('gelgit, gizli bolum ve dolap: kayittaki ilerlemeye gore acilir', async ({ 
 
 test('boss bolumu acilir: can gostergesi ve ilk asama gorunur', async ({ page }) => {
   const hatalar = [];
-  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 4: { t: 30, c: 0 } }, ses: 0 })));
+  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 4: { t: 30, c: 0 } }, ses: 0, h: { 0: 1 } })));
   await ac(page, hatalar);
   await page.locator('#m1').click();
   await page.locator('#lv button').nth(5).click();
@@ -88,7 +99,7 @@ test('ikinci boss: dev denizden cikar, eylem tusu sekansi gecer, sesler yuklenir
   const hatalar = [];
   const sesler = [];
   page.on('response', (r) => { if (/audio\/tik-isil/.test(r.url())) sesler.push(r.status()); });
-  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 0 }, 9: { t: 30, c: 0 } } })));
+  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 0 }, 9: { t: 30, c: 0 } }, h: { 0: 1, 1: 1 } })));
   await ac(page, hatalar);
   await page.locator('#m1').click();
   await page.locator('#lv button', { hasText: 'Dipteki Dev' }).click();
@@ -150,6 +161,9 @@ test('cevrim ici oda: iki sayfa ayni dunyayi gorur', async ({ context }) => {
   await expect(konuk.locator('#obas')).toBeHidden();
   await ev.locator('#obas').click();
   await ev.locator('#lv button').first().click();
+  // Acilis sahnesi iki ekranda oynar; biri gecince ikisi de gecer.
+  await expect.poll(() => konuk.evaluate(() => window.__tikIsil.acik)).toBe('sahne');
+  await ev.locator('#shg').click();
   await expect(konuk.locator('#pb')).toHaveText('Uyanış');
   await konuk.locator('#git').click();
   await expect(ev.locator('#pan')).toBeHidden();
