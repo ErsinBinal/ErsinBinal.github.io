@@ -32,7 +32,7 @@ for (const [ad, ekran] of [
       await expect.poll(async () => (await sahne()).i).toBeGreaterThan(0);
       await page.locator('#shg').click();
       await expect(page.locator('#sahne')).toBeHidden();
-      await expect(page.locator('#lv button')).toHaveCount(16);
+      await expect(page.locator('#lv button')).toHaveCount(17);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
       await expect(page.locator('#pb')).toHaveText('Uyanış');
@@ -142,6 +142,27 @@ test('cicek dunyasi: gecis sahnesi, karakter secimi ve yetenek alma', async ({ p
   await expect(page.locator('#pb')).toHaveText('Pembe Işık');
   await page.locator('#git').click();
   await expect(page.locator('#pan')).toBeHidden();
+  expect(hatalar).toEqual([]);
+});
+
+test('ucuncu boss: sogut uyanir, kovalar ve sonunda guler', async ({ page }) => {
+  const hatalar = [];
+  await page.addInitScript(() => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: { 5: { t: 30, c: 3 }, 12: { t: 30, c: 3 }, 15: { t: 30, c: 3 } }, ses: 0, h: { 0: 1, 1: 1, 2: 1 } })));
+  await ac(page, hatalar);
+  await page.locator('#m1').click();
+  await page.locator('#lv button', { hasText: 'Ağlayan Söğüt' }).click();
+  await expect.poll(() => page.evaluate(() => window.__tikIsil.sahne && window.__tikIsil.sahne.n)).toBe(3);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#pb')).toHaveText('Ağlayan Söğüt');
+  await page.locator('#git').click();
+  await expect(page.locator('#boss i:not(.y)')).toHaveCount(5);
+  await expect.poll(() => page.evaluate(() => window.__tikIsil.S.boss.hal), { timeout: 60000 }).toBe('kovala');
+  await page.evaluate(() => { const { S } = window.__tikIsil; S.boss.can = 0; S.shal('acil', 0); });
+  await expect(page.locator('#pb')).toHaveText('Söğüt güldü', { timeout: 60000 });
+  await page.locator('#git').click();
+  await expect.poll(() => page.evaluate(() => window.__tikIsil.sahne && window.__tikIsil.sahne.n)).toBe(4);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#lv button', { hasText: 'Ağlayan Söğüt' })).toBeVisible();
   expect(hatalar).toEqual([]);
 });
 

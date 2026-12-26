@@ -48,8 +48,8 @@ BOLUM.forEach((bolum, i) => {
     const parilti = new Oyun(bolum).nes.filter((n) => n.t === 'parilti');
     assert.equal(parilti.length, son ? 8 : 3);
     if (son) { assert.equal(sonuc.c, '8/8'); return; }
-    // Devin bölümünde ada batar, deniz boşalır; parıltıları bot yolda toplar.
-    if (bolum.boss?.ahtapot) { assert.equal(sonuc.c, '3/3'); return; }
+    // Devin ve söğüdün bölümünde zemin değişir; parıltıları bot yolda toplar.
+    if (bolum.boss?.ahtapot || bolum.boss?.sogut) { assert.equal(sonuc.c, '3/3'); return; }
     for (const n of parilti) assert.ok(alinir(bolum, n.id), `parıltı ${n.id} alınamıyor`);
   });
 });
@@ -93,4 +93,49 @@ test('zincir: kol inerken gemi yana kayarsa kol boşa iner', () => {
 test('zincir: iki kişilik oyunda tek kişi koparamaz', () => {
   assert.equal(zincir((o, d, a) => ({ tik: { ...d, a } }), false).koptu, false);
   assert.equal(zincir((o, d) => ({ isil: d }), false).koptu, false);
+});
+
+// Söğüdün çayırı: iki karakter de meydanda, söğüt istenen aşamada.
+function sogut(can, hal, tik, isil) {
+  const o = new Oyun(BOLUM.find((b) => b.boss?.sogut));
+  const p = o.par.find((q) => q.b.meydan);
+  for (const [k, [x, z]] of [[o.tik, tik], [o.isil, isil]]) { Object.assign(k, { x, z, y: p.y }); o.bagla(k, p); }
+  o.boss.can = can;
+  o.shal(hal, 0);
+  return o;
+}
+
+test('söğüt: yanlış çiçek ezgiyi baştan başlatır, doğru sıra avutur', () => {
+  const o = sogut(4, 'dinle', [53, 3], [53, -3]);
+  const cal = (no) => {
+    const n = o.nes.find((q) => q.t === 'nota' && q.no === no);
+    const kisi = o[n.kim];
+    Object.assign(kisi, o.yer(n));
+    o.cal(n.kim, kisi);
+  };
+  const [ilk, ...kalan] = o.ezgi;
+  cal(ilk);
+  assert.equal(o.boss.tur, 1);
+  cal(4);
+  assert.deepEqual([o.boss.hal, o.boss.tur], ['yanlis', 0]);
+  o.shal('dinle', 0);
+  for (const no of [ilk, ...kalan]) cal(no);
+  assert.equal(o.boss.can, 3);
+});
+
+test('söğüt: Işıl rüzgârda yalnız Tik\'in arkasındayken korunur', () => {
+  const o = sogut(2, 'esinti', [53, -9], [53, -7.8]);
+  assert.equal(o.siperde(), true);
+  o.isil.z = -10.5;
+  assert.equal(o.siperde(), false);
+});
+
+test('çevrim içi: çiçek dünyasında konuk Tik kendi dönüş noktasını korur', () => {
+  const bolum = BOLUM.find((b) => b.bahce);
+  const ev = new Oyun(bolum);
+  const konuk = new Oyun(bolum);
+  konuk.isil.uzak = 1;
+  konuk.kayit = { p: konuk.par[1], lx: 0.5, lz: 0.5 };
+  konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
+  assert.deepEqual([konuk.kayit.p.i, konuk.kayit.lx], [1, 0.5]);
 });

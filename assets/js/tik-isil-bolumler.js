@@ -298,8 +298,32 @@ const BOLUM = [
       { x: 9, z: -34, m: [' , ', ',L,', ',,,'], n: { L: { t: 'kol', s: 'g1' } } }, { x: 15, z: -29, m: ['K', 'K', 'K'], n: { K: { t: 'kabuk', s: 'k2' } }, kay: { s: 'k2', y: -4, sure: .8 }, kok: 1 }, { x: 17, z: -29, m: ['#', '#', '#'], kay: { s: 'g1', y: -4, sure: .9 }, kok: 2 },
       { x: 18, z: -25, m: ['s,'], n: { s: { t: 'tohum', s: 'c6', sure: 9, yem: 1 } } }, { x: 24, z: -31, m: [' .,,. ', '.,,,,.', ',,,,,,', ',,,X,,', ',,,,,,', '.,,,,.', ' .,,. '], n: { X: { t: 'cikis' } } }
     ]
+  },
+  {
+    ad: 'Ağlayan Söğüt', bahce: 1, evre: 1, yet: { tik: 1, isil: 1 }, ozet: 'Karanlık arkadan geliyor, sağa koşun! Işıl yaprak köprüleri açsın, Tik boşlukları itkiyle geçsin.', gok: 'solgun',
+    boss: { sogut: 1, ev: { x: -9, z: -11 }, on: -13, dur: 44, kok: { x: 53, z: -20.5 }, kolboy: 6.6, yol: { x: 53, z: [-15.5, -7] }, ezgi: [[0, 1, 2], [3, 0, 5, 4]] },
+    asama: ['Karanlık arkadan geliyor, sağa koşun! Işıl yaprak köprüleri açsın, Tik boşlukları itkiyle geçsin, kabukları kırsın.', 'Söğüt bir ninni mırıldanıyor. Hangi çiçekler parlıyorsa aynı sırayla siz de çalın. Mavi çanlar Tik’in, pembe çiçekler Işıl’ın.', 'Hıçkırığı rüzgâr olup esiyor. Tik önden yürüsün, Işıl tam arkasında kalsın. Rüzgâr dinince ilerleyin, diken toplarından yana kaçın.', 'Kabuk kırıldı, kalbi göründü. Tik ona sarılsın, Işıl kalbine girsin.'],
+    giris: 'Kararan çiçeklerin ortasında koca bir söğüt duruyor. Ağlıyor. Her gözyaşında bir çiçek daha soluyor. “Bize kızgın mı?” dedi Tik. “Hayır,” dedi Işıl. “Çok uzun zaman yalnız kalmış. Ama bizi görmeden önce… koş!”',
+    son: 'Fener söndüğünden beri kimse gelmez sanmış. Çiçekleri tek tek dikmiş, belki biri görür de uğrar diye. Işıl’ı çağıran pembe ışık da oymuş. “Bir daha haber ver,” dedi Tik. “Geliriz.” Söğüt güldü. Bütün orman çiçek açtı.', sonBas: 'Söğüt güldü',
+    ipucu: 'Söğüde vurulmaz, o avutulur. Ninnide takılırsanız biraz bekleyin, sıradaki çiçek kendini belli eder. Dönen kökün üstünden Tik itkiyle geçer.',
+    parca: [
+      { x: -4, z: -3, m: [' .,,,. ', '.,,,,,,', '.,,T,,,', ',,,Y,,f', '.,,,,,,', ' ,,.,. '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, f: { t: 'tohum', s: 'f1', sure: 7 } } },
+      { x: 3, z: -1, m: [',,,,', ',,,,'], kay: { s: 'f1', y: 0, sure: .5, gizli: 1 }, bitki: 1 },
+      { x: 7, z: -3, m: [',,,#. ', ',,,#,.', ',,,K,,', ',,,K,,', ',,,#,.', ' ,,#. '], n: { K: { t: 'kabuk', s: 'k1' } } },
+      { x: 15, z: -5, m: [' .,,,.', '.,,,,,', ',,,,,,', ',,,,,s', ',,,,,,', ',,,,. ', '.,,.  '], n: { s: { t: 'tohum', s: 'f2', sure: 7 } } },
+      { x: 21, z: -3, m: [',,,,', ',,,,'], kay: { s: 'f2', y: 0, sure: .5, gizli: 1 }, bitki: 1 },
+      { x: 25, z: -5, m: [' .,,,', '.,,,,', ',,,,,', ',,,,,', '.,,,.'] },
+      { x: 32, z: -4, m: ['.,.', ',,,', ',,,', '.,.'] },
+      { x: 37, z: -4, m: [' ,,#.', ',,,#,', ',,,K,', ',,,K,', '.,,#s'], n: { K: { t: 'kabuk', s: 'k2' }, s: { t: 'tohum', s: 'f3', sure: 8 } } },
+      { x: 42, z: -2, m: [',,,,', ',,,,'], kay: { s: 'f3', y: 0, sure: .5, gizli: 1 }, bitki: 1 },
+      { x: 46, z: -7, meydan: 1, m: ['     .,,,.     ', '   .,,,,,,,.   ', '  ,,,,,,,,,,,  ', ' .,,,e,,,d,,,. ', ' ,,,,,,,,,,,,, ', '.,,,,,,,,,,,,,.', ',,,,,,,,,,,,,,,', ',,c,,,,#,,,,b,,', ',,,,,,,,,,,,,,,', '.,,,,,,,,,,,,,.', ' ,,,,,,,,,,,,, ', ' .,,,f,,,a,,,. ', '  ,,,,,,,,,,,  ', '   .,,,,,,,.   ', '     .,,,.     '], n: { a: { t: 'nota', kim: 'tik', no: 0 }, b: { t: 'nota', kim: 'isil', no: 1 }, d: { t: 'nota', kim: 'tik', no: 2 }, e: { t: 'nota', kim: 'isil', no: 3 }, c: { t: 'nota', kim: 'tik', no: 4 }, f: { t: 'nota', kim: 'isil', no: 5 } } },
+      { x: 51, z: -15, m: [',,,,,', ',,,,,', ',,,,,', ',,,,,', ',,,,,', ',,,,,', ',,,,,', ',,,,,'], kay: { s: 'r1', y: 0, sure: 2.4, gizli: 1 } },
+      { x: 50, z: -19, m: ['  ,H,  ', ' ,,,,, ', '##KKK##', '.,,,,,.'], n: { K: { t: 'kabuk', s: 'kk' }, H: { t: 'yuva', s: 'kv', kalp: 1 } } },
+      { x: 17, z: 4, y: .1, m: ['o,', ',.'], n: { o: P } }, { x: 62, z: 4, y: .1, m: [',o', '.,'], n: { o: P } }, { x: 47, z: -12, y: .1, m: ['o,', ',.'], n: { o: P } },
+      { x: 43, z: 7, y: .1, m: [',i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: 40, z: 9, m: [' ,, ', ',H,,', ' ,, '], n: { H: { t: 'yurek' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } }
+    ]
   }
 ];
 // Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
-const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15] }];
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }];
 if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };
