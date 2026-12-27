@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="KVKK Aydınlatma Metni | Convivium">
   <meta name="twitter:description" content="Convivium kişisel verilerin korunması (KVKK) aydınlatma metni ve açık rıza bilgilendirmesi.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://*.supabase.co; object-src 'none'; base-uri 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
   <meta name="theme-color" content="#00ff00">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
   <link rel="stylesheet" href="/assets/css/common.css">
@@ -134,6 +134,12 @@
         tarafından anlık olarak görülür ve geçici bir rumuzla ("wanderer-xxxx")
         ilişkilendirilir. Bu kanalda kişisel veri işlenmesi kalıcı değildir.
       </div>
+      <div class="legal-note">
+        Sitede o an kaç kişinin olduğunu saymak için açık olan her tarayıcı, sayfa
+        açık kaldığı sürece adsız bir bağlantı kurar. Bu bağlantıda ad, hesap ya da
+        gezdiğiniz sayfa gönderilmez; sayı <strong>saklanmaz</strong>, bağlantı
+        kapanınca silinir.
+      </div>
       <p>
         Bir ihlal bildirimi (hakaret, tehdit, taciz vb.) aldığımızda veya yetkili
         mahkeme/savcılık/idari merci talebi olduğunda, ilgili sohbet kayıtlarına
@@ -189,5 +195,6 @@
     </main>
   </div>
   <script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/canli-sayac.js?v=1" defer></script>
 </body>
 </html>

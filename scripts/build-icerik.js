@@ -531,7 +531,7 @@ function sayfaUret(kayit) {
   <link rel="canonical" href="${kacis(kanonik)}">
   <link rel="alternate" type="application/rss+xml" title="${kacis(FEED_BASLIK)}" href="${FEED_YOL}">
   <meta name="robots" content="index, follow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; form-action 'none'">
 
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="${kacis(baslik)}">
@@ -604,6 +604,7 @@ ${JSON.stringify({
   </script>
 ${yorumlu ? `  <script src="/assets/js/supabase-config.js"></script>
   <script src="/assets/js/yorum.js" defer></script>` : ''}
+  <script src="/assets/js/canli-sayac.js?v=1" defer></script>
 </body>
 </html>
 `;
