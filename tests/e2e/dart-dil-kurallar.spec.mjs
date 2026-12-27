@@ -146,7 +146,12 @@ test('pub ayar dugmeleri ok sesi cikarir, klasikte eski ses kalir', async ({ pag
   for (const s of ['.dart-auth-red .pub-degistir', '#redCpuGrid [data-cpu-id="price"]', '[data-spiker="en"]', '.dart-rule-toggle', '#pubUzak', '.dart-status-panel [data-kural-ac]', '.dart-kurallar button', '#pubBasla']) {
     if (s === '.dart-rule-toggle') { await page.locator('[data-mode="x01"]').click(); await ses(); }
     await page.locator(s).click();
-    expect(await ses(), s).toEqual([ok]);
+    const calan = await ses();
+    // Maci baslatan dugmede ok sesinin ardindan spiker ve salon sesi de gelebilir.
+    if (s === '#pubBasla') {
+      expect(calan[0], s).toBe(ok);
+      expect(calan.slice(1), s).not.toContain(ok);
+    } else expect(calan, s).toEqual([ok]);
   }
   expect(await page.evaluate(() => window.__hizli)).toBeGreaterThan(5); // gecikmesiz yol kullanılıyor
   await page.locator('.pub-ayar').click();
