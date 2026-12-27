@@ -232,3 +232,37 @@ test('cevrim ici oda: iki sayfa ayni dunyayi gorur', async ({ context }) => {
   await expect.poll(() => ev.evaluate(x)).toBeGreaterThan(once + 0.8);
   expect(hatalar).toEqual([]);
 });
+
+const bitmis = (n) => localStorage.setItem('tik-isil.v1', JSON.stringify({ b: Object.fromEntries(Array.from({ length: n }, (_, i) => [i, { t: 30, c: 3 }])), ses: 0, h: { 0: 1 } }));
+
+test('mor gece ve onceki gunler: oyunu bitirmeyen goremez', async ({ page }) => {
+  const hatalar = [];
+  await page.addInitScript(bitmis, 23);
+  await ac(page, hatalar);
+  await expect(page.locator('#mtur, #mbon')).toHaveCount(0);
+  await page.locator('#m1').click();
+  await expect(page.locator('#lv button')).toHaveCount(25);
+  expect(await page.locator('body').innerText()).not.toMatch(/Mor Gece|Önceki Günler|Son Vardiya|İlk Işık/);
+  expect(hatalar).toEqual([]);
+});
+
+test('mor gece ve onceki gunler: oyunu bitiren menuden acar', async ({ page }) => {
+  const hatalar = [];
+  await page.addInitScript(bitmis, 25);
+  await ac(page, hatalar);
+  await page.locator('#mtur').click();
+  await expect(page.locator('#pb')).toHaveText('Mor Gece');
+  // Onceki Gunler, Mor Gece acikken de menuden bulunur.
+  await page.locator('#mbon').click();
+  await expect(page.locator('#lv .bon')).toHaveCount(2);
+  for (const [ad, n] of [['Son Vardiya', 11], ['İlk Işık', 13]]) {
+    await page.locator('#lv .bon', { hasText: ad }).click();
+    await expect.poll(() => page.evaluate(() => window.__tikIsil.sahne && window.__tikIsil.sahne.n)).toBe(n);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#pb')).toHaveText(ad);
+    await page.locator('#git').click();
+    await page.locator('#me').click();
+    await page.locator('#geri').click();
+  }
+  expect(hatalar).toEqual([]);
+});

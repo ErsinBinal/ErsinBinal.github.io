@@ -12,9 +12,16 @@
     <description>Ersin Binal'in sitesine yeni ne geldiyse: özellikler, oyunlar ve denemeler.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sun, 27 Dec 2026 13:59:17 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 19:25:41 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: Mor Gece ve Önceki Günler</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-27-tik-ile-isil-mor-gece-ve-onceki-gunler</guid>
+      <pubDate>Sun, 27 Dec 2026 19:25:41 +0000</pubDate>
+      <description>Oyunu bitirenlere iki kapı açıldı. Mor Gece'de yolu ters baştan yürüyün, mor kıvılcımı yakalayıp eski bir mektubu tamamlayın. Önceki Günler'de Tik'in neden kapandığını ve fenerin ışığının neden söndüğünü oynayın.</description>
+    </item>
     <item>
       <title>Yeni oyun: Kül Hattı Neo</title>
       <link>https://ersinbinal.github.io/games/kul-hatti-neo.html</link>
