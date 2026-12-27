@@ -166,6 +166,11 @@ it(a, 3, 5.4, .15); it(a, 3, 3.1, .25); A.git('isil', 4.3, 4); while (!a.hal) { 
   (A, o) => {
     A.git('isil', -10, 3); A.git('isil', -17, 2); A.git('isil', -9, 3); A.git('isil', -7, -7, 25); A.git('isil', 0, -9.5, 25); A.git('isil', 1, -16); A.git('isil', 0, -9.5); A.git('isil', 9, -2, 25); A.git('isil', 16, 1); A.git('isil', 9, 3);
     const S = o.t + 170, z = { tik: 0, isil: 0 }; while (!o.son) { if (o.t > S) throw Error('kalp ' + o.boss.hal + ' can' + o.boss.can + ' v' + o.boss.v.toFixed(2) + ' hz' + o.boss.hz.toFixed(2)); const g = {}; for (const k of ['tik', 'isil']) { const q = o.kalpEs(k); if (o.boss.hal === 'sus' && k === 'tik' && Math.hypot(q.x, q.z) < .1 && o.t - z.tik > 2) q.a = true; if (q.a && o.t - z[k] > .4) { z[k] = o.t; A.a2[k](); } g[k] = { x: q.x, z: q.z }; } A.adim(g); }
+  },
+  // Bekçi
+  (A, o) => {
+    A.kadar(() => o.boss.hal === 'at', 9); A.git('isil', -10, 2); A.git('isil', -13, 1); A.git('isil', -8, 1); A.git('isil', 8, 3); A.git('isil', 12.5, 3); A.git('isil', 8, 3); A.git('isil', -7, -4); A.git('isil', -8.5, -9); A.git('isil', -6, -3);
+    const S = o.t + 170, z = { tik: 0, isil: 0 }; while (!o.son) { if (o.t > S) throw Error('bekçi ' + o.boss.hal + ' can' + o.boss.can + ' tur' + o.boss.tur); const g = {}; for (const k of ['tik', 'isil']) { const q = o.bekciEs(k); if (q.a && o.t - z[k] > .45) { z[k] = o.t; A.a2[k](); } g[k] = { x: q.x, z: q.z }; } A.adim(g); }
   }
 ];
 module.exports = { kos, PLAN, BOLUM };

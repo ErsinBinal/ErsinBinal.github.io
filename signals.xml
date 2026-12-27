@@ -12,9 +12,16 @@
     <description>Ersin Binal'in sitesine yeni ne geldiyse: özellikler, oyunlar ve denemeler.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sun, 27 Dec 2026 10:03:55 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 10:52:46 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: Bekçi, büyük final ve Epilog</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-27-tik-ile-isil-bekci-buyuk-final-ve-epilog</guid>
+      <pubDate>Sun, 27 Dec 2026 10:52:46 +0000</pubDate>
+      <description>Kalbin kapısında dağ kadar bir taş dev oturuyor. Taşlarından merdiven dizin, kulaklarındaki tozu açın, gözü açıkken kıpırdamayın. Ardından hikâyenin finali büyüdü, sonuna da bir epilog eklendi.</description>
+    </item>
     <item>
       <title>Terminalde arama düzeldi</title>
       <link>https://ersinbinal.github.io/</link>

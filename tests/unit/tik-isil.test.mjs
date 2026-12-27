@@ -241,3 +241,53 @@ test('dünyanın kalbi: çevrim içi konuk sonuna kadar izler', () => {
   konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
   assert.equal(ev.son, 'kazandi'); assert.equal(konuk.son, 'kazandi');
 });
+
+const bekciKur = (hal, ek = {}) => { const o = new Oyun(BOLUM[24]); o.bekciHal(hal, 1); Object.assign(o.boss, ek); return o; };
+const bekciOyna = (o, sn, secim) => {
+  const c = { tik: 0, isil: 0 };
+  for (let i = 0; i < sn * 60 && !o.son; i++) {
+    const g = {};
+    for (const k of ['tik', 'isil']) { const q = secim(o, k, i); if (q.a) c[k]++; g[k] = { x: q.x || 0, z: q.z || 0, a: c[k] }; }
+    o.step(g); o.ev = [];
+  }
+  return o;
+};
+
+test('bekçi: hiçbir şey yapmadan ya da gelişigüzel basarak ilerlenmez', () => {
+  for (const secim of [() => ({}), (b, k, i) => ({ a: i % 20 === 0 })]) {
+    const o = bekciOyna(bekciKur('at'), 60, secim);
+    assert.equal(o.boss.can, 3); assert.ok(!o.son);
+  }
+});
+
+test('bekçi: Işıl kaynatmazsa konan taş dağılır', () => {
+  const o = bekciKur('at');
+  let en = 0;
+  bekciOyna(o, 60, (b, k, i) => { en = Math.max(en, b.boss.tur); return k === 'isil' ? { x: -1 } : { ...b.bekciEs('tik'), a: b.bekciEs('tik').a && i % 30 === 0 }; });
+  assert.ok(en >= 1, 'taş hiç konmadı'); assert.ok(en < 5, 'Işıl olmadan merdiven tamamlandı');
+});
+
+test('bekçi: göz açıkken yürüyen geri savrulur', () => {
+  const o = bekciKur('bak', { can: 1 });
+  bekciOyna(o, 20, (b, k) => (k === 'tik' ? { z: -1 } : {}));
+  assert.equal(o.boss.hal, 'bak');
+});
+
+test('bekçi: gecikmeli çevrim içi oyunda konuk Tik taşı yakalar, oyun iki tarafta da biter', () => {
+  const ev = new Oyun(BOLUM[24]); const konuk = new Oyun(BOLUM[24]);
+  ev.tik.uzak = 1; konuk.isil.uzak = 1;
+  const c = { tik: 0, isil: 0 }; const z = { tik: -9, isil: -9 }; const kisi = []; const durum = []; const basis = [];
+  const GEC = 18;
+  for (let i = 0; i < 60 * 200 && !(ev.son && konuk.son); i++) {
+    const g = {};
+    for (const [ad, o] of [['isil', ev], ['tik', konuk]]) { const q = o.bekciEs(ad); if (q.a && o.t - z[ad] > .45) { z[ad] = o.t; c[ad]++; } g[ad] = { x: q.x, z: q.z, a: c[ad] }; }
+    basis.push(g); const eski = basis[Math.max(0, i - 8)];
+    if (!ev.son) ev.step({ isil: g.isil, tik: eski.tik });
+    konuk.step({ isil: eski.isil, tik: g.tik }); ev.ev = []; konuk.ev = [];
+    if (i % 4 === 0) kisi.push([i, JSON.stringify([ev.kisiYaz(ev.isil), konuk.kisiYaz(konuk.tik)])]);
+    if (i % 6 === 0) durum.push([i, JSON.stringify(ev.yaz())]);
+    while (kisi.length && kisi[0][0] <= i - GEC) { const [a, b] = JSON.parse(kisi.shift()[1]); konuk.kisiOku(konuk.isil, a); ev.kisiOku(ev.tik, b); }
+    while (durum.length && durum[0][0] <= i - GEC) konuk.oku(JSON.parse(durum.shift()[1]));
+  }
+  assert.equal(ev.son, 'kazandi'); assert.equal(konuk.son, 'kazandi');
+});

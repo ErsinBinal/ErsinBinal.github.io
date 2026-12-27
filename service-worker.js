@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v315';
+const CACHE_NAME = 'convivium-v316';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar

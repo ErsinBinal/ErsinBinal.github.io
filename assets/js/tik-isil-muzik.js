@@ -34,7 +34,9 @@ window.TikIsilMuzik = (function () {
     // Kökler: tahta gibi kuru vuruş, toprak altı. Işıktan İp: sallanan 6/8. Dünyanın Kalbi: davulu kalp çalar, müzik yalnız nefes alır
     { bpm: 86, kok: 38, mod: DOR, akor: [0, 0, 3, 1], v: { k: 'x.....x...o.x...x.....x..o......', s: '......o.....x..o......o.....x.o.', h: 'x..x..x..x..x.x.x..x..x..x..x.xo' }, bas: '0-----3-..0-....0-----5-..4-3-..', nota: '7..9....11...9..7..4....7.......', asit: 0, kes: 850, ortam: 'atolye', ton: .4 },
     { bpm: 108, kok: 36, mod: MIN, akor: [0, 5, 3, 4], v: { k: 'x..x..x..x..x.x.x..x..x..x..x.o.', s: '......x...........x.....o.x...x.', h: 'x.ox.ox.ox.ox.oxx.ox.ox.ox.ox.ox' }, bas: '0-.0-.0-.3-.4-..0-.0-.0-.5-.4-..', nota: '7..9..11..14..11..9..7..4..7....', asit: '0..0..7..0..3..00..0..9..0..7.5.', kes: 1350, ortam: 'atolye', ton: .6 },
-    { bpm: 60, kok: 36, mod: LID, akor: [0, 1, 0, 4], v: { k: '................................', s: '................................', h: '................................' }, bas: 0, nota: '9.......7.......11......7...4...', asit: 0, kes: 1200, ortam: 'uzay', ton: .9 }
+    { bpm: 60, kok: 36, mod: LID, akor: [0, 1, 0, 4], v: { k: '................................', s: '................................', h: '................................' }, bas: 0, nota: '9.......7.......11......7...4...', asit: 0, kes: 1200, ortam: 'uzay', ton: .9 },
+    // Bekçi: ağır, seyrek davul; taş gibi bas
+    { bpm: 74, kok: 33, mod: DOR, akor: [0, 0, 3, 5], v: { k: 'x.....o.x.......x.....o.x..o....', s: '........x...............x.....o.', h: '....o.......o.......o.......o.oo' }, bas: '0-------0---3-..0-------5---4-..', nota: '7.......10......9.......7...4...', asit: 0, kes: 760, ortam: 'atolye', ton: .4 }
   ];
   // "7.9.11.9." gibi iki haneli dereceleri de tek adım sayar
   const coz = (s) => { const r = []; if (!s) return r; const iki = /\d\d/.test(s) && s.length > 32; for (const m of iki ? s.matchAll(/\d+|\.\.?/g) : s.matchAll(/./g)) r.push(m[0]); while (r.length % 16) r.push('.'); return r; };

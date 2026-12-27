@@ -447,8 +447,27 @@ const BOLUM = [
       { id: 'oda', x: -12, z: -12, m: Array.from({ length: 25 }, (_, j) => Array.from({ length: 25 }, (_, i) => { const r = Math.hypot(i - 12, j - 12); return r > 11.3 || r < 4.3 ? ' ' : j === 21 && i === 10 ? 'T' : j === 21 && i === 14 ? 'Y' : (i * 5 + j * 3) % 13 < 2 ? '.' : ','; }).join('')), n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
       { x: -17, z: 2, y: .4, m: ['o,', ',.'], n: { o: P } }, { x: 15, z: 1, y: .4, m: [',o', '.,'], n: { o: P } }, { x: 0, z: -16, y: .5, m: ['.o', ',,'], n: { o: P } }
     ]
+  },
+  // Bekçi: kalbin kapısında uyuyan taş dev. b1-b5 attığı taşlardan dizilen basamaklar, omuz göğsünün önündeki çıkıntı
+  {
+    ad: 'Bekçi', yeralti: 1, evre: 2, gok: 'cekirdek', ozet: 'Dev taş atıyor. Tik taşları yakalayıp merdiven dizsin, Işıl parlayıp yerine kaynatsın.',
+    boss: { bekci: 1 },
+    asama: ['Tik gölgenin altında dursun, taş inerken yakalasın, parlayan yere koysun. Işıl konan taşın yanında parlasın. Kızgın taş Işıl’ı kovalar, onu merdivenden uzağa çeksin.', 'Kulakları tozla dolu, bizi duymuyor. Tik Işıl’ı alıp kulağına fırlatsın, Işıl yanına varınca parlasın.', 'Gözü kapalıyken ona yürüyün. Açılınca donup kalın, hiç kıpırdamayın.', 'Tik aletini yere bıraksın. Sonra ne olursa olsun kıpırdamayın.'],
+    giris: 'Kalbin kapısında biri oturuyordu. Dağ kadardı, sırtına eski matkaplar saplanmıştı. Tik’i görünce homurdandı. “Bana mı kızdı?” dedi Tik. Işıl matkaplara baktı, sonra Tik’in kepçesine. “Sana değil,” dedi. “Sana benzeyenlere.”',
+    son: 'Dev parmağını uzattı, Tik’in başına değdirdi. Çok hafif, kuş konar gibi. “Demek herkes aynı değilmiş,” dedi. Sesi yerin kendisinden geliyordu. Sonra kenara çekildi. Arkasında bir kapı vardı, içeriden kırmızı bir ışık vuruyordu.', sonBas: 'Kapıdaki dev',
+    ipucu: 'Taş inerken halka daralır, kapanınca yakalayın. Işıl’ı fırlatırken çubuk yönü ve yüksekliği ayarlar; dev eliyle kapatmışsa bekleyin. Gözü açıkken tek adım bile atmayın.',
+    parca: [
+      { id: 'alan', x: -9, z: -5, m: ['   ,,,,,.,,,,.,,,,,', ' ,.,,,,,,,.,,,,.,,,', ',,,,.,,,,,,,.,,,,.,', ',.,,,,.,,,,,,,.,,,,', ',,,.,,,,.,,,,,,,.,,', ',,,,,.,,,,.,,,,,,,.', ',,,,,,,.,,,,.,,,,,,', ',.,,,,,,,.,,,,.,,,,', ',,,.,,,,,,,.,,,,.,,', '.,,,,.,,,,,,,.,,,,.', ',,.,,,,T,,,Y,,,.,,,', ' ,,,.,,,,.,,,,,,,. ', ' ,,,,,.,,,,.,,,,,, ', '  ,,,,,,.,,,,.,,,  ', '   ,,,,,,,.,,,,.   '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { id: 'b1', x: 7, z: -3, y: -2.1, m: [',,', ',,'], kay: { s: 't1', y: 2.4, sure: .35, gizli: 1 }, basamak: 1 },
+      { id: 'b2', x: 7, z: -5, y: -1.8, m: [',,', ',,'], kay: { s: 't2', y: 2.4, sure: .35, gizli: 1 }, basamak: 2 },
+      { id: 'b3', x: 7, z: -7, y: -1.5, m: [',,', ',,'], kay: { s: 't3', y: 2.4, sure: .35, gizli: 1 }, basamak: 3 },
+      { id: 'b4', x: 7, z: -9, y: -1.2, m: [',,', ',,'], kay: { s: 't4', y: 2.4, sure: .35, gizli: 1 }, basamak: 4 },
+      { id: 'b5', x: 5, z: -9, y: -0.9, m: [',,', ',,'], kay: { s: 't5', y: 2.4, sure: .35, gizli: 1 }, basamak: 5 },
+      { id: 'omuz', x: -4, z: -9, y: 1.8, m: [',,,.,,,.,', ',,,,,,,,,', ',.,,,,,,,'], omuz: 1 },
+      { x: -13, z: 1, y: .3, m: ['o,', ',.'], n: { o: P } }, { x: 12, z: 3, y: .3, m: [',o', '.,'], n: { o: P } }, { x: -9, z: -9, y: .8, m: ['.o', ',,'], n: { o: P } }
+    ]
   }
 ];
 // Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
-const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }, { ad: 'Buzul', b: [17, 18, 19, 20] }, { ad: 'Yerin Altı', b: [21, 22, 23] }];
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }, { ad: 'Buzul', b: [17, 18, 19, 20] }, { ad: 'Yerin Altı', b: [21, 22, 24, 23] }];
 if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };
