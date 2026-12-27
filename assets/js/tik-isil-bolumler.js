@@ -380,8 +380,24 @@ const BOLUM = [
       { x: -2, z: -345, y: -66, varis: 1, m: ['  .,,X,,.  ', ' ,,,,,,,,, ', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ' ,,,,,,,,, ', '  ,,,,,,,  '], n: { X: { t: 'cikis' } } },
       { x: -5, z: 0, y: .3, m: ['.o', ',.'], n: { o: P } }, { x: 10, z: -2, y: .4, m: ['o,', ',.'], n: { o: P } }, { x: 12, z: -340, y: -65.8, m: [',o', '.,'], n: { o: P } }
     ]
+  },
+  // Buz Kıran. ev: buzdan çıktığı yer, rota: göldeki dönüş noktaları, dur: buzul duvarının önündeki yeri, dalga: [şerit, 1 su | -1 buz tıkacı], uc: çatlağın uçları (Tik*10+Işıl)
+  {
+    ad: 'Buz Kıran', buzul: 1, evre: 2, gok: 'kutup', ozet: 'Durmayan son makine gölü kesiyor. Işıl paletin önünde buzu eritsin, palet suya girince Tik dondursun.',
+    boss: { kiran: 1, ev: [0, -4], rota: [[0, 4], [-4.6, -2.6], [4.6, -1.4], [-2.6, 4.4], [.6, -5], [5, 2], [-5, 1.2]], dur: [0, -14.5],
+      dalga: [{ ara: 2.7, d: [[2, 1], [0, -1], [4, 1], [1, 1], [3, -1], [0, 1], [4, -1]] }, { ara: 1.9, d: [[1, 1], [3, -1], [0, 1], [4, -1], [2, 1], [1, -1], [4, 1], [0, -1], [3, 1], [2, -1], [1, 1]] }], uc: [13, 40, 2, 31] },
+    asama: ['Yerdeki iki ışık çizgisi paletlerin yolu. Işıl çizginin üstünde buzu eritsin, palet suya batınca Tik üflesin. İki palet de donmalı.', 'Üç silindirin de ibresi yeşilde kalsın. Kırmızıyı Tik soğutur, maviyi Işıl ısıtır. Yerdeki halkalara tokmak iner.', 'Buzul çatlıyor! Tik su fışkıran deliğin hizasında dondursun, Işıl buz tıkacının hizasında eritsin. Basınç dolmasın.', 'Büyük çatlak! Tik mavi uca, Işıl sarı uca geçsin, kapanana kadar yerinizde kalın.'],
+    giris: 'Göle vardıklarında ses kesildi. Sonra buz ortadan yarıldı. İçinden ev kadar bir makine çıktı, testeresi dönüyordu. Onlara bakmadı bile. “Bize kızmadı,” dedi Işıl. “Hayır,” dedi Tik. “İşi var. Kaç yıldır işi var, kimse ona paydos dememiş.”',
+    son: 'Testere yavaşladı, yavaşladı, durdu. Göl ilk kez sessizdi. Makinenin ekranında tek satır yanıp sönüyordu: “İş bitti mi?” Tik elini gövdesine koydu. “Bitti,” dedi. “Çok iyi çalıştın. Artık dinlen.”', sonBas: 'Paydos',
+    ipucu: 'Erken üflerseniz birikinti boşuna donar, paletin suya girmesini bekleyin. Bir palet donunca makine zorlanır, o sürede öteki paletin yanını eritip dondurun.',
+    parca: [
+      { id: 'gol', x: -10, z: -10, m: Array.from({ length: 21 }, (_, j) => Array.from({ length: 21 }, (_, i) => { const r = Math.hypot(i - 10, j - 10); return r > 10.4 ? ' ' : j === 17 && i === 8 ? 'T' : j === 17 && i === 12 ? 'Y' : r < 7 && (i * 3 + j * 5) % 11 < 3 ? '~' : ','; }).join('')), n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { id: 'mk', x: 53, z: -3.5, y: -60, makine: 1, m: ['..##..###..##..', '..##..###..##..', '...............', '...............', '...............', '...............', '...............', '...............'] },
+      { id: 'gv', x: -5, z: -16, y: 5.2, makine: 2, m: ['...........', '...........', '...........'] },
+      { x: -14, z: 4, y: .3, m: ['o,', ',.'], n: { o: P } }, { x: 13, z: 5, y: .3, m: [',o', '.,'], n: { o: P } }, { x: 13, z: -7, y: .4, m: ['.o', ',,'], n: { o: P } }
+    ]
   }
 ];
 // Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
-const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }, { ad: 'Buzul', b: [17, 18, 19] }];
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }, { ad: 'Buzul', b: [17, 18, 19, 20] }];
 if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };

@@ -28,7 +28,9 @@ window.TikIsilMuzik = (function () {
     { bpm: 76, kok: 41, mod: MAJ, akor: [0, 5, 3, 4], v: KALP, bas: '0-------..4-0---5-------..3-4---', nota: '7.....9.....11......9.......7...', asit: '0..0..4.0..0..5.0..0..4.7..5..4.', kes: 1100, ortam: 'orman', ton: .5 },
     { bpm: 94, kok: 40, mod: LID, akor: [0, 4, 1, 5], v: { k: 'x..o..x...x.....x..o..x...x..o..', s: '....x.......x.o.....x.......x..o', h: '..xo..x...xo..x...xo..x...xo..xx' }, bas: '0-..0-4-..0-....1-..1-5-..4-2-..', nota: '11..9.7..4..7...11..14..9..7....', asit: 0, kes: 1900, ortam: 'ruzgar', ton: .95 },
     { bpm: 82, kok: 38, mod: DOR, akor: [0, 3, 0, 5], v: AGIR, bas: '0-----..0-3-....4-----..3-..1-..', nota: '7.....11....9.......7...4...9...', asit: '0......4....3...0......7....5...', kes: 1200, ortam: 'dalga', ton: .75 },
-    { bpm: 128, kok: 38, mod: MIN, akor: [0, 5, 3, 6], v: KIRIK, bas: '0-0.0-..0-.00-..5-5.5-..6-.66-..', nota: '7.9.11..14..11..9.11.7..9...4...', asit: '0.7.0.9.0.7.11.7.0.7.0.9.14.11.9.7.', kes: 1800, ortam: 'ruzgar', ton: .8 }
+    { bpm: 128, kok: 38, mod: MIN, akor: [0, 5, 3, 6], v: KIRIK, bas: '0-0.0-..0-.00-..5-5.5-..6-.66-..', nota: '7.9.11..14..11..9.11.7..9...4...', asit: '0.7.0.9.0.7.11.7.0.7.0.9.14.11.9.7.', kes: 1800, ortam: 'ruzgar', ton: .8 },
+    // Buz Kıran: ağır makine vuruşu, donuk metal
+    { bpm: 100, kok: 36, mod: MIN, akor: [0, 0, 5, 3], v: { k: 'x...x...x..xx...x...x...x..x..x.', s: '....x..x....x.......x..x....x.x.', h: 'x.xxx.x.x.xxx.xxx.xxx.x.x.xxx.xx' }, bas: '0-0-..0-0-1.0-..0-0-..3-1-..0-..', nota: '7.....9...11....7.....14..11..9.', asit: '0..0.7..0..3.0..0..0.9..0..7.11.', kes: 1500, ortam: 'atolye', ton: .85 }
   ];
   // "7.9.11.9." gibi iki haneli dereceleri de tek adım sayar
   const coz = (s) => { const r = []; if (!s) return r; const iki = /\d\d/.test(s) && s.length > 32; for (const m of iki ? s.matchAll(/\d+|\.\.?/g) : s.matchAll(/./g)) r.push(m[0]); while (r.length % 16) r.push('.'); return r; };

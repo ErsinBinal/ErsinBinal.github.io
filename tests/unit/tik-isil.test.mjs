@@ -151,3 +151,42 @@ test('göğüs çekirdeği modülleri oyunda etki eder', () => {
   const topla = (cek) => { const S = kur(0, cek), o = S.nes.find((n) => n.t === 'parilti'), w = S.yer(o); Object.assign(S.tik, { x: w.x, z: w.z + 1.3, y: w.y }); S.isil.x = w.x + 9; const l = S.yerel(S.tik.p, S.tik.x, S.tik.z); Object.assign(S.tik, { lx: l.lx, lz: l.lz }); S.step({ tik: {}, isil: {} }); return S.toplanan; };
   assert.equal(topla('yok'), 0); assert.equal(topla('ay'), 1);
 });
+
+const kiranKur = (f) => { const o = new Oyun(BOLUM[20]); const G = o.boss; f(o, G); return { o, G }; };
+const dur = (t = 0, i = 0) => ({ tik: { x: 0, z: 0, a: t }, isil: { x: 0, z: 0, a: i } });
+
+test('buz kıran: palet yalnız suya battıktan sonra donar, yanında durmak yeter', () => {
+  const { o, G } = kiranKur((b, g) => { g.y = 0; b.kiranHal('gez'); });
+  const yanas = () => { const w = o.kiranNokta(0, 4.6); Object.assign(o.tik, { x: w.x, z: w.z, ates: 0 }); o.bagla(o.tik, o.par.find((p) => p.id === 'gol')); };
+  const su = o.kiranNokta(6, 2.4);
+  Object.assign(G, { hx: su.x, hz: su.z, ok: 8 }); yanas(); o.kiranTik(o.tik);
+  assert.equal(G.es, 0, 'erken üfleme paleti dondurmaz');
+  const alt = o.kiranNokta(3, 2.4);
+  Object.assign(G, { hx: alt.x, hz: alt.z, ok: 8 }); o.step(dur()); assert.equal(G.hal, 'bat');
+  yanas(); o.kiranTik(o.tik);
+  assert.equal(G.es, 2); assert.equal(G.hal, 'zorla');
+});
+
+test('buz kıran: güvertede yalnız biri çalışırsa buzul tutulmaz', () => {
+  const { o, G } = kiranKur((b, g) => { g.can = 3; b.kiranGuverte(); });
+  let a = 0;
+  for (let k = 0; k < 60 * 60; k++) { const q = o.kiranEs('tik'); if (q.a && k % 30 === 0) a++; o.step({ tik: { x: q.x, z: 0, a }, isil: { x: 0, z: 0, a: 0 } }); }
+  assert.equal(G.can, 3);
+});
+
+test('buz kıran: çevrim içi konuk ev sahibini sonuna kadar izler', () => {
+  const ev = new Oyun(BOLUM[20]); const konuk = new Oyun(BOLUM[20]);
+  ev.isil.uzak = 1; konuk.tik.uzak = 1; let a = 0; let k = 0;
+  ev.boss.can = 3; ev.kiranGuverte();
+  for (; k < 60 * 120 && !ev.son; k++) {
+    const t = ev.kiranEs('tik'); const i = konuk.kiranEs('isil');
+    if (k % 30 === 0) a++;
+    const g = { tik: { x: t.x, z: 0, a }, isil: { x: i.x, z: 0, a } };
+    ev.step(g); konuk.step(g);
+    if (k % 4 === 0) { ev.kisiOku(ev.isil, konuk.kisiYaz(konuk.isil)); konuk.kisiOku(konuk.tik, ev.kisiYaz(ev.tik)); }
+    if (k % 6 === 0) konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
+    if (konuk.boss.hal === 'guv' && k % 30 === 0) { const s = konuk.serit(konuk.isil); if (ev.boss.l[s] < 0) ev.kiranKapat(s); }
+  }
+  konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
+  assert.equal(ev.son, 'kazandi'); assert.equal(konuk.son, 'kazandi'); assert.equal(konuk.isil.p.id, 'gv');
+});
