@@ -239,21 +239,21 @@ test('mor gece ve onceki gunler: oyunu bitirmeyen goremez', async ({ page }) => 
   const hatalar = [];
   await page.addInitScript(bitmis, 23);
   await ac(page, hatalar);
-  await expect(page.locator('#mtur, #mbon')).toHaveCount(0);
+  await expect(page.locator('#mtur')).toHaveCount(0);
   await page.locator('#m1').click();
   await expect(page.locator('#lv button')).toHaveCount(25);
   expect(await page.locator('body').innerText()).not.toMatch(/Mor Gece|Önceki Günler|Son Vardiya|İlk Işık/);
   expect(hatalar).toEqual([]);
 });
 
-test('mor gece ve onceki gunler: oyunu bitiren menuden acar', async ({ page }) => {
+test('mor gece ve onceki gunler: oyunu bitiren acar', async ({ page }) => {
   const hatalar = [];
   await page.addInitScript(bitmis, 25);
   await ac(page, hatalar);
   await page.locator('#mtur').click();
   await expect(page.locator('#pb')).toHaveText('Mor Gece');
-  // Onceki Gunler, Mor Gece acikken de menuden bulunur.
-  await page.locator('#mbon').click();
+  // Onceki Gunler, Mor Gece acikken de bolum listesinin basinda bulunur.
+  await page.locator('#m1').click();
   await expect(page.locator('#lv .bon')).toHaveCount(2);
   for (const [ad, n] of [['Son Vardiya', 11], ['İlk Işık', 13]]) {
     await page.locator('#lv .bon', { hasText: ad }).click();
