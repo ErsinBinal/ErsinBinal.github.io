@@ -4,7 +4,7 @@ const { Oyun, DT, uz } = require('../../../assets/js/tik-isil-mantik.js'); const
 function kos(i, plan, log, tek) {
   const o = new Oyun(BOLUM[i]), rec = []; const a = { tik: 0, isil: 0 }, y2 = { tik: 0, isil: 0 };
   const adim = (g = {}) => { if (tek && !g.isil && o.isil.ic === null) { const I = o.isil, t = o.tik, d = Math.hypot(t.x - I.x, t.z - I.z); if (d > 1.5) g = { ...g, isil: { x: (t.x - I.x) / d * Math.min(1, d - 1.2), z: (t.z - I.z) / d * Math.min(1, d - 1.2) } }; } const G = { tik: { x: 0, z: 0, ...g.tik, a: a.tik, b: y2.tik }, isil: { x: 0, z: 0, ...g.isil, a: a.isil, b: y2.isil } }; o.step(G); rec.push([G.tik.x, G.tik.z, G.tik.a, G.isil.x, G.isil.z, G.isil.a, G.tik.b, G.isil.b].map((v) => +v.toFixed(i > 4 ? 6 : 2))); if (log) for (const e of o.ev) if (!['ates', 'it'].includes(e.k)) log(o.t.toFixed(1), e.k, e.t || ''); o.ev = []; };
-  const a2 = { tik: () => a.tik++ }; const A = {
+  const a2 = { tik: () => a.tik++, isil: () => a.isil++ }; const A = {
     o, adim, a2,
     yol(kim, X, Z) { // yarım karelik ızgarada en kısa yol; Tik için basamak yüksekliği izlenir
       const k = o[kim], q = [{ x: Math.round(X * 2) / 2, z: Math.round(Z * 2) / 2 }], g = new Map(), K = (x, z) => x + ',' + z, S = { x: Math.round(k.x * 2) / 2, z: Math.round(k.z * 2) / 2 };
@@ -23,6 +23,18 @@ function kos(i, plan, log, tek) {
   };
   A.tek = tek; plan(A, o); return { son: o.son, t: +o.t.toFixed(1), c: o.toplanan + '/' + o.toplam, rec };
 }
+// kar topunu hedefe iter: arkasına topun çevresinden dolaşarak geçer, sonra düz iter
+const TOP = (A, o) => (b, X, Z, e = .3, dur = () => false) => {
+  const T = o.t + 40, k = o.tik; let it = 0;
+  while (!b.hal && Math.hypot(b.x - X, b.z - Z) > e && !dur()) {
+    if (o.t > T) throw Error('top gitmedi ' + b.x.toFixed(1) + ',' + b.z.toFixed(1) + ' r' + b.r.toFixed(2) + ' hedef ' + X + ',' + Z + ' tik ' + k.x.toFixed(1) + ',' + k.z.toFixed(1));
+    const l = Math.hypot(X - b.x, Z - b.z), dx = (X - b.x) / l, dz = (Z - b.z) / l, on = ((b.x - k.x) * dx + (b.z - k.z) * dz) / Math.hypot(b.x - k.x, b.z - k.z);
+    if (on > (it ? .75 : .96)) { it = 1; A.yon('tik', dx, dz, DT); continue; } it = 0;
+    const R = b.r + .5, H = { x: b.x - dx * R, z: b.z - dz * R }, K = (x, z) => x + ',' + z, y2 = (v) => Math.round(v * 4) / 4, g = new Set(), q = [{ x: y2(k.x), z: y2(k.z), y: k.y }]; let son = null;
+    for (let n = 0; n < q.length && n < 9000; n++) { const c = q[n]; if (Math.hypot(c.x - H.x, c.z - H.z) < .2) { son = c; break; } for (const [ax, az] of [[.25, 0], [-.25, 0], [0, .25], [0, -.25]]) { const x = c.x + ax, z = c.z + az, d = Math.hypot(x - b.x, z - b.z); if (g.has(K(x, z)) || (d < b.r + .32 && d < Math.hypot(c.x - b.x, c.z - b.z))) continue; const m = o.sigar({ ad: 'tik', x: c.x, z: c.z, y: c.y }, x, z); if (!m) continue; g.add(K(x, z)); q.push({ x, z, y: m.p ? m.h : c.y, geri: c }); } }
+    if (!son) throw Error('topun arkasına geçilemedi ' + JSON.stringify(H)); const L = []; for (let c = son; c; c = c.geri) L.unshift(c); const h = L[Math.min(2, L.length - 1)], tx = (L.length < 4 ? H.x : h.x) - k.x, tz = (L.length < 4 ? H.z : h.z) - k.z, d = Math.hypot(tx, tz) || 1; A.yon('tik', tx / d * Math.min(1, d * 3 + .2), tz / d * Math.min(1, d * 3 + .2), DT);
+  }
+};
 const PLAN = [
   (A) => { A.gir(11, 10); A.bekle(1.2); A.git('tik', 3.5, 6); A.cik(); A.git('tik', 7, 5); A.git('isil', 1, 6); A.gir(1, 4); A.kadar((o) => o.par[4].k === 1); A.git('tik', 4, 0.6); A.cik(); A.git('isil', 6, 3.5); A.git('isil', 5, 1); },
   (A, o) => { const s = o.par[1]; A.git('tik', 8, 8); A.gir(7, 9); A.sur(s, 7, -2); A.yon('tik', .3, -1, .1); A.bas('tik'); A.kadar((o) => o.sig.k1 && o.par[3].k === 1); A.git('tik', 5, 0); A.git('tik', 2, 0); A.git('tik', 2, -1); while (o.yer(o.kutu[0]).x < 7.9) A.yon('tik', 1, 0, .1); A.sur(s, 9, -3); A.sur(s, 15.5, -3); A.sur(s, 16, 4); A.sur(s, 20, 4); while (o.yer(o.kutu[0]).x < 23.9) A.yon('tik', 1, 0, .1); A.kadar((o) => o.par[8].k === 1); A.git('tik', 28, 5); A.cik(); A.git('isil', 25, 3); A.git('isil', 28.6, 5); },
@@ -93,6 +105,25 @@ const PLAN = [
     const cal = () => { A.kadar(() => G.hal === 'dinle', 14); for (const no of [...o.ezgi]) { const n = o.nes.find((k) => k.t === 'nota' && k.no === no), w = o.yer(n); if (n.kim === 'tik') { const u = Math.hypot(w.x - M.x, w.z - M.z), X = w.x + (w.x - M.x) / u * .3, Z = w.z + (w.z - M.z) / u * .3; git(X, Z); A.bas('tik'); } else { A.git('isil', w.x, w.z); A.bas('isil'); } } };
     cal(); A.kadar(() => G.can === 3, 2); cal(); A.kadar(() => G.can === 2, 2); A.git('isil', 58, 2); al(63, 4); A.git('isil', 58, 2); A.git('isil', 50, -4); al(47, -12); A.git('isil', 50, -4); A.git('tik', 53, -5.5); A.git('isil', 53, -4.4); A.kadar(() => G.hal === 'esinti', 5);
     const T = o.t + 60; while (o.tik.z > -15.4) { if (o.t > T) throw Error('rüzgârda ilerleyemedi z' + o.tik.z.toFixed(1)); let x = Math.max(-1, Math.min(1, (53 - o.tik.x))); for (const q of o.toplar()) if (q.z < o.tik.z + .5 && o.tik.z - q.z < 4 && Math.abs(q.x - o.tik.x) < 1.3) x = q.x > 53 ? -1 : 1; const X = o.tik.x - o.isil.x, Z = o.tik.z + 1.2 - o.isil.z, l = Math.max(1, Math.hypot(X, Z) * 1.2); A.adim({ tik: { x, z: -1 }, isil: { x: X * 2.5 / l, z: Z * 2.5 / l } }); }
-    A.git('tik', 53, -15.8); A.git('isil', 53, -14.6); A.atil(0, -1); A.kadar(() => G.hal === 'kovuk', 6); A.git('tik', 52.4, -18); A.git('isil', 54, -16.4); A.bas('tik'); A.gir(53.6, -18.2); A.kadar(() => o.son, 9); }
+    A.git('tik', 53, -15.8); A.git('isil', 53, -14.6); A.atil(0, -1); A.kadar(() => G.hal === 'kovuk', 6); A.git('tik', 52.4, -18); A.git('isil', 54, -16.4); A.bas('tik'); A.gir(53.6, -18.2); A.kadar(() => o.son, 9); },
+  // Kartopu
+  (A, o) => {
+    const it = TOP(A, o);
+    const [a, b, c] = o.kar, boy = (k, mn, mx, X, Z) => { const [X0, Z0] = [k.x, k.z]; for (let i = 0; i < 12 && k.r < mn; i++) it(k, i % 2 ? X0 : X, i % 2 ? Z0 : Z, .35, () => k.r >= mn); while (k.r > mx) { A.git('isil', k.x + .8, k.z); A.bas('isil'); A.bekle(.3); } };
+it(a, 3, 5.4, .15); it(a, 3, 3.1, .25); A.git('isil', 4.3, 4); while (!a.hal) { A.bas('isil'); A.bekle(.4); } A.kadar((o) => o.sig.o1, 1); A.git('tik', 3, 4); A.git('tik', 3, 1.4);
+    A.git('isil', 3, 1); A.git('tik', -1, 1); boy(b, .9, 2, 0, -.6); it(b, -1.6, -1, .25); A.gir(12, -6); A.kadar((o) => o.par[2].k === 1); it(b, 3.05, -1, .25); A.bekle(.6); it(b, 3, -5.8, .4, () => o.sig.p1); A.kadar((o) => o.sig.p1, 2); A.cik(); A.yon('tik', 0, 1, .6); A.kadar((o) => o.par[4].k === 1);
+    A.git('tik', 6, 1); A.git('tik', 11.5, .8); A.git('tik', 14, .5); A.git('isil', 13, -1); boy(c, .86, 2, 16, -1.6); A.gir(23, -5); it(c, 16, -4, .1); A.kadar((o) => o.sig.k1, 4); A.cik(); A.kadar((o) => o.par[8].k === 1); A.git('tik', 16, -5); A.git('tik', 16, -12.4); A.git('isil', 18, -3); A.git('isil', 16.7, -12.2); },
+  // Gayzer
+  (A, o) => {
+    const u = (x, z) => { A.yon('tik', x, z, .15); A.kadar(() => o.tik.ates <= 0, 2); A.bas('tik'); }, G = o.par.filter((p) => p.b.gay);
+    A.git('tik', 3, 8.6); u(0, -1); A.git('tik', 3, 5); u(0, -1); A.git('tik', 3, 1.8); A.git('isil', 3, 7); A.git('tik', 3, -.4); A.git('isil', 3, -1); A.git('tik', 3, -3); A.git('tik', 3, -5.6); u(0, 1); A.git('isil', 3, -5); A.git('isil', 1.5, -6.5); A.git('tik', 2.5, -8.4); u(0, -1); A.git('tik', 2.5, -10.4); A.git('isil', 2.6, -10); A.bas('isil'); A.kadar(() => G[0].gk === 1); A.git('tik', 2.5, -13); A.git('isil', 4, -13);
+    A.git('tik', 5.6, -13.5); u(1, 0); A.kadar(() => G[1].gh === 1, 1); A.git('isil', 6.2, -13.2); A.bas('isil'); A.kadar(() => G[1].gk === 1); u(1, 0); A.kadar(() => G[1].gh === 3, 1); A.git('tik', 9.6, -13.5); A.git('isil', 9.4, -13); A.git('tik', 11, -14.7); u(0, -1); A.git('tik', 11, -17.4); A.git('isil', 12, -14.4); u(0, -1); A.git('tik', 11, -20); A.git('isil', 11, -17); A.git('tik', 11, -22.4); u(0, 1); A.git('isil', 11, -22); A.git('tik', 11, -23.6); A.git('isil', 12, -23.6); },
+  // Kızak
+  (A, o) => {
+    const K = o.B.kizak, z = o.kz; A.git('isil', 4, -1.4); A.git('tik', 3, -1.4); A.yon('tik', 0, -1, .3); A.kadar(() => z.h === 'in', 2); const T = o.t + 90; let p = -1;
+    while (z.h === 'in') { if (o.t > T) throw Error('kızak bitmedi ' + z.s.toFixed(1)); let x = 0, e = 9; for (let k = -6; k < 7; k++) { const X = k * .45, r = K.tas.filter(([s, a]) => s > z.s - 1 && s < z.s + 9 && Math.abs(a - X) < 1.3).length * 5 + Math.abs(X - z.x) * .6; if (r < e) { e = r; x = X; } }
+      const i = K.isik.find(([s], n) => s > z.s + 1 && !(z.al >> n & 1)); if (K.yarik.some(([s]) => s - z.s > 0 && s - z.s < 1.2) && z.y < .05) A.a2.tik(); if (K.perde.some((s, n) => s > z.s && s - z.s < 8 && !(z.kir >> n & 1)) && p !== Math.floor(o.t * 2)) { p = Math.floor(o.t * 2); A.a2.isil(); }
+      A.adim({ tik: { x: Math.max(-1, Math.min(1, (x - z.x) * 2)), z: 0 }, isil: { x: i ? Math.max(-1, Math.min(1, (i[1] - z.ix) * 3)) : 0, z: 0 } }); }
+    A.git('tik', 3, -344.2); A.git('isil', 3.9, -344.2); }
 ];
 module.exports = { kos, PLAN, BOLUM };

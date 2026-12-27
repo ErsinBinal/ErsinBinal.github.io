@@ -32,7 +32,7 @@ for (const [ad, ekran] of [
       await expect.poll(async () => (await sahne()).i).toBeGreaterThan(0);
       await page.locator('#shg').click();
       await expect(page.locator('#sahne')).toBeHidden();
-      await expect(page.locator('#lv button')).toHaveCount(17);
+      await expect(page.locator('#lv button')).toHaveCount(20);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
       await expect(page.locator('#pb')).toHaveText('Uyanış');
@@ -63,6 +63,8 @@ test('gelgit, gizli bolum ve dolap: kayittaki ilerlemeye gore acilir', async ({ 
   await ac(page, hatalar);
   await page.locator('#mdol').click();
   await page.locator('#sek [data-s=tik]').click();
+  // Secili karakter ekranin ortasinda durur, menu onu ortmez (eskiden saga kayiyordu).
+  await expect.poll(() => page.evaluate(() => { const v = mT.getWorldPosition(new THREE.Vector3()).project(cam); return Math.abs(v.x) < 0.2 && document.querySelector('#pan > div').getBoundingClientRect().right < innerWidth * (v.x + 1) / 2; }), { timeout: 20000 }).toBe(true);
   await page.locator('#dotik [data-id=pas]').click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('tik-isil.v1')).s.tik)).toBe('pas');
   await page.locator('#geri').click();

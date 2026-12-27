@@ -307,7 +307,7 @@ const BOLUM = [
     son: 'Fener söndüğünden beri kimse gelmez sanmış. Çiçekleri tek tek dikmiş, belki biri görür de uğrar diye. Işıl’ı çağıran pembe ışık da oymuş. “Bir daha haber ver,” dedi Tik. “Geliriz.” Söğüt güldü. Bütün orman çiçek açtı.', sonBas: 'Söğüt güldü',
     ipucu: 'Söğüde vurulmaz, o avutulur. Ninnide takılırsanız biraz bekleyin, sıradaki çiçek kendini belli eder. Dönen kökün üstünden Tik itkiyle geçer.',
     parca: [
-      { x: -4, z: -3, m: [' .,,,. ', '.,,,,,,', '.,,T,,,', ',,,Y,,f', '.,,,,,,', ' ,,.,. '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, f: { t: 'tohum', s: 'f1', sure: 7 } } },
+      { x: -4, z: -3, m: [' .,,,. ', '.,,,,,,', '.,,T,,,', ',,,,Y,f', '.,,,,,,', ' ,,.,. '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, f: { t: 'tohum', s: 'f1', sure: 7 } } },
       { x: 3, z: -1, m: [',,,,', ',,,,'], kay: { s: 'f1', y: 0, sure: .5, gizli: 1 }, bitki: 1 },
       { x: 7, z: -3, m: [',,,#. ', ',,,#,.', ',,,K,,', ',,,K,,', ',,,#,.', ' ,,#. '], n: { K: { t: 'kabuk', s: 'k1' } } },
       { x: 15, z: -5, m: [' .,,,.', '.,,,,,', ',,,,,,', ',,,,,s', ',,,,,,', ',,,,. ', '.,,.  '], n: { s: { t: 'tohum', s: 'f2', sure: 7 } } },
@@ -322,8 +322,66 @@ const BOLUM = [
       { x: 17, z: 4, y: .1, m: ['o,', ',.'], n: { o: P } }, { x: 62, z: 4, y: .1, m: [',o', '.,'], n: { o: P } }, { x: 47, z: -12, y: .1, m: ['o,', ',.'], n: { o: P } },
       { x: 43, z: 7, y: .1, m: [',i'], n: { i: { t: 'iz', s: 'z1' } } }, { x: 40, z: 9, m: [' ,, ', ',H,,', ' ,, '], n: { H: { t: 'yurek' } }, kay: { s: 'z1', y: 0, sure: 1, gizli: 1 } }
     ]
+  },
+  // --- dördüncü gezegen: Buzul. '~' buz: üstünde Tik ve kar topu kayar. kar: Tik'in ittiği kar topu, karda büyür. oyuk: tam boyda topla dolan çukur.
+  // oluk: kos sinyali açıkken topu git noktasına yuvarlar, boy yeterse s sinyalini açar. boy: 1 küçük, 2 orta, 3 büyük.
+  {
+    ad: 'Kartopu', buzul: 1, evre: 2, ozet: 'Tik kar topunu yuvarlasın, Işıl parlayıp boyunu ayarlasın. Çukur tam boyda topla dolar.', gok: 'buzul',
+    giris: 'Mavi ışıklar buzun altından geliyormuş. Tik eğilip kulağını yere dayadı. “Beni çağıran burada,” dedi. “Ama uyuyor galiba.” Işıl yerden bir avuç kar aldı. “Uyandırmadan önce,” dedi, “kapıyı bir açalım. Kartopu oynamayı bilir misin?”',
+    son: 'Buzun içinde biri vardı. Tik’e benziyordu, ekranı soluk mavi yanıyordu. “Eritip çıkaralım!” dedi Işıl. Tik elini tuttu. “Yavaş,” dedi. “Buzu acele eritirsek burası çöker. O da bunu bildiği için burada kalmış galiba.”', sonBas: 'Buzun içindeki',
+    ipucu: 'Top karda yuvarlandıkça büyür, buzda ve sert zeminde büyümez. Fazla büyürse Işıl yanında parlasın. Buzda kayan topu durduracak engeli Işıl yuvaya girip kaldırır. Top sıkışırsa Işıl onu iyice eritsin, yenisi gelir.',
+    parca: [
+      { x: 0, z: 3, m: ['###O###', ',,,,,,,', ',,,,,,,', ',,k,,,,', ',,,,,,,', '.,T,,Y.', ' .,,,. '], n: { T: { t: 'tik' }, Y: { t: 'isil' }, k: { t: 'kar' }, O: { t: 'oyuk', s: 'o1', boy: 1 } } },
+      { x: -4, z: -6, m: ['     #.P.#     ', '     #~~~#     ', '######~~~######', ',,,,,~~~~~~,,,,', ',,,,,~~~~~~,,,,', ',,k,,~~~~~~,,,,', ',,,,,~~~~~~,,,,', ',,,,,,,,,,,,,,.', '######:::######'], n: { P: { t: 'plaka', s: 'p1', boy: 3 }, k: { t: 'kar' } } },
+      { x: 4, z: -3, y: -1.7, m: ['#', '#', '#', '#'], kay: { s: 'd1', y: 1.7, sure: .5 }, buzduvar: 1 },
+      { x: 12, z: -7, y: .3, m: ['.,', 'S.'], n: { S: { t: 'soket', s: 'd1' } } },
+      { x: 11, z: 0, y: 0, m: ['~~', '~~'], kay: { s: 'p1', y: 0, sure: .9, gizli: 1 } },
+      { x: 13, z: -4, m: ['#,,L,,#', ',,,,,,,', ',,,,,,,', ',,,,,,,', ',,,,,,,', ',,,k,,,', ' .,,,. '], n: { L: { t: 'oluk', s: 'k1', kos: 'd2', boy: 3, git: [16, -10.6, 0] }, k: { t: 'kar' } } },
+      { x: 22, z: -6, y: .4, m: [',.', '.S'], n: { S: { t: 'soket', s: 'd2' } } },
+      { x: 13, z: -11, m: ['#######'], kay: { s: 'k1', y: -3.5, sure: .7 }, buzduvar: 1 },
+      { x: 15, z: -11, m: ['~~~', '~~~', '~~~', '~~~', '~~~', '~~~', '~~~'], kay: { s: 'k1', y: 0, sure: 1.1, gizli: 1 } },
+      { x: 13, z: -15, m: [' .,,,. ', '.,,,,,.', ',,,X,,,', '.,,,,,.'], n: { X: { t: 'cikis' } } },
+      { x: -3, z: 9, y: .3, m: ['.o', ',.'], n: { o: P } }, { x: -7, z: -8, y: .4, m: ['o,', ',.'], n: { o: P } }, { x: 22, z: 1, y: .2, m: [',o', '.,'], n: { o: P } }
+    ]
+  },
+  // 'w' su: Tik üfleyince 9 saniye buz olur. selale: donmamışken Tik, donmuşken Işıl geçer. gay: gayzer; Tik dondurur, Işıl ısıtınca o kadar yükselir.
+  {
+    ad: 'Gayzer', buzul: 1, dondur: 1, evre: 2, ozet: 'Tik üfleyip suyu dondurur, Işıl parlayıp buzu çözer. Birinin yaptığını öteki bozar, yol da oradan çıkar.', gok: 'buzulaksam',
+    giris: 'Tik’in göğsündeki soğutucu kendi kendine çalıştı. “Buranın havası bana iyi geldi,” dedi, göle doğru üfledi. Su çıt diye dondu. Işıl bir adım attı, buz ayağının altında yumuşadı. İkisi birbirine baktı. “Anlaşıldı,” dedi Işıl. “Önden sen.”',
+    son: 'Gölün dibinde sıra sıra makineler yatıyordu. Hepsi buzu kesmek için yapılmış. Hepsi bir gün durmuş. “Neden durdular?” dedi Işıl. Tik aşağı baktı. “Suyun yükseldiğini görmüşler,” dedi. “Bir tanesi bile yeter dememiş, hepsi birden bırakmış.”', sonBas: 'Gölün dibi',
+    ipucu: 'Şelaleden Tik suyken, Işıl donunca geçer. Gayzeri Tik dondurur, üstüne çıkarsınız, Işıl parlayınca buhar sizi kaldırır. Tik yukarıdayken bir daha üflerse gayzer orada kalır.',
+    parca: [
+      { x: 0, z: 8, m: [' ,,,,, ', ',,.,,,,', ',.T.Y,,', ' ,,,,, '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { x: 0, z: 1, y: -.02, m: ['wwwwwww', 'wwwwwww', 'wwwwwww', 'wwwwwww', 'wwwwwww', 'wwwwwww', 'wwwwwww'] },
+      { x: 0, z: -4, m: ['###S###', ',,,,,,,', ',,.K.,,', ' ,,,,, ', '  ...  '], n: { S: { t: 'selale' }, K: { t: 'kayit' } } },
+      { x: 0, z: -9, m: [' .,,. .', ',,.,,,,', ',,,,.,,', ',,.,,,,', ',,,.,,,'] },
+      { x: 2, z: -11, m: ['gg', 'gg'], gay: 1.7 },
+      { x: 0, z: -15, y: 1.7, m: ['.,,,,,.', ',,,K,,,', ',.,,,,,', ' ,,,,, '], n: { K: { t: 'kayit' } } },
+      { x: 7, z: -14, m: ['gg', 'gg'], gay: 1.7 },
+      { x: 9, z: -15, y: 1.7, m: ['.,,,,', ',,.,,', ',,,,,', '.,,,.'] },
+      { x: 9, z: -20, y: 1.68, m: ['wwwww', 'wwwww', 'wwwww', 'wwwww', 'wwwww'] },
+      { x: 8, z: -21, y: 1.7, m: ['###S###'], n: { S: { t: 'selale' } } },
+      { x: 8, z: -25, y: 1.7, m: [' .,,,. ', ',,,X,,,', '.,,,,,.', ' ,,,,, '], n: { X: { t: 'cikis' } } },
+      { x: -4, z: 4, y: .2, m: ['o,', ',.'], n: { o: P } }, { x: -4, z: -14, y: 1.6, m: [',o', '.,'], n: { o: P } }, { x: 16, z: -18, y: 1.5, m: ['.o', ',,'], n: { o: P } }
+    ]
+  },
+  // kizak: x,z,y pistin başı; boy uzunluk, egim birim başına düşüş, gen yarı genişlik. tas [s,x], perde [s], yarik [s,uzunluk], isik [s,x]
+  {
+    ad: 'Kızak', buzul: 1, evre: 2, ozet: 'Buzuldan aşağı kızakla inin. Tik yön versin ve zıplasın, Işıl buz perdelerini eritip uyuyan ışıkları uyandırsın.', gok: 'kutup',
+    kizak: { x: 3, z: -3.5, y: 0, boy: 330, egim: .2, gen: 3.1, kayit: [1, 62, 120, 178, 236, 290],
+      tas: [[26, -1.4], [34, 1.6], [48, 0], [72, 2], [76, -2], [90, 0], [100, -1.6], [108, 1.5], [132, 0], [140, 2.2], [146, -2.2], [160, .8], [186, -1], [192, 2], [204, 0], [214, -2.2], [220, 1], [246, 1.8], [250, -.6], [262, -2], [268, 1], [298, 0], [304, -2], [308, 2]],
+      perde: [58, 116, 172, 230, 284], yarik: [[41, 3], [84, 3.4], [126, 3.6], [153, 3.2], [198, 3.8], [240, 3.6], [256, 3.4], [292, 3.8], [315, 4]],
+      isik: [[20, 1.5], [30, -2], [52, 2], [66, -1], [95, 2.2], [104, 0], [136, -2], [150, 1.5], [165, -1.5], [182, 2], [210, 1.2], [224, -2.2], [248, -2.4], [274, 2], [312, -.5]] },
+    giris: 'Yukarıdan bakınca buzulun dibi görünmüyordu. Sadece ışıklar vardı, ta aşağıda, onlarca. Tik sırtından iki demir ray çıkardı, ayaklarının altına taktı. “Kızak mı o?” dedi Işıl. “Yıllardır taşıyorum,” dedi Tik. “Bir gün lazım olur diye.”',
+    son: 'Dipte durdular, ikisi de nefes nefese. Arkalarında uyanan ışıklar tek tek göz kırpıyordu. Sonra yer titredi. Çok uzakta, buzun içinde bir şey hâlâ çalışıyordu. Durmayan bir tane kalmıştı demek.', sonBas: 'Uyanan ışıklar',
+    ipucu: 'Tik sağa sola kaydırır, eylem tuşuyla yarıkların üstünden atlar. Işıl eylem tuşuna basınca öndeki buz perdesi erir. Geri basınca kızak yavaşlar.',
+    parca: [
+      { x: 0, z: -3, m: ['...Z...', ',,,,,,,', ',,,,,,,', ',,T.Y,,', ',,,,,,,', ' ,,,,, '], n: { Z: { t: 'kizak' }, T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { x: -2, z: -345, y: -66, varis: 1, m: ['  .,,X,,.  ', ' ,,,,,,,,, ', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ',,,,,,,,,,,', ' ,,,,,,,,, ', '  ,,,,,,,  '], n: { X: { t: 'cikis' } } },
+      { x: -5, z: 0, y: .3, m: ['.o', ',.'], n: { o: P } }, { x: 10, z: -2, y: .4, m: ['o,', ',.'], n: { o: P } }, { x: 12, z: -340, y: -65.8, m: [',o', '.,'], n: { o: P } }
+    ]
   }
 ];
 // Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
-const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }];
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }, { ad: 'Buzul', b: [17, 18, 19] }];
 if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };

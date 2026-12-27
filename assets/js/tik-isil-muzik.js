@@ -25,7 +25,10 @@ window.TikIsilMuzik = (function () {
     { bpm: 80, kok: 41, mod: MAJ, akor: [0, 3, 5, 4], v: AGIR, bas: '0-----..0-.4-...3-----..4-.2-...', nota: '7...9...11..9...7...4...7..9....', asit: 0, kes: 1600, ortam: 'orman', ton: .7 },
     { bpm: 102, kok: 38, mod: LID, akor: [0, 1, 4, 1], v: KIRIK, bas: '0-.0..0-..4-....1-.1..1-..4-.2-.', nota: '7.9.11..14..11..9.11.9..7...4...', asit: '0...4...7...4...1...5...8...5...', kes: 1700, ortam: 'orman', ton: .8 },
     { bpm: 92, kok: 36, mod: DOR, akor: [0, 0, 3, 4], v: { k: 'x...o.x...x.....x...o.x...x..o..', s: '....x..o....x.......x..o....x.o.', h: 'x.xox.xox.xox.xox.xox.xox.xox.xo' }, bas: '0.0-..3.4-..0...0.0-..3.6-5-4-3-', nota: '4...7...9.7.....4...7...11..9...', asit: '0..0..4.0..0..7.0..0..4.3..2..1.', kes: 1300, ortam: 'orman', ton: .6 },
-    { bpm: 76, kok: 41, mod: MAJ, akor: [0, 5, 3, 4], v: KALP, bas: '0-------..4-0---5-------..3-4---', nota: '7.....9.....11......9.......7...', asit: '0..0..4.0..0..5.0..0..4.7..5..4.', kes: 1100, ortam: 'orman', ton: .5 }
+    { bpm: 76, kok: 41, mod: MAJ, akor: [0, 5, 3, 4], v: KALP, bas: '0-------..4-0---5-------..3-4---', nota: '7.....9.....11......9.......7...', asit: '0..0..4.0..0..5.0..0..4.7..5..4.', kes: 1100, ortam: 'orman', ton: .5 },
+    { bpm: 94, kok: 40, mod: LID, akor: [0, 4, 1, 5], v: { k: 'x..o..x...x.....x..o..x...x..o..', s: '....x.......x.o.....x.......x..o', h: '..xo..x...xo..x...xo..x...xo..xx' }, bas: '0-..0-4-..0-....1-..1-5-..4-2-..', nota: '11..9.7..4..7...11..14..9..7....', asit: 0, kes: 1900, ortam: 'ruzgar', ton: .95 },
+    { bpm: 82, kok: 38, mod: DOR, akor: [0, 3, 0, 5], v: AGIR, bas: '0-----..0-3-....4-----..3-..1-..', nota: '7.....11....9.......7...4...9...', asit: '0......4....3...0......7....5...', kes: 1200, ortam: 'dalga', ton: .75 },
+    { bpm: 128, kok: 38, mod: MIN, akor: [0, 5, 3, 6], v: KIRIK, bas: '0-0.0-..0-.00-..5-5.5-..6-.66-..', nota: '7.9.11..14..11..9.11.7..9...4...', asit: '0.7.0.9.0.7.11.7.0.7.0.9.14.11.9.7.', kes: 1800, ortam: 'ruzgar', ton: .8 }
   ];
   // "7.9.11.9." gibi iki haneli dereceleri de tek adım sayar
   const coz = (s) => { const r = []; if (!s) return r; const iki = /\d\d/.test(s) && s.length > 32; for (const m of iki ? s.matchAll(/\d+|\.\.?/g) : s.matchAll(/./g)) r.push(m[0]); while (r.length % 16) r.push('.'); return r; };

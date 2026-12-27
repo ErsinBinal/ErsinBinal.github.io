@@ -12,9 +12,16 @@
     <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 22:19:23 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 04:08:51 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: Buzul gezegeni</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-27-tik-ile-isil-buzul-gezegeni</guid>
+      <pubDate>Sun, 27 Dec 2026 04:08:51 +0000</pubDate>
+      <description>Dördüncü gezegen açıldı. Kartopu yuvarla, gayzeri dondurup yüksel, buzuldan kızakla in. Karakterler ekranında kahramanlar artık ortada ve bütünüyle görünüyor.</description>
+    </item>
     <item>
       <title>Tik ile Işıl: Tik'in üç biçimi ve Işıl'ın yeni giysileri</title>
       <link>https://ersinbinal.github.io/games/tik-isil.html</link>
