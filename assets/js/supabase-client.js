@@ -61,16 +61,16 @@
 
   // Supabase auth hatalarini ziyaretcinin anlayacagi Turkce mesaja cevir.
   const AUTH_ERROR_TR = {
-    weak_password: 'Sifre yeterince guclu degil: en az 10 karakter olmali; kucuk harf, buyuk harf, rakam ve ozel karakter icermeli.',
-    user_already_exists: 'Bu e-posta ile zaten bir uyelik var. Giris yapmayi veya sifre sifirlamayi deneyin.',
-    email_exists: 'Bu e-posta ile zaten bir uyelik var. Giris yapmayi veya sifre sifirlamayi deneyin.',
-    invalid_credentials: 'E-posta veya sifre hatali.',
-    email_address_invalid: 'E-posta adresi gecersiz gorunuyor. Yazimi kontrol edin.',
-    email_not_confirmed: 'E-posta adresiniz henuz dogrulanmamis. Gelen kutunuzdaki dogrulama bagini tiklayin.',
-    over_email_send_rate_limit: 'Cok sik denediniz. Lutfen birkac dakika bekleyip tekrar deneyin.',
-    signup_disabled: 'Yeni uyelik kaydi su anda kapali.',
-    same_password: 'Yeni sifre eski sifrenizle ayni olamaz.',
-    otp_expired: 'Baglantinin suresi dolmus. Lutfen yeni bir sifre sifirlama baglantisi isteyin.'
+    weak_password: 'Şifren yeterince güçlü değil. En az 10 karakter olmalı, içinde küçük harf, büyük harf, rakam ve özel karakter bulunmalı.',
+    user_already_exists: 'Bu e-postayla açılmış bir hesap zaten var. Giriş yapmayı ya da şifreni yenilemeyi dene.',
+    email_exists: 'Bu e-postayla açılmış bir hesap zaten var. Giriş yapmayı ya da şifreni yenilemeyi dene.',
+    invalid_credentials: 'E-posta ya da şifre yanlış.',
+    email_address_invalid: 'Bu e-posta adresi doğru görünmüyor. Yazımını kontrol et.',
+    email_not_confirmed: 'E-posta adresini henüz doğrulamamışsın. Gelen kutundaki doğrulama bağlantısına tıkla.',
+    over_email_send_rate_limit: 'Çok sık denedin. Birkaç dakika bekleyip tekrar dene.',
+    signup_disabled: 'Şu an yeni üye alınmıyor.',
+    same_password: 'Yeni şifren eskisiyle aynı olamaz.',
+    otp_expired: 'Bu bağlantının süresi dolmuş. Şifreni yenilemek için yeni bir bağlantı iste.'
   };
 
   function toMessage(error) {
@@ -181,7 +181,7 @@
   async function requireClient() {
     const client = getClient();
     if (!client) {
-      throw new Error('Supabase henuz yapilandirilmadi. assets/js/supabase-config.js dosyasini doldurun.');
+      throw new Error('Üyelik sistemi henüz ayarlanmamış. assets/js/supabase-config.js dosyasının doldurulması gerekiyor.');
     }
     return client;
   }
@@ -315,7 +315,7 @@
   async function upsertProfile(profileData) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Profil kaydetmek icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Profilini kaydetmek için önce giriş yap.');
 
     const payload = { user_id: user.id };
     if (profileData.display_name !== undefined) {
@@ -379,7 +379,7 @@
     const session = await getSession();
     const accessToken = String(session?.access_token || '');
     if (!accessToken) {
-      throw new Error('Profil arastirmasi icin once giris yapmalisiniz.');
+      throw new Error('Profil araştırması için önce giriş yap.');
     }
 
     const endpoint = (
@@ -388,7 +388,7 @@
       ''
     ).trim();
     if (!endpoint) {
-      throw new Error('Oracle endpoint yapilandirilamadi.');
+      throw new Error('Oracle bağlantısı ayarlanmamış.');
     }
 
     const url = `${endpoint.replace(/\/+$|$/, '')}/enrich-profile`;
@@ -406,11 +406,11 @@
     try {
       data = await response.json();
     } catch {
-      throw new Error('Tahmin cevabi okunamadi.');
+      throw new Error('Araştırmanın cevabı okunamadı.');
     }
 
     if (!response.ok) {
-      throw new Error(data?.error || `Tahmin basarisiz: ${response.status}`);
+      throw new Error(data?.error || `Araştırma yapılamadı: ${response.status}`);
     }
 
     return {
@@ -456,7 +456,7 @@
   async function saveArticle(article) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Oturum bulunamadi.');
+    if (!user) throw new Error('Giriş yapmamış görünüyorsun.');
 
     const kind = ARTICLE_KINDS.includes(article.kind) ? article.kind : 'makale';
     const payload = {
@@ -489,7 +489,7 @@
     if (error) {
       const message = toMessage(error);
       if (/duplicate key|unique/i.test(message)) {
-        throw new Error('Bu slug zaten kullaniliyor. Slug alanini benzersiz yapin.');
+        throw new Error('Bu adres (slug) başka bir yazıda kullanılıyor. Farklı bir adres yaz.');
       }
       throw new Error(message);
     }
@@ -529,11 +529,11 @@
   }
 
   const SCORE_ERROR_TR = {
-    login_required: 'Global skor için önce giriş yapmalısınız.',
-    unknown_game: 'Bu oyun skor tablosunda tanimli degil.',
-    score_out_of_range: 'Skor gecerli aralikta degil; kaydedilmedi.',
-    rate_limit: 'Cok hizli: bir dakika bekle, sonra tekrar kaydet.',
-    daily_limit: 'Bugunluk skor siniri doldu. Yarin yine gel.'
+    login_required: 'Puanını herkese açık tabloya yazmak için önce giriş yap.',
+    unknown_game: 'Bu oyun puan tablosunda kayıtlı değil.',
+    score_out_of_range: 'Bu puan olabilecek sınırların dışında, o yüzden kaydedilmedi.',
+    rate_limit: 'Çok hızlısın. Bir dakika bekleyip tekrar kaydet.',
+    daily_limit: 'Bugünlük puan kaydetme hakkın doldu. Yarın yine gel.'
   };
 
   function scoreErrorMessage(error) {
@@ -548,7 +548,7 @@
     const client = await requireClient();
     // Oturum yokken SDK Ingilizce "Auth session missing!" firlatiyor.
     const user = await getUser().catch(() => null);
-    if (!user) throw new Error('Global skor için önce giriş yapmalısınız.');
+    if (!user) throw new Error('Puanını herkese açık tabloya yazmak için önce giriş yap.');
 
     const fallbackInitials = String(
       score.initials ||
@@ -630,7 +630,7 @@
   async function fetchUserGameScores(limit = 30) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Oyun gecmisi icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Oyun geçmişini görmek için önce giriş yap.');
 
     const { data, error } = await client
       .from('game_scores')
@@ -646,7 +646,7 @@
   async function saveAppSession(session) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Oturum kaydi icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Oynadığın sürenin kaydedilmesi için önce giriş yap.');
 
     const payload = {
       user_id: user.id,
@@ -670,7 +670,7 @@
   async function fetchUserAppSessions(limit = 40) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Oturum gecmisi icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Son oturumlarını görmek için önce giriş yap.');
 
     const { data, error } = await client
       .from('user_app_sessions')
@@ -686,7 +686,7 @@
   async function saveAppRecommendation(recommendation) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Oneri kaydi icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Önerinin kaydedilmesi için önce giriş yap.');
 
     const payload = {
       user_id: user.id,
@@ -732,7 +732,7 @@
   async function fetchUserAppRecommendations(limit = 25) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Oneri gecmisi icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Eski önerilerini görmek için önce giriş yap.');
 
     const { data, error } = await client
       .from('app_recommendations')
@@ -751,7 +751,7 @@
   }
 
   async function createDartMatchWithClient(client, match) {
-    if (!client) throw new Error('Dart mac kaydi icin Supabase oturumu gerekli.');
+    if (!client) throw new Error('Dart maçının kaydedilmesi için önce giriş yap.');
     const payload = {
       mode: ['x01', 'atc', 'cricket'].includes(match.mode) ? match.mode : 'x01',
       red_user_id: match.red_user_id || null,
@@ -780,7 +780,7 @@
   }
 
   async function saveDartThrowsWithClient(client, throws) {
-    if (!client) throw new Error('Dart atis kaydi icin Supabase oturumu gerekli.');
+    if (!client) throw new Error('Dart atışlarının kaydedilmesi için önce giriş yap.');
     const rows = (throws || []).map((throwRow) => ({
       match_id: throwRow.match_id,
       user_id: throwRow.user_id,
@@ -823,7 +823,7 @@
   async function upsertOracleProfile(profileData) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Oracle profili icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Oracle profilini görmek için önce giriş yap.');
     const payload = {
       user_id: user.id,
       reading_count: Math.max(0, Number(profileData.reading_count) || 0),
@@ -862,7 +862,7 @@
   async function upsertBugyPet(pet) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Bugy icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Bugy için önce giriş yap.');
     const clampPct = (value, fallback) => {
       const n = Number(value);
       return Math.max(0, Math.min(100, Number.isFinite(n) ? Math.round(n) : fallback));
@@ -899,7 +899,7 @@
   async function fetchUserDartStats(limit = 12) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Dart istatistikleri icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Dart istatistiklerini görmek için önce giriş yap.');
     const recentLimit = Math.max(1, Number(limit) || 12);
 
     const { data, error } = await client
@@ -1039,7 +1039,7 @@
   async function saveWorldState(worldState) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('World state icin once giris yapmalisiniz.');
+    if (!user) throw new Error('Dünyadaki yerinin kaydedilmesi için önce giriş yap.');
     const toArray = (value) => Array.isArray(value)
       ? [...new Set(value.map((item) => String(item).slice(0, 120)))].slice(0, 200)
       : [];
@@ -1097,13 +1097,13 @@
   async function leaveWallMark(mark) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Iz birakmak icin once giris yapmalisiniz.');
+    if (!user) throw new Error('İz bırakmak için önce giriş yap.');
     const body = String(mark.body || '')
       .replace(/[\x00-\x1f\x7f]/g, " ")
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 280);
-    if (!body) throw new Error('Bos iz birakilamaz.');
+    if (!body) throw new Error('Boş bir iz bırakamazsın.');
     const payload = {
       user_id: user.id,
       room: String(mark.room || '/').slice(0, 64),
@@ -1124,7 +1124,7 @@
   async function socialRpc(name, params = {}) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Bu islem icin giris yapmalisiniz.');
+    if (!user) throw new Error('Bunun için önce giriş yap.');
     const { data, error } = await client.rpc(name, params);
     if (error) throw new Error(toMessage(error));
     return data;
@@ -1253,7 +1253,7 @@
   async function listBottles(limit = 10) {
     const client = await requireClient();
     const user = await getUser();
-    if (!user) throw new Error('Giris gerekli.');
+    if (!user) throw new Error('Önce giriş yap.');
     const { data, error } = await client
       .from('bottle_messages')
       .select('id, sender_id, body, status, catcher_id, caught_at, reply_to, created_at')
@@ -1354,17 +1354,17 @@
   // imkansiz kilar — zaten bugun yazilmamasinin sebebi buydu.
   function validateArticlePayload(payload) {
     const kisa = payload.kind === 'not';
-    if (!kisa && !payload.title) throw new Error('Baslik gerekli.');
-    if (!payload.slug) throw new Error('Gecerli bir slug gerekli.');
-    if (!kisa && !payload.summary) throw new Error('Ozet gerekli.');
-    if (!payload.content_html) throw new Error('Icerik bos olamaz.');
-    if (!ARTICLE_KINDS.includes(payload.kind)) throw new Error('Gecersiz icerik turu.');
+    if (!kisa && !payload.title) throw new Error('Başlık yazman gerekiyor.');
+    if (!payload.slug) throw new Error('Adres kısmı (slug) geçersiz.');
+    if (!kisa && !payload.summary) throw new Error('Özet yazman gerekiyor.');
+    if (!payload.content_html) throw new Error('İçerik boş olamaz.');
+    if (!ARTICLE_KINDS.includes(payload.kind)) throw new Error('İçerik türü geçersiz.');
     if (!['draft', 'published', 'archived'].includes(payload.status)) {
-      throw new Error('Gecerli bir yayin durumu secin.');
+      throw new Error('Geçerli bir yayın durumu seç.');
     }
     const puan = payload.meta && payload.meta.puan;
     if (puan != null && (puan < 0 || puan > 10)) {
-      throw new Error('Puan 0 ile 10 arasinda olmali.');
+      throw new Error('Puan 0 ile 10 arasında olmalı.');
     }
   }
 

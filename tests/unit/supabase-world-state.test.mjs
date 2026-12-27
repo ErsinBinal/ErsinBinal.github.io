@@ -156,7 +156,7 @@ test('World fetch is a no-op without a user and save stays explicitly guarded', 
   assert.equal(await backend.fetchWorldState(), null);
   await assert.rejects(
     backend.saveWorldState({ shards: 5 }),
-    /once giris yapmalisiniz/
+    /önce giriş yap/
   );
   assert.equal(calls.filter((call) => call.type === 'from').length, 0);
 });

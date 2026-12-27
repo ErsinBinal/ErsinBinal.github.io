@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v313';
+const CACHE_NAME = 'convivium-v314';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -117,7 +117,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/service-worker-register.js?v=5',
   '/assets/js/origin-beacon.js?v=1',
   '/assets/vendor/kenney/roguelike-characters/roguelikeChar_transparent.png?v=1',
-  '/assets/js/supabase-client.js?v=46',
+  '/assets/js/supabase-client.js?v=47',
   '/assets/js/articles.js?v=13',
   '/assets/js/guide-kilavuz.js?v=4',
   '/assets/img/guides/apps-guide.svg',

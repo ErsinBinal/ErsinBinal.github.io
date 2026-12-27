@@ -106,13 +106,13 @@ test('saveGameScore surfaces server-side refusals in Turkish and does not fall b
     rpcResponses: [{ data: null, error: { code: 'P0001', message: 'rate_limit' }, status: 400 }]
   });
 
-  await assert.rejects(backend.saveGameScore({ game_key: 'neon-river', score: 5 }), /bir dakika bekle/);
+  await assert.rejects(backend.saveGameScore({ game_key: 'neon-river', score: 5 }), /Bir dakika bekleyip/);
   assert.equal(calls.some((call) => call.type === 'insert'), false);
 });
 
 test('saveGameScore still requires a signed-in user', async () => {
   const { backend, calls } = createBackend({ user: null });
-  await assert.rejects(backend.saveGameScore({ game_key: 'neon-river', score: 5 }), /giriş yapmalısınız/);
+  await assert.rejects(backend.saveGameScore({ game_key: 'neon-river', score: 5 }), /önce giriş yap/);
   assert.equal(calls.some((call) => call.type === 'rpc'), false);
 });
 

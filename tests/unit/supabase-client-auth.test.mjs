@@ -55,7 +55,7 @@ test('profile enrichment stops before fetch when there is no authenticated sessi
 
   await assert.rejects(
     backend.predictProfileFromName('Ada', 'Lovelace'),
-    /once giris yapmalisiniz/
+    /önce giriş yap/
   );
   assert.equal(fetchCalled, false);
 });
