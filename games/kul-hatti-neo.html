@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!--
+  Convivium Origin Marker
+  (c) 2026 Ersin Binal - https://ersinbinal.github.io
+  Bu kaynak kod, tasarim ve icerik teliflidir. Kopyalama veya yeniden yayim,
+  LICENSE ve NOTICE.md uyarinca yazili izin olmadan yasaktir.
+-->
+<meta name="author" content="Ersin Binal">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kül Hattı Neo | Convivium</title>
+<meta name="description" content="18 yaş üzeri 3B aksiyon oyunu. Cennetle cehennem aynı telefon hattında pazarlık ederken Kurye yanık şehrin çatılarında, sokağında ve treninde kendi adını kurtarmaya çalışıyor.">
+<link rel="canonical" href="https://ersinbinal.github.io/games/kul-hatti-neo.html">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self';">
+<meta property="og:site_name" content="Convivium">
+<meta property="og:title" content="Kül Hattı Neo | Convivium">
+<meta property="og:description" content="18 yaş üzeri 3B aksiyon oyunu. Cennetle cehennem aynı telefon hattında pazarlık ederken Kurye yanık şehrin çatılarında, sokağında ve treninde kendi adını kurtarmaya çalışıyor.">
+<meta property="og:type" content="game">
+<meta property="og:url" content="https://ersinbinal.github.io/games/kul-hatti-neo.html">
+<meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kül Hattı Neo | Convivium">
+<meta name="twitter:description" content="18 yaş üzeri 3B aksiyon oyunu. Cennetle cehennem aynı telefon hattında pazarlık ederken Kurye yanık şehrin çatılarında, sokağında ve treninde kendi adını kurtarmaya çalışıyor.">
+<meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
+<meta name="theme-color" content="#07090c">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#07090c;color:#ece6dc;overflow:hidden;font:500 17px/1.45 Saira,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;transition:opacity .4s}#can{position:absolute;left:24px;bottom:24px;width:210px}#can i{display:block;height:7px;background:#ff5a2a;transform-origin:0 0;transition:transform .25s}#can::before{content:"";position:absolute;inset:0;background:#ffffff26;height:7px}#can b{display:block;margin-top:8px;font:600 15px "Saira Condensed",sans-serif;opacity:.85}
+#hrd{display:flex;gap:5px;margin-top:6px}#hrd s{width:15px;height:15px;border:2px solid #7fe6e8;transform:rotate(8deg)}#hrd s.d{background:#7fe6e8}
+#gor{position:absolute;left:24px;top:20px;max-width:min(60vw,430px);font:600 21px/1.2 "Saira Condensed",sans-serif;text-shadow:0 1px 8px #000}#gor small{display:block;font:500 15px/1.35 Saira,sans-serif;opacity:.82;margin-top:4px}
+#soz{position:absolute;left:50%;bottom:max(112px,13vh);transform:translateX(-50%);width:min(700px,88vw);text-align:center;font-size:20px;line-height:1.4;text-shadow:0 0 6px #000,0 1px 14px #000,0 0 2px #000;transition:opacity .25s}#soz b{color:#ffa262;font-weight:600}#soz.h b{color:#7fe6e8}
+#soz.bant{bottom:max(6px,calc(5.5vh - 28px))}
+#nis{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid #ffffffa0;border-radius:50%;transition:transform .12s,border-color .12s}#nis.k{border-color:#ff7a2a;transform:scale(1.5)}
+#etk{position:absolute;left:50%;top:60%;transform:translateX(-50%);background:#0b0e12d0;padding:8px 16px;font:600 18px "Saira Condensed",sans-serif;border-left:3px solid #ff7a2a}
+#ust{position:fixed;right:18px;top:16px;display:flex;gap:8px}#ust button{background:#0b0e12b0;border:0;padding:9px 14px;min-height:42px;font:600 16px "Saira Condensed",sans-serif}#ust button:hover{background:#ff7a2a;color:#120a06}
+#pan{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(22px,6vw,80px);background:linear-gradient(90deg,#07090ce0,#07090c50 55%,#07090c00);overflow:auto}#pan h1{font:800 clamp(56px,11vw,132px)/.84 "Saira Condensed","Arial Narrow",sans-serif;margin:0 0 6px;letter-spacing:-.02em}#pan h1 span{display:block;color:#ff7a2a}#pan p{max-width:480px;margin:10px 0 18px;text-shadow:0 1px 10px #000}
+.d{display:flex;flex-wrap:wrap;gap:10px}.d button{border:0;background:#ece6dc;color:#0b0d10;font:700 20px "Saira Condensed",sans-serif;padding:13px 24px;min-height:50px}.d button.i{background:#1a2028e8;color:#ece6dc}.d button:hover,.d button:focus-visible{background:#ff7a2a;color:#120a06;outline:none}#tus{font-size:15px;opacity:.8;max-width:560px;margin-top:16px}
+#sec{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);width:min(760px,92vw);justify-content:center}
+#dok{position:fixed;inset:0;pointer-events:none}#cub{position:absolute;left:26px;bottom:64px;width:128px;height:128px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff40}#cub i{position:absolute;left:40px;top:40px;width:44px;height:44px;border-radius:50%;background:#ffffff90}#dok button{position:absolute;pointer-events:auto;touch-action:none;width:68px;height:68px;border-radius:50%;border:2px solid #ffffff60;background:#0b0e1290;font:700 15px "Saira Condensed",sans-serif;padding:0}#dok button.b{background:#ff7a2ad0;color:#120a06;border:0;width:80px;height:80px}
+#kom{position:absolute;right:26px;top:34%;font:800 34px/1 "Saira Condensed",sans-serif;color:#ffb27a;text-shadow:0 2px 12px #000;opacity:0;transform-origin:100% 50%;transition:opacity .3s,transform .14s}#din{position:absolute;left:50%;top:74px;transform:translateX(-50%);width:240px;text-align:center;font:600 18px "Saira Condensed",sans-serif;text-shadow:0 1px 8px #000;color:#7fe6e8}#din i{display:block;height:6px;background:#7fe6e8;transform:scaleX(0);transform-origin:0 0;margin-bottom:6px}#din.k{color:#ff8a5a}#din.k i{background:#ff4a1a}
+#krt{position:fixed;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}#krt b{font:800 clamp(40px,8vw,92px)/.95 "Saira Condensed",sans-serif}#krt span{font-size:18px;opacity:.85}
+@media(max-width:700px){#soz{font-size:17px;bottom:230px}#soz.bant{bottom:2.5vh}#can{left:18px;bottom:16px;width:140px}#can b{display:none}#hrd{position:absolute;left:0;top:-32px}#gor{left:18px;top:66px;font-size:18px}#dok button{width:62px;height:62px}#dok button.b{width:72px;height:72px}#cub{left:14px;bottom:72px;width:116px;height:116px}#cub i{left:34px;top:34px}#dok [data-t=kal]{right:98px!important;bottom:176px!important}#dok [data-t=at]{right:172px!important}#kom{top:24%}}
+@media(max-width:360px){#dok [data-t=at]{right:18px!important;bottom:212px!important}#soz{bottom:284px}}
+@media(max-height:500px){#can{left:50%;margin-left:-90px;bottom:12px;width:180px}#can b{display:none}#hrd{position:absolute;left:190px;top:-12px}#soz{bottom:44px;width:min(400px,46vw);font-size:16px}#soz.bant{bottom:4px;width:80vw}#pan{padding:18px 40px}#pan h1{font-size:64px}#pan p{margin:6px 0 10px}#tus{margin-top:8px}}
+#pan{touch-action:pan-y}#ev{display:inline-block;margin-top:14px;padding:10px 0;color:#ece6dc;text-underline-offset:4px}#ev:focus-visible{outline:2px solid #ff7a2a;outline-offset:3px}
+</style></head><body><canvas id="c" aria-label="Oyun alanı"></canvas>
+<div id="hud" hidden><div id="gor"></div><div id="can"><i></i><div id="hrd"></div><b>Kurye</b></div><div id="nis" hidden></div><div id="etk" hidden></div><div id="kom"></div><div id="din" hidden><i></i><span></span></div></div><div id="hud2" style="position:fixed;inset:0;pointer-events:none"><div id="soz" role="status" aria-live="polite" style="opacity:0"></div></div><div id="krt" hidden><b></b><span></span></div>
+<div id="dok" hidden><div id="cub"><i></i></div><button data-t="zip" style="right:18px;bottom:60px">Zıpla</button><button data-t="vur" class="b" style="right:96px;bottom:92px">Vur</button><button data-t="at" style="right:184px;bottom:66px">Fırlat</button><button data-t="cek" style="right:18px;bottom:142px">Çek</button><button data-t="kal" style="right:182px;bottom:146px">Kalkan</button><button data-t="atil" style="right:100px;bottom:14px">Atıl</button></div>
+<div id="ust" hidden><button id="gec" hidden>Geçmişi atla</button><button id="sesb">Ses açık</button><button id="molb">Mola</button></div><div id="sec" class="d" hidden></div>
+<div id="pan"><h1 id="pb">Kül Hattı<span>Neo</span></h1><p id="pt">Yükleniyor…</p><div class="d" id="pd"></div><div id="tus"></div><a id="ev" href="/#lab">Convivium’a dön</a></div>
+<noscript><p style="position:fixed;bottom:0;padding:16px">Bu oyun JavaScript ister.</p></noscript>
+<script>
+// Betik ya da ekran kartı açılamazsa oyuncu yükleme yazısında kalmasın.
+addEventListener('error',function(){if(!window.__neo)document.getElementById('pt').textContent='Oyun açılamadı. Tarayıcın WebGL desteklemiyor ya da bağlantı koptu. Sayfayı yenile ya da başka bir tarayıcı dene.'},true);
+</script>
+<script src="/assets/js/three.min.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-bveri.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-muzik.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-motor.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-beden.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-kisi.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-yuz.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-insan.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-kurye.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-ses.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-dunya.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-melek.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-dovus.js?v=1"></script>
+<script src="/assets/js/kul-hatti-neo-oyun.js?v=1"></script>
+</body>
+</html>

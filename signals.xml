@@ -12,9 +12,16 @@
     <description>Ersin Binal'in sitesine yeni ne geldiyse: özellikler, oyunlar ve denemeler.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sun, 27 Dec 2026 10:52:46 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 13:59:17 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Yeni oyun: Kül Hattı Neo</title>
+      <link>https://ersinbinal.github.io/games/kul-hatti-neo.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-27-yeni-oyun-kul-hatti-neo</guid>
+      <pubDate>Sun, 27 Dec 2026 13:59:17 +0000</pubDate>
+      <description>Kül Hattı on bir yıl sonra dönüyor, bu kez üç boyutlu ve 18 yaş üzeri. Cennetle cehennem aynı telefon hattından insanların adını topluyor; üç ayı kalan Kurye ise kendi adını geri istiyor. Çatılarda dövüşüyor, gece pazarından geçiyor, canlanmış bir trenin üstünde kaçıyorsun. Tek tuşla kombo yapılır; su tankı, tabela ve trafo düşmana karşı kullanılır. Giriş yapmadan oynanır.</description>
+    </item>
     <item>
       <title>Tik ile Işıl: Bekçi, büyük final ve Epilog</title>
       <link>https://ersinbinal.github.io/games/tik-isil.html</link>
