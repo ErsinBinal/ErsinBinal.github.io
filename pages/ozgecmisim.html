@@ -154,6 +154,7 @@
         .input-row .prompt { color: var(--terminal-dim); white-space: nowrap; }
         #cmd-input {
             flex: 1;
+            min-width: 0;
             background: transparent;
             border: none;
             outline: none;
@@ -194,6 +195,8 @@
             .container { max-width: 100%; padding: 12px; }
             .header h1 { font-size: 1.4em; }
             .terminal { font-size: 0.92em; max-height: 55vh; }
+            .input-row { flex-wrap: wrap; }
+            .input-row .prompt, #cmd-input { flex: 1 0 100%; }
         }
 
         @media (prefers-reduced-motion: reduce) {
