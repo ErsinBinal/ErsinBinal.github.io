@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Üyelik | Convivium</title>
-  <meta name="description" content="Convivium üyelik ve oturum sayfası.">
+  <meta name="description" content="Convivium'a üye ol ya da giriş yap.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/account/auth.html">
   <meta name="robots" content="noindex, nofollow">
@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="auth-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
-  <noscript><p>Giriş ve üyelik için JavaScript gerekli.</p></noscript>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
+  <noscript><p>Giriş yapmak ve üye olmak için JavaScript gerekiyor.</p></noscript>
 
   <div class="auth-atmosphere" aria-hidden="true">
     <span class="auth-gridline auth-gridline-a"></span>
@@ -42,11 +42,11 @@
       <div>
         <p class="auth-kicker">CONVIVIUM ACCESS</p>
         <h1>Üyelik</h1>
-        <p>Hesap girişi, profil oturumu ve yetki geçidi.</p>
+        <p>Buradan giriş yapabilir ya da yeni bir hesap açabilirsin.</p>
       </div>
-      <nav class="auth-nav" role="navigation" aria-label="Site navigasyonu">
+      <nav class="auth-nav" role="navigation" aria-label="Sayfalar">
         <a href="/" class="btn">&#8592; Ana Sayfa</a>
-        <a href="/account/dashboard.html" class="btn">Dashboard</a>
+        <a href="/account/dashboard.html" class="btn">Panelim</a>
         <a href="/admin/" class="btn">Admin Paneli</a>
       </nav>
     </header>
@@ -62,20 +62,20 @@
         </div>
 
         <section id="sessionPanel" class="system-status auth-session-card" hidden>
-          <strong>Aktif Oturum</strong>
+          <strong>Giriş yaptın</strong>
           <p id="sessionInfo"></p>
-          <button id="signOutButton" class="btn" type="button">Oturumu Kapat</button>
+          <button id="signOutButton" class="btn" type="button">Çıkış Yap</button>
         </section>
       </section>
 
       <section class="system-status auth-acilan" aria-labelledby="authAcilanBaslik">
-        <h2 id="authAcilanBaslik">Üye olunca ne açılır?</h2>
+        <h2 id="authAcilanBaslik">Üye olunca ne değişiyor?</h2>
         <ul>
-          <li><strong>Kalıcı ilerleme:</strong> skorların, kartların ve shard bakiyen saklanır, cihazların arasında taşınır.</li>
-          <li><strong>Diğer gezginler:</strong> yorum, özel mesaj, arkadaşlık, şişe mesajı ve kart hediyesi.</li>
-          <li><strong>Kişisel alan:</strong> dashboard, iz raporu ve Crude Buster'da online co-op.</li>
+          <li><strong>İlerlemen kaybolmaz:</strong> Puanların, kartların ve biriktirdiğin shard'lar hesabında durur, başka bir cihazdan girince de yerindedir.</li>
+          <li><strong>Başkalarıyla konuşursun:</strong> Yorum yazar, özel mesaj atar, arkadaş ekler, şişeyle mesaj bırakır, kart hediye edersin.</li>
+          <li><strong>Kendi sayfan olur:</strong> Panelinde puanlarını ve sitede yaptıklarını görürsün. Crude Buster'ı başkalarıyla çevrimiçi oynarsın.</li>
         </ul>
-        <p>Oyunlar, araçlar, Oracle ve yazılar üyelik istemez. <a href="/y/kullanim-kilavuzu-uyelik.html">Ayrıntılı kılavuz</a></p>
+        <p>Oyunlar, araçlar, Oracle ve yazılar için üye olman gerekmiyor. <a href="/y/kullanim-kilavuzu-uyelik.html">Üyelik nasıl çalışıyor?</a></p>
       </section>
 
       <div class="auth-grid">
@@ -96,7 +96,7 @@
 
         <form id="signUpForm" class="form-panel">
           <span class="auth-panel-tag">02</span>
-          <h2>Yeni Üyelik</h2>
+          <h2>Üye Ol</h2>
           <label>
             Ad
             <input name="first_name" type="text" autocomplete="given-name" required maxlength="40">
@@ -117,7 +117,7 @@
           <div class="auth-strength" aria-hidden="true">
             <span></span>
           </div>
-          <ul class="auth-hint auth-rules" id="passwordHint" aria-label="Şifre kuralları">
+          <ul class="auth-hint auth-rules" id="passwordHint" aria-label="Şifrende bulunması gerekenler">
             <li data-rule="length">En az 10 karakter</li>
             <li data-rule="lower">En az bir küçük harf (a-z)</li>
             <li data-rule="upper">En az bir büyük harf (A-Z)</li>
@@ -141,7 +141,7 @@
             </label>
           </fieldset>
 
-          <button class="btn btn-primary" type="submit">Üyelik Oluştur</button>
+          <button class="btn btn-primary" type="submit">Üye Ol</button>
         </form>
       </div>
     </main>
@@ -151,14 +151,14 @@
   <div id="recoveryOverlay" class="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="recoveryTitle">
     <div class="auth-modal-card">
       <h2 id="recoveryTitle">Yeni Şifre Belirle</h2>
-      <p class="auth-hint">Sıfırlama bağlantısı doğrulandı. Hesabına yeni bir şifre belirle.</p>
+      <p class="auth-hint">Bağlantın doğrulandı. Şimdi hesabına yeni bir şifre belirle.</p>
       <form id="recoveryForm" novalidate>
         <label>
           Yeni Şifre
           <input name="password" type="password" autocomplete="new-password" required minlength="10"
             aria-describedby="recoveryHint">
         </label>
-        <ul class="auth-hint auth-rules" id="recoveryHint" aria-label="Şifre kuralları">
+        <ul class="auth-hint auth-rules" id="recoveryHint" aria-label="Şifrende bulunması gerekenler">
           <li data-rule="length">En az 10 karakter</li>
           <li data-rule="lower">En az bir küçük harf (a-z)</li>
           <li data-rule="upper">En az bir büyük harf (A-Z)</li>
@@ -175,7 +175,7 @@
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
   <script src="/assets/js/sifre-sizinti.js" defer></script>
-  <script src="/assets/js/auth.js?v=8" defer></script>
+  <script src="/assets/js/auth.js?v=9" defer></script>
   <script src="/assets/js/sfx.js?v=22" defer></script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​‌​​​‌​‌​‌​​​​​‌​​‌‌​‌‌​​‌​​​‌‌​​​‌‌​​‌​​‌​​​‌​‌​‌​​​‌​‌​​‌‌​‌‌‌​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>
   <script src="/assets/js/theme.js" defer></script>

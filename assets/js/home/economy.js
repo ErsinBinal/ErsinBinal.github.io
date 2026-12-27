@@ -57,13 +57,13 @@
     };
 
     const summary = () => [
-      '] SIGNAL SHARDS',
+      '] SHARD\'LARIM',
       '',
-      `  bakiye: ${getBalance()} shard`,
+      `  sende: ${getBalance()} shard`,
       '',
-      '  kazanim: gunluk ilk ziyaret +2, yeni esik kesfi +2, take +3,',
+      '  nasıl kazanılır: günün ilk ziyareti +2, yeni bir oda +2, take +3,',
       '           unlock +5, ritual +1, rezonans +3',
-      '  harcama: shop (kozmetik dukkan)',
+      '  nerede harcanır: shop (renkler ve süsler)',
       ']'
     ].join('\n');
 

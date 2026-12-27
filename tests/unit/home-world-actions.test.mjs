@@ -102,11 +102,11 @@ test('World actions preserve take validation, mutation order and output', () => 
   const { actions, state, calls } = fixture;
 
   assert.equal(actions.take(), 'take: usage take <nesne>');
-  assert.equal(actions.take('coolant'), 'take: "coolant" burada alinabilir degil.');
+  assert.equal(actions.take('coolant'), 'take: "coolant" burada alınacak bir şey değil.');
   assert.deepEqual(calls, []);
   assert.equal(
     actions.take('shard'),
-    'aldin: shard. (+3 shard — inventory ile bak, sonra muhuru ac)'
+    'aldın: shard. (+3 shard. çantana bak: inventory, sonra kilidi aç)'
   );
   assert.deepEqual(state.inventory, ['shard']);
   assert.deepEqual(state.trail, ['take:shard']);
@@ -119,7 +119,7 @@ test('World actions preserve take validation, mutation order and output', () => 
     'awardShards:3:take shard'
   ]);
   calls.length = 0;
-  assert.equal(actions.take('shard'), 'take: shard zaten cantanda.');
+  assert.equal(actions.take('shard'), 'take: shard zaten çantanda.');
   assert.deepEqual(calls, []);
 });
 
@@ -127,19 +127,19 @@ test('World actions preserve unlock guards, mutation order and vault ceremony', 
   const { actions, state, calls } = createFixture({ state: { inventory: ['shard'] } });
 
   assert.equal(actions.unlock(), 'unlock: usage unlock <oda> [with <anahtar>]');
-  assert.equal(actions.unlock('missing'), 'unlock: missing: boyle bir esik yok.');
-  assert.equal(actions.unlock('notes'), 'unlock: /notes zaten acik.');
-  assert.equal(actions.unlock('vault with coolant'), 'unlock: "coolant" bu muhru acmiyor.');
+  assert.equal(actions.unlock('missing'), 'unlock: missing: böyle bir oda yok.');
+  assert.equal(actions.unlock('notes'), 'unlock: /notes zaten açık.');
+  assert.equal(actions.unlock('vault with coolant'), 'unlock: "coolant" bu kilidi açmıyor.');
   assert.deepEqual(calls, []);
 
   assert.equal(actions.unlock('vault with shard'), [
-    '] MUHUR COZULDU',
+    '] KİLİT AÇILDI',
     '',
-    '  /CONVIVIUM/VAULT acildi.',
+    '  /CONVIVIUM/VAULT açıldı.',
     '  unvan: INITIATE',
     '',
-    '  simdi: cd vault',
-    '  sonraki: lab esigine git',
+    '  şimdi: cd vault',
+    '  sonra: lab esigine git',
     ']'
   ].join('\n'));
   assert.deepEqual(state.unlocked, ['/vault']);
@@ -155,7 +155,7 @@ test('World actions preserve unlock guards, mutation order and vault ceremony', 
     'awardShards:5:unlock /vault'
   ]);
   calls.length = 0;
-  assert.equal(actions.unlock('vault'), 'unlock: /vault zaten cozuldu.');
+  assert.equal(actions.unlock('vault'), 'unlock: /vault zaten açılmış.');
   assert.deepEqual(calls, []);
 });
 
@@ -163,7 +163,7 @@ test('World actions preserve missing-key, keeper and architect unlock branches',
   const missingKey = createFixture({ state: { cwd: '/', inventory: [] } });
   assert.equal(
     missingKey.actions.unlock('core'),
-    'unlock: /core icin "coolant" gerekiyor. Once onu bul ve take et.'
+    'unlock: /core için "coolant" gerekiyor. Önce onu bul, sonra take ile al.'
   );
   assert.deepEqual(missingKey.calls, []);
 
@@ -171,40 +171,40 @@ test('World actions preserve missing-key, keeper and architect unlock branches',
     state: { cwd: '/', inventory: ['coolant'], unlocked: ['/vault'] }
   });
   const keeperOutput = keeper.actions.unlock('core');
-  assert.match(keeperOutput, /Iki iz de tamamlandi \(KEEPER\)/);
+  assert.match(keeperOutput, /İki izi de tamamladın \(KEEPER\)/);
   assert.match(keeperOutput, /son iz: shard'i coolant ile birlestir/);
 
   const architect = createFixture({
     state: { cwd: '/', inventory: ['prism'], unlocked: ['/vault', '/core'] }
   });
   const architectOutput = architect.actions.unlock('atlas');
-  assert.match(architectOutput, /Tum izler tamam\. Artik bir ARCHITECT'sin/);
-  assert.match(architectOutput, /cd atlas ile son odayi gor/);
+  assert.match(architectOutput, /Bütün izleri tamamladın\. Artık bir ARCHITECT'sin/);
+  assert.match(architectOutput, /cd atlas/);
 });
 
 test('World actions preserve use guards, vault delegation and prism forge order', () => {
   const missing = createFixture({ state: { inventory: [] } });
   assert.equal(missing.actions.use(), 'use: usage use <nesne> on <hedef>');
-  assert.equal(missing.actions.use('shard on vault'), 'use: "shard" cantanda yok. inventory ile bak.');
+  assert.equal(missing.actions.use('shard on vault'), 'use: "shard" çantanda yok. bakmak için: inventory');
   assert.deepEqual(missing.calls, []);
 
   const noTarget = createFixture({ state: { inventory: ['shard'] } });
-  assert.equal(noTarget.actions.use('shard'), 'use: shard neyin uzerinde? (use shard on <hedef>)');
+  assert.equal(noTarget.actions.use('shard'), 'use: shard neyin üstünde kullanılsın? (use shard on <hedef>)');
   assert.equal(
     noTarget.actions.use('shard on coolant'),
-    'use: prizma icin hem shard hem coolant gerekiyor (iki izi de bitir).'
+    'use: prizma için hem shard hem coolant gerekiyor (iki izi de bitir).'
   );
   assert.deepEqual(noTarget.calls, []);
 
   const vault = createFixture({ state: { inventory: ['shard'] } });
-  assert.match(vault.actions.use('shard on vault'), /MUHUR COZULDU/);
+  assert.match(vault.actions.use('shard on vault'), /KİLİT AÇILDI/);
   assert(vault.state.unlocked.includes('/vault'));
   assert(vault.calls.includes('awardShards:5:unlock /vault'));
 
   const forge = createFixture({ state: { inventory: ['shard', 'coolant'] } });
   assert.equal(
     forge.actions.use('shard on coolant'),
-    'shard ve coolant birlesti -> prism doktun. simdi: unlock atlas'
+    'shard ile coolant birleşti -> prism elinde. şimdi: unlock atlas'
   );
   assert.deepEqual(forge.state.inventory, ['shard', 'coolant', 'prism']);
   assert.deepEqual(forge.state.trail, ['forge:prism']);
@@ -216,11 +216,11 @@ test('World actions preserve use guards, vault delegation and prism forge order'
     'playUnlockAudio'
   ]);
   forge.calls.length = 0;
-  assert.equal(forge.actions.use('coolant on shard'), 'use: prizmayi zaten doktun. (unlock atlas)');
+  assert.equal(forge.actions.use('coolant on shard'), 'use: prizmayı zaten döktün. (unlock atlas)');
   assert.deepEqual(forge.calls, []);
 
   const useless = createFixture({ state: { inventory: ['shard'] } });
-  assert.equal(useless.actions.use('shard on system'), 'use: shard, system uzerinde bir ise yaramiyor.');
+  assert.equal(useless.actions.use('shard on system'), 'use: shard, system üstünde bir işe yaramıyor.');
 });
 
 test('World actions factory rejects every missing dependency', () => {

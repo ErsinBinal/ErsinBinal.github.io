@@ -75,10 +75,10 @@ test('Shop catalog preserves exact order, prices, descriptions and immutability'
   }));
 
   assert.deepEqual(catalog, [
-    { key: 'theme-magenta', cost: 12, desc: 'terminal temasi: magenta  (sonra: theme magenta)' },
-    { key: 'theme-ice', cost: 12, desc: 'terminal temasi: ice      (sonra: theme ice)' },
-    { key: 'saver-drift', cost: 20, desc: 'ekran koruyucu varyanti: mor drift (screen saver)' },
-    { key: 'bugy-flag', cost: 8, desc: 'bugy aksesuari: mini bayrak' }
+    { key: 'theme-magenta', cost: 12, desc: 'terminal rengi: magenta   (sonra: theme magenta)' },
+    { key: 'theme-ice', cost: 12, desc: 'terminal rengi: ice       (sonra: theme ice)' },
+    { key: 'saver-drift', cost: 20, desc: 'ekran koruyucuya mor bir akış (screen saver)' },
+    { key: 'bugy-flag', cost: 8, desc: 'bugy\'nin eline küçük bir bayrak' }
   ]);
   assert.equal(Object.isFrozen(shopCatalog), true);
   assert.equal(Array.from(shopCatalog).every(Object.isFrozen), true);
@@ -90,14 +90,14 @@ test('Shop list preserves balance, catalog formatting and ownership marks', () =
   assert.equal(shop.command(), [
     '] SHOP',
     '',
-    '  bakiye: 25 shard',
+    '  sende: 25 shard',
     '',
-    '  [12] theme-magenta  terminal temasi: magenta  (sonra: theme magenta)',
-    '  [x] theme-ice      terminal temasi: ice      (sonra: theme ice)',
-    '  [20] saver-drift    ekran koruyucu varyanti: mor drift (screen saver)',
-    '  [ 8] bugy-flag      bugy aksesuari: mini bayrak',
+    '  [12] theme-magenta  terminal rengi: magenta   (sonra: theme magenta)',
+    '  [x] theme-ice      terminal rengi: ice       (sonra: theme ice)',
+    '  [20] saver-drift    ekran koruyucuya mor bir akış (screen saver)',
+    '  [ 8] bugy-flag      bugy\'nin eline küçük bir bayrak',
     '',
-    '  satin al: shop buy <urun>   ([x] = sende var)',
+    '  almak için: shop buy <ürün>   ([x] = sende var)',
     ']'
   ].join('\n'));
   assert.equal(shop.command('list'), shop.command());
@@ -108,22 +108,22 @@ test('Shop preserves usage, unknown product, ownership and insufficient balance 
   const fixture = createFixture({ balance: 7, inventory: ['shop:theme-ice'] });
   const { shop, calls, state } = fixture;
 
-  assert.equal(shop.command('show themes'), 'shop: usage shop | shop buy <urun>');
-  assert.equal(shop.command('buy'), 'shop: "?" diye bir urun yok. shop ile listele.');
-  assert.equal(shop.command('buy missing item'), 'shop: "missing-item" diye bir urun yok. shop ile listele.');
+  assert.equal(shop.command('show themes'), 'shop: usage shop | shop buy <ürün>');
+  assert.equal(shop.command('buy'), 'shop: "?" diye bir şey satmıyorum. ne var ne yok: shop');
+  assert.equal(shop.command('buy missing item'), 'shop: "missing-item" diye bir şey satmıyorum. ne var ne yok: shop');
   assert.equal(shop.command('al theme ice'), 'shop: theme-ice zaten sende.');
   assert.deepEqual(calls, []);
 
-  assert.equal(shop.command('buy saver drift'), 'shop: yetersiz bakiye (7/20 shard).');
+  assert.equal(shop.command('buy saver drift'), 'shop: shard\'ın yetmiyor (7/20 shard).');
   assert.deepEqual(calls, ['spendShards:20']);
   assert.deepEqual(state, { balance: 7, inventory: ['shop:theme-ice'] });
 });
 
 test('Shop preserves successful purchase mutation order, outputs and hints', () => {
   const cases = [
-    ['theme-magenta', 12, 'shop: theme-magenta alindi (-12 shard, kalan 13). dene: theme magenta'],
-    ['saver-drift', 20, 'shop: saver-drift alindi (-20 shard, kalan 5). dene: screen saver'],
-    ['bugy-flag', 8, 'shop: bugy-flag alindi (-8 shard, kalan 17).']
+    ['theme-magenta', 12, 'shop: theme-magenta artık senin (-12 shard, kalan 13). dene: theme magenta'],
+    ['saver-drift', 20, 'shop: saver-drift artık senin (-20 shard, kalan 5). dene: screen saver'],
+    ['bugy-flag', 8, 'shop: bugy-flag artık senin (-8 shard, kalan 17).']
   ];
 
   for (const [key, cost, output] of cases) {

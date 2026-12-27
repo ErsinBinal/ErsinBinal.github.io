@@ -94,10 +94,10 @@
       if (symbolShelfEl || !symbols?.categories) return symbolShelfEl;
       symbolShelfEl = el('section', 'deck-symbol-shelf');
       symbolShelfEl.setAttribute('role', 'dialog');
-      symbolShelfEl.setAttribute('aria-label', 'Tuslu telefon sembol rafi');
+      symbolShelfEl.setAttribute('aria-label', 'Sembol rafı');
       symbolShelfEl.setAttribute('aria-hidden', 'true');
       const head = el('div', 'deck-symbol-head');
-      head.append(el('strong', '', 'SMS DONEMI SEMBOL RAFI'), el('span', '', 'emoji degil; metne eklenir'));
+      head.append(el('strong', '', 'SMS GÜNLERİNDEN SEMBOLLER'), el('span', '', 'emoji değil, yazıya eklenir'));
       head.appendChild(button('KAPAT', 'deck-symbol-close', () => closeSymbolShelf()));
       symbolShelfEl.appendChild(head);
       symbols.categories.forEach((category) => {
@@ -118,7 +118,7 @@
     };
 
     const toggleSymbolShelf = (trigger) => {
-      if (!symbolShelfEl) { setStatus('Sembol rafi hazir degil.', true); return; }
+      if (!symbolShelfEl) { setStatus('Semboller yüklenemedi.', true); return; }
       if (symbolShelfEl.classList.contains('is-open')) { closeSymbolShelf(); return; }
       symbolTriggerEl = trigger;
       trigger.setAttribute('aria-expanded', 'true');
@@ -130,7 +130,7 @@
     const ensureChip = () => {
       if (chipEl) return chipEl;
       chipEl = button('', 'chat-signal-chip', () => open());
-      chipEl.setAttribute('aria-label', 'Yeni sohbet mesaji: chat guvertesini ac');
+      chipEl.setAttribute('aria-label', 'Yeni mesaj var, sohbeti aç');
       document.body.appendChild(chipEl);
       return chipEl;
     };
@@ -141,7 +141,7 @@
     const notifyChip = (entry) => {
       const chip = ensureChip();
       unreadCount += 1;
-      chip.textContent = `⚡ ${unreadCount} · ${entry.sender_handle || entry.tag || 'yeni sinyal'}`;
+      chip.textContent = `⚡ ${unreadCount} · ${entry.sender_handle || entry.tag || 'yeni mesaj'}`;
       chip.classList.add('is-visible');
       chip.classList.remove('is-alert');
       requestAnimationFrame(() => chip.classList.add('is-alert'));
@@ -160,13 +160,13 @@
       line.dataset.messageId = entry.id || '';
       line.appendChild(el('span', 'deck-time', stamp(entry.created_at || entry.ts)));
       const who = isSelf ? 'sen' : (entry.sender_handle || entry.tag || '?');
-      line.appendChild(el('span', 'deck-tag', `${who} ${isPrivate ? '(ozel)' : (entry.room || '/')} >`));
+      line.appendChild(el('span', 'deck-tag', `${who} ${isPrivate ? '(özel)' : (entry.room || '/')} >`));
       line.appendChild(el('span', 'deck-body', ` ${entry.body || ''}`));
       const gameKey = entry.metadata?.game || entry.game;
       const code = entry.metadata?.code || entry.code;
       const game = GAME_LINKS[gameKey];
       if (isInvite && game && code) {
-        const link = el('a', 'deck-accept', isSelf ? '[ODAYI KUR]' : '[KABUL ET]');
+        const link = el('a', 'deck-accept', isSelf ? '[ODAYI AÇ]' : '[KATIL]');
         link.href = isSelf ? game.host(code) : game.join(code);
         link.target = '_blank';
         link.rel = 'noopener';
@@ -179,7 +179,7 @@
 
     const showGlobal = () => {
       activeThread = null;
-      if (channelEl) channelEl.textContent = 'ORTAK KANAL · UCUCU';
+      if (channelEl) channelEl.textContent = 'HERKESE AÇIK · KAYDEDİLMEZ';
       if (inputEl) inputEl.placeholder = 'herkese yaz... (Enter)';
       if (feedEl) {
         feedEl.textContent = '';
@@ -192,9 +192,9 @@
       if (!thread?.id || loadingThread) return;
       loadingThread = true;
       activeThread = thread;
-      if (channelEl) channelEl.textContent = `${thread.kind === 'group' ? 'GRUP' : 'OZEL MESAJ'} · ${thread.title || 'SOHBET'}`;
-      if (inputEl) inputEl.placeholder = 'ozel mesaj... (Enter)';
-      setStatus('mesajlar aliniyor...');
+      if (channelEl) channelEl.textContent = `${thread.kind === 'group' ? 'GRUP' : 'ÖZEL MESAJ'} · ${thread.title || 'SOHBET'}`;
+      if (inputEl) inputEl.placeholder = 'özel mesaj yaz... (Enter)';
+      setStatus('mesajlar geliyor...');
       try {
         const rows = await backend().listChatMessages(thread.id, 80);
         if (activeThread?.id !== thread.id) return;
@@ -228,7 +228,7 @@
       }
       if (!b?.getSocialSnapshot) {
         social = null;
-        socialError = 'Sosyal sohbet servisi henuz hazir degil.';
+        socialError = 'Üye sohbeti henüz açılmadı.';
         renderSide();
         return null;
       }
@@ -242,8 +242,8 @@
       } catch (error) {
         social = null;
         socialError = isSchemaMissing(error)
-          ? 'Ozel mesaj ve engel sunucusu henuz etkin degil. Guvensiz bir istemci taklidine geri dusulmez.'
-          : (error?.message || 'Sosyal sohbet servisine ulasilamadi.');
+          ? 'Özel mesaj ve engelleme henüz açılmadı. Güvenli olmadığı için geçici bir çözüm de koymadık.'
+          : (error?.message || 'Üye sohbetine şu an ulaşılamıyor.');
         threads = [];
         renderSide();
         return null;
@@ -252,32 +252,32 @@
 
     const runSocial = async (work, success) => {
       try {
-        setStatus('isleniyor...');
+        setStatus('bir saniye...');
         await work();
         await api()?.refreshSocial?.();
         await refreshSocial();
         setStatus(success || 'tamam.');
       } catch (error) {
-        setStatus(error.message || 'islem tamamlanamadi.', true);
+        setStatus(error.message || 'olmadı, tekrar dene.', true);
       }
     };
 
     const requestBlock = (member, leaveThread = false) => {
       const handle = cleanHandle(member?.handle);
-      if (!handle) { setStatus('Engellenecek uye bulunamadi.', true); return; }
+      if (!handle) { setStatus('Engellenecek kişi bulunamadı.', true); return; }
       const accepted = window.confirm(
-        `@${handle} engellensin mi? Arkadaslik ve birebir sohbet kanali kapanir; eski birebir mesajlar silinebilir.`
+        `@${handle} engellensin mi? Arkadaşlığınız biter, özel sohbetiniz kapanır ve eski mesajlarınız silinebilir.`
       );
       if (!accepted) return;
       runSocial(async () => {
         await backend().blockMember(handle);
         if (leaveThread) showGlobal();
-      }, `@${handle} engellendi. Mesaj ve arkadaslik baglantisi kapatildi.`);
+      }, `@${handle} engellendi. Arkadaşlığınız ve sohbetiniz kapandı.`);
     };
 
     const startFriendChat = async (friend) => {
       try {
-        setStatus(`@${friend.handle} kanali aciliyor...`);
+        setStatus(`@${friend.handle} açılıyor...`);
         const id = await backend().openDirectChat(friend.handle);
         await refreshSocial();
         const thread = threads.find((item) => item.id === id);
@@ -311,35 +311,35 @@
       if (!sideEl) return;
       sideEl.textContent = '';
       sideEl.dataset.socialState = social?.profile ? 'ready' : authChecked ? (authSession?.user ? 'unavailable' : 'guest') : 'checking';
-      sideEl.appendChild(el('h3', 'deck-side-title', 'UYE AGI'));
+      sideEl.appendChild(el('h3', 'deck-side-title', 'ÜYELER'));
       if (!social?.profile) {
         if (!authChecked) {
-          sideEl.appendChild(el('p', 'deck-side-hint', 'oturum kontrol ediliyor...'));
+          sideEl.appendChild(el('p', 'deck-side-hint', 'giriş yapıp yapmadığına bakılıyor...'));
         } else if (authSession?.user) {
-          const fallbackName = authSession.user.user_metadata?.display_name || authSession.user.email || 'uye';
+          const fallbackName = authSession.user.user_metadata?.display_name || authSession.user.email || 'üye';
           const profile = el('div', 'deck-profile');
-          profile.append(el('strong', '', fallbackName), el('span', '', 'oturum acik'));
-          sideEl.append(profile, el('p', 'deck-side-hint is-warning', socialError || 'Uye agi hazirlaniyor. Ortak kanal ve oyun davetleri kullanilabilir.'));
+          profile.append(el('strong', '', fallbackName), el('span', '', 'giriş yaptın'));
+          sideEl.append(profile, el('p', 'deck-side-hint is-warning', socialError || 'Üye sohbeti hazırlanıyor. Herkese açık sohbet ve oyun davetleri çalışıyor.'));
           const unavailable = el('div', 'deck-capability-preview');
           unavailable.append(
-            el('strong', '', 'OZEL MESAJLAR + KISI ENGELLEME'),
-            el('span', '', 'Sunucu yetki katmani hazir oldugunda burada acilir; ortak kanal acik kalir.')
+            el('strong', '', 'ÖZEL MESAJ VE ENGELLEME'),
+            el('span', '', 'Hazır olunca burada açılacak. Herkese açık sohbet şimdi de açık.')
           );
-          const disabledPrivate = button('OZEL MESAJ', 'deck-mini-btn', () => {});
+          const disabledPrivate = button('ÖZEL MESAJ', 'deck-mini-btn', () => {});
           const disabledBlock = button('ENGELLE', 'deck-mini-btn is-danger', () => {});
           disabledPrivate.disabled = true;
           disabledBlock.disabled = true;
           unavailable.append(disabledPrivate, disabledBlock);
           sideEl.appendChild(unavailable);
         } else {
-          sideEl.appendChild(el('p', 'deck-side-hint', 'Ozel mesaj, kisi engelleme ve grup icin giris yap. Ortak kanal ve oyun davetleri acik kalir.'));
-          const login = el('a', 'deck-login-link', 'UYELIK / GIRIS');
+          sideEl.appendChild(el('p', 'deck-side-hint', 'Özel mesaj, engelleme ve gruplar için giriş yap. Herkese açık sohbet ve oyun davetleri üye olmadan da açık.'));
+          const login = el('a', 'deck-login-link', 'GİRİŞ YAP / ÜYE OL');
           login.href = '/account/auth.html';
           sideEl.appendChild(login);
           const guestPreview = el('div', 'deck-capability-preview');
           guestPreview.append(
-            el('strong', '', 'UYE FREKANSLARI'),
-            el('span', '', 'OZEL MESAJ · KISI ENGELLEME · GRUP SOHBETI')
+            el('strong', '', 'ÜYELERE AÇIK'),
+            el('span', '', 'ÖZEL MESAJ · ENGELLEME · GRUP SOHBETİ')
           );
           sideEl.appendChild(guestPreview);
         }
@@ -352,22 +352,22 @@
       sideEl.appendChild(profile);
       const socialGuide = el('div', 'deck-social-guide');
       socialGuide.append(
-        el('strong', '', 'OZEL MESAJ MERKEZI'),
-        el('span', '', 'Arkadas satirinda OZEL MESAJ; konusma icinde ENGELLE. Engeller sunucuda uygulanir.')
+        el('strong', '', 'ÖZEL MESAJLAR'),
+        el('span', '', 'Yazmak için arkadaşının yanındaki ÖZEL MESAJ\'a, engellemek için sohbetin içindeki KİŞİYİ ENGELLE\'ye bas.')
       );
       sideEl.appendChild(socialGuide);
 
       const handleBox = el('details', 'deck-handle-box');
-      handleBox.appendChild(el('summary', '', 'benzersiz kullanici adini degistir'));
+      handleBox.appendChild(el('summary', '', 'kullanıcı adını değiştir'));
       const handleRow = el('div', 'deck-search-row');
       const handleInput = document.createElement('input');
       handleInput.className = 'deck-input';
-      handleInput.placeholder = '3-24: harf, rakam, _ veya -';
+      handleInput.placeholder = '3-24: harf, rakam, _ ya da -';
       handleInput.maxLength = 24;
       handleInput.addEventListener('keydown', (event) => event.stopPropagation());
-      handleRow.append(handleInput, button('AYIR', 'deck-mini-btn', () => runSocial(
+      handleRow.append(handleInput, button('AL', 'deck-mini-btn', () => runSocial(
         () => backend().claimHandle(cleanHandle(handleInput.value)),
-        'Kullanici adi ayrildi. Presence yeni kimligi sonraki acilista kullanacak.'
+        'Bu kullanıcı adı artık senin. Sitede bir sonraki gelişinde görünecek.'
       )));
       handleBox.appendChild(handleRow);
       sideEl.appendChild(handleBox);
@@ -375,21 +375,21 @@
       const searchRow = el('div', 'deck-search-row');
       const search = document.createElement('input');
       search.className = 'deck-input';
-      search.placeholder = '@kullanici veya ad ara';
+      search.placeholder = '@kullanıcı adı ya da isim';
       search.maxLength = 40;
       const results = el('div', 'deck-search-results');
       const doSearch = async () => {
         const query = search.value.trim();
-        if (query.length < 2) { setStatus('Arama icin en az 2 karakter yaz.', true); return; }
+        if (query.length < 2) { setStatus('Aramak için en az 2 karakter yaz.', true); return; }
         try {
           const rows = await backend().searchMembers(query, 12);
           results.textContent = '';
-          if (!rows.length) results.appendChild(el('div', 'deck-empty', 'uye bulunamadi.'));
+          if (!rows.length) results.appendChild(el('div', 'deck-empty', 'kimse bulunamadı.'));
           rows.forEach((member) => {
             const actions = [];
-            if (member.is_friend) actions.push({ label: 'OZEL MESAJ', action: () => startFriendChat(member) });
-            else if (!member.request_status) actions.push({ label: 'EKLE', action: () => runSocial(() => backend().sendFriendRequest(member.handle), 'Arkadaslik daveti gitti.') });
-            else actions.push({ label: member.request_status === 'pending' ? 'BEKLIYOR' : 'YENILE', action: () => {} });
+            if (member.is_friend) actions.push({ label: 'ÖZEL MESAJ', action: () => startFriendChat(member) });
+            else if (!member.request_status) actions.push({ label: 'EKLE', action: () => runSocial(() => backend().sendFriendRequest(member.handle), 'Arkadaşlık isteğin gitti.') });
+            else actions.push({ label: member.request_status === 'pending' ? 'BEKLİYOR' : 'YENİDEN İSTE', action: () => {} });
             actions.push({ label: 'ENGELLE', danger: true, action: () => requestBlock(member) });
             results.appendChild(renderMemberRow(member, actions));
           });
@@ -403,41 +403,41 @@
       sideEl.append(searchRow, results);
 
       if (social.incoming?.length) {
-        sideEl.appendChild(el('h4', 'deck-section-title', `DAVETLER · ${social.incoming.length}`));
+        sideEl.appendChild(el('h4', 'deck-section-title', `GELEN İSTEKLER · ${social.incoming.length}`));
         social.incoming.forEach((member) => sideEl.appendChild(renderMemberRow(member, [
-          { label: 'KABUL', action: () => runSocial(() => backend().respondFriendRequest(member.friendship_id, true), `@${member.handle} arkadaslarina eklendi.`) },
-          { label: 'REDDET', action: () => runSocial(() => backend().respondFriendRequest(member.friendship_id, false), 'Davet reddedildi.') },
+          { label: 'KABUL', action: () => runSocial(() => backend().respondFriendRequest(member.friendship_id, true), `@${member.handle} artık arkadaşın.`) },
+          { label: 'REDDET', action: () => runSocial(() => backend().respondFriendRequest(member.friendship_id, false), 'İsteği reddettin.') },
           { label: 'ENGELLE', danger: true, action: () => requestBlock(member) }
         ])));
       }
 
       if (social.outgoing?.length) {
-        sideEl.appendChild(el('h4', 'deck-section-title', `GIDEN DAVETLER · ${social.outgoing.length}`));
+        sideEl.appendChild(el('h4', 'deck-section-title', `GİDEN İSTEKLER · ${social.outgoing.length}`));
         social.outgoing.forEach((member) => sideEl.appendChild(renderMemberRow(member, [
-          { label: 'IPTAL', action: () => runSocial(() => backend().cancelFriendRequest(member.friendship_id), 'Davet iptal edildi.') }
+          { label: 'GERİ AL', action: () => runSocial(() => backend().cancelFriendRequest(member.friendship_id), 'İsteği geri aldın.') }
         ])));
       }
 
-      sideEl.appendChild(el('h4', 'deck-section-title', `ARKADASLAR / OZEL MESAJ · ${social.friends?.length || 0}`));
-      if (!social.friends?.length) sideEl.appendChild(el('div', 'deck-empty', 'Arama ile ilk baglantini kur.'));
+      sideEl.appendChild(el('h4', 'deck-section-title', `ARKADAŞLARIM · ${social.friends?.length || 0}`));
+      if (!social.friends?.length) sideEl.appendChild(el('div', 'deck-empty', 'Henüz arkadaşın yok. Yukarıdan birini arayabilirsin.'));
       social.friends?.forEach((friend) => sideEl.appendChild(renderMemberRow(friend, [
-        { label: 'OZEL MESAJ', action: () => startFriendChat(friend) },
-        { label: 'CIKAR', action: () => runSocial(() => backend().removeFriend(friend.handle), 'Arkadaslik kaldirildi.') },
+        { label: 'ÖZEL MESAJ', action: () => startFriendChat(friend) },
+        { label: 'ÇIKAR', action: () => runSocial(() => backend().removeFriend(friend.handle), 'Arkadaşlıktan çıkardın.') },
         { label: 'ENGELLE', danger: true, action: () => requestBlock(friend) }
       ])));
 
       if (social.blocked?.length) {
-        sideEl.appendChild(el('h4', 'deck-section-title is-security', `GUVENLIK / ENGELLENENLER · ${social.blocked.length}`));
+        sideEl.appendChild(el('h4', 'deck-section-title is-security', `ENGELLEDİKLERİM · ${social.blocked.length}`));
         social.blocked.forEach((member) => sideEl.appendChild(renderMemberRow(member, [
-          { label: 'ENGELI KALDIR', action: () => runSocial(() => backend().unblockMember(member.handle), 'Engel kaldirildi; arkadaslik ve eski sohbet kendiliginden geri gelmez.') }
+          { label: 'ENGELİ KALDIR', action: () => runSocial(() => backend().unblockMember(member.handle), 'Engeli kaldırdın. Arkadaşlığınız ve eski sohbetiniz kendiliğinden geri gelmez.') }
         ])));
       }
 
-      sideEl.appendChild(el('h4', 'deck-section-title', `OZEL MESAJLAR VE GRUPLAR · ${threads.length}`));
-      const globalBtn = button('⌁ ORTAK KANAL', `deck-thread${activeThread ? '' : ' is-active'}`, showGlobal);
+      sideEl.appendChild(el('h4', 'deck-section-title', `ÖZEL MESAJLAR VE GRUPLAR · ${threads.length}`));
+      const globalBtn = button('⌁ HERKESE AÇIK SOHBET', `deck-thread${activeThread ? '' : ' is-active'}`, showGlobal);
       sideEl.appendChild(globalBtn);
       threads.forEach((thread) => {
-        const label = `${thread.kind === 'group' ? '◈ GRUP' : '→ OZEL'} · ${thread.title || 'sohbet'}${thread.last_body ? ` · ${thread.last_body.slice(0, 24)}` : ''}`;
+        const label = `${thread.kind === 'group' ? '◈ GRUP' : '→ ÖZEL'} · ${thread.title || 'sohbet'}${thread.last_body ? ` · ${thread.last_body.slice(0, 24)}` : ''}`;
         sideEl.appendChild(button(label, `deck-thread${activeThread?.id === thread.id ? ' is-active' : ''}`, () => openThread(thread)));
       });
 
@@ -446,9 +446,9 @@
         if (other) {
           const directTools = el('div', 'deck-direct-tools');
           directTools.append(
-            el('strong', '', `OZEL MESAJ · @${other.handle}`),
-            el('span', '', 'Bu konusma sunucuda saklanir ve yalniz taraflara aciktir.'),
-            button('KISIYI ENGELLE', 'deck-danger-btn', () => requestBlock(other, true))
+            el('strong', '', `ÖZEL MESAJ · @${other.handle}`),
+            el('span', '', 'Bu konuşma sunucuda saklanır, yalnızca ikinize açık.'),
+            button('KİŞİYİ ENGELLE', 'deck-danger-btn', () => requestBlock(other, true))
           );
           sideEl.appendChild(directTools);
         }
@@ -458,11 +458,11 @@
         const selfMember = (activeThread.members || []).find((member) => member.user_id === social.profile.user_id);
         const canManage = selfMember?.role === 'owner' || selfMember?.role === 'admin';
         const groupAdmin = el('details', 'deck-group-admin');
-        groupAdmin.appendChild(el('summary', '', 'grup yonetimi'));
+        groupAdmin.appendChild(el('summary', '', 'grubu yönet'));
         (activeThread.members || []).forEach((member) => {
           const actions = [];
           if (canManage && member.user_id !== social.profile.user_id && member.role !== 'owner') {
-            actions.push({ label: 'CIKAR', action: () => runSocial(() => backend().manageGroupMember(activeThread.id, member.handle, 'remove'), 'Uye gruptan cikarildi.') });
+            actions.push({ label: 'ÇIKAR', action: () => runSocial(() => backend().manageGroupMember(activeThread.id, member.handle, 'remove'), 'Gruptan çıkardın.') });
           }
           groupAdmin.appendChild(renderMemberRow(member, actions));
         });
@@ -470,11 +470,11 @@
           const addRow = el('div', 'deck-search-row');
           const addInput = document.createElement('input');
           addInput.className = 'deck-input';
-          addInput.placeholder = 'arkadas handle ekle';
+          addInput.placeholder = 'arkadaşının kullanıcı adı';
           addInput.addEventListener('keydown', (event) => event.stopPropagation());
           addRow.append(addInput, button('EKLE', 'deck-mini-btn', () => runSocial(
             () => backend().manageGroupMember(activeThread.id, cleanHandle(addInput.value), 'add'),
-            'Uye gruba eklendi.'
+            'Gruba ekledin.'
           )));
           groupAdmin.appendChild(addRow);
         }
@@ -482,21 +482,21 @@
           const transferRow = el('div', 'deck-search-row');
           const transferInput = document.createElement('input');
           transferInput.className = 'deck-input';
-          transferInput.placeholder = 'sahipligi devret: handle';
+          transferInput.placeholder = 'yeni sahibin kullanıcı adı';
           transferInput.addEventListener('keydown', (event) => event.stopPropagation());
           transferRow.append(transferInput, button('DEVRET', 'deck-mini-btn', () => runSocial(
             () => backend().transferGroupOwner(activeThread.id, cleanHandle(transferInput.value)),
-            'Grup sahipligi devredildi.'
+            'Grubun sahibi artık o.'
           )));
-          groupAdmin.append(transferRow, button('GRUBU SIL', 'deck-danger-btn', () => {
-            if (!window.confirm('Bu grup ve tum mesajlari kalici olarak silinsin mi?')) return;
+          groupAdmin.append(transferRow, button('GRUBU SİL', 'deck-danger-btn', () => {
+            if (!window.confirm('Bu grup ve içindeki bütün mesajlar kalıcı olarak silinsin mi?')) return;
             runSocial(async () => { await backend().deleteGroupChat(activeThread.id); showGlobal(); }, 'Grup silindi.');
           }));
         } else {
           groupAdmin.appendChild(button('GRUPTAN AYRIL', 'deck-danger-btn', () => runSocial(async () => {
             await backend().leaveGroupChat(activeThread.id);
             showGlobal();
-          }, 'Gruptan ayrildin.')));
+          }, 'Gruptan ayrıldın.')));
         }
         sideEl.appendChild(groupAdmin);
       }
@@ -504,11 +504,11 @@
       const groupBox = el('div', 'deck-group-create');
       const title = document.createElement('input');
       title.className = 'deck-input';
-      title.placeholder = 'grup adi';
+      title.placeholder = 'grubun adı';
       title.maxLength = 60;
       const members = document.createElement('input');
       members.className = 'deck-input';
-      members.placeholder = 'arkadas handle: ada, deniz';
+      members.placeholder = 'arkadaşlarının kullanıcı adları: ada, deniz';
       members.maxLength = 240;
       [title, members].forEach((node) => node.addEventListener('keydown', (event) => event.stopPropagation()));
       groupBox.append(title, members, button('GRUP KUR', 'deck-mini-btn', () => {
@@ -518,7 +518,7 @@
           await refreshSocial();
           const thread = threads.find((item) => item.id === id);
           if (thread) await openThread(thread);
-        }, 'Grup kuruldu.');
+        }, 'Grubun hazır.');
       }));
       sideEl.appendChild(groupBox);
 
@@ -526,10 +526,10 @@
     };
 
     const renderPresence = (root) => {
-      root.appendChild(el('h4', 'deck-section-title', 'AKTIF SINYALLER'));
+      root.appendChild(el('h4', 'deck-section-title', 'ŞU AN BURADA'));
       const others = (typeof getWanderers === 'function' ? getWanderers() : []) || [];
       if (presenceTarget && !others.some((wanderer) => wanderer.tag === presenceTarget)) presenceTarget = '';
-      if (!others.length) root.appendChild(el('div', 'deck-empty', 'cevre sessiz.'));
+      if (!others.length) root.appendChild(el('div', 'deck-empty', 'şu an senden başka kimse yok.'));
       others.slice(0, 12).forEach((wanderer) => {
         const identity = button('', `deck-wanderer${presenceTarget === wanderer.tag ? ' is-selected' : ''}`, () => {
           presenceTarget = presenceTarget === wanderer.tag ? '' : wanderer.tag;
@@ -540,11 +540,11 @@
       });
       if (!presenceTarget) return;
       const invitePanel = el('div', 'deck-invite-panel');
-      invitePanel.appendChild(el('div', 'deck-dm-head', `davet -> ${presenceTarget}`));
+      invitePanel.appendChild(el('div', 'deck-dm-head', `davet et -> ${presenceTarget}`));
       const actions = el('div', 'deck-dm-actions');
       actions.append(
-        button('CRUDE BUSTER DAVETI', 'deck-dm-btn', () => sendGameInvite('crude', presenceTarget)),
-        button('DART DAVETI', 'deck-dm-btn', () => sendGameInvite('dart', presenceTarget)),
+        button('CRUDE BUSTER\'A ÇAĞIR', 'deck-dm-btn', () => sendGameInvite('crude', presenceTarget)),
+        button('DART\'A ÇAĞIR', 'deck-dm-btn', () => sendGameInvite('dart', presenceTarget)),
         button('KAPAT', 'deck-dm-btn', () => { presenceTarget = ''; renderSide(); })
       );
       invitePanel.appendChild(actions);
@@ -555,7 +555,7 @@
       const body = inputEl?.value.trim();
       if (!body) return;
       if (!activeThread) {
-        const result = api()?.say(body) || 'say: sohbet modulu hazir degil.';
+        const result = api()?.say(body) || 'say: sohbet yüklenemedi. Sayfayı yenileyip tekrar dene.';
         if (/^say: /.test(result)) setStatus(result.replace(/^say: /, ''), true);
         else { inputEl.value = ''; setStatus(''); closeSymbolShelf(false); }
         return;
@@ -574,28 +574,28 @@
       if (!target && activeThread?.kind === 'direct') {
         target = cleanHandle((activeThread.members || []).find((member) => member.user_id !== social?.profile?.user_id)?.handle);
       }
-      if (!target) { setStatus('Oyun daveti icin AKTIF SINYALLER listesinden bir gezgin sec.', true); return; }
+      if (!target) { setStatus('Oyuna çağırmak için ŞU AN BURADA listesinden birini seç.', true); return; }
       try {
         const result = await Promise.resolve(api()?.sendInvite?.(target, game));
-        if (!result || result.error) { setStatus(result?.error || 'Davet gonderilemedi.', true); return; }
-        setStatus(`${GAME_LINKS[game].label} daveti ${target} sinyaline gitti (oda ${result.code}).`);
-      } catch (error) { setStatus(error.message || 'Davet gonderilemedi.', true); }
+        if (!result || result.error) { setStatus(result?.error || 'Davetin gönderilemedi.', true); return; }
+        setStatus(`${GAME_LINKS[game].label} daveti ${target} adlı ziyaretçiye gitti (oda ${result.code}).`);
+      } catch (error) { setStatus(error.message || 'Davetin gönderilemedi.', true); }
     };
 
     const ensureOverlay = () => {
       if (overlay) return overlay;
       overlay = el('div', 'chat-deck');
       overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-label', 'Convivium chat guvertesi');
+      overlay.setAttribute('aria-label', 'Convivium sohbeti');
       overlay.setAttribute('aria-modal', 'true');
       overlay.setAttribute('aria-hidden', 'true');
       const frame = el('div', 'deck-frame');
       const header = el('header', 'deck-header');
-      header.append(el('span', 'deck-beacon'), el('span', 'deck-title', 'CONVIVIUM CHAT DECK'));
-      channelEl = el('button', 'deck-channel-title', 'ORTAK KANAL · UCUCU');
+      header.append(el('span', 'deck-beacon'), el('span', 'deck-title', 'CONVIVIUM SOHBET'));
+      channelEl = el('button', 'deck-channel-title', 'HERKESE AÇIK · KAYDEDİLMEZ');
       channelEl.type = 'button';
       channelEl.addEventListener('click', showGlobal);
-      header.append(channelEl, el('span', 'deck-self-tag', `@${typeof getSelfTag === 'function' ? getSelfTag() : '?'}`), button('EXIT', 'deck-exit', close));
+      header.append(channelEl, el('span', 'deck-self-tag', `@${typeof getSelfTag === 'function' ? getSelfTag() : '?'}`), button('ÇIK', 'deck-exit', close));
       const main = el('div', 'deck-main');
       const feedWrap = el('section', 'deck-feed-wrap');
       feedEl = el('div', 'deck-feed');
@@ -614,14 +614,14 @@
       const symbolButton = button('SEMBOLLER', 'deck-symbol-toggle', () => toggleSymbolShelf(symbolButton));
       symbolButton.setAttribute('aria-haspopup', 'dialog');
       symbolButton.setAttribute('aria-expanded', 'false');
-      inputRow.append(inputShell, symbolButton, button('GONDER', 'deck-send', sendCurrent));
+      inputRow.append(inputShell, symbolButton, button('GÖNDER', 'deck-send', sendCurrent));
       statusEl = el('div', 'deck-status', '');
       statusEl.setAttribute('role', 'status');
       feedWrap.append(feedEl, inputRow, statusEl);
       ensureSymbolShelf(feedWrap);
       sideEl = el('aside', 'deck-side');
       main.append(feedWrap, sideEl);
-      frame.append(header, main, el('footer', 'deck-footer', 'ortak kanal ucucu · ozel sohbetler yalniz arkadaslar arasinda · engeller sunucuda uygulanir'));
+      frame.append(header, main, el('footer', 'deck-footer', 'herkese açık sohbet kaydedilmez · özel mesajlar yalnızca arkadaşlar arasında · engellediğin kişi sana yazamaz'));
       const corners = el('div', 'deck-corners');
       ['tl', 'tr', 'bl', 'br'].forEach((pos) => corners.appendChild(el('span', `deck-corner deck-corner-${pos}`)));
       frame.appendChild(corners);
@@ -678,7 +678,7 @@
       }
       document.addEventListener('keydown', handleKeydown, { capture: true });
       inputEl.focus();
-      return 'chat deck acik. (kapat: EXIT)';
+      return 'sohbet açık. (kapatmak için: ÇIK)';
     };
     function close() {
       if (!overlay) return;

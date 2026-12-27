@@ -79,11 +79,11 @@
     let cwd = '/';
     const virtualDocs = Object.freeze({
       ...mountedDocuments,
-      about: 'Convivium: public deneysel terminal alanı. Route, oyun, oracle ve not katmanları browser içinde çalışır.',
-      system: 'system: static GitHub Pages shell / Worker üzerinden public oracle / local secrets unavailable.',
-      routes: 'routes: home, map, archive, notes, open dossier, lab komutları.',
-      lab: 'lab: logic, signal, ash, flow, pipe ve companion deneyleri.',
-      audio: `audio: ${getAudioEnabled() ? 'on' : 'off'} / preference persisted locally.`
+      about: 'Convivium: Ersin Binal\'in kişisel sitesi. Yazılar, oyunlar, oracle ve notlar tarayıcının içinde çalışıyor.',
+      system: 'system: site GitHub Pages\'te duruyor, oracle bir Worker üzerinden cevap veriyor. Burada gizli bilgi yok.',
+      routes: 'routes: home, map, archive, notes, open dossier ve lab komutları.',
+      lab: 'lab: logic, signal, ash, flow, pipe ve sana eşlik eden DEB.',
+      audio: `audio: ${getAudioEnabled() ? 'on' : 'off'} / bu cihazda hatırlanıyor.`
     });
 
     const getCwd = () => cwd;
@@ -128,27 +128,27 @@
     const writeFile = (name, content, append = false) => {
       const key = normalizeFileName(name);
       if (!key) {
-        return `yaz: gecersiz dosya adi (kucuk harf, rakam, tire; en cok ${MAX_FILE_NAME} karakter).`;
+        return `yaz: bu dosya adı olmaz (küçük harf, rakam ve tire, en çok ${MAX_FILE_NAME} karakter).`;
       }
       const files = loadFiles();
       const exists = Object.prototype.hasOwnProperty.call(files, key);
       if (!exists && Object.keys(files).length >= MAX_FILES) {
-        return `yaz: /home dolu (en cok ${MAX_FILES} dosya). "rm <ad>" ile yer ac.`;
+        return `yaz: /home doldu (en çok ${MAX_FILES} dosya). "rm <ad>" yazıp yer aç.`;
       }
       const body = (append && exists ? files[key] + '\n' : '') + String(content ?? '');
       if (body.length > MAX_FILE_CONTENT) {
-        return `yaz: dosya cok buyuk (tavan ${MAX_FILE_CONTENT} karakter).`;
+        return `yaz: dosya çok büyük (en çok ${MAX_FILE_CONTENT} karakter).`;
       }
       files[key] = body;
       saveFiles(files);
-      return `${append && exists ? 'eklendi' : 'yazildi'}: /home/${key} (${body.length} karakter)`;
+      return `${append && exists ? 'eklendi' : 'yazıldı'}: /home/${key} (${body.length} karakter)`;
     };
 
     const removeFile = (name) => {
       const key = normalizeFileName(name);
       const files = loadFiles();
       if (!key || !Object.prototype.hasOwnProperty.call(files, key)) {
-        return `rm: ${name || '?'}: /home altinda boyle bir dosya yok`;
+        return `rm: ${name || '?'}: /home altında böyle bir dosya yok`;
       }
       delete files[key];
       saveFiles(files);
@@ -180,14 +180,14 @@
       if (path === '/home') {
         const files = loadFiles();
         const names = Object.keys(files).sort();
-        if (!names.length) return '/home: (bos) — "echo merhaba > not.txt" ile ilk dosyani yaz.';
+        if (!names.length) return '/home: (boş). İlk dosyanı yaz: "echo merhaba > not.txt"';
         return [
           `/home: ${names.length}/${MAX_FILES} dosya`,
           ...names.map((name) => `  ${name}  (${files[name].length}b)`),
           '  (oku: cat <dosya>)'
         ].join('\n');
       }
-      if (!items.length) return `${path}:  (bos)`;
+      if (!items.length) return `${path}:  (boş)`;
       return [`${path}:`, ...items.map((item) => `  ${item}`), '  (oku: cat <dosya>)'].join('\n');
     };
 
@@ -196,7 +196,7 @@
       if (!hasDirectory(path)) return `cd: ${path}: no such virtual directory`;
       const room = getRoom(path);
       if (room?.locked && !isRoomUnlocked(path)) {
-        return `cd: ${path}: muhurlu. "unlock ${path.replace(/^\//, '')}" ile ya da dogru anahtarla ac.`;
+        return `cd: ${path}: kilitli. "unlock ${path.replace(/^\//, '')}" yaz ya da doğru anahtarı bul.`;
       }
       cwd = path;
       onCwdChange(path);
@@ -209,7 +209,7 @@
 
     const cat = (target = '') => {
       const file = readFile(target);
-      if (file !== null) return file === '' ? '(bos dosya)' : file;
+      if (file !== null) return file === '' ? '(boş dosya)' : file;
       const key = normalizeCommand(target || 'about');
       return virtualDocs[key] || `cat: ${target || 'empty'}: public document not found`;
     };

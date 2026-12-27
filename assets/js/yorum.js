@@ -30,7 +30,7 @@
   const durum = document.getElementById('yorumlarDurum');
 
   if (!makaleId || !taban || !anahtar) {
-    if (durum) durum.textContent = 'Yorum servisi yapilandirilmamis.';
+    if (durum) durum.textContent = 'Yorumlar şu an açılamıyor.';
     return;
   }
 
@@ -81,11 +81,11 @@
 
   // Sunucu hata kodlarini insanin anlayacagi Turkceye cevir.
   const HATA_TR = {
-    login_required: 'Yorum yazmak icin giris yapmalisin.',
-    body_invalid: 'Yorum 1 ile 800 karakter arasinda olmali.',
-    article_not_found: 'Bu icerik yayimlanmis gorunmuyor.',
-    rate_limit: 'Cok hizli yaziyorsun; birkac dakika bekle.',
-    daily_limit: 'Gunluk yorum sinirina ulastin.'
+    login_required: 'Yorum yazmak için giriş yapman gerekiyor.',
+    body_invalid: 'Yorumun 1 ile 800 karakter arasında olmalı.',
+    article_not_found: 'Bu yazı yayında görünmüyor.',
+    rate_limit: 'Çok hızlı yazıyorsun, birkaç dakika bekle.',
+    daily_limit: 'Bugünlük yorum hakkın doldu.'
   };
 
   function hataMetni(hata) {
@@ -94,7 +94,7 @@
       if (ham.includes(anahtarKod)) return HATA_TR[anahtarKod];
     }
     if (ham.includes('permission denied')) return HATA_TR.login_required;
-    return 'Yorum gonderilemedi. Sonra tekrar dene.';
+    return 'Yorumun gönderilemedi. Birazdan tekrar dene.';
   }
 
   function yorumOgesi(y) {
@@ -128,8 +128,8 @@
       const bag = document.createElement('a');
       bag.className = 'btn';
       bag.href = '/account/auth.html';
-      bag.textContent = 'Giris yap';
-      giris.append('Yorum yazmak icin ', bag);
+      bag.textContent = 'Giriş yap';
+      giris.append('Yorum yazmak için ', bag);
       kok.appendChild(giris);
       return;
     }
@@ -142,7 +142,7 @@
     alan.rows = 3;
     alan.maxLength = 800;
     alan.required = true;
-    alan.placeholder = 'Dusunceni yaz (en fazla 800 karakter)';
+    alan.placeholder = 'Ne düşünüyorsun? (en fazla 800 karakter)';
     alan.setAttribute('aria-label', 'Yorumun');
 
     const satir = document.createElement('div');
@@ -200,14 +200,14 @@
       yorumlar = await rpc('list_comments',
         { p_article: makaleId, p_limit: 100 }, erisimBelirteci()) || [];
     } catch (hata) {
-      if (durum) durum.textContent = 'Yorumlar su an yuklenemedi.';
+      if (durum) durum.textContent = 'Yorumlar şu an yüklenemedi.';
       return;
     }
 
     if (durum) {
       durum.textContent = yorumlar.length
         ? `${yorumlar.length} yorum`
-        : 'Henuz yorum yok. Ilk sozu sen soyle.';
+        : 'Henüz yorum yok. İlk yorumu sen yaz.';
     }
 
     if (!yorumlar.length) return;

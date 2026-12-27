@@ -4,10 +4,10 @@
   const root = window.ConviviumHome = window.ConviviumHome || {};
 
   const shopCatalog = Object.freeze([
-    { key: 'theme-magenta', cost: 12, desc: 'terminal temasi: magenta  (sonra: theme magenta)' },
-    { key: 'theme-ice', cost: 12, desc: 'terminal temasi: ice      (sonra: theme ice)' },
-    { key: 'saver-drift', cost: 20, desc: 'ekran koruyucu varyanti: mor drift (screen saver)' },
-    { key: 'bugy-flag', cost: 8, desc: 'bugy aksesuari: mini bayrak' }
+    { key: 'theme-magenta', cost: 12, desc: 'terminal rengi: magenta   (sonra: theme magenta)' },
+    { key: 'theme-ice', cost: 12, desc: 'terminal rengi: ice       (sonra: theme ice)' },
+    { key: 'saver-drift', cost: 20, desc: 'ekran koruyucuya mor bir akış (screen saver)' },
+    { key: 'bugy-flag', cost: 8, desc: 'bugy\'nin eline küçük bir bayrak' }
   ].map((item) => Object.freeze(item)));
 
   function createShop({
@@ -47,11 +47,11 @@
       return [
         '] SHOP',
         '',
-        `  bakiye: ${getBalance()} shard`,
+        `  sende: ${getBalance()} shard`,
         '',
         ...rows,
         '',
-        '  satin al: shop buy <urun>   ([x] = sende var)',
+        '  almak için: shop buy <ürün>   ([x] = sende var)',
         ']'
       ].join('\n');
     };
@@ -62,15 +62,15 @@
 
       const parts = norm.split(/\s+/);
       if (parts[0] !== 'buy' && parts[0] !== 'al') {
-        return 'shop: usage shop | shop buy <urun>';
+        return 'shop: usage shop | shop buy <ürün>';
       }
 
       const key = parts.slice(1).join('-');
       const item = shopCatalog.find((entry) => entry.key === key);
-      if (!item) return `shop: "${key || '?'}" diye bir urun yok. shop ile listele.`;
+      if (!item) return `shop: "${key || '?'}" diye bir şey satmıyorum. ne var ne yok: shop`;
       if (ownsItem(item.key)) return `shop: ${item.key} zaten sende.`;
       if (!spendShards(item.cost)) {
-        return `shop: yetersiz bakiye (${getBalance()}/${item.cost} shard).`;
+        return `shop: shard\'ın yetmiyor (${getBalance()}/${item.cost} shard).`;
       }
 
       grantItem(item.key);
@@ -84,7 +84,7 @@
         : item.key === 'saver-drift'
           ? ' dene: screen saver'
           : '';
-      return `shop: ${item.key} alindi (-${item.cost} shard, kalan ${getBalance()}).${hint}`;
+      return `shop: ${item.key} artık senin (-${item.cost} shard, kalan ${getBalance()}).${hint}`;
     };
 
     return Object.freeze({ command });

@@ -14,13 +14,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ersin Binal | Convivium</title>
-  <meta name="description" content="Ersin Binal'in kişisel sitesi - araştırmalar, makaleler, oyunlar ve deneysel projeler. Retro terminal estetiğiyle modern dokunuşlar.">
+  <meta name="description" content="Ersin Binal'in kişisel sitesi. Yazılar, oyunlar ve denemeler, eski bir terminal ekranının içinde.">
   <meta name="author" content="Ersin Binal">
   <meta name="copyright" content="Copyright (c) 2026 Ersin Binal. All rights reserved.">
   <meta name="rights" content="All rights reserved. No copying, re-hosting, or derivative public use without written permission.">
-  <meta name="keywords" content="Ersin Binal, dijital pazarlama, teknoloji, makaleler, projeler">
+  <meta name="keywords" content="Ersin Binal, iş modelleri, teknoloji, yazılar, oyunlar, projeler">
   <link rel="canonical" href="https://ersinbinal.github.io/">
-  <link rel="alternate" type="application/rss+xml" title="Convivium — Son Sinyaller" href="/signals.xml">
+  <link rel="alternate" type="application/rss+xml" title="Convivium — Yenilikler" href="/signals.xml">
   <meta name="robots" content="index, follow">
 
   <!-- Content Security Policy -->
@@ -30,7 +30,7 @@
   <!-- OpenGraph Meta Tags -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Ersin Binal | Convivium">
-  <meta property="og:description" content="Araştırmalar, makaleler, oyunlar ve deneysel projeler. Retro terminal estetiğiyle modern dokunuşlar.">
+  <meta property="og:description" content="Yazılar, oyunlar ve denemeler, eski bir terminal ekranının içinde.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -39,7 +39,7 @@
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ersin Binal | Convivium">
-  <meta name="twitter:description" content="Araştırmalar, makaleler, oyunlar ve deneysel projeler. Retro terminal estetiğiyle modern dokunuşlar.">
+  <meta name="twitter:description" content="Yazılar, oyunlar ve denemeler, eski bir terminal ekranının içinde.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <!-- PWA Meta Tags -->
@@ -61,7 +61,7 @@
   <!-- Preload Critical Assets -->
   <link rel="preload" href="/assets/css/common.css" as="style">
   <link rel="preload" href="/assets/css/animations.css" as="style">
-  <link rel="preload" href="/assets/css/home.css?v=52" as="style">
+  <link rel="preload" href="/assets/css/home.css?v=53" as="style">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/common.css">
@@ -76,11 +76,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
 
   <!-- Page-specific styles -->
-  <link rel="stylesheet" href="/assets/css/home.css?v=52">
+  <link rel="stylesheet" href="/assets/css/home.css?v=53">
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="scanline-effect">
-  <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Convivium yükleniyor">
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Convivium açılıyor">
     <div class="loader-terminal" aria-hidden="true">
       <span class="loader-prompt">&gt; boot sequence</span>
       <span class="loader-word">Convivium</span>
@@ -110,7 +110,7 @@
   </script>
 
   <!-- Skip Link for Accessibility -->
-  <a class="skip-link" href="#journey-content">Ana içeriğe geç</a>
+  <a class="skip-link" href="#journey-content">İçeriğe geç</a>
 
   <!-- Neon Frame Background Animation -->
   <div class="frame-wrap" aria-hidden="true">
@@ -132,14 +132,14 @@
     <div class="hud-line presence-pulse"><span>Signals</span><strong class="hud-value" id="hud-presence">scanning</strong></div>
   </aside>
 
-  <button class="access-chip" id="access-chip-button" type="button" aria-label="Oturum durumunu aç">
+  <button class="access-chip" id="access-chip-button" type="button" aria-label="Üyelik durumunu gör">
     SESSION <strong id="access-chip">INITIATE</strong>
   </button>
   <button class="sound-toggle" type="button" id="sound-toggle" data-sfx-toggle aria-pressed="false" lang="en">audio off</button>
-  <button class="mobile-command-button" id="mobile-command-button" type="button" aria-label="Komut satırını aç" aria-controls="command-shell" aria-expanded="false">CMD</button>
+  <button class="mobile-command-button" id="mobile-command-button" type="button" aria-label="Terminali aç" aria-controls="command-shell" aria-expanded="false">CMD</button>
 
   <section class="command-shell" id="command-shell" role="dialog" aria-modal="false" aria-labelledby="command-title" aria-hidden="true" inert>
-    <h2 class="sr-only" id="command-title">Convivium komut satırı</h2>
+    <h2 class="sr-only" id="command-title">Convivium terminali</h2>
     <!-- Baslik cubugu: pencerenin kimligi ve kapatma kontrolu. Kapatma
          butonu ONCEDEN giris satirinin sagindaydi; orada bir pencere
          kontrolu gibi degil, imlecin yanina ilistirilmis bir dugme gibi
@@ -155,9 +155,9 @@
       <span class="command-prompt">&gt;</span>
       <!-- Ayri bir <label> yerine aria-label: erisilebilirlik ayni, ama
            sayfada "Komut yaz" diye bir metin dugumu KALMIYOR. -->
-      <input class="command-input" id="command-input" type="text" aria-label="Komut yaz" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="command-suggestions" aria-expanded="false" aria-describedby="command-status" placeholder="help · look · open dossier · whatis">
+      <input class="command-input" id="command-input" type="text" aria-label="Komutunu yaz" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="command-suggestions" aria-expanded="false" aria-describedby="command-status" placeholder="help · look · open dossier · whatis">
     </div>
-    <div class="command-suggestions" id="command-suggestions" role="listbox" aria-label="Komut tamamlama seçenekleri"></div>
+    <div class="command-suggestions" id="command-suggestions" role="listbox" aria-label="Komut önerileri"></div>
     <!-- Gorsel katman: transcript duz metin (textContent) oldugu icin canvas
          onun ICINE giremez — her render'da silinir. Bu yuzden disarida yasar.
          Metin ciktisi hic degismez; gorsel onu ANLATIR, yerini almaz. -->
@@ -165,9 +165,9 @@
       <canvas id="command-viz-canvas" width="720" height="300" role="img"></canvas>
       <figcaption class="command-viz-cap" id="command-viz-cap"></figcaption>
     </figure>
-    <div class="command-output" id="command-output" role="log" aria-live="off" aria-label="Terminal geçmişi">type help for shortcuts</div>
+    <div class="command-output" id="command-output" role="log" aria-live="off" aria-label="Komut geçmişi">type help for shortcuts</div>
     <p class="sr-only" id="command-status" role="status" aria-live="polite" aria-atomic="true">Terminal kapalı.</p>
-    <div class="command-help" id="command-help" aria-label="Komut örnekleri ve tuş yardımı">
+    <div class="command-help" id="command-help" aria-label="Örnek komutlar ve kısayollar">
       <button class="command-trigger" type="button" data-command="help">help</button>
       <button class="command-trigger" type="button" data-command="look">look</button>
       <button class="command-trigger" type="button" data-command="map">map</button>
@@ -176,7 +176,7 @@
       <!-- Gorsel acan komutlar TEK TIKLA. Yazarak bulunmalari icin once
            komutu bilmek gerekiyordu; iki kez "nasil ulasiyorum" sorulmasi
            kesfedilebilirligin yetmedigini gosterdi. -->
-      <span class="command-help-group" aria-hidden="true">canlı görsel</span>
+      <span class="command-help-group" aria-hidden="true">ekranda çizer</span>
       <button class="command-trigger is-viz" type="button" data-command="kaz">kaz</button>
       <button class="command-trigger is-viz" type="button" data-command="tabaka">tabaka</button>
       <button class="command-trigger is-viz" type="button" data-command="damar">damar</button>
@@ -189,18 +189,18 @@
   <!-- Main Content -->
   <main class="container" id="main-content" role="main">
     <div class="experience-frame">
-      <aside class="journey-rail" aria-label="Sayfa ilerlemesi">
+      <aside class="journey-rail" aria-label="Sayfada neredesin">
         <div class="rail-mark">CVM</div>
-        <nav class="rail-track" aria-label="Bu sayfadaki bölümler">
+        <nav class="rail-track" aria-label="Sayfanın bölümleri">
           <span class="rail-progress" aria-hidden="true"></span>
           <a class="rail-link is-active" href="#origin" data-step="0" aria-label="00 Origin — başlangıç"><span>00</span><em>Origin</em></a>
-          <a class="rail-link" href="#index" data-step="1" aria-label="01 Index — seçilmiş rotalar"><span>01</span><em>Index</em></a>
-          <a class="rail-link" href="#lab" data-step="2" aria-label="02 Lab — oynanabilir deneyler"><span>02</span><em>Lab</em></a>
-          <a class="rail-link" href="#trace" data-step="3" aria-label="03 Trace — yaklaşım"><span>03</span><em>Trace</em></a>
-          <a class="rail-link" href="#map" data-step="4" aria-label="04 Map — sinyal haritası"><span>04</span><em>Map</em></a>
-          <a class="rail-link" href="#archive" data-step="5" aria-label="05 Archive — tüm dosyalar"><span>05</span><em>Archive</em></a>
-          <a class="rail-link" href="#notes" data-step="6" aria-label="06 Notes — saha notları"><span>06</span><em>Notes</em></a>
-          <a class="rail-link is-sealed" href="#hidden" data-step="7" aria-label="07 Gizli oda — kilitli" aria-disabled="true"><span>07</span><em>???</em></a>
+          <a class="rail-link" href="#index" data-step="1" aria-label="01 Index — nereden başlamalı"><span>01</span><em>Index</em></a>
+          <a class="rail-link" href="#lab" data-step="2" aria-label="02 Lab — oyunlar ve araçlar"><span>02</span><em>Lab</em></a>
+          <a class="rail-link" href="#trace" data-step="3" aria-label="03 Trace — bu site neden var"><span>03</span><em>Trace</em></a>
+          <a class="rail-link" href="#map" data-step="4" aria-label="04 Map — sitenin haritası"><span>04</span><em>Map</em></a>
+          <a class="rail-link" href="#archive" data-step="5" aria-label="05 Archive — her şey tek listede"><span>05</span><em>Archive</em></a>
+          <a class="rail-link" href="#notes" data-step="6" aria-label="06 Notes — kısa notlar"><span>06</span><em>Notes</em></a>
+          <a class="rail-link is-sealed" href="#hidden" data-step="7" aria-label="07 Arka oda — kilitli" aria-disabled="true"><span>07</span><em>???</em></a>
         </nav>
         <div class="rail-status">bu sayfa</div>
       </aside>
@@ -208,7 +208,7 @@
       <div class="journey-stack" id="journey-content" tabindex="-1">
         <header class="site-header stage is-visible" id="origin" data-step="0">
           <div class="hero-shell">
-            <div class="signal-frame" aria-label="Değişen Convivium sinyali" role="img">
+            <div class="signal-frame" aria-label="Sürekli değişen Convivium simgesi" role="img">
               <span class="signal-glyph" aria-hidden="true">∴</span>
               <span class="signal-glyph" aria-hidden="true">∑</span>
               <span class="signal-glyph" aria-hidden="true">λ</span>
@@ -225,9 +225,9 @@
               <p class="eyebrow">&gt; ERSINBINAL / PRIVATE INDEX</p>
               <h1>Convivium<span class="blink">_</span></h1>
               <p class="lede">
-                Merhaba. Burası hızlı tüketim için değil; iş modeli, teknoloji, oyun ve ritüel kırıntılarından oluşan seçici bir kişisel indeks.
+                Merhaba, ben Ersin. İş modelleri ve teknoloji üzerine yazdıklarım, yaptığım oyunlar ve küçük denemelerim burada. Keyfine göre gez.
               </p>
-              <nav class="primary-actions" aria-label="Birincil erişim">
+              <nav class="primary-actions" aria-label="Nereden başlamak istersin?">
                 <!-- Kardesleriyle ayni kalip: kisa etiket + kisa ad. Mobil
                      buton da CMD diyor; iki yuzey ayni dili konusuyor.
                      data-entry-command YOK: buton artik "rehberli" demiyor,
@@ -235,15 +235,15 @@
                      `basla` yazar. -->
                 <button class="action-link is-primary" id="command-launch" type="button" aria-controls="command-shell" aria-expanded="false"><span>CMD</span>Terminal</button>
                 <div class="action-secondary-group">
-                  <a class="action-link" href="/pages/makaleler.html"><span>Oku</span>Makaleler</a>
-                  <a class="action-link" href="#lab"><span>Oyna</span>Deneyler</a>
-                  <a class="action-link" href="#trace"><span>Keşfet</span>Fikrin izi</a>
+                  <a class="action-link" href="/pages/makaleler.html"><span>Oku</span>Yazılar</a>
+                  <a class="action-link" href="#lab"><span>Oyna</span>Oyunlar</a>
+                  <a class="action-link" href="#trace"><span>Keşfet</span>Neden var?</a>
                 </div>
               </nav>
-              <div class="os-snapshot" aria-label="Convivium OS önerisi">
-                <span>sinyal <strong id="last-signal">noise.floor</strong></span>
-                <span>rota <strong id="recommended-route">Trace -> Oracle -> Dossier</strong></span>
-                <span>sıradaki <button class="inline-command command-trigger" type="button" data-command="ritual">run ritual</button></span>
+              <div class="os-snapshot" aria-label="Sıradaki öneri">
+                <span>son iz <strong id="last-signal">noise.floor</strong></span>
+                <span>öneri <strong id="recommended-route">Trace -> Oracle -> Dossier</strong></span>
+                <span>sırada <button class="inline-command command-trigger" type="button" data-command="ritual">run ritual</button></span>
               </div>
             </div>
           </div>
@@ -256,19 +256,19 @@
         <section class="command-deck stage is-visible" aria-label="Hızlı erişim" data-step="0">
           <a class="terminal-command" href="/pages/makaleler.html" data-action="OPEN">
             <span>&gt; dossier</span>
-            İş modeli, fiyat, platform, yapay zekâ.
+            İş modelleri, fiyat, platformlar ve yapay zekâ üzerine yazılar.
           </a>
           <a class="terminal-command" href="/pages/makaleler.html#convivium-terminal-rehberi-terminal-guide" data-action="GUIDE">
             <span>&gt; guide</span>
-            Oyunlar, uygulamalar ve terminal komutları.
+            Oyunlar, araçlar ve komutlar nasıl kullanılır?
           </a>
           <a class="terminal-command" href="/account/auth.html" data-action="LOGIN">
             <span>&gt; access</span>
-            Üyelik, oturum ve içerik yetkisi.
+            Üye ol ya da giriş yap.
           </a>
           <a class="terminal-command" href="/account/dashboard.html" data-action="DASH">
             <span>&gt; dashboard</span>
-            Skorlar, süreler ve son öneriler.
+            Puanların, oynadığın süre ve sana son önerilenler.
             <small class="uyelik-notu"><svg class="kilit" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M3 6V4a3 3 0 0 1 6 0v2M1.5 6h9v7h-9z"/></svg>üyelik gerekir</small>
           </a>
         </section>
@@ -277,21 +277,21 @@
           <div class="gate-index">01</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Index / curated entry points</p>
-            <h2 id="index-title">Seçilmiş başlangıçlar</h2>
-            <p class="gate-copy">Convivium'a ilk kez geliyorsan dört kısa rota yeterli. Derine inmek istediğinde Lab bütün deneyleri, Arşiv ise dosya ağacının tamamını açar.</p>
+            <h2 id="index-title">Nereden başlamalı?</h2>
+            <p class="gate-copy">İlk kez geldiysen bu dört sayfa sana yeter. Daha fazlasını merak edersen bütün oyunlar ve araçlar Lab'da, sayfaların listesi Arşiv'de.</p>
             <div class="route-grid">
               <a class="route-link" href="/pages/makaleler.html">
                 <span class="route-kicker">Oku · 6–10 dk</span>
-                <strong>Seçilmiş Makaleler</strong>
+                <strong>Seçme Yazılar</strong>
                 <em lang="en">open dossier</em>
               </a>
               <a class="route-link" href="/games/cyberpunk-logic-game.html">
-                <span class="route-kicker">Oyna · 3–5 dk · girişsiz</span>
+                <span class="route-kicker">Oyna · 3–5 dk · üyelik gerekmez</span>
                 <strong>Cyberpunk Logic</strong>
                 <em lang="en">run circuit</em>
               </a>
               <a class="route-link" href="/oracle/">
-                <span class="route-kicker">Sor · 1 dk · girişsiz</span>
+                <span class="route-kicker">Sor · 1 dk · üyelik gerekmez</span>
                 <strong>The Oracle</strong>
                 <em lang="en">open channel</em>
               </a>
@@ -301,15 +301,15 @@
                 <em lang="en">read profile</em>
               </a>
             </div>
-            <div class="dossier-tree" aria-label="Dossier OS dosya ağacı">
+            <div class="dossier-tree" aria-label="Yazı konuları">
               <span>/dossier</span>
               <div>pricing.strategy</div>
               <div>subscription.economy</div>
               <div>ai.workflow</div>
             </div>
           </div>
-          <aside class="gate-drawer" aria-label="Index yan rotaları">
-            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="index-drawer">Yan rotaları aç</button>
+          <aside class="gate-drawer" aria-label="Index'teki diğer bağlantılar">
+            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="index-drawer">Diğer bağlantıları aç</button>
             <div class="drawer-menu" id="index-drawer" aria-hidden="true" inert>
               <h3>Subroutes</h3>
               <a class="drawer-link" href="/games/universe-2.html"><span>u2</span>Universe-2</a>
@@ -322,9 +322,9 @@
           <div class="gate-index">02</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Lab / playable protocols</p>
-            <h2 id="lab-title">Oynanabilir protokoller</h2>
-            <p class="gate-copy">Hepsi girişsiz açılır. Üyelik skorunu ve geçmişini saklar; <svg class="kilit" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M3 6V4a3 3 0 0 1 6 0v2M1.5 6h9v7h-9z"/></svg>işaretli bölümler üyelik ister.</p>
-            <p class="gate-copy">Burada okumaktan çok denersin: oyunlar, terminaller ve ritüel araçları. Satırlar en kısa girişten daha niş deneylere doğru ilerler.</p>
+            <h2 id="lab-title">Oyunlar ve araçlar</h2>
+            <p class="gate-copy">Hepsini üye olmadan açabilirsin. Üye olursan puanların ve geçmişin saklanır. <svg class="kilit" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M3 6V4a3 3 0 0 1 6 0v2M1.5 6h9v7h-9z"/></svg>işaretli bölümler için üyelik gerekir.</p>
+            <p class="gate-copy">Burada okumaktan çok oynar, kurcalarsın. Kısa oyunlar üstte, daha meraklısına olanlar altta.</p>
             <div class="project-list">
               <a class="project-row" href="/games/neon-river.html" data-artifact="river"><span>01</span><strong>Neon River</strong><small lang="en">type: game</small><em lang="en">status: no login</em></a>
               <a class="project-row" href="/games/cyberpunk-logic-game.html" data-artifact="logic"><span>02</span><strong>Cyberpunk Logic</strong><small lang="en">type: logic game</small><em lang="en">status: scored</em></a>
@@ -341,7 +341,7 @@
               <a class="project-row" href="/tools/demir-at.html" data-artifact="logic"><span>13</span><strong>Demir At Terazisi</strong><small lang="en">type: comparator</small><em lang="en">status: 10 bikes</em></a>
               <a class="project-row" href="/games/neon-serpent.html" data-artifact="river"><span>14</span><strong>Neon Serpent</strong><small lang="en">type: arcade</small><em lang="en">status: leaderboard</em></a>
               <a class="project-row" href="/games/ash-runner-2.html" data-artifact="ash"><span>15</span><strong>Kül Hattı II: Yörünge</strong><small lang="en">type: hybrid arcade</small><em lang="en">status: orbit op</em></a>
-              <a class="project-row" href="/games/yanki-protokolu.html" data-artifact="terminal"><span>16</span><strong>Yankı Protokolü<small class="proje-notu">Her hamleni bir tur sonra tekrarlayan yankınla kapanan arşivden çık.</small></strong><small lang="en">type: puzzle</small><em lang="en">status: no login</em></a>
+              <a class="project-row" href="/games/yanki-protokolu.html" data-artifact="terminal"><span>16</span><strong>Yankı Protokolü<small class="proje-notu">Yankın her hamleni bir tur sonra tekrarlıyor. Onunla birlikte, kapanmak üzere olan arşivden çık.</small></strong><small lang="en">type: puzzle</small><em lang="en">status: no login</em></a>
               <a class="project-row" href="/games/dort-saniye.html" data-artifact="logic"><span>17</span><strong>Dört Saniye<small class="proje-notu">Dilimleri dönen bir küpün üzerinde, dört saniye gerinden gelen yankınla çöz.</small></strong><small lang="en">type: 3D puzzle</small><em lang="en">status: no login</em></a>
               <a class="project-row" href="/games/tik-isil.html" data-artifact="logic"><span>18</span><strong>Tik ile Işıl<small class="proje-notu">Bir makine, bir enerji ruhu. Sönen feneri iki kişi birlikte yakın.</small></strong><small lang="en">type: co-op puzzle</small><em lang="en">status: online co-op</em></a>
             </div>
@@ -351,15 +351,15 @@
                  komutu kosuyor, yani buradan tek tikla girilir. -->
             <div class="terminal-games" aria-label="Terminalde oynanan oyunlar">
               <span class="terminal-games-label">terminalde oynanır</span>
-              <button class="command-trigger is-game" type="button" data-command="pipe">pipe<em>reaktör soğutma</em></button>
-              <button class="command-trigger is-game" type="button" data-command="outrun">outrun<em>arcade sürüş</em></button>
-              <button class="command-trigger is-game" type="button" data-command="bugy">bugy<em>gezinen pet</em></button>
-              <button class="command-trigger is-game" type="button" data-command="deb">deb<em>companion katmanı</em></button>
+              <button class="command-trigger is-game" type="button" data-command="pipe">pipe<em>reaktörü soğut</em></button>
+              <button class="command-trigger is-game" type="button" data-command="outrun">outrun<em>araba yarışı</em></button>
+              <button class="command-trigger is-game" type="button" data-command="bugy">bugy<em>ekranda gezen sanal hayvan</em></button>
+              <button class="command-trigger is-game" type="button" data-command="deb">deb<em>sana eşlik eden DEB</em></button>
               <button class="command-trigger is-game" type="button" data-command="screen saver">screen saver<em>ekran koruyucu</em></button>
             </div>
           </div>
-          <aside class="gate-drawer" aria-label="Lab yan rotaları">
-            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="lab-drawer">Yan rotaları aç</button>
+          <aside class="gate-drawer" aria-label="Lab'daki diğer bağlantılar">
+            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="lab-drawer">Diğer bağlantıları aç</button>
             <div class="drawer-menu" id="lab-drawer" aria-hidden="true" inert>
               <h3>Lab extensions</h3>
               <a class="drawer-link" href="/tools/bartender.html"><span>bt</span>Bartender</a>
@@ -374,28 +374,28 @@
           <div class="gate-index">03</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Trace / why these pieces exist</p>
-            <h2 id="trace-title">Bu sitenin iz sürdüğü şey</h2>
-            <p class="gate-copy">Convivium'daki makaleler, oyunlar ve ritüel araçları tek bir sorunun farklı denemeleri: insan karar verirken sistem, arayüz ve alışkanlık onu nasıl değiştirir?</p>
+            <h2 id="trace-title">Bu site neden var?</h2>
+            <p class="gate-copy">Buradaki yazılar da oyunlar da araçlar da aynı soruyu kurcalıyor: Bir karar verirken kullandığımız sistemler, ekranlar ve alışkanlıklar bizi ne kadar etkiliyor?</p>
             <div class="hypothesis-grid">
               <div class="hypothesis">
                 <span>01 / platform</span>
-                <strong>Sadakat fiyatla değil, akışla kurulur.</strong>
-                <p>Dossier tarafında iş modeli ve abonelik notları bu yüzden var: fiyatın arkasındaki davranış mimarisini okumak için.</p>
+                <strong>İnsanlar ucuz diye değil, işleri kolaylaştığı için geri gelir.</strong>
+                <p>İş modeli ve abonelik yazılarını bu yüzden yazıyorum. Fiyatın arkasında insanların nasıl davrandığını anlamaya çalışıyorum.</p>
               </div>
               <div class="hypothesis">
                 <span>02 / ai</span>
-                <strong>AI'nin değeri cevapta değil, karar gecikmesini düşürmesinde.</strong>
-                <p>Oracle ve command katmanı, yapay zekayı dekor değil; düşünceyi hızlandıran terminal davranışı olarak test ediyor.</p>
+                <strong>Yapay zekâ cevap verdiği için değil, karar vermeyi hızlandırdığı için değerli.</strong>
+                <p>Oracle ve terminal bunu denediğim yer. Yapay zekâ burada süs olsun diye durmuyor, düşünürken sana eşlik ediyor.</p>
               </div>
               <div class="hypothesis">
                 <span>03 / interface</span>
-                <strong>Oyun ve ritüel, dikkatin ölçüm cihazıdır.</strong>
-                <p>Lab, barista ve bartender parçaları bu yüzden yan proje değil; arayüzün duygu ve seçim üzerindeki etkisini yoklayan küçük protokoller.</p>
+                <strong>Neye dikkat ettiğimiz en çok oyun oynarken belli olur.</strong>
+                <p>Oyunlar, Barista ve Bartender bu yüzden burada. Her biri, bir ekranın ne hissettiğimizi ve neyi seçtiğimizi nasıl değiştirdiğini görmek için yaptığım küçük bir deneme.</p>
               </div>
             </div>
           </div>
-          <aside class="gate-drawer" aria-label="Trace yan rotaları">
-            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="trace-drawer">Yan rotaları aç</button>
+          <aside class="gate-drawer" aria-label="Trace'teki diğer bağlantılar">
+            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="trace-drawer">Diğer bağlantıları aç</button>
             <div class="drawer-menu" id="trace-drawer" aria-hidden="true" inert>
               <h3>Trace files</h3>
               <a class="drawer-link" href="/pages/makaleler.html"><span>nt</span>Notes</a>
@@ -409,19 +409,19 @@
           <div class="gate-index">04</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Signal Map / discovered routes</p>
-            <h2 id="map-title">Sinyal haritası</h2>
-            <p class="gate-copy">Sayfa artık yalnızca link listesi değil; gezildikçe parlayan bir rota ağı. Komut satırında <strong>map</strong> yazarak buraya dönebilirsin.</p>
-            <div class="atlas-grid" aria-label="Convivium sinyal haritası">
+            <h2 id="map-title">Sitenin haritası</h2>
+            <p class="gate-copy">Gezdiğin yerler bu haritada yanar. Buraya dönmek istediğinde terminale <strong>map</strong> yazman yeter.</p>
+            <div class="atlas-grid" aria-label="Convivium haritası">
               <a class="atlas-node" href="#origin" data-signal-node="origin"><span>00</span><strong>Origin</strong><em>entry</em></a>
               <a class="atlas-node" href="#index" data-signal-node="index"><span>01</span><strong>Index</strong><em>dossier</em></a>
               <a class="atlas-node" href="#lab" data-signal-node="lab"><span>02</span><strong>Lab</strong><em>play</em></a>
               <a class="atlas-node" href="#trace" data-signal-node="trace"><span>03</span><strong>Trace</strong><em>thinking</em></a>
               <a class="atlas-node" href="#archive" data-signal-node="archive"><span>05</span><strong>Archive</strong><em>files</em></a>
               <a class="atlas-node" href="#notes" data-signal-node="notes"><span>06</span><strong>Notes</strong><em>micro</em></a>
-              <a class="atlas-node is-locked" href="#hidden" data-signal-node="hidden" aria-label="Gizli oda — kilitli" aria-disabled="true"><span>07</span><strong>Hidden</strong><em>locked</em></a>
+              <a class="atlas-node is-locked" href="#hidden" data-signal-node="hidden" aria-label="Arka oda — kilitli" aria-disabled="true"><span>07</span><strong>Hidden</strong><em>locked</em></a>
             </div>
           </div>
-          <aside class="gate-drawer" aria-label="Sinyal haritası komutları">
+          <aside class="gate-drawer" aria-label="Harita komutları">
             <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="map-drawer">Harita komutlarını aç</button>
             <div class="drawer-menu" id="map-drawer" aria-hidden="true" inert>
               <h3>Map commands</h3>
@@ -437,8 +437,8 @@
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Archive Room / complete file system</p>
             <h2 id="archive-title">Arşiv odası</h2>
-            <p class="gate-copy">Index seçkiyi, Lab deneyleri gösterir; Arşiv ise bütün kalıcı rotaların sıkıştırılmış dosya ağacıdır.</p>
-            <div class="archive-tree" aria-label="Convivium arşiv ağacı">
+            <p class="gate-copy">Sitenin kalıcı sayfaları burada, tek listede.</p>
+            <div class="archive-tree" aria-label="Convivium'un sayfaları">
               <a href="/pages/makaleler.html"><span>/notes</span><strong>pricing.strategy</strong><em>open dossier</em></a>
               <a href="/games/cyberpunk-logic-game.html"><span>/games</span><strong>cyberpunk.logic</strong><em>run logic</em></a>
               <a href="/games/three-body-signal.html"><span>/games</span><strong>three.body.signal</strong><em>run relay</em></a>
@@ -452,7 +452,7 @@
               <a href="/tools/demir-at.html"><span>/garage</span><strong>demir.at</strong><em>weigh</em></a>
               <a href="/games/neon-serpent.html"><span>/games</span><strong>neon.serpent</strong><em>run serpent</em></a>
               <a href="/games/ash-runner-2.html"><span>/games</span><strong>ash.runner.2</strong><em>run ash2</em></a>
-              <a href="/holo/"><span>/arşiv</span><strong>holo.kasa</strong><em>mühürsüz</em></a>
+              <a href="/holo/"><span>/arşiv</span><strong>holo.kasa</strong><em>kilitsiz</em></a>
               <a href="/arsiv/"><span>/arşiv</span><strong>kurtarılmış.eşya</strong><em>tozlu raf</em></a>
             </div>
           </div>
@@ -471,28 +471,28 @@
           <div class="gate-index">06</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Field Notes / low latency thoughts</p>
-            <h2 id="notes-title">Saha notları</h2>
-            <p class="gate-copy">Uzun yazıya dönüşmeden önce duran kısa fikirler. Komut satırında <strong>note</strong>, <strong>signal</strong> veya <strong>ritual</strong> yazınca bu katman cevap verir.</p>
-            <div class="note-grid" aria-label="Kısa saha notları">
+            <h2 id="notes-title">Kısa notlar</h2>
+            <p class="gate-copy">Henüz yazıya dönüşmemiş kısa fikirler. Daha fazlası için terminale <strong>note</strong>, <strong>signal</strong> ya da <strong>ritual</strong> yaz.</p>
+            <div class="note-grid" aria-label="Kısa notlar">
               <article class="field-note">
                 <span>pricing</span>
-                <p>Fiyat, ürünün değeri kadar müşterinin karar yorgunluğunu da taşır.</p>
+                <p>Bir fiyat, ürünün ne ettiğini söylediği kadar müşterinin karar verirken ne kadar yorulacağını da belirler.</p>
               </article>
               <article class="field-note">
                 <span>ai workflow</span>
-                <p>İyi otomasyon, insanı sistemden silmez; yanlış anda yorulmasını engeller.</p>
+                <p>İyi otomasyon insanı işin dışına atmaz, boş yere yorulmasını önler.</p>
               </article>
               <article class="field-note">
                 <span>interface</span>
-                <p>Bir arayüz, kullanıcıyı hızlandırmadan önce neyi önemseyeceğini öğretir.</p>
+                <p>Bir ekran sana önce neye bakman gerektiğini öğretir, hız ondan sonra gelir.</p>
               </article>
               <article class="field-note">
                 <span>ritual</span>
-                <p>Kahve, kokteyl, oyun: küçük tekrarlar dikkati yeniden ayarlar.</p>
+                <p>Kahve yapmak, kokteyl karıştırmak, bir el oyun oynamak. Küçük tekrarlar insanın kafasını toplar.</p>
               </article>
             </div>
           </div>
-          <aside class="gate-drawer" aria-label="Saha notları komutları">
+          <aside class="gate-drawer" aria-label="Not komutları">
             <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="notes-drawer">Not komutlarını aç</button>
             <div class="drawer-menu" id="notes-drawer" aria-hidden="true" inert>
               <h3>Note commands</h3>
@@ -507,14 +507,14 @@
           <div class="gate-index">07</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Hidden / low frequency room</p>
-            <h2 id="hidden-title">Arka oda <span class="sealed-label">· mühürlü</span></h2>
-            <p class="gate-copy">Bu kapı da hesap istemez; dikkat ister. Üç izi terminalde doğru sırayla çağır, ardından <strong>unlock hidden</strong> yaz.</p>
-            <div class="clue-panel" aria-label="Hidden katman ipuçları">
+            <h2 id="hidden-title">Arka oda <span class="sealed-label">· kilitli</span></h2>
+            <p class="gate-copy">Bu oda için de üye olman gerekmiyor, dikkatli olman yeter. Aşağıdaki üç kelimeyi terminale sırayla yaz, sonra <strong>unlock hidden</strong> yaz.</p>
+            <div class="clue-panel" aria-label="Arka odanın ipuçları">
               <span>clue 1/3: signal</span>
               <span>clue 2/3: oracle</span>
               <span>clue 3/3: manifest</span>
             </div>
-            <p class="sealed-feedback" role="status">Ritüel anahtarı bekleniyor · 0/3</p>
+            <p class="sealed-feedback" role="status">Kelimeler bekleniyor · 0/3</p>
             <div class="route-grid sealed-content" hidden inert>
               <a class="route-link" href="/games/universe-2.html">
                 <span class="route-kicker">Fiction</span>
@@ -528,8 +528,8 @@
               </a>
             </div>
           </div>
-          <aside class="gate-drawer" aria-label="Arka oda sessiz rotaları">
-            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="hidden-drawer">Mührü dene</button>
+          <aside class="gate-drawer" aria-label="Arka odadaki bağlantılar">
+            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="hidden-drawer">Kapıyı dene</button>
             <div class="drawer-menu" id="hidden-drawer" aria-hidden="true" inert>
               <h3>Quiet links</h3>
               <a class="drawer-link" href="robots.txt"><span>rb</span>Robots</a>
@@ -543,10 +543,10 @@
 
         <footer class="site-footer stage status-line" data-step="7">
           <span class="status-pill" lang="en">STATUS · ONLINE</span>
-          <p>Seçici, deneysel ve bilinçli biçimde retro.</p>
+          <p>Az ama özenle seçilmiş şeyler. Eski görünmesi bilerek.</p>
           <nav class="footer-links" aria-label="Site bilgileri">
-            <a href="/pages/ozgecmisim.html">Hakkında</a>
-            <a href="/pages/changelog.html">Değişiklik günlüğü</a>
+            <a href="/pages/ozgecmisim.html">Hakkımda</a>
+            <a href="/pages/changelog.html">Yenilikler</a>
             <a href="https://github.com/ErsinBinal/ErsinBinal.github.io" rel="me">GitHub</a>
           </nav>
           <p class="copyright-line" lang="en">Copyright © 2026 Ersin Binal. All rights reserved. Copying, re-hosting, or derivative public use requires written permission.</p>
@@ -561,34 +561,34 @@
   <script src="/assets/js/utils.js" defer></script>
   <script src="/assets/js/arcade-kit.js?v=32" defer></script>
   <script src="/assets/js/neon-sheep.js?v=29" defer></script>
-  <script src="/assets/js/bugy-v2.js?v=2" defer></script>
+  <script src="/assets/js/bugy-v2.js?v=3" defer></script>
   <script src="/assets/js/bugy-v3-loader.js?v=8" defer></script>
-  <script src="/assets/js/bugy-v4.js?v=13" defer></script>
+  <script src="/assets/js/bugy-v4.js?v=14" defer></script>
   <script src="/assets/js/bugy-v4-cinema.js?v=5" defer></script>
-  <script src="/assets/js/bugy-pet.js?v=16" defer></script>
+  <script src="/assets/js/bugy-pet.js?v=17" defer></script>
   <script src="/assets/js/home/routes.js?v=8" defer></script>
-  <script src="/assets/js/home/route-commands.js?v=4" defer></script>
-  <script src="/assets/js/home/guide-commands.js?v=1" defer></script>
-  <script src="/assets/js/home/ruins.js?v=3" defer></script>
-  <script src="/assets/js/home/tortu.js?v=5" defer></script>
+  <script src="/assets/js/home/route-commands.js?v=5" defer></script>
+  <script src="/assets/js/home/guide-commands.js?v=2" defer></script>
+  <script src="/assets/js/home/ruins.js?v=4" defer></script>
+  <script src="/assets/js/home/tortu.js?v=6" defer></script>
   <script src="/assets/js/home/sigil.js?v=1" defer></script>
-  <script src="/assets/js/home/iz.js?v=1" defer></script>
-  <script src="/assets/js/home/arsiv.js?v=1" defer></script>
-  <script src="/assets/js/home/okkam.js?v=3" defer></script>
-  <script src="/assets/js/home/glossary.js?v=1" defer></script>
-  <script src="/assets/js/home/viz.js?v=3" defer></script>
-  <script src="/assets/js/home/pulse.js?v=2" defer></script>
-  <script src="/assets/js/home/filiz.js?v=2" defer></script>
-  <script src="/assets/js/home/net.js?v=4" defer></script>
-  <script src="/assets/js/home/ritual-pulse.js?v=1" defer></script>
-  <script src="/assets/js/home/dreams.js?v=1" defer></script>
-  <script src="/assets/js/home/world.js?v=3" defer></script>
-  <script src="/assets/js/home/economy.js?v=1" defer></script>
-  <script src="/assets/js/home/shop.js?v=1" defer></script>
-  <script src="/assets/js/home/world-actions.js?v=1" defer></script>
-  <script src="/assets/js/home/vfs.js?v=4" defer></script>
-  <script src="/assets/js/home/navigator.js?v=14" defer></script>
-  <script src="/assets/js/home/ux.js?v=1" defer></script>
+  <script src="/assets/js/home/iz.js?v=2" defer></script>
+  <script src="/assets/js/home/arsiv.js?v=2" defer></script>
+  <script src="/assets/js/home/okkam.js?v=4" defer></script>
+  <script src="/assets/js/home/glossary.js?v=2" defer></script>
+  <script src="/assets/js/home/viz.js?v=4" defer></script>
+  <script src="/assets/js/home/pulse.js?v=3" defer></script>
+  <script src="/assets/js/home/filiz.js?v=3" defer></script>
+  <script src="/assets/js/home/net.js?v=5" defer></script>
+  <script src="/assets/js/home/ritual-pulse.js?v=2" defer></script>
+  <script src="/assets/js/home/dreams.js?v=2" defer></script>
+  <script src="/assets/js/home/world.js?v=4" defer></script>
+  <script src="/assets/js/home/economy.js?v=2" defer></script>
+  <script src="/assets/js/home/shop.js?v=2" defer></script>
+  <script src="/assets/js/home/world-actions.js?v=2" defer></script>
+  <script src="/assets/js/home/vfs.js?v=5" defer></script>
+  <script src="/assets/js/home/navigator.js?v=15" defer></script>
+  <script src="/assets/js/home/ux.js?v=2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
@@ -599,24 +599,24 @@
        assets/js/home/lazy.js buradaki surumlu adresten <script> ekler.
        Adresler HTML'de durur ki ?v= ve precache senkronu ayni kalsin. -->
   <template id="home-lazy-modules">
-    <span data-lazy="pipe-90" data-src="/assets/js/home/pipe-90.js?v=1"></span>
-    <span data-lazy="outrun-86" data-src="/assets/js/home/outrun-86.js?v=1"></span>
+    <span data-lazy="pipe-90" data-src="/assets/js/home/pipe-90.js?v=2"></span>
+    <span data-lazy="outrun-86" data-src="/assets/js/home/outrun-86.js?v=2"></span>
     <span data-lazy="screen-saver" data-src="/assets/js/home/screen-saver.js?v=4"></span>
-    <span data-lazy="radio" data-src="/assets/js/home/radio.js?v=1"></span>
-    <span data-lazy="deb" data-src="/assets/js/deb-companion.js?v=4"></span>
+    <span data-lazy="radio" data-src="/assets/js/home/radio.js?v=2"></span>
+    <span data-lazy="deb" data-src="/assets/js/deb-companion.js?v=5"></span>
   </template>
   <script src="/assets/js/home/lazy.js?v=1" defer></script>
   <script src="/assets/js/home/power.js?v=1" defer></script>
-  <script src="/assets/js/home/presence.js?v=3" defer></script>
-  <script src="/assets/js/home/coop-gate.js?v=1" defer></script>
+  <script src="/assets/js/home/presence.js?v=4" defer></script>
+  <script src="/assets/js/home/coop-gate.js?v=2" defer></script>
   <script src="/assets/js/home/night-mode.js?v=1" defer></script>
-  <script src="/assets/js/home/chat.js?v=5" defer></script>
-  <script src="/assets/js/home/chat-symbols.js?v=1" defer></script>
-  <script src="/assets/js/home/chat-deck.js?v=8" defer></script>
-  <script src="/assets/js/home-protocol.js?v=113" defer></script>
+  <script src="/assets/js/home/chat.js?v=6" defer></script>
+  <script src="/assets/js/home/chat-symbols.js?v=2" defer></script>
+  <script src="/assets/js/home/chat-deck.js?v=9" defer></script>
+  <script src="/assets/js/home-protocol.js?v=114" defer></script>
 
   <!-- Service Worker Registration -->
-  <script src="/assets/js/service-worker-register.js?v=4" defer></script>
+  <script src="/assets/js/service-worker-register.js?v=5" defer></script>
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -634,7 +634,7 @@
       "https://github.com/ErsinBinal"
     ],
     "jobTitle": "Dijital Proje Yöneticisi",
-    "description": "Dijital pazarlama, teknoloji ve iş modelleri üzerine araştırma ve içerikler üreten profesyonel."
+    "description": "İş modelleri, dijital pazarlama ve teknoloji üzerine yazıyor, oyunlar ve web denemeleri yapıyor."
   }
   </script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​‌​​​‌​‌​‌​​​​​‌​‌​​​​‌‌​‌​​​‌‌​​​‌‌​​‌‌​​‌‌​​‌‌​​‌‌​​​‌​‌​​​‌‌​​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>

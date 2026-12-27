@@ -13,8 +13,8 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-F499945B">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard | Convivium</title>
-  <meta name="description" content="Convivium kullanıcı dashboard'u: oyun skorları, oynama süresi ve uygulama önerileri.">
+  <title>Panelim | Convivium</title>
+  <meta name="description" content="Oyun puanların, ne kadar oynadığın ve sana gelen öneriler.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/account/dashboard.html">
   <meta name="robots" content="noindex, nofollow">
@@ -33,19 +33,19 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="dashboard-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
-  <noscript><p>Dashboard için JavaScript gerekli.</p></noscript>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
+  <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
 
   <div class="site site-wide">
     <header class="site-header dashboard-header deck-topbar" role="banner">
-      <p class="deck-mark">CONVIVIUM <b>//</b> KONTROL GÜVERTESİ</p>
+      <p class="deck-mark">CONVIVIUM <b>//</b> PANELİM</p>
       <span class="deck-topbar-spacer"></span>
       <span id="dashboardHandle" class="deck-chip deck-chip-handle" hidden></span>
       <span id="dashboardAccessChip" class="deck-chip" hidden></span>
-      <nav class="auth-nav" role="navigation" aria-label="Site navigasyonu">
-        <a href="/" class="btn">&#8592; Ana Terminal</a>
+      <nav class="auth-nav" role="navigation" aria-label="Sayfalar">
+        <a href="/" class="btn">&#8592; Ana Sayfa</a>
         <a href="/tools/bugy-studio.html" class="btn">Bugy Studio</a>
-        <button id="dashboardSignOut" class="btn btn-signout" type="button">Oturumu Kapat</button>
+        <button id="dashboardSignOut" class="btn btn-signout" type="button">Çıkış Yap</button>
       </nav>
     </header>
 
@@ -56,40 +56,40 @@
       </div>
 
       <!-- Stat seridi: sayfayi acar acmaz "ben neredeyim" -->
-      <section id="dashboardStats" class="deck-stat-strip" aria-label="Özet sayılar"></section>
+      <section id="dashboardStats" class="deck-stat-strip" aria-label="Kısaca sen"></section>
 
       <section class="dashboard-grid deck-grid">
-        <article class="dashboard-panel deck-panel deck-social col-5" aria-label="Gezgin kimligi">
-          <h2>Gezgin Kimliği</h2>
+        <article class="dashboard-panel deck-panel deck-social col-5" aria-label="Kullanıcı bilgilerin">
+          <h2>Sen Kimsin?</h2>
           <div id="dashboardSocial" class="deck-social-body"></div>
         </article>
 
         <article class="dashboard-panel deck-panel col-7">
-          <h2>İz Raporu</h2>
+          <h2>Sitedeki İzlerin</h2>
           <div id="dashboardWrapped" class="dashboard-list dashboard-wrapped">
-            <canvas id="wrappedCanvas" width="640" height="800" style="display:none; max-width: 100%; height: auto; border: 1px solid rgba(0, 255, 102, 0.35);" aria-label="Convivium iz raporu kartı"></canvas>
-            <p id="wrappedEmpty" style="display:none;">Henüz yeterli iz yok. Oyun oyna, oracle'a sor, dart at — rapor kendini yazar.</p>
+            <canvas id="wrappedCanvas" width="640" height="800" style="display:none; max-width: 100%; height: auto; border: 1px solid rgba(0, 255, 102, 0.35);" aria-label="Convivium'daki izlerini gösteren kart"></canvas>
+            <p id="wrappedEmpty" style="display:none;">Burası henüz boş. Oyun oyna, Oracle'a sor, dart at, kartın kendiliğinden dolar.</p>
             <button id="wrappedDownload" class="btn" type="button" style="display:none;">Kartı indir (PNG)</button>
           </div>
         </article>
 
         <article class="dashboard-panel deck-panel col-7">
-          <h2>Oyun Geçmişi</h2>
+          <h2>Oynadığın Oyunlar</h2>
           <div id="dashboardGames" class="dashboard-list"></div>
         </article>
 
         <article class="dashboard-panel deck-panel col-5">
-          <h2>Dart İstatistikleri</h2>
+          <h2>Dart Sayıların</h2>
           <div id="dashboardDartStats" class="dashboard-list"></div>
         </article>
 
         <article class="dashboard-panel deck-panel col-6">
-          <h2>Son Oturumlar</h2>
+          <h2>Son Ziyaretlerin</h2>
           <div id="dashboardSessions" class="dashboard-list"></div>
         </article>
 
         <article class="dashboard-panel deck-panel col-6">
-          <h2>Son Öneriler</h2>
+          <h2>Sana Gelen Son Öneriler</h2>
           <div id="dashboardRecommendations" class="dashboard-list"></div>
         </article>
 
@@ -104,7 +104,7 @@
         </article>
 
         <article class="dashboard-panel deck-panel deck-profile col-12">
-          <h2>Profil Detayı</h2>
+          <h2>Profil Bilgilerin</h2>
           <div id="dashboardProfile" class="dashboard-profile-lines"></div>
         </article>
       </section>
@@ -114,10 +114,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/dart-board-svg.js?v=4" defer></script>
-  <script src="/assets/js/bugy-v4.js?v=13" defer></script>
-  <script src="/assets/js/bugy-pet.js?v=16" defer></script>
-  <script src="/assets/js/dashboard.js?v=37" defer></script>
+  <script src="/assets/js/dart-board-svg.js?v=5" defer></script>
+  <script src="/assets/js/bugy-v4.js?v=14" defer></script>
+  <script src="/assets/js/bugy-pet.js?v=17" defer></script>
+  <script src="/assets/js/dashboard.js?v=38" defer></script>
   <script src="/assets/js/sfx.js?v=22" defer></script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​‌​​​‌‌​​​‌‌​‌​​​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌​‌​​​​‌‌​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>
   <script src="/assets/js/theme.js" defer></script>

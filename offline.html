@@ -385,9 +385,9 @@
     <div class="node-body">
       <h1 id="node-title">OFFLINE NODE</h1>
       <div class="intro">
-        <p>Bu sayfa hata ekranı değil. Bağlantı kesildiğinde açılan küçük bir oda.</p>
-        <p>Node anahtarını bulursan, bağlantı geri geldiğinde ana terminal sana bir paket teslim edecek.</p>
-        <noscript><p>Kasa için JavaScript gerekli. Bağlantı dönünce <a href="/">ana sinyale</a> geç.</p></noscript>
+        <p>Bir hata olmadı. Bağlantın kesildiğinde açılan küçük bir odadasın.</p>
+        <p>Buradaki anahtarı bulursan, bağlantın geri gelince terminalde seni bir hediye bekliyor olacak.</p>
+        <noscript><p>Kasa için JavaScript gerekiyor. Bağlantın gelince <a href="/">ana sayfaya</a> dön.</p></noscript>
       </div>
 
       <div class="vault-scene" aria-hidden="true">
@@ -415,7 +415,7 @@
         </div>
       </div>
 
-      <div class="trace" aria-label="Bulmaca paketleri">
+      <div class="trace" aria-label="Bulmacanın parçaları">
         <span><strong>O</strong>rigin packet cached</span>
         <span><strong>F</strong>ield route dark</span>
         <span><strong>F</strong>allback page alive</span>
@@ -429,23 +429,23 @@
         <label for="offline-answer">Anahtar</label>
         <div class="answer-row">
           <input id="offline-answer" autocomplete="off" spellcheck="false" placeholder="7 harf">
-          <button type="submit">Node'u Kilitle</button>
+          <button type="submit">Anahtarı Dene</button>
         </div>
         <div class="status" id="status" role="status" aria-live="polite"></div>
       </form>
 
       <div class="online-lock">
-        Işık varken bu node yalnızca bir yankı — izlenir, dokunulmaz.
-        Asıl kapı, sinyal sustuğunda kendini aralar.
+        Bağlantın varken bu odaya yalnızca bakabilirsin, dokunamazsın.
+        Asıl kapı internetin kesildiğinde açılıyor.
       </div>
 
       <div class="reconnect" id="reconnect">
-        Sandıktan düşeni gördün. O artık sana ait —
-        sinyal geri döndüğünde, gittiğin yerde seni bulacak.
+        Sandıktan ne çıktığını gördün. Artık senin.
+        Bağlantın geri gelince, sitede nereye gidersen git seni bulacak.
         <br><br>
-        Eski bir terminal de onu hatırlar: <em>karanlık çökünce geri çağır</em>.
+        Terminal da onu hatırlıyor: <em>karanlık çökünce geri çağır</em>.
         <br><br>
-        <a class="return-link" href="/">Ana sinyale dön</a>
+        <a class="return-link" href="/">Ana sayfaya dön</a>
       </div>
     </div>
   </main>
@@ -566,13 +566,13 @@
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         if (online) {
-          setStatus('Node şu an çevrimiçi görünüyor. Sinyal gerçekten kesilince tekrar dene.', 'error');
+          setStatus('Şu an internete bağlısın. Bağlantın gerçekten kesildiğinde tekrar dene.', 'error');
           return;
         }
 
         const answer = input.value.trim().toLowerCase();
         if (answer !== 'offline') {
-          setStatus('Yanlış anahtar. Paketlerin ilk harflerini oku.', 'error');
+          setStatus('Anahtar bu değil. Paketlerin ilk harflerine bak.', 'error');
           return;
         }
 
@@ -584,7 +584,7 @@
         });
         document.body.classList.add('is-solved');
         try { localStorage.setItem('convivium.bugy.unlocked', '1'); } catch (e) { /* yok say */ }
-        setStatus('Kuluçka mührü kırıldı. Bağlantı gelince yaratık hakkın teslim edilecek.', 'info');
+        setStatus('Kilit açıldı. Bağlantın gelince yaratığın sana teslim edilecek.', 'info');
       });
 
       window.addEventListener('online', syncNetworkState);

@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kariyerim | Convivium</title>
-    <meta name="description" content="Ersin Binal'in özgeçmişi, deneyimleri ve iletişim bilgileri. Dijital proje yönetimi ve e-ticaret deneyimi.">
+    <meta name="description" content="Ersin Binal'in özgeçmişi, iş deneyimi ve iletişim bilgileri.">
     <meta name="author" content="Ersin Binal">
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://ersinbinal.github.io/pages/ozgecmisim.html">
@@ -203,29 +203,29 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body>
-    <a class="skip-link" href="#cmd-input">İçeriğe atla</a>
+    <a class="skip-link" href="#cmd-input">İçeriğe geç</a>
     <div class="container" id="main-content">
         <header class="header">
             <h1>ERSİN BİNAL<span class="blink">_</span></h1>
-            <p>Dijital Proje Yöneticisi // interaktif özgeçmiş</p>
+            <p>Dijital Proje Yöneticisi // komutla gezilen özgeçmiş</p>
         </header>
 
         <main role="main">
             <div id="terminal" class="terminal" aria-live="polite" aria-label="Özgeçmiş terminali"></div>
-            <noscript><p>İnteraktif özgeçmiş için JavaScript gerekli.</p></noscript>
+            <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
 
             <div class="input-row">
                 <span class="prompt" aria-hidden="true">ziyaretci@convivium:~$</span>
                 <input id="cmd-input" type="text" autocomplete="off" autocapitalize="off"
                        autocorrect="off" spellcheck="false"
-                       aria-label="Komut girin. Komutlar: help, whoami, about, experience, education, skills, contact"
-                       placeholder="komut yazın (yardım için: help)">
+                       aria-label="Komutunu yaz. Komutlar: help, whoami, about, experience, education, skills, contact"
+                       placeholder="komutunu yaz (yardım: help)">
             </div>
 
-            <div class="chips" id="chips" role="group" aria-label="Hızlı komutlar"></div>
+            <div class="chips" id="chips" role="group" aria-label="Sık kullanılan komutlar"></div>
         </main>
 
-        <a class="back-link" href="/index.html">&lt; ana terminale dön</a>
+        <a class="back-link" href="/index.html">&lt; ana sayfaya dön</a>
     </div>
 
     <script>
@@ -314,14 +314,14 @@
 
         const COMMANDS = {
             help() {
-                print('Kullanılabilir komutlar:', 'title');
-                print('  whoami      kısa kimlik', 'dim');
-                print('  about       özgeçmiş özeti', 'dim');
-                print('  experience  iş deneyimi (kısaltma: exp)', 'dim');
-                print('  education   eğitim (kısaltma: edu)', 'dim');
-                print('  skills      yetkinlikler', 'dim');
-                print('  brands      proje bazlı çalışılan markalar', 'dim');
-                print('  contact     iletişim & sosyal bağlantılar', 'dim');
+                print('Yazabileceğin komutlar:', 'title');
+                print('  whoami      kısaca kim?', 'dim');
+                print('  about       biraz daha uzunu', 'dim');
+                print('  experience  nerelerde çalıştı (kısası: exp)', 'dim');
+                print('  education   ne okudu (kısası: edu)', 'dim');
+                print('  skills      neler yapıyor', 'dim');
+                print('  brands      proje yaptığı markalar', 'dim');
+                print('  contact     nasıl ulaşırsın', 'dim');
                 print('  clear       ekranı temizle', 'dim');
                 print('  help        bu liste', 'dim');
             },
@@ -360,7 +360,7 @@
                 SKILLS.forEach(s => print('• ' + s));
             },
             brands() {
-                print('// PROJE BAZLI HİZMET VERİLEN MARKALAR', 'title');
+                print('// PROJE YAPTIĞI MARKALAR', 'title');
                 BRANDS.forEach(b => print('  _ ' + b, 'dim'));
             },
             contact() {
@@ -388,7 +388,7 @@
                 COMMANDS[resolved]();
             } else {
                 try { window.ConviviumAudioCue && window.ConviviumAudioCue('terminal.error'); } catch (e) {}
-                print('komut bulunamadı: ' + cmd + "  (deneyin: help)", 'err');
+                print('böyle bir komut yok: ' + cmd + "  (dene: help)", 'err');
             }
         }
 
@@ -427,8 +427,8 @@
         });
 
         // Boot
-        print('Convivium // kariyer modülü v2', 'dim');
-        print("'help' yazın ya da aşağıdaki komutlara tıklayın.", 'dim');
+        print('Convivium // özgeçmiş v2', 'dim');
+        print("'help' yaz ya da aşağıdaki komutlardan birine tıkla.", 'dim');
         print('');
         COMMANDS.whoami();
 

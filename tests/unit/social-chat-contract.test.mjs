@@ -35,7 +35,7 @@ test('social client exposes friendship, blocking, direct and group APIs', () => 
 });
 
 test('chat deck keeps global chat and provides member/group controls', () => {
-  assert.match(deck, /ORTAK KANAL/);
+  assert.match(deck, /HERKESE AÇIK · KAYDEDİLMEZ/);
   assert.match(deck, /sendFriendRequest/);
   assert.match(deck, /createGroupChat/);
   assert.match(deck, /blockMember/);
@@ -43,18 +43,18 @@ test('chat deck keeps global chat and provides member/group controls', () => {
 });
 
 test('private messaging and blocking are explicit, fail closed and confirm destructive effects', () => {
-  assert.match(deck, /OZEL MESAJ MERKEZI/);
-  assert.match(deck, /ARKADASLAR \/ OZEL MESAJ/);
-  assert.match(deck, /KISIYI ENGELLE/);
-  assert.match(deck, /GUVENLIK \/ ENGELLENENLER/);
-  assert.match(deck, /window\.confirm[\s\S]+eski birebir mesajlar silinebilir/);
+  assert.match(deck, /ÖZEL MESAJLAR/);
+  assert.match(deck, /ARKADAŞLARIM ·/);
+  assert.match(deck, /KİŞİYİ ENGELLE/);
+  assert.match(deck, /ENGELLEDİKLERİM ·/);
+  assert.match(deck, /window\.confirm[\s\S]+eski mesajlarınız silinebilir/);
   assert.match(deck, /PGRST202\|schema cache/);
-  assert.match(deck, /Guvensiz bir istemci taklidine geri dusulmez/);
+  assert.match(deck, /Güvenli olmadığı için geçici bir çözüm de koymadık/);
 });
 
 test('one symbol shelf serves public and private message input without auto-send', () => {
   assert.match(deck, /window\.ConviviumHome\.chatSymbols/);
-  assert.match(deck, /SMS DONEMI SEMBOL RAFI/);
+  assert.match(deck, /SMS GÜNLERİNDEN SEMBOLLER/);
   assert.match(deck, /symbols\.insertAtCursor/);
   assert.match(deck, /inputEl\.dispatchEvent\(new Event\('input'/);
   assert.doesNotMatch(deck, /insertSymbol[\s\S]{0,500}sendCurrent\(/);
@@ -65,6 +65,6 @@ test('game invites remain ephemeral presence broadcasts and auth is checked sepa
   assert.match(chat, /if \(to && payload\.kind !== 'invite'\) return/);
   assert.match(deck, /authSession = await b\.getSession\(\)/);
   assert.match(deck, /presenceTarget = presenceTarget === wanderer\.tag \? '' : wanderer\.tag/);
-  assert.match(deck, /CRUDE BUSTER DAVETI/);
+  assert.match(deck, /CRUDE BUSTER\\'A ÇAĞIR/);
   assert.doesNotMatch(deck, /deck-context-actions/);
 });

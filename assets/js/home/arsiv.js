@@ -155,22 +155,22 @@
     };
 
     const render = (query) => {
-      if (!ready()) return 'ara: arsiv indeksi henuz yuklenmedi. Birazdan tekrar dene.';
+      if (!ready()) return 'ara: yazılar henüz yüklenmedi. Birazdan tekrar dene.';
       const clean = String(query || '').trim();
       if (!clean) {
         return [
           'ara: usage ara <sorgu>',
-          'Arsiv tamamen cevrimdisi taranir; skor dokumu gorunur.'
+          'Yazılarda internetsiz arar, neden o sonucu bulduğunu da gösterir.'
         ].join('\n');
       }
       const result = search(clean);
       if (!result || !result.hits.length) {
-        return `ara: "${clean}" arsivde bulunamadi. ${getData().docs.length} pasaj tarandi.`;
+        return `ara: "${clean}" yazılarda geçmiyor. ${getData().docs.length} parçaya bakıldı.`;
       }
 
       const lines = [
-        `] ARSIV · "${clean}"`,
-        `  ${result.total} pasaj eslesti, ${result.hits.length} tanesi gosteriliyor.`,
+        `] ARŞİV · "${clean}"`,
+        `  ${result.total} parçada geçiyor, ${result.hits.length} tanesi burada.`,
         ''
       ];
       result.hits.forEach((hit, index) => {
@@ -178,27 +178,27 @@
         lines.push(`     ${hit.x.slice(0, 150)}${hit.x.length > 150 ? '...' : ''}`);
         const parts = hit.why.map((w) => `${w.terim} (df ${w.df}, tf ${w.tf}) +${w.katki}`);
         lines.push(`     neden: ${parts.join(' · ')}`);
-        lines.push(`     rota:  ${hit.r}`);
+        lines.push(`     nerede:  ${hit.r}`);
         lines.push('');
       });
-      lines.push('  BM25 (k1=1.2, b=0.75) + MMR cesitlilik. Tamamen tarayicida, cevrimdisi.');
+      lines.push('  BM25 (k1=1.2, b=0.75) + MMR çeşitlilik. Arama senin tarayıcında, internetsiz yapılıyor.');
       return lines.join('\n');
     };
 
     const stats = () => {
-      if (!ready()) return 'arsiv: indeks yuklenmedi.';
+      if (!ready()) return 'arsiv: yazılar henüz yüklenmedi.';
       const data = getData();
       const bySource = new Map();
       data.docs.forEach((doc) => bySource.set(doc.s, (bySource.get(doc.s) || 0) + 1));
       const lines = [
-        '] ARSIV',
-        `  ${data.docs.length} pasaj · ${data.vocab.length} terim · ortalama ${data.avgdl} token`,
+        '] ARŞİV',
+        `  ${data.docs.length} parça · ${data.vocab.length} terim · ortalama ${data.avgdl} token`,
         ''
       ];
       [...bySource.entries()]
         .sort((left, right) => right[1] - left[1])
         .forEach(([source, count]) => lines.push(`  ${String(count).padStart(4)}  ${source}`));
-      lines.push('', '  Tamamen cevrimdisi. Skor dokumu icin: ara <sorgu>');
+      lines.push('', '  Hepsi internetsiz çalışıyor. Aramak için: ara <sorgu>');
       return lines.join('\n');
     };
 

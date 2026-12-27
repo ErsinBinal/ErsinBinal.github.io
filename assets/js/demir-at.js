@@ -115,7 +115,7 @@
     );
     renderChips(
       $('modeChips'),
-      [{ value: 'garaj', label: 'garaj (10 motor)' }, { value: 'sinif', label: 'sınıf medyanı' }],
+      [{ value: 'garaj', label: 'garaj (10 motor)' }, { value: 'sinif', label: 'sınıf ortası' }],
       state.mode,
       (value) => { state.mode = value; writeHash(); render(); }
     );
@@ -136,7 +136,7 @@
     const sub = $(`sub${side.toUpperCase()}`);
     sub.textContent = `${CLASS_LABEL.get(bike.class)} · ${bike.year} · ${bike.engine.cc}cc ${bike.engine.layout}`;
     if (estimated) {
-      sub.appendChild(el('span', { class: 'badge-est', title: bike.note || 'Üretici beygir yayımlamıyor; değer tahminidir.', text: 'hp: tahmini' }));
+      sub.appendChild(el('span', { class: 'badge-est', title: bike.note || 'Üretici beygiri açıklamıyor, bu değer tahmin.', text: 'hp: tahmini' }));
     }
   }
 
@@ -148,7 +148,7 @@
 
     const list = filtered();
     if (!list.length) {
-      picker.appendChild(el('p', { class: 'picker-empty', text: 'Bu filtreye uyan motor yok.' }));
+      picker.appendChild(el('p', { class: 'picker-empty', text: 'Bu seçime uyan motor yok.' }));
       return;
     }
 
@@ -188,7 +188,7 @@
       if (metric.group !== lastGroup) {
         lastGroup = metric.group;
         if (metric.group === 'derived') {
-          rows.appendChild(el('p', { class: 'group-label', text: 'türetilmiş — asıl hikâye burada' }));
+          rows.appendChild(el('p', { class: 'group-label', text: 'ağırlığa göre — asıl fark burada' }));
         }
       }
 
@@ -225,8 +225,8 @@
     }
 
     $('balanceNote').textContent = state.mode === 'garaj'
-      ? 'Barlar 10 motorluk garajın %5–%95 aralığına göre; tek bir uç değer ölçeği ezmesin diye kırpılmıştır.'
-      : 'Barlar her motorun KENDİ sınıfının medyanına oranıdır (log2). Orta nokta = sınıf medyanı.';
+      ? 'Çubuklar garajdaki on motorun aralığını gösteriyor. Tek bir uç değer diğerlerini küçültmesin diye en uçtaki %5\'lik dilimler dışarıda bırakıldı.'
+      : 'Çubuklar her motoru kendi sınıfıyla karşılaştırıyor (log2). Orta çizgi, sınıfın ortanca değeri.';
   }
 
   // --- radar ---
@@ -285,9 +285,9 @@
     const a = byId(state.a);
     const b = byId(state.b);
     root.appendChild(svg('title')).textContent =
-      `Radar: ${a.brand} ${a.model} ile ${b.brand} ${b.model} beş eksende karşılaştırılır.`;
+      `Radar: ${a.brand} ${a.model} ile ${b.brand} ${b.model} beş ölçüde yan yana.`;
     root.setAttribute('aria-label',
-      `Radar grafiği: ${a.model} ve ${b.model}; eksenler güç, tork, tork/ağırlık, hafiflik, güç/ağırlık. Sayısal değerler aşağıdaki tabloda.`);
+      `Radar grafiği: ${a.model} ve ${b.model}. Ölçüler: güç, tork, tork/ağırlık, hafiflik, güç/ağırlık. Sayılar aşağıdaki tabloda.`);
     host.appendChild(root);
   }
 
@@ -374,7 +374,7 @@
     }
 
     root.setAttribute('aria-label',
-      'Saçılım grafiği: yatay eksen ağırlık, dikey eksen beygir. Kesikli çizgiler eş güç/ağırlık oranları; pembe halkalar Pareto sınırındaki motorlar. Sayısal değerler aşağıdaki tabloda.');
+      'Ağırlık ve güç grafiği. Yatayda ağırlık, dikeyde beygir var. Aynı kesikli çizgideki motorların güç/ağırlık oranı aynı. Pembe halkalı motorların hem daha hafifi hem daha güçlüsü yok. Sayılar aşağıdaki tabloda.');
     host.appendChild(root);
   }
 
@@ -479,7 +479,7 @@
     } catch {
       button.textContent = 'kopyalanamadı';
     }
-    setTimeout(() => { button.textContent = 'baglantiyi kopyala'; }, 1800);
+    setTimeout(() => { button.textContent = 'bağlantıyı kopyala'; }, 1800);
   }
 
   // --- ana cizim ---

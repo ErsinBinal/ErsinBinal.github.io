@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cyberpunk Logic Game | Convivium</title>
-    <meta name="description" content="Kısa mantık soruları ve retro terminal estetiğinde interaktif bulmaca deneyimi.">
+    <meta name="description" content="Terminal havasında, kısa mantık soruları.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/games/cyberpunk-logic-game.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="Cyberpunk Logic Game | Convivium">
-    <meta property="og:description" content="İnteraktif mantık bulmacaları.">
+    <meta property="og:description" content="Süreye karşı kısa mantık soruları.">
     <meta property="og:type" content="game">
     <meta property="og:url" content="https://ersinbinal.github.io/games/cyberpunk-logic-game.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cyberpunk Logic Game | Convivium">
-    <meta name="twitter:description" content="İnteraktif mantık bulmacaları.">
+    <meta name="twitter:description" content="Süreye karşı kısa mantık soruları.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
@@ -450,18 +450,18 @@
 </head>
 <body>
   <script type="application/ld+json">{ "@context":"https://schema.org","@type":"WebSite","name":"Convivium - Ersin Binal","url":"https://ersinbinal.github.io/" }</script>
-    <noscript><p style="padding:24px;text-align:center">Bu oyun JavaScript gerektirir.</p></noscript>
-    <div id="terminal" role="main" aria-label="Cyberpunk Logic Terminal">
+    <noscript><p style="padding:24px;text-align:center">Bu oyun için JavaScript gerekiyor.</p></noscript>
+    <div id="terminal" role="main" aria-label="Cyberpunk Logic">
         <h1 class="sr-only">Cyberpunk Logic</h1>
-        <a class="skip-link" href="#terminal" style="position:absolute;left:-999px;top:auto;overflow:hidden;">İçeriğe atla</a>
+        <a class="skip-link" href="#terminal" style="position:absolute;left:-999px;top:auto;overflow:hidden;">İçeriğe geç</a>
         <div class="scan-line"></div>
         
         <div id="score">PUAN: 0</div>
         <div id="timer">SÜRE: 01:30</div>
-        <div id="run-meta"><span id="trace">TRACE: 00%</span><span id="streak">STREAK: 0</span></div>
+        <div id="run-meta"><span id="trace">ALARM: %00</span><span id="streak">SERİ: 0</span></div>
         
         <div id="intro-animation">
-            <h2 class="cl-big">SİSTEM BAŞLATILIYOR...</h2>
+            <h2 class="cl-big">HAZIRLANIYOR...</h2>
             <div id="loading-bar-container">
                 <div id="loading-bar"></div>
             </div>
@@ -475,16 +475,16 @@
         </div>
         
         <div id="results">
-            <h2 class="cl-big">TEST TAMAMLANDI</h2>
-            <h2>TOPLAM PUANINIZ:</h2>
+            <h2 class="cl-big">BİTTİ</h2>
+            <h2>TOPLAM PUANIN:</h2>
             <div id="final-score">0</div>
             <div id="result-summary"></div>
             <div class="result-actions">
                 <button id="retry-game" class="terminal-button" type="button">Tekrar Dene</button>
-                <button id="go-dashboard" class="terminal-button" type="button">Dashboard'a Git</button>
+                <button id="go-dashboard" class="terminal-button" type="button">Panelime Git</button>
             </div>
             <div id="scoreboard-entry" style="margin-top:32px; display:none;">
-                <label for="player-initials" style="font-size:1.2em;">3 Harfli İsminizi Girin:</label><br>
+                <label for="player-initials" style="font-size:1.2em;">Adının üç harfi:</label><br>
                 <input id="player-initials" maxlength="3" style="text-transform:uppercase; font-size:2em; width:80px; text-align:center; background:#000; color:#0f8; border:2px solid #08f; margin:12px 0;" autofocus>
                 <button id="submit-score" style="padding:8px 18px; font-size:1.1em; background:#111; color:#0f8; border:2px solid #08f; border-radius:6px; cursor:pointer;">Kaydet</button>
                 <div id="score-save-status" style="min-height:1.5em;color:#08f;margin-top:8px;"></div>
@@ -499,7 +499,7 @@
                 </div>
             </div>
             <div id="scoreboard" style="margin-top:40px; display:none;">
-                <h2 id="scoreboard-title" style="font-family:'Courier New',monospace;color:#08f;">SCOREBOARD</h2>
+                <h2 id="scoreboard-title" style="font-family:'Courier New',monospace;color:#08f;">PUAN TABLOSU</h2>
                 <table style="width:100%;border-collapse:collapse;">
                     <thead>
                         <tr style="color:#0f8;font-size:1.1em;border-bottom:2px solid #08f;">
@@ -518,7 +518,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous"></script>
     <script src="/assets/js/supabase-config.js"></script>
   <script src="/assets/js/supabase-client.js?v=46"></script>
-    <script src="/assets/js/auth-gate.js?v=24" data-auth-mode="open" data-item-key="cyberpunk-logic" data-item-type="game" data-item-title="Cyberpunk Logic"></script>
+    <script src="/assets/js/auth-gate.js?v=25" data-auth-mode="open" data-item-key="cyberpunk-logic" data-item-type="game" data-item-title="Cyberpunk Logic"></script>
 
     <script>
         const QUESTION_TIME = 90;
@@ -536,9 +536,9 @@
             answerTime: 0, // When the answer was submitted
             questions: [
                 {
-                    question: "8 tane bilardo topunuz var; bu toplardan biri diğerlerinden daha ağır. Elinizde sadece bir eşit kollu terazi (ağırlık terazisi) olduğunu düşünün. Ağır olan topu kesin olarak bulmak için en az kaç tartım yapmanız gerekir?",
+                    question: "8 bilardo topun var, biri diğerlerinden ağır. Elinde yalnızca eşit kollu bir terazi var. Ağır topu kesin olarak bulmak için en az kaç tartım yapman gerekir?",
                     answer: 0,
-                    explanation: "8 topu 3-3-2 diye ayırınca ilk tartım grubu daraltır, ikinci tartım ağır topu kesinleştirir.",
+                    explanation: "Topları 3-3-2 diye ayır. İlk tartımda ağır topun hangi grupta olduğunu, ikincisinde hangisi olduğunu bulursun.",
                     options: [
                         { text: "A) 2 denemede" },
                         { text: "B) 3 denemede" },
@@ -548,9 +548,9 @@
                     ]
                 },
                 {
-                    question: "Aşağıdaki sayı dizisini devam ettirdiğimizde bir sonraki sayı ne olur? 2, 3, 5, 8, 13, 21, ...",
+                    question: "Bu sayı dizisinde sıradaki sayı nedir? 2, 3, 5, 8, 13, 21, ...",
                     answer: 2,
-                    explanation: "Dizi Fibonacci akışında ilerler; 13 + 21 = 34.",
+                    explanation: "Bu bir Fibonacci dizisi, her sayı önceki ikisinin toplamı: 13 + 21 = 34.",
                     options: [
                         { text: "A) 26" },
                         { text: "B) 29" },
@@ -560,9 +560,9 @@
                     ]
                 },
                 {
-                    question: "127 oyuncunun katılacağı bir tenis turnuvasında 63 maçta karşılaşacak olan 126 oyuncu ve maç yapmadan tur atlayacak tek bir oyuncu var. Bir sonraki turda 64 oyuncu 32 tur yapacak şampiyonu belirlemek için toplam kaç tane maç yapılmalı?",
+                    question: "127 oyuncunun katıldığı bir tenis turnuvasında ilk turda 126 oyuncu 63 maç yapıyor, bir oyuncu maç yapmadan tur atlıyor. İkinci turda kalan 64 oyuncu 32 maç yapıyor ve böyle devam ediyor. Şampiyonu belirlemek için toplam kaç maç yapılır?",
                     answer: 0,
-                    explanation: "Tek elemede her maç bir oyuncuyu eler; 127 oyuncudan 1 şampiyon kalması için 126 maç gerekir.",
+                    explanation: "Her maçta bir oyuncu eleniyor. 127 oyuncudan geriye tek şampiyon kalması için 126 maç gerekir.",
                     options: [
                         { text: "A) 126" },
                         { text: "B) 127" },
@@ -572,19 +572,19 @@
                     ]
                 },
                 {
-                    question: "Size dönük bir silah var ve içinde 6 ihtimalde 4 boş 2 dolu mermi var. Birkez tetik çekildi ve silah patlamadı. İkinci kez tetik çekilmeden önce mermilerin yerlerinin değişmesi için çevrilmesinimi seçersini yoksa düzen değişmeden yeniden tetiğe basılmasınımı istersiniz? ",
+                    question: "Sana doğrultulmuş altı gözlü bir silah var. Gözlerin ikisi dolu, dördü boş. Tetik bir kez çekildi, silah patlamadı. Tetik ikinci kez çekilmeden önce top yeniden çevrilsin mi, yoksa olduğu gibi mi devam edilsin? ",
                     answer: 0,
-                    explanation: "Tekrar çevirince risk 2/6 olur; çevirmeden devam edersen bilinen boş hazneden sonra kalan olasılık 2/5'e çıkar.",
+                    explanation: "Yeniden çevirirsen risk 2/6 olur. Çevirmezsen boş gözlerden biri eksildiği için risk 2/5'e çıkar.",
                     options: [
-                        { text: "A) Yeniden Çevir" },
-                        { text: "B) Çevirmeden tetiğe bas" },
+                        { text: "A) Yeniden çevrilsin" },
+                        { text: "B) Çevrilmeden devam edilsin" },
                         { text: "Bu soruyu geç", skip: true }
                     ]
                 },
                 {
-                    question: "Etkisi en az olacak şıkkı seçin?",
+                    question: "Etkisi en az olacak şıkkı seç.",
                     answer: 4,
-                    explanation: "Bu node bir tuzak: en düşük etki, soruya cevap üretmeyip atlayarak sistemi beslememek.",
+                    explanation: "Bu soru bir tuzak. Etkisi en az olan şey, cevap vermeden geçmek.",
                     options: [
                         { text: "A) 1 Ton" },
                         { text: "B) 3 G-Kuvvet" },
@@ -594,9 +594,9 @@
                     ]
                 },
                 {
-                    question: "Bir güvenlik duvarında tek bir veri hücresi her 5 saniyede iki katına çıkıyor. Hücre alanı 80. saniyede tamamen doluyorsa, alan ne zaman yarı doludur?",
+                    question: "Bir güvenlik duvarındaki tek bir hücre her 5 saniyede ikiye katlanıyor. Alan 80. saniyede tamamen doluyorsa ne zaman yarısı doludur?",
                     answer: 2,
-                    explanation: "İki katına çıkma düzeninde tam dolmadan bir adım önce alan yarı doludur; 80 - 5 = 75.",
+                    explanation: "Hücreler her adımda ikiye katlandığı için alan, tam dolmadan bir adım önce yarı doludur: 80 - 5 = 75.",
                     options: [
                         { text: "A) 40. saniye" },
                         { text: "B) 70. saniye" },
@@ -606,9 +606,9 @@
                     ]
                 },
                 {
-                    question: "Bir terminal kodu şu ipuçlarıyla çözülüyor: 682 -> bir rakam doğru ve doğru yerde. 614 -> bir rakam doğru ama yanlış yerde. 206 -> iki rakam doğru ama yanlış yerde. 738 -> hiçbir rakam doğru değil. 780 -> bir rakam doğru ama yanlış yerde. Kod nedir?",
+                    question: "Üç haneli bir şifre için ipuçların bunlar. 682: bir rakam doğru ve yeri de doğru. 614: bir rakam doğru ama yeri yanlış. 206: iki rakam doğru ama yerleri yanlış. 738: hiçbir rakam doğru değil. 780: bir rakam doğru ama yeri yanlış. Şifre nedir?",
                     answer: 1,
-                    explanation: "738 sıfırlar; 780 ipucundan 0 var ama sonda değil. 206 ile 0 ve 2 doğru ama yerleri yanlış. 682 ile 2 üçüncü sırada doğru olur; kalan düzen 042.",
+                    explanation: "738'deki rakamların hiçbiri yok, yani 780'den doğru olan 0 ve sonda değil. 206'dan 0 ve 2 doğru ama yerleri yanlış. 682'ye göre 2 üçüncü sırada. Geriye 042 kalıyor.",
                     options: [
                         { text: "A) 204" },
                         { text: "B) 042" },
@@ -618,19 +618,19 @@
                     ]
                 },
                 {
-                    question: "İki kapı var: biri güvenli çıkışa, diğeri alarm odasına gidiyor. İki bekçiden biri daima doğruyu, diğeri daima yalanı söylüyor. Tek soru hakkın var. Güvenli kapıyı bulmak için ne sorarsın?",
+                    question: "İki kapı var, biri güvenli çıkışa, diğeri alarm odasına açılıyor. İki bekçiden biri hep doğruyu, diğeri hep yalanı söylüyor. Tek soru hakkın var. Güvenli kapıyı bulmak için ne sorarsın?",
                     answer: 3,
-                    explanation: "Her bekçiye 'diğeri hangi kapıyı gösterirdi?' diye sorarsan ikisi de yanlış kapıyı işaret eder; tersini seçersin.",
+                    explanation: "Hangi bekçiye sorarsan sor, \"Diğeri hangi kapıyı gösterirdi?\" sorusuna yanlış kapıyı gösterir. Sen de öbüründen çıkarsın.",
                     options: [
                         { text: "A) Sen doğru mu söylüyorsun?" },
                         { text: "B) Bu kapı güvenli mi?" },
-                        { text: "C) Diğer bekçi yalan mı söyler?" },
+                        { text: "C) Diğer bekçi yalan mı söylüyor?" },
                         { text: "D) Diğer bekçi hangi kapıyı gösterirdi?" },
                         { text: "Bu soruyu geç", skip: true }
                     ]
                 },
                 {
-                    question: "Bir sistemde parola denemesi her hatada 2 saniye daha uzun sürüyor: 2, 4, 6, 8... saniye. İlk 6 hatalı denemenin toplam kilit süresi kaç saniyedir?",
+                    question: "Bir sistem her yanlış şifrede seni 2 saniye daha uzun bekletiyor: 2, 4, 6, 8... İlk 6 yanlış denemede toplam kaç saniye beklersin?",
                     answer: 2,
                     explanation: "2 + 4 + 6 + 8 + 10 + 12 = 42 saniye.",
                     options: [
@@ -642,21 +642,21 @@
                     ]
                 },
                 {
-                    question: "Üç veri paketi var: A, B ve C. Yalnızca biri bozuk. Tarayıcı 'A bozuk değil' ve 'B bozuk değil' ifadelerinden tam olarak birinin doğru olduğunu söylüyor. Bozuk paket hangisi?",
+                    question: "A, B ve C adında üç veri paketi var, yalnızca biri bozuk. \"A bozuk değil\" ve \"B bozuk değil\" cümlelerinden tam olarak biri doğru. Bozuk olan hangisi?",
                     answer: 2,
-                    explanation: "Tam olarak bir ifade doğruysa A ve B aynı anda sağlam olamaz. C bozuk olsaydı iki ifade de doğru olurdu. A bozuksa ilk yanlış, ikinci doğru olur.",
+                    explanation: "C bozuk olsaydı iki cümle de doğru olurdu. A bozuksa yalnızca ikinci cümle, B bozuksa yalnızca birinci cümle doğru olur. Yani A da olabilir, B de.",
                     options: [
                         { text: "A) A" },
                         { text: "B) B" },
-                        { text: "C) A veya B olabilir" },
+                        { text: "C) A ya da B olabilir" },
                         { text: "D) C" },
                         { text: "Bu soruyu geç", skip: true }
                     ]
                 },
                 {
-                    question: "Bir saat 03:15'i gösterirken akrep ile yelkovan arasındaki en küçük açı kaç derecedir?",
+                    question: "Saat 03:15'i gösterirken akreple yelkovan arasındaki küçük açı kaç derecedir?",
                     answer: 0,
-                    explanation: "Yelkovan 90 derecededir; akrep 3'ten 15 dakika ilerlediği için 97.5 derecededir. Fark 7.5 derecedir.",
+                    explanation: "Yelkovan 90 derecede. Akrep, 3'ü 15 dakika geçtiği için 97,5 derecede. Aradaki fark 7,5 derece.",
                     options: [
                         { text: "A) 7.5°" },
                         { text: "B) 15°" },
@@ -666,9 +666,9 @@
                     ]
                 },
                 {
-                    question: "Bir node dizisi şöyle ilerliyor: 1, 4, 9, 16, 25, ... Sıradaki değer nedir?",
+                    question: "Bir sayı dizisi şöyle gidiyor: 1, 4, 9, 16, 25, ... Sıradaki sayı nedir?",
                     answer: 1,
-                    explanation: "Dizi kare sayılardır: 1², 2², 3², 4², 5². Sıradaki 6² = 36.",
+                    explanation: "Bunlar sayıların karesi: 1², 2², 3², 4², 5². Sıradaki 6² = 36.",
                     options: [
                         { text: "A) 30" },
                         { text: "B) 36" },
@@ -678,33 +678,33 @@
                     ]
                 },
                 {
-                    question: "Bir yarışta 2. sıradaki drone'u geçersen kaçıncı sıraya yükselirsin?",
+                    question: "Bir yarışta ikinci sıradaki drone'u geçersen kaçıncı olursun?",
                     answer: 1,
-                    explanation: "İkinciyi geçince onun yerini alırsın; birinci değil, ikinci olursun.",
+                    explanation: "İkinciyi geçince onun yerine geçersin, yani ikinci olursun.",
                     options: [
                         { text: "A) 1." },
                         { text: "B) 2." },
                         { text: "C) 3." },
-                        { text: "D) Sıralama değişmez" },
+                        { text: "D) Sıra değişmez" },
                         { text: "Bu soruyu geç", skip: true }
                     ]
                 },
                 {
-                    question: "Bir odada 3 anahtar ve kapalı bir odada 3 lamba var. Odaya yalnızca bir kez girebilirsin. Hangi anahtarın hangi lambaya ait olduğunu kesin bulmak için en iyi yöntem nedir?",
+                    question: "Bir odada 3 anahtar, kapısı kapalı başka bir odada 3 lamba var. Lambaların olduğu odaya yalnızca bir kez girebilirsin. Hangi anahtarın hangi lambayı yaktığını kesin olarak nasıl bulursun?",
                     answer: 2,
-                    explanation: "Bir anahtarı bir süre açık bırakıp kapatırsın, ikinciyi açık bırakırsın, üçüncüye dokunmazsın. Odada yanan lamba ikinci, sıcak ama sönük lamba birinci, soğuk sönük lamba üçüncüdür.",
+                    explanation: "Birinci anahtarı bir süre açık bırakıp kapat, ikinciyi aç, üçüncüye dokunma. Yanan lamba ikincinin, sönük ama sıcak olan birincinin, soğuk olan üçüncünün.",
                     options: [
-                        { text: "A) Anahtarları rastgele denemek" },
-                        { text: "B) İki anahtarı açık bırakmak" },
-                        { text: "C) Birini ısıtıp kapatmak, birini açık bırakmak" },
-                        { text: "D) Hepsini kapalı bırakmak" },
+                        { text: "A) Anahtarları rastgele denerim" },
+                        { text: "B) İki anahtarı açık bırakırım" },
+                        { text: "C) Birini bir süre açık tutup kapatır, bir diğerini açarım" },
+                        { text: "D) Hepsini kapalı bırakırım" },
                         { text: "Bu soruyu geç", skip: true }
                     ]
                 },
                 {
-                    question: "Bir kutuda 10 kırmızı, 10 mavi ve 10 yeşil kablo etiketi var. Karanlıkta en az kaç etiket çekersen aynı renkten kesin 2 tane olur?",
+                    question: "Bir kutuda 10 kırmızı, 10 mavi ve 10 yeşil kablo etiketi var. Karanlıkta en az kaç etiket çekersen elinde kesinlikle aynı renkten iki tane olur?",
                     answer: 0,
-                    explanation: "En kötü durumda önce üç farklı renkten birer tane çekersin. Dördüncü etiket mutlaka bu renklerden birini tekrarlar.",
+                    explanation: "En kötü ihtimalle ilk üç etiket üç ayrı renkten gelir. Dördüncü mutlaka bunlardan birinin rengindedir.",
                     options: [
                         { text: "A) 4" },
                         { text: "B) 5" },
@@ -741,10 +741,10 @@
 
         // Yükleme sırasında sırayla gösterilecek metinler
         const loadingMessages = [
-    "Mantık protokolleri yükleniyor...",
-    "Firewall trace sensörleri ayarlanıyor...",
-    "Axiom node kilitleri taranıyor...",
-    "Dashboard kayıt kanalı beklemeye alındı..."
+    "Mantık soruları yükleniyor...",
+    "Alarm ayarlanıyor...",
+    "Kilitlere bakılıyor...",
+    "Puan tablosu açılıyor..."
 ];
 
 let currentMessageIndex = 0;
@@ -779,7 +779,7 @@ function showNextLoadingMessage() {
     setTimeout(() => {
         // Yükleme ekranı kaybolmadan önce buton eklenecek
         const startButton = document.createElement("button");
-        startButton.textContent = "▶ Hazırsanız Başlayalım";
+        startButton.textContent = "▶ Hazırsan başlayalım";
         startButton.id = "startButton";
         
         // Butonun CSS özellikleri
@@ -838,8 +838,8 @@ function showNextLoadingMessage() {
         // Update score display
         function updateScore() {
             scoreElement.textContent = `PUAN: ${gameState.score}`;
-            traceElement.textContent = `TRACE: ${gameState.trace.toString().padStart(2, '0')}%`;
-            streakElement.textContent = `STREAK: ${gameState.streak}`;
+            traceElement.textContent = `ALARM: ${gameState.trace.toString().padStart(2, '0')}%`;
+            streakElement.textContent = `SERİ: ${gameState.streak}`;
         }
         
         // Show the current question
@@ -850,7 +850,7 @@ function showNextLoadingMessage() {
             }
             
             const question = gameState.questions[gameState.currentQuestion];
-            questionElement.textContent = `NODE ${gameState.currentQuestion + 1}/${gameState.questions.length}: ${question.question}`;
+            questionElement.textContent = `SORU ${gameState.currentQuestion + 1}/${gameState.questions.length}: ${question.question}`;
             feedbackElement.textContent = '';
             
             // Clear previous options
@@ -906,7 +906,7 @@ function showNextLoadingMessage() {
                 gameState.bestStreak = Math.max(gameState.bestStreak, gameState.streak);
                 gameState.trace = Math.max(0, gameState.trace - 8);
                 gameState.score += pointsEarned;
-                feedbackElement.textContent = `NODE AÇILDI +${pointsEarned}. ${question.explanation}`;
+                feedbackElement.textContent = `DOĞRU +${pointsEarned}. ${question.explanation}`;
             } else {
                 audioCue(option.skip ? 'terminal.suggest' : 'game.wrong');
                 optionElements[index].classList.add(option.skip ? 'skip' : 'incorrect');
@@ -914,7 +914,7 @@ function showNextLoadingMessage() {
                 gameState.streak = 0;
                 gameState.trace = Math.min(TRACE_LIMIT, gameState.trace + (option.skip ? 10 : 18));
                 gameState.score -= option.skip ? 1 : 2;
-                feedbackElement.textContent = `${option.skip ? 'NODE PAS GEÇİLDİ' : 'TRACE YÜKSELDİ'}. ${question.explanation}`;
+                feedbackElement.textContent = `${option.skip ? 'GEÇTİN' : 'YANLIŞ, ALARM YÜKSELDİ'}. ${question.explanation}`;
             }
             
             updateScore();
@@ -955,7 +955,7 @@ function showNextLoadingMessage() {
             questionContainer.style.display = 'none';
             resultsElement.style.display = 'flex';
             finalScoreElement.textContent = gameState.score;
-            resultSummaryElement.textContent = `Trace ${gameState.trace}% | En iyi streak ${gameState.bestStreak} | Dashboard kayıt kanalı hazır.`;
+            resultSummaryElement.textContent = `Alarm ${gameState.trace}% | En uzun serin ${gameState.bestStreak} | Puanını kaydedebilirsin.`;
             clearInterval(gameState.timer);
 
             // Bitirme süresini hesapla
@@ -968,11 +968,11 @@ function showNextLoadingMessage() {
             document.getElementById('player-initials').value = '';
             document.getElementById('score-login-note').hidden = true;
             if (!window.ConviviumBackend || !window.ConviviumBackend.isConfigured()) {
-                scoreSaveStatusElement.textContent = 'Veritabanı bağlantısı yok; skor bu cihazda saklanır.';
+                scoreSaveStatusElement.textContent = 'Bağlantı yok, puanın bu cihazda saklanacak.';
             } else if (isSignedIn()) {
-                scoreSaveStatusElement.textContent = 'Kaydet: skor global tabloya yazılır.';
+                scoreSaveStatusElement.textContent = 'Kaydedersen puanın herkesin gördüğü tabloya yazılır.';
             } else {
-                scoreSaveStatusElement.replaceChildren('Skor bu cihazda saklanır. ', loginLink());
+                scoreSaveStatusElement.replaceChildren('Puanın bu cihazda saklanacak. ', loginLink());
             }
             document.getElementById('player-initials').focus();
         }
@@ -985,7 +985,7 @@ function showNextLoadingMessage() {
         function loginLink() {
             const link = document.createElement('a');
             link.href = '/account/auth.html?returnTo=' + encodeURIComponent(location.pathname + location.search);
-            link.textContent = 'Skoru kaydetmek için giriş yap';
+            link.textContent = 'Puanını kaydetmek için giriş yap';
             return link;
         }
 
@@ -1009,7 +1009,7 @@ function showNextLoadingMessage() {
         function renderScoreboard(scores, title) {
             const tbodyElement = document.getElementById('scoreboard-body');
             tbodyElement.innerHTML = '';
-            scoreboardTitleElement.textContent = title || 'SCOREBOARD';
+            scoreboardTitleElement.textContent = title || 'PUAN TABLOSU';
 
             scores.forEach(s => {
                 const row = document.createElement('tr');
@@ -1101,20 +1101,20 @@ function showNextLoadingMessage() {
             const localScores = saveLocalScore(localScore);
 
             if (!window.ConviviumBackend || !window.ConviviumBackend.isConfigured()) {
-                renderScoreboard(localScores, 'LOCAL SCOREBOARD');
+                renderScoreboard(localScores, 'BU CİHAZDAKİ PUANLAR');
                 return;
             }
 
             if (!isSignedIn()) {
-                renderScoreboard(localScores, 'LOCAL SCOREBOARD');
+                renderScoreboard(localScores, 'BU CİHAZDAKİ PUANLAR');
                 const note = document.getElementById('score-login-note');
-                note.replaceChildren('Skor bu cihazda saklandı. ', loginLink());
+                note.replaceChildren('Puanın bu cihazda saklandı. ', loginLink());
                 note.hidden = false;
                 return;
             }
 
             try {
-                scoreSaveStatusElement.textContent = 'Global skor kaydediliyor...';
+                scoreSaveStatusElement.textContent = 'Puanın kaydediliyor...';
                 await window.ConviviumBackend.saveGameScore({
                     game_key: 'cyberpunk-logic',
                     initials,
@@ -1124,10 +1124,10 @@ function showNextLoadingMessage() {
                     best_streak: gameState.bestStreak
                 });
                 const remoteScores = await loadRemoteLeaderboard();
-                renderScoreboard(remoteScores || localScores, 'GLOBAL SCOREBOARD');
+                renderScoreboard(remoteScores || localScores, 'HERKESİN PUANLARI');
             } catch (error) {
-                scoreSaveStatusElement.textContent = `${error.message} Yerel skor tablosu gösteriliyor.`;
-                renderScoreboard(localScores, 'LOCAL SCOREBOARD');
+                scoreSaveStatusElement.textContent = `${error.message} Bu cihazdaki puanları gösteriyorum.`;
+                renderScoreboard(localScores, 'BU CİHAZDAKİ PUANLAR');
             }
         };
         

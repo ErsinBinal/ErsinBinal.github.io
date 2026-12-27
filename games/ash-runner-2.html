@@ -14,21 +14,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Kül Hattı II: Yörünge | Convivium</title>
-  <meta name="description" content="Kül Hattı'nın uzayda geçen devamı: terk edilmiş yörünge istasyonunda yaya aksiyon ve gemi düellosu birleşen hibrit retro arcade oyunu.">
+  <meta name="description" content="Kül Hattı uzayda devam ediyor. Terk edilmiş bir istasyonda yürü, sonra gemine atla ve peşindekiyle savaş.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/games/ash-runner-2.html">
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self';">
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Kül Hattı II: Yörünge | Convivium">
-  <meta property="og:description" content="Yaya istasyon aksiyonu ve gemi düellosunu birleştiren uzay temalı retro arcade devam oyunu.">
+  <meta property="og:description" content="Kül Hattı uzayda devam ediyor. Önce istasyonda yürüyorsun, sonra gemine atlayıp savaşıyorsun.">
   <meta property="og:type" content="game">
   <meta property="og:url" content="https://ersinbinal.github.io/games/ash-runner-2.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kül Hattı II: Yörünge | Convivium">
-  <meta name="twitter:description" content="Yaya + gemi hibrit uzay arcade devam oyunu.">
+  <meta name="twitter:description" content="Kül Hattı uzayda devam ediyor. Önce istasyon, sonra gemi savaşı.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="theme-color" content="#05060f">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
@@ -203,30 +203,30 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="ash-runner-2" data-item-type="game" data-item-title="Kul Hatti II"></script>
+  <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="ash-runner-2" data-item-type="game" data-item-title="Kul Hatti II"></script>
 </head>
 <body>
-  <noscript><p style="padding:24px;text-align:center;color:#53d5ff">Bu oyun JavaScript gerektirir.</p></noscript>
-  <main id="game-shell" aria-label="Kül Hattı II uzay arcade oyun alanı">
+  <noscript><p style="padding:24px;text-align:center;color:#53d5ff">Bu oyun için JavaScript gerekiyor.</p></noscript>
+  <main id="game-shell" aria-label="Kül Hattı II oyun alanı">
     <div id="game-container"></div>
   </main>
 
   <aside class="hud-panel" aria-live="polite">
-    <strong id="hud-title">KUL HATTI II // HAZIR</strong>
-    <span id="hud-hint">WASD/Ok: hareket · J: ateş/yumruk · K: kaldır-fırlat/bomba · Boşluk: dash</span>
-    <div class="bar-row"><span>HP</span><div class="meter"><i class="hp-fill" id="hp-fill"></i></div><span id="hp-val">100</span></div>
+    <strong id="hud-title">KÜL HATTI II // HAZIR</strong>
+    <span id="hud-hint">WASD/Ok: hareket · J: ateş/yumruk · K: kaldır-fırlat/bomba · Boşluk: atıl</span>
+    <div class="bar-row"><span>CAN</span><div class="meter"><i class="hp-fill" id="hp-fill"></i></div><span id="hp-val">100</span></div>
     <div class="bar-row o2-row" id="o2-row"><span>O2</span><div class="meter"><i class="o2-fill" id="o2-fill"></i></div><span id="o2-val">100</span></div>
     <span id="mode-val">MOD: yörünge · güverte 1</span>
     <span id="mod-val">MODÜL: temel</span>
-    <span id="score-val">SKOR: 000000 · HURDA: 0</span>
+    <span id="score-val">PUAN: 000000 · HURDA: 0</span>
   </aside>
 
   <section class="card" id="boot-card">
     <h1>Kül Hattı II: Yörünge</h1>
-    <p>Hurda mekiğin atmosferi deldi ve yanan gökyüzünü ardında bıraktı. Şimdi terk edilmiş yörünge istasyonu <strong>KÜL-7</strong>'nin gölgesindesin: oksijen sızıyor, güvenlik droneları hâlâ devriyede ve tek çıkışın istasyonu geçip avcı gemine ulaşmak.</p>
-    <p class="dim">Yaya güvertelerde hurda fırlat, vakumdan kaç, hava kilidine ulaş. Sonra gemine bin, enkaz alanını yar ve seni izleyen kruvazörü alt et. Topladığın hurdayla hangarda modüllerini yükselt.</p>
+    <p>Hurdadan yaptığın mekikle atmosferi aştın, yanan gökyüzü arkanda kaldı. Şimdi terk edilmiş bir istasyondasın: <strong>KÜL-7</strong>. Oksijen sızdırıyor, güvenlik droneları hâlâ dolaşıyor. Tek çıkış yolun istasyonu geçip gemine ulaşmak.</p>
+    <p class="dim">Güvertelerde hurda fırlat, oksijenin bitmeden hava kilidine ulaş. Sonra gemine bin, enkazın içinden geç ve peşindeki kruvazörü indir. Topladığın hurdayla hangarda gemini ve kendini güçlendirebilirsin.</p>
     <div class="actions">
-      <button id="start-run" type="button">Görevi Başlat</button>
+      <button id="start-run" type="button">Başla</button>
       <button id="mute-toggle" type="button" aria-pressed="false">Ses Açık</button>
       <a href="/games/ash-runner.html">Bölüm I</a>
       <a href="/">&larr; Convivium</a>
@@ -234,12 +234,12 @@
   </section>
 
   <section class="card is-hidden" id="hangar-card" aria-live="polite">
-    <h2>Hangar // Modül Tezgâhı</h2>
-    <p class="dim">Toplanan hurda: <span class="scrap-tag" id="hangar-scrap">0</span>. Modüller kalıcıdır; bir sonraki güverteye taşınır.</p>
+    <h2>Hangar // Modüller</h2>
+    <p class="dim">Topladığın hurda: <span class="scrap-tag" id="hangar-scrap">0</span>. Aldığın modüller sende kalır, sonraki güvertede de kullanırsın.</p>
     <div class="modules" id="module-list"></div>
     <div class="lb" id="lb-panel">
-      <h3>KÜL-7 Kayıt Defteri // En İyi Pilotlar</h3>
-      <ol id="lb-list"><li class="lb-note">kayıtlar taranıyor…</li></ol>
+      <h3>KÜL-7 // En İyi Pilotlar</h3>
+      <ol id="lb-list"><li class="lb-note">kayıtlara bakılıyor…</li></ol>
     </div>
     <div class="actions">
       <button id="launch-next" type="button">Sonraki Güverte</button>
@@ -247,12 +247,12 @@
   </section>
 
   <section class="card is-hidden" id="level-card" aria-live="polite">
-    <h2 id="level-title">Güverte temizlendi</h2>
-    <p id="level-copy">Hava kilidi açık.</p>
+    <h2 id="level-title">Güverte temiz</h2>
+    <p id="level-copy">Hava kilidi açıldı.</p>
     <div class="summary">
-      <div><span>Toplam skor</span><strong id="level-score">000000</strong></div>
-      <div><span>Güverte bonusu</span><strong id="level-bonus">0</strong></div>
-      <div><span>Kalan HP</span><strong id="level-hp">100</strong></div>
+      <div><span>Toplam puan</span><strong id="level-score">000000</strong></div>
+      <div><span>Güverte puanı</span><strong id="level-bonus">0</strong></div>
+      <div><span>Kalan can</span><strong id="level-hp">100</strong></div>
       <div><span>Hurda</span><strong id="level-scrap">0</strong></div>
     </div>
     <div class="actions">
@@ -261,13 +261,13 @@
   </section>
 
   <section class="card is-hidden" id="over-card" aria-live="polite">
-    <h2 id="over-title">Sinyal kesildi</h2>
-    <p id="over-copy">İstasyon seni yuttu. Ama hurdan ve modüllerin kayıtlı.</p>
+    <h2 id="over-title">Düştün</h2>
+    <p id="over-copy">İstasyondan çıkamadın ama hurdan ve modüllerin duruyor.</p>
     <div class="summary">
-      <div><span>Bu koşu skoru</span><strong id="over-score">000000</strong></div>
-      <div><span>En iyi skor</span><strong id="over-best">000000</strong></div>
-      <div><span>Ulaşılan güverte</span><strong id="over-deck">1</strong></div>
-      <div><span>Hurda kasası</span><strong id="over-scrap">0</strong></div>
+      <div><span>Bu seferki puanın</span><strong id="over-score">000000</strong></div>
+      <div><span>En iyi puanın</span><strong id="over-best">000000</strong></div>
+      <div><span>Ulaştığın güverte</span><strong id="over-deck">1</strong></div>
+      <div><span>Biriken hurda</span><strong id="over-scrap">0</strong></div>
     </div>
     <p class="save-note" id="over-save-note" hidden></p>
     <div class="actions">
@@ -276,7 +276,7 @@
     </div>
   </section>
 
-  <nav class="touch-pad" aria-label="Dokunmatik oyun kontrolleri">
+  <nav class="touch-pad" aria-label="Dokunmatik tuşlar">
     <div class="touch-cluster dpad">
       <div class="pad-btn pad-up" data-control="up">▲</div>
       <div class="pad-btn pad-left" data-control="left">◀</div>
@@ -393,18 +393,18 @@
     // Modül (yetenek ağacı) tanımı
     // ====================================================================
     const MODULES = {
-      hp1:     { name: "Takviye Plaka", branch: "def", cost: 40,  desc: "+30 maksimum HP." },
-      hp2:     { name: "Ağır Zırh",     branch: "def", cost: 110, req: "hp1", desc: "+50 maksimum HP." },
-      shield:  { name: "Kalkan Halkası", branch: "def", cost: 130, req: "hp1", desc: "1 vuruşu emen, ~6 sn'de dolan kalkan." },
-      o2:      { name: "Genişletilmiş O2", branch: "def", cost: 60, desc: "Oksijen kapasitesi +60%." },
-      blaster: { name: "Otomatik Blaster", branch: "off", cost: 60, desc: "Atış hızı +75%, menzil ve mermi hızı artar." },
-      dmg1:    { name: "Güçlü Hücre",   branch: "off", cost: 90,  req: "blaster", desc: "Tüm atış hasarı +50%." },
-      dual:    { name: "Çift Namlu",    branch: "off", cost: 150, req: "dmg1", desc: "Çift paralel atış." },
-      pierce:  { name: "Delici Uç",     branch: "off", cost: 120, req: "dmg1", desc: "Mermi bir hedeften geçer." },
-      dash:    { name: "İtki Patlatıcı", branch: "mob", cost: 50, desc: "Dash/atılma açılır (kısa dokunulmazlık)." },
-      speed:   { name: "Hız Servosu",   branch: "mob", cost: 80,  req: "dash", desc: "Hareket hızı +20%." },
-      magnet:  { name: "Kütle Mıknatısı", branch: "mob", cost: 70, desc: "Hurda parçaları otomatik çekilir." },
-      bomb:    { name: "Şok Dalgası",   branch: "mob", cost: 100, req: "magnet", desc: "Bomba (K) ekranı temizleyen şok verir." }
+      hp1:     { name: "Ek Plaka", branch: "def", cost: 40,  desc: "Canın 30 artar." },
+      hp2:     { name: "Ağır Zırh",     branch: "def", cost: 110, req: "hp1", desc: "Canın 50 artar." },
+      shield:  { name: "Kalkan Halkası", branch: "def", cost: 130, req: "hp1", desc: "Bir vuruşu karşılar, yaklaşık 6 saniyede yeniden dolar." },
+      o2:      { name: "Büyük Oksijen Tüpü", branch: "def", cost: 60, desc: "%60 daha fazla oksijen taşırsın." },
+      blaster: { name: "Otomatik Blaster", branch: "off", cost: 60, desc: "%75 daha hızlı ateş edersin, mermin de daha hızlı ve uzağa gider." },
+      dmg1:    { name: "Güçlü Hücre",   branch: "off", cost: 90,  req: "blaster", desc: "Bütün atışların %50 daha güçlü olur." },
+      dual:    { name: "Çift Namlu",    branch: "off", cost: 150, req: "dmg1", desc: "Yan yana iki mermi atarsın." },
+      pierce:  { name: "Delici Uç",     branch: "off", cost: 120, req: "dmg1", desc: "Mermin bir hedefi delip geçer." },
+      dash:    { name: "Atılma Motoru", branch: "mob", cost: 50, desc: "Atılabilirsin. Atılırken kısa bir süre hasar almazsın." },
+      speed:   { name: "Hız Motoru",   branch: "mob", cost: 80,  req: "dash", desc: "%20 daha hızlı hareket edersin." },
+      magnet:  { name: "Hurda Mıknatısı", branch: "mob", cost: 70, desc: "Hurdalar kendiliğinden sana gelir." },
+      bomb:    { name: "Şok Dalgası",   branch: "mob", cost: 100, req: "magnet", desc: "Bomba (K) ekrandaki her şeyi temizler." }
     };
 
     function moduleUnlocked(owned, id) {
@@ -549,7 +549,7 @@
           this.el.o2Row.classList.add("is-hidden");
         }
         this.el.modeVal.textContent = "MOD: " + (mode === "foot" ? "istasyon" : "gemi") + " · güverte " + RUN.deck + (RUN.shield ? " · kalkan" : "");
-        this.el.scoreVal.textContent = "SKOR: " + this.pad(RUN.score) + " · HURDA: " + RUN.runScrap;
+        this.el.scoreVal.textContent = "PUAN: " + this.pad(RUN.score) + " · HURDA: " + RUN.runScrap;
         const ownedNames = Array.from(RUN.owned).length;
         this.el.modVal.textContent = "MODÜL: " + (ownedNames ? ownedNames + " takılı" : "temel");
       },
@@ -575,7 +575,7 @@
       },
       onFootClear() {
         audio.airlock();
-        this._showLevelCard("Hava kilidi açıldı", "Gemine ulaştın. Enkaz alanını yar ve seni izleyeni alt et.", () => {
+        this._showLevelCard("Hava kilidi açıldı", "Gemine ulaştın. Enkazın içinden geç, peşindekini indir.", () => {
           UI.hideAll();
           this._goScene("Ship", { deck: RUN.deck });
         });
@@ -634,7 +634,7 @@
           if (guest) {
             const link = document.createElement("a");
             link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
-            link.textContent = "Skoru kaydetmek için giriş yap";
+            link.textContent = "Puanını kaydetmek için giriş yap";
             saveNote.replaceChildren(link);
           }
           saveNote.hidden = !guest;
@@ -688,7 +688,7 @@
           };
         }
         const desc = document.createElement("div"); desc.className = "mdesc";
-        const reqTxt = m.req && !RUN.owned.has(m.req) ? " (önce: " + MODULES[m.req].name + ")" : "";
+        const reqTxt = m.req && !RUN.owned.has(m.req) ? " (önce şunu al: " + MODULES[m.req].name + ")" : "";
         desc.textContent = m.desc + reqTxt;
         row.appendChild(title); row.appendChild(btn); row.appendChild(desc);
         list.appendChild(row);
@@ -705,7 +705,7 @@
         if (!rows || !rows.length) {
           const li = document.createElement("li");
           li.className = "lb-note";
-          li.textContent = "Henüz kayıt yok — ilk pilot sen ol. (Yerel en iyi: " + UI.pad(RUN.best) + ")";
+          li.textContent = "Henüz kayıt yok, ilk pilot sen ol. (Bu cihazdaki en iyi: " + UI.pad(RUN.best) + ")";
           list.appendChild(li);
           return;
         }
@@ -1082,10 +1082,10 @@
         // hava kilidi (bölüm sonu)
         this.airlock = this.add.image(this.worldW - 40, 178, "airlock").setOrigin(0.5, 1).setDepth(400);
 
-        UI.setTitle("KUL HATTI II // İSTASYON");
+        UI.setTitle("KÜL HATTI II // İSTASYON");
         UI.setHint(RUN.stats.hasBlaster
-          ? "J: blaster · K: hurda kaldır/fırlat · Boşluk: dash · O2'ye dikkat"
-          : "J: yumruk · K: hurda kaldır/fırlat · Boşluk: dash · O2'ye dikkat");
+          ? "J: blaster · K: hurda kaldır/fırlat · Boşluk: atıl · Oksijenine dikkat et"
+          : "J: yumruk · K: hurda kaldır/fırlat · Boşluk: atıl · Oksijenine dikkat et");
         // ön-plan derinlik: kameradan hızlı geçen koyu kiriş siluetleri (yakınlık hissi)
         this.fg = [];
         for (let i = 0; i < 6; i++) {
@@ -1372,7 +1372,7 @@
         // hava kilidine ulaşma -> tüm düşmanlar bitti mi?
         const aliveEnemies = this.enemies.filter(e => !e.dead).length;
         if (p.x > this.worldW - 70 && aliveEnemies === 0) this.clearDeck();
-        else if (p.x > this.worldW - 70 && aliveEnemies > 0) UI.setHint("Önce güverteyi temizle: " + aliveEnemies + " hedef kaldı");
+        else if (p.x > this.worldW - 70 && aliveEnemies > 0) UI.setHint("Önce güverteyi temizle, " + aliveEnemies + " düşman kaldı");
 
         UI.updateHUD("foot");
       }
@@ -1571,8 +1571,8 @@
 
         if (RUN.shield === 0 && RUN.stats.hasShield) RUN.shield = 1;
 
-        UI.setTitle("KUL HATTI II // GEMİ");
-        UI.setHint("WASD/Ok: uç · J: ateş" + (RUN.stats.hasBomb ? " · K: şok bombası" : "") + (RUN.stats.hasDash ? " · Boşluk: dash" : ""));
+        UI.setTitle("KÜL HATTI II // GEMİ");
+        UI.setHint("WASD/Ok: uç · J: ateş" + (RUN.stats.hasBomb ? " · K: şok bombası" : "") + (RUN.stats.hasDash ? " · Boşluk: atıl" : ""));
         // ön-plan hız çizgileri (yakın toz, hız hissi)
         this.dust = [];
         for (let i = 0; i < 18; i++) {
@@ -1581,7 +1581,7 @@
         }
 
         applyCameraFX(this);
-        showBanner(this, "GÜVERTE " + this.deck, "GEMİ · enkazı yar, kruvazörü bekle");
+        showBanner(this, "GÜVERTE " + this.deck, "GEMİ · enkazdan geç, kruvazörü bekle");
         UI.updateHUD("ship");
       }
 
@@ -1695,8 +1695,8 @@
         }).setOrigin(0.5, 0).setDepth(9402).setScrollFactor(0);
         this.drawBossBar();
         UI.setHint(kind === "reaper"
-          ? "HASAT GEMİSİ // orak süpürmesinden kaç, çekirdeği vur"
-          : "KRUVAZÖR // ateşten kaç, zayıf noktayı vur");
+          ? "HASAT GEMİSİ // orağından kaç, çekirdeğine ateş et"
+          : "KRUVAZÖR // ateşinden kaç, zayıf yerine ateş et");
         audio.boss();
       }
 

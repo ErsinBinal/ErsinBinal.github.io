@@ -14,21 +14,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Kül Hattı: Scrap Run | Convivium</title>
-  <meta name="description" content="16-bit ruhlu, sahte Z eksenli, parallax kaydırmalı ve nesne fırlatma odaklı özgün retro arcade aksiyon oyunu.">
+  <meta name="description" content="Eski atari oyunları havasında bir aksiyon oyunu. Hurdaları kaldır, fırlat, droneları indir.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/games/ash-runner.html">
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self';">
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Kül Hattı: Scrap Run | Convivium">
-  <meta property="og:description" content="Post-apokaliptik arcade ritmini özgün piksel mimarisiyle yeniden kuran oynanabilir prototip.">
+  <meta property="og:description" content="Kıyamet sonrası bir yolda geçen, eski atari oyunları havasında bir aksiyon oyunu.">
   <meta property="og:type" content="game">
   <meta property="og:url" content="https://ersinbinal.github.io/games/ash-runner.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kül Hattı: Scrap Run | Convivium">
-  <meta name="twitter:description" content="Post-apokaliptik arcade ritmini özgün piksel mimarisiyle yeniden kuran oynanabilir prototip.">
+  <meta name="twitter:description" content="Kıyamet sonrası bir yolda geçen, eski atari oyunları havasında bir aksiyon oyunu.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="theme-color" content="#101014">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
@@ -533,31 +533,31 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="ash-runner" data-item-type="game" data-item-title="Kul Hatti"></script>
+  <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="ash-runner" data-item-type="game" data-item-title="Kul Hatti"></script>
 </head>
 <body>
-  <noscript><p style="padding:24px;text-align:center;color:#ffde7a">Bu oyun JavaScript gerektirir.</p></noscript>
-  <main id="game-shell" aria-label="Kül Hattı arcade oyun alanı">
+  <noscript><p style="padding:24px;text-align:center;color:#ffde7a">Bu oyun için JavaScript gerekiyor.</p></noscript>
+  <main id="game-shell" aria-label="Kül Hattı oyun alanı">
     <div id="game-container"></div>
   </main>
 
   <aside class="hud-panel" aria-live="polite">
-    <strong id="hud-title">KUL HATTI // READY</strong>
-    <span>WASD/Ok: hareket · W/↑: jet zipla · J: alev buyusu · K/E: kaldir/firlat · L: silah sarj</span>
-    <div class="health-row" aria-label="Karakter hasari">
-      <span>HP</span>
+    <strong id="hud-title">KÜL HATTI // HAZIR</strong>
+    <span>WASD/Ok: hareket · W/↑: jetle zıpla · J: alev büyüsü · K/E: kaldır/fırlat · L: silahı şarj et</span>
+    <div class="health-row" aria-label="Oyuncunun canı">
+      <span>CAN</span>
       <div class="health-meter"><div class="health-fill" id="health-fill"></div></div>
       <span id="health-value">100</span>
     </div>
-    <span id="loot-state">LOOT: sandik kir · yemek/mucevher topla</span>
-    <span id="weapon-state">SILAH: yok · sarj 0%</span>
+    <span id="loot-state">GANİMET: sandık kır · yiyecek ve mücevher topla</span>
+    <span id="weapon-state">SİLAH: yok · şarj 0%</span>
     <span id="case-state">DOSYA: iz 0/0 · zincir x1</span>
     <span id="hud-state">FSM: boot · buffer: clear</span>
   </aside>
 
   <section class="boot-card" id="boot-card">
     <h1>Kül Hattı: Scrap Run</h1>
-    <p>Çökmüş servis yolunda ilerle, ağır hurdaları kaldır, silah modüllerini al, röleleri hurdayla patlat, sokak izlerini topla ve droneları şiddet göstermeden devre dışı bırakacak kadar güçlü darbeler yarat.</p>
+    <p>Çökmüş servis yolunda ilerle. Ağır hurdaları kaldırıp fırlat, silahları al, röleleri hurdayla patlat, yoldaki izleri topla ve yoluna çıkan droneları indir.</p>
     <div class="boot-actions">
       <button id="start-run" type="button">Oyuna Başla</button>
       <button id="mute-toggle" type="button" aria-pressed="false">Ses Açık</button>
@@ -566,22 +566,22 @@
   </section>
 
   <section class="level-card" id="level-card" aria-live="polite" aria-hidden="true">
-    <h2 id="level-title">Bölüm tamamlandı</h2>
-    <p id="level-copy">Çıkış kapısı güvenli. Bir sonraki hatta geçmeden önce koşu değerlendirmesi.</p>
+    <h2 id="level-title">Bölüm bitti</h2>
+    <p id="level-copy">Çıkış kapısı güvende. Sıradaki yola geçmeden önce nasıl gittiğine bakalım.</p>
     <div class="level-summary">
       <div><span>Toplam puan</span><strong id="level-score">000000</strong></div>
-      <div><span>Bölüm bonusu</span><strong id="level-bonus">0</strong></div>
-      <div><span>Kalan HP</span><strong id="level-health">100</strong></div>
-      <div><span>Devre dışı</span><strong id="level-defeated">0</strong></div>
-      <div><span>Dosya izleri</span><strong id="level-clues">0/0</strong></div>
+      <div><span>Bölüm puanı</span><strong id="level-bonus">0</strong></div>
+      <div><span>Kalan can</span><strong id="level-health">100</strong></div>
+      <div><span>İndirdiğin</span><strong id="level-defeated">0</strong></div>
+      <div><span>Bulduğun izler</span><strong id="level-clues">0/0</strong></div>
       <div><span>En iyi zincir</span><strong id="level-chain">x1</strong></div>
     </div>
-    <p class="level-achievements" id="level-achievements">Başarılar: değerlendirme bekleniyor.</p>
+    <p class="level-achievements" id="level-achievements">Başarılar: hesaplanıyor.</p>
     <p class="level-save-note" id="level-save-note" hidden></p>
     <button id="next-level" type="button">Devam Et</button>
   </section>
 
-  <nav class="touch-pad" aria-label="Dokunmatik oyun kontrolleri">
+  <nav class="touch-pad" aria-label="Dokunmatik tuşlar">
     <div class="touch-cluster dpad">
       <div class="pad-btn pad-up" data-control="up">▲</div>
       <div class="pad-btn pad-left" data-control="left">◀</div>
@@ -737,7 +737,7 @@
       }
 
       label(time) {
-        const names = { punch: "buyu", lift: "kaldir" };
+        const names = { punch: "büyü", lift: "kaldır" };
         const live = this.queue.filter(item => time - item.time <= this.windowMs).map(item => names[item.action] || item.action);
         return live.length ? live.join(",") : "clear";
       }
@@ -1289,7 +1289,7 @@
           this.scene.addScore(this.value, "ganimet");
           audio.gem();
         }
-        this.scene.lastLoot = this.type === "food" ? `+${this.heal} HP` : `+${this.value} PUAN`;
+        this.scene.lastLoot = this.type === "food" ? `+${this.heal} CAN` : `+${this.value} PUAN`;
         this.sprite.destroy();
         this.shadow.destroy();
         this.collected = true;
@@ -1391,9 +1391,9 @@
           drone.disable(Math.sign(drone.x - this.x || direction), 1.75);
         });
 
-        this.scene.addScore(240 + affected * 160, "role");
+        this.scene.addScore(240 + affected * 160, "röle");
         this.scene.collectStreetClue({ message: this.message, score: 420, relay: true });
-        this.scene.lastLoot = `role patladi / ${affected} hedef sustu`;
+        this.scene.lastLoot = `röle patladı / ${affected} düşman sustu`;
         return true;
       }
 
@@ -1430,7 +1430,7 @@
         this.collected = true;
         player.hasWeapon = true;
         player.weaponType = this.type;
-        this.scene.lastLoot = `${this.label} alindi / L basili tut`;
+        this.scene.lastLoot = `${this.label} alındı / L'ye basılı tut`;
         this.scene.addScore(this.type === "rocket" ? 260 : 180, this.label, false);
         this.scene.updateHud();
         audio.pickup();
@@ -1451,7 +1451,7 @@
     }
 
     WeaponPickup.DATA = {
-      rifle: { type: "rifle", texture: "scrap-rifle", label: "tufek" },
+      rifle: { type: "rifle", texture: "scrap-rifle", label: "tüfek" },
       rocket: { type: "rocket", texture: "rocket-launcher", label: "roketatar" }
     };
 
@@ -1553,7 +1553,7 @@
         });
         if (!hit) return;
         this.scene.impactAt(this.x, this.y, this.rocket ? 0.62 : (this.heavy ? 0.46 : 0.2));
-        this.scene.addScore(this.rocket ? 180 : (this.heavy ? 120 : 55), this.rocket ? "roket" : (this.heavy ? "tam sarj" : "atis"));
+        this.scene.addScore(this.rocket ? 180 : (this.heavy ? 120 : 55), this.rocket ? "roket" : (this.heavy ? "tam şarj" : "atış"));
         if (this.rocket || this.heavy) this.scene.areaPulse(this.x, this.y, this.radius, this.rocket ? 0xffb000 : 0x53d5ff);
         this.destroy();
       }
@@ -1563,7 +1563,7 @@
         if (player.floor !== this.floor || player.invuln > 0 || player.health <= 0) return;
         if (Math.abs(player.x - this.x) < 16 && Math.abs(player.y - this.y) < 15) {
           player.takeDamage(this.damage, Math.sign(this.x - player.x || this.direction));
-          this.scene.lastLoot = `robot atesi / -${this.damage} HP`;
+          this.scene.lastLoot = `robot ateş etti / -${this.damage} CAN`;
           this.destroy();
         }
       }
@@ -1609,7 +1609,7 @@
           if (Math.sign(dx || this.direction) === this.direction && Math.abs(dx) < 38 && Math.abs(dy) < 24) {
             this.hitSet.add(drone);
             drone.disable(this.direction, 1.18, "spell");
-            this.scene.addScore(80, "buyu");
+            this.scene.addScore(80, "büyü");
             this.scene.impactAt(drone.x, drone.y, 0.22);
           }
         });
@@ -1620,7 +1620,7 @@
           if (Math.sign(dx || this.direction) === this.direction && Math.abs(dx) < 28 && Math.abs(dy) < 18) {
             this.hitSet.add(prop);
             prop.damage(1, "spell");
-            this.scene.addScore(22, "buyu kasa");
+            this.scene.addScore(22, "büyü, kasa");
           }
         });
       }
@@ -1651,7 +1651,7 @@
         const dy = player.y - this.y;
         if (Math.abs(dx) < 16 && Math.abs(dy) < 10) {
           this.cooldown = 1.25;
-          this.scene.lastLoot = "-14 HP / acik rezervuar";
+          this.scene.lastLoot = "-14 CAN / çukura düştün";
           player.takeDamage(14, Math.sign(dx || 1));
           this.scene.particles.burst(this.x, this.y - 6, 8);
         }
@@ -1692,14 +1692,14 @@
         const approach = this.left - player.x;
         if (!this.warned && approach > 0 && approach < 88) {
           this.warned = true;
-          this.scene.lastLoot = "yarik yaklasiyor / W ile jet zipla";
+          this.scene.lastLoot = "yarık yaklaşıyor / W ile jetle zıpla";
           this.scene.areaPulse(this.x, (LANE_TOP + LANE_BOTTOM) / 2, 34, 0xffb000);
         }
         const crossedForward = player.prevX <= this.left + 8 && player.x >= this.right - 8;
         const crossedBackward = player.prevX >= this.right - 8 && player.x <= this.left + 8;
         if (!this.cleared && player.z > 5 && (crossedForward || crossedBackward)) {
           this.cleared = true;
-          this.scene.addScore(70, "temiz atlayis");
+          this.scene.addScore(70, "temiz atlayış");
           this.scene.areaPulse(this.x, player.y, 30, 0x53d5ff);
         }
         if (player.z > 5 || this.cooldown > 0 || player.fsm.name === "stagger") return;
@@ -1708,7 +1708,7 @@
         this.cooldown = 0.95;
         const fromLeft = player.x < this.x;
         player.x = fromLeft ? this.left - 10 : this.right + 10;
-        this.scene.lastLoot = "-22 HP / yarik";
+        this.scene.lastLoot = "-22 CAN / yarık";
         player.takeDamage(22, fromLeft ? 1 : -1);
         this.scene.particles.burst(player.x, player.y - 8, 12);
         this.scene.cameraRig.shake(0.32);
@@ -1745,7 +1745,7 @@
         if (!live || this.cooldown > 0 || player.z > 18 || player.fsm.name === "stagger") return;
         if (Math.abs(player.x - this.x) < this.width / 2 && Math.abs(player.y - this.y) < 34) {
           this.cooldown = 1.25;
-          this.scene.lastLoot = "-18 HP / rift dalgasi";
+          this.scene.lastLoot = "-18 CAN / yarık dalgası";
           player.takeDamage(18, Math.sign(player.x - this.x || 1));
           this.scene.areaPulse(this.x, this.y, this.width, 0xff42d0);
           this.scene.particles.burst(player.x, player.y - 10, 14);
@@ -1786,7 +1786,7 @@
           if (player.floor === this.floor && Math.abs(dx) < this.data.sense && Math.abs(dy) < 42) {
             this.emerged = true;
             this.sprite.setAlpha(1);
-            this.scene.lastLoot = "zemin savunmasi acildi";
+            this.scene.lastLoot = "yerdeki savunma açıldı";
             this.scene.particles.burst(this.x, this.y - 10, 10);
             this.scene.areaPulse(this.x, this.y, 34, 0xf05a4a);
             audio.turretRise();
@@ -1851,14 +1851,14 @@
         this.limbDropped = true;
         this.scene.limbs.push(new LimbScrap(this.scene, this.x + direction * 7, this.y - 2, direction, this.floor));
         this.scene.particles.burst(this.x + direction * 6, this.y - 12, 8);
-        this.scene.lastLoot = "robot uzvu dustu / 3. vurusta imha";
+        this.scene.lastLoot = "robotun bir parçası düştü / 3. vuruşta biter";
         audio.limb();
       }
 
       defeat(direction) {
         if (this.defeated) return;
         this.defeated = true;
-        this.scene.addScore(this.data.score, this.data.boss ? "ana mech dustu" : "devre disi");
+        this.scene.addScore(this.data.score, this.data.boss ? "büyük robot devrildi" : "devre dışı");
         this.scene.explodeDrone(this, direction);
         if (this.data.gem) this.scene.spawnCollectible(this.x + direction * 8, this.y, this.data.gem, this.data.strong ? 1.2 : 1, this.floor);
         this.sprite.setVisible(false);
@@ -2140,7 +2140,7 @@
           if (this.spellCooldown <= 0) {
             this.fsm.change("spell");
           } else {
-            this.scene.lastLoot = `buyu yukleniyor / ${this.spellCooldown.toFixed(1)}s`;
+            this.scene.lastLoot = `büyü doluyor / ${this.spellCooldown.toFixed(1)} sn`;
             audio.cooldown();
           }
           return;
@@ -2164,7 +2164,7 @@
         this.z = 1;
         this.vz = 405;
         this.x = clamp(this.x + (this.facing || 1) * 8, 18, WORLD_W - 28);
-        this.scene.lastLoot = "jet ziplamasi";
+        this.scene.lastLoot = "jetle zıpladın";
         this.scene.particles.burst(this.x - this.facing * 7, this.y - 9, 7);
         audio.jump();
       }
@@ -2486,30 +2486,30 @@
         this.flameWaves = [];
         this.limbs = [];
         this.streetClues = [
-          new StreetClue(this, 318, 138, "cocuklar kuzey rampasini isaretledi", 0),
-          new StreetClue(this, 758, 154, "mavi vitrin arkasinda sessiz bir gecit var", 0),
-          new StreetClue(this, 1168, 176, "brute ayni ritme iki kez kanmiyor", 0),
-          new StreetClue(this, 1626, 154, "servis yolu artik tek hat uzerinde", 0),
-          new StreetClue(this, 2264, 154, "yariklar jet sicramasiyla gecilir", 0),
-          new StreetClue(this, 2828, 158, "arkadan gelen ses azdir ama acele ettirir", 0)
+          new StreetClue(this, 318, 138, "çocuklar kuzey rampasını işaretlemiş", 0),
+          new StreetClue(this, 758, 154, "mavi vitrinin arkasında sessiz bir geçit var", 0),
+          new StreetClue(this, 1168, 176, "iri olanı aynı numarayla ikinci kez kandıramazsın", 0),
+          new StreetClue(this, 1626, 154, "servis yolunda artık tek şerit açık", 0),
+          new StreetClue(this, 2264, 154, "yarıkların üstünden jetle atlanıyor", 0),
+          new StreetClue(this, 2828, 158, "arkadan gelen ses az ama insanı acele ettiriyor", 0)
         ];
         if (this.level >= 2) {
           this.streetClues.push(
-            new StreetClue(this, 548, 164, "eski kurye roleyi kasa sesiyle uyandirirdi", 0),
-            new StreetClue(this, 1976, 154, "son blokta gozler degil ayak sesi sayilir", 0)
+            new StreetClue(this, 548, 164, "eski kurye röleyi kasa sesiyle uyandırırmış", 0),
+            new StreetClue(this, 1976, 154, "son blokta gözüne değil kulağına güven", 0)
           );
         }
         this.relays = [
-          new SignalRelay(this, 672, 166, "ilk role mahalle hattini yeniden konusturdu", 0),
-          new SignalRelay(this, 1396, 161, "kisa dalga drone dilini bozdu", 0),
-          new SignalRelay(this, 1908, 164, "cikis oncesi son sinyal herkesi susturdu", 0),
-          new SignalRelay(this, 2522, 160, "uzayan hatta son role yankiyi kapatti", 0)
+          new SignalRelay(this, 672, 166, "ilk röle çalıştı, mahalleden yine ses geliyor", 0),
+          new SignalRelay(this, 1396, 161, "kısa bir dalga droneların haberleşmesini bozdu", 0),
+          new SignalRelay(this, 1908, 164, "çıkıştan önceki son sinyalde herkes sustu", 0),
+          new SignalRelay(this, 2522, 160, "son röle de kapandı, yankı kesildi", 0)
         ];
         this.riftSurges = [];
         if (this.level >= 3) this.configureRiftLevel();
         else if (this.level >= 2) this.configureBaseLevel();
         this.clueGoal = this.streetClues.length + this.relays.length;
-        this.lastLoot = this.level >= 3 ? "yorunge yarigi / cekirdek kilitli" : (this.level >= 2 ? "askeri kisla / robot ussu" : "dosya acik");
+        this.lastLoot = this.level >= 3 ? "yörünge yarığı / çekirdek kilitli" : (this.level >= 2 ? "askerî kışla / robot üssü" : "dosya açık");
         this.particles = new ParticlePool(this);
         this.cameraRig = new PixelPerfectCamera(this, this.player);
         if (this.level < 2) {
@@ -2517,7 +2517,7 @@
           this.rearAmbushIndex = 0;
           this.rearThreatTimer = 0;
         }
-        this.helpText = this.add.text(8, 201, this.level >= 3 ? "YARIK: dalgalari zipla · rift bekcisini indir" : (this.level >= 2 ? "US: kuleleri yik · bossu indir · hangara kos" : "W/↑ jet zipla · J buyu · L sarj · K hurda"), {
+        this.helpText = this.add.text(8, 201, this.level >= 3 ? "YARIK: dalgaların üstünden zıpla · yarığın bekçisini indir" : (this.level >= 2 ? "ÜS: kuleleri yık · büyük robotu indir · hangara koş" : "W/↑ jetle zıpla · J büyü · L şarj · K hurda"), {
           fontFamily: "monospace",
           fontSize: "8px",
           color: "#f5e8be"
@@ -2597,20 +2597,20 @@
           new WeaponPickup(this, 2324, 160, 0, "rocket")
         ];
         this.streetClues = [
-          new StreetClue(this, 252, 150, "askeri kapinin ardinda robot uretim hatti var", 0),
-          new StreetClue(this, 1048, 154, "kuleler govdeden vurulunca yikiliyor", 0),
-          new StreetClue(this, 1768, 162, "trex yuruyus sesi saldiri ritmini ele verir", 0),
-          new StreetClue(this, 2620, 152, "hangar son kacis icin acik tutulmus", 0)
+          new StreetClue(this, 252, 150, "askerî kapının arkasında robot üretiyorlar", 0),
+          new StreetClue(this, 1048, 154, "kuleleri gövdesinden vurunca yıkılıyor", 0),
+          new StreetClue(this, 1768, 162, "trex'in ayak sesi ne zaman saldıracağını ele veriyor", 0),
+          new StreetClue(this, 2620, 152, "hangarı son kaçış için açık bırakmışlar", 0)
         ];
         this.relays = [
-          new SignalRelay(this, 840, 166, "kislada ilk alarm sustu", 0),
-          new SignalRelay(this, 1590, 154, "kule agi kirildi", 0),
-          new SignalRelay(this, 2420, 164, "hangar kalkis izni cozuldu", 0)
+          new SignalRelay(this, 840, 166, "kışladaki ilk alarm sustu", 0),
+          new SignalRelay(this, 1590, 154, "kulelerin bağlantısı koptu", 0),
+          new SignalRelay(this, 2420, 164, "hangardan kalkışın izi çözüldü", 0)
         ];
         this.rearAmbushes = [1120, 2060];
         this.rearAmbushIndex = 0;
         this.rearThreatTimer = 0;
-        this.lastLoot = "askeri kisla / robot ussu";
+        this.lastLoot = "askerî kışla / robot üssü";
       }
 
       configureRiftLevel() {
@@ -2678,26 +2678,26 @@
           new WeaponPickup(this, 2024, 160, 0, "rocket")
         ];
         this.streetClues = [
-          new StreetClue(this, 244, 150, "hangar cikisi yildiz tozuna acildi", 0),
-          new StreetClue(this, 942, 154, "rift dalgasi yerde yakalar ziplamayan yanar", 0),
-          new StreetClue(this, 1548, 166, "mor bekciler roket sesine doner", 0),
-          new StreetClue(this, 2296, 152, "cekirdek kapanmadan kul hatti susmaz", 0)
+          new StreetClue(this, 244, 150, "hangarın çıkışı yıldızlara açıldı", 0),
+          new StreetClue(this, 942, 154, "yarık dalgası yerden gelir, zıplamayan yanar", 0),
+          new StreetClue(this, 1548, 166, "mor bekçiler roket sesine dönüyor", 0),
+          new StreetClue(this, 2296, 152, "çekirdek kapanmadan Kül Hattı susmaz", 0)
         ];
         this.relays = [
-          new SignalRelay(this, 690, 166, "ilk yarik roleyi yuttu ama frekans geri dondu", 0),
-          new SignalRelay(this, 1596, 154, "ikinci role faz perdelerini kirdi", 0),
-          new SignalRelay(this, 2434, 164, "son role cekirdegin adini sildi", 0)
+          new SignalRelay(this, 690, 166, "ilk yarık röleyi yuttu ama ses geri geldi", 0),
+          new SignalRelay(this, 1596, 154, "ikinci röle bekçilerin kalkanını kırdı", 0),
+          new SignalRelay(this, 2434, 164, "son röle çekirdeğin adını sildi", 0)
         ];
         this.rearAmbushes = [960, 1840, 2520];
         this.rearAmbushIndex = 0;
         this.rearThreatTimer = 0;
-        this.lastLoot = "yorunge yarigi / cekirdek kilitli";
+        this.lastLoot = "yörünge yarığı / çekirdek kilitli";
       }
 
       onBossDefeated() {
         this.bossDefeated = true;
         if (this.level >= 3) {
-          this.lastLoot = "rift bekcisi dustu / cekirdege kos";
+          this.lastLoot = "yarığın bekçisi düştü / çekirdeğe koş";
           this.areaPulse(WORLD_W - 106, 128, 78, 0xff42d0);
           if (this.riftExit) this.tweens.add({
             targets: this.riftExit,
@@ -2710,7 +2710,7 @@
           });
           return;
         }
-        this.lastLoot = "agir guvenlik mech dustu / hangara kos";
+        this.lastLoot = "büyük robot düştü / hangara koş";
         this.revealDropShip();
       }
 
@@ -2739,8 +2739,8 @@
           return;
         }
         this.dropShip.setVisible(true).setAlpha(1).setDepth(9300);
-        this.lastLoot = "uzay gemisi kalkiyor";
-        this.helpText.setText("Kalkis basladi · yörüngeye cikiliyor");
+        this.lastLoot = "uzay gemisi kalkıyor";
+        this.helpText.setText("Kalkış başladı · yörüngeye çıkılıyor");
         this.cameraRig.shake(0.45);
         this.particles.explosion(this.dropShip.x, this.dropShip.y + 10, 26);
         this.tweens.add({
@@ -2790,8 +2790,8 @@
           this.add.rectangle(WORLD_W - 118, 104, 62, 76, 0x2b3431, 0.96).setOrigin(0).setDepth(-37);
           this.add.rectangle(WORLD_W - 127, 96, 8, 88, 0xffb000, 0.55).setOrigin(0).setDepth(-36);
           this.add.rectangle(WORLD_W - 54, 96, 8, 88, 0xffb000, 0.55).setOrigin(0).setDepth(-36);
-          this.add.text(WORLD_W - 124, 103, "ASKERI\nBOLGE", { fontFamily: "monospace", fontSize: "8px", color: "#53d5ff", lineSpacing: 1 }).setDepth(-35);
-          this.add.text(WORLD_W - 123, 150, "KISLA-02", { fontFamily: "monospace", fontSize: "7px", color: "#ffb000" }).setDepth(-35);
+          this.add.text(WORLD_W - 124, 103, "ASKERÎ\nBÖLGE", { fontFamily: "monospace", fontSize: "8px", color: "#53d5ff", lineSpacing: 1 }).setDepth(-35);
+          this.add.text(WORLD_W - 123, 150, "KIŞLA-02", { fontFamily: "monospace", fontSize: "7px", color: "#ffb000" }).setDepth(-35);
         }
         this.sky = sky;
         this.sun = sun;
@@ -2896,7 +2896,7 @@
 
       registerDamage(amount) {
         this.damageTaken += amount;
-        if (this.chain > 1) this.lastLoot = `zincir kirildi / -${amount} HP`;
+        if (this.chain > 1) this.lastLoot = `zincir koptu / -${amount} CAN`;
         this.chain = 0;
         this.chainTimer = 0;
       }
@@ -2904,7 +2904,7 @@
       collectStreetClue(clue) {
         this.storyClues += 1;
         this.routeNotes.push(clue.message);
-        this.addScore(clue.score || 300, clue.relay ? "role izi" : "sokak izi");
+        this.addScore(clue.score || 300, clue.relay ? "röle izi" : "sokak izi");
         this.lastLoot = `iz ${this.storyClues}/${this.clueGoal}: ${clue.message}`;
         audio.clue();
       }
@@ -3033,7 +3033,7 @@
         this.started = true;
         document.getElementById("boot-card")?.classList.add("is-hidden");
         const hudTitle = document.getElementById("hud-title");
-        if (hudTitle) hudTitle.textContent = this.level >= 3 ? "KUL HATTI // YORUNGE YARIGI" : (this.level >= 2 ? "KUL HATTI // ASKERI KISLA" : `KUL HATTI // BOLUM ${this.level}`);
+        if (hudTitle) hudTitle.textContent = this.level >= 3 ? "KÜL HATTI // YÖRÜNGE YARIĞI" : (this.level >= 2 ? "KÜL HATTI // ASKERÎ KIŞLA" : `KÜL HATTI // BÖLÜM ${this.level}`);
         this.game.canvas.setAttribute("tabindex", "0");
         this.game.canvas.focus({ preventScroll: true });
         audio.start();
@@ -3101,7 +3101,7 @@
           const spread = direction * (i % 2 ? -1 : 1);
           this.limbs.push(new LimbScrap(this, drone.x + (Math.random() - 0.5) * 12, drone.y - 5, spread || 1, drone.floor));
         }
-        this.lastLoot = "robot patladi / parca yagmuru";
+        this.lastLoot = "robot patladı / parçalar yağıyor";
       }
 
       areaPulse(x, y, radius, color = 0xffb000) {
@@ -3124,8 +3124,8 @@
         const weaponType = player.weaponType || "rifle";
         this.projectiles.push(new Projectile(this, x, y, player.floor, player.facing, "player", charge, weaponType));
         this.lastLoot = weaponType === "rocket"
-          ? `roket atildi / sarj ${Math.round(charge * 100)}%`
-          : (charge >= 0.98 ? "tam sarj atis / alan hasari" : `atis / sarj ${Math.round(charge * 100)}%`);
+          ? `roket atıldı / şarj ${Math.round(charge * 100)}%`
+          : (charge >= 0.98 ? "tam şarjlı atış / çevresine de vurur" : `atış / şarj ${Math.round(charge * 100)}%`);
         this.cameraRig.shake(weaponType === "rocket" ? 0.42 : (charge >= 0.98 ? 0.34 : 0.12));
         if (weaponType === "rocket") audio.rocketFire(charge);
         else audio.fire(charge);
@@ -3142,7 +3142,7 @@
         player.spellCooldown = player.spellCooldownMax;
         this.flameWaves.push(new FlameWave(this, player.x + player.facing * 18, player.y - 2, player.floor, player.facing));
         this.particles.burst(player.x + player.facing * 12, player.y - 18, 8);
-        this.lastLoot = "alev buyusu / 3 sn yuklenme";
+        this.lastLoot = "alev büyüsü / 3 sn dolar";
         this.cameraRig.shake(0.18);
         audio.spell();
       }
@@ -3156,17 +3156,17 @@
         const ratio = clamp(this.player.health / this.player.maxHealth, 0, 1);
         if (healthFill) healthFill.style.transform = `scaleX(${ratio})`;
         if (healthValue) healthValue.textContent = String(Math.round(this.player.health));
-        if (lootState) lootState.textContent = `LOOT: ${this.lastLoot || "sandik kir"}`;
+        if (lootState) lootState.textContent = `GANİMET: ${this.lastLoot || "sandık kır"}`;
         if (weaponState) {
           const charge = Math.round(clamp(this.player.fireCharge / this.player.maxFireCharge, 0, 1) * 100);
-          const spell = this.player.spellCooldown > 0 ? `${this.player.spellCooldown.toFixed(1)}s` : "hazir";
-          const weaponName = this.player.weaponType === "rocket" ? "roketatar" : "tufek";
+          const spell = this.player.spellCooldown > 0 ? `${this.player.spellCooldown.toFixed(1)} sn` : "hazır";
+          const weaponName = this.player.weaponType === "rocket" ? "roketatar" : "tüfek";
           const weapon = this.player.hasWeapon ? `${weaponName} ${charge}%` : "silah yok";
-          weaponState.textContent = `BUYU: ${spell} · ${weapon}`;
+          weaponState.textContent = `BÜYÜ: ${spell} · ${weapon}`;
         }
         if (caseState) {
           const chainLabel = this.chain > 0 ? `x${this.chain}` : "x1";
-          const timeLabel = this.chainTimer > 0 ? ` · ${this.chainTimer.toFixed(1)}s` : "";
+          const timeLabel = this.chainTimer > 0 ? ` · ${this.chainTimer.toFixed(1)} sn` : "";
           caseState.textContent = `DOSYA: iz ${this.storyClues}/${this.clueGoal} · zincir ${chainLabel}${timeLabel}`;
         }
       }
@@ -3178,9 +3178,9 @@
         if (this.player.weaponHand) this.player.weaponHand.setVisible(false);
         if (this.player.jetPack) this.player.jetPack.setVisible(false);
         if (this.player.jetFlame) this.player.jetFlame.setVisible(false);
-        this.helpText.setText("Sistem dustu · R ile tekrar baslat");
+        this.helpText.setText("Düştün · R'ye bas, baştan başla");
         const hudTitle = document.getElementById("hud-title");
-        if (hudTitle) hudTitle.textContent = "KUL HATTI // DOWN";
+        if (hudTitle) hudTitle.textContent = "KÜL HATTI // DÜŞTÜN";
         this.cameraRig.shake(0.55);
         this.hitStop(120);
       }
@@ -3203,12 +3203,12 @@
         this.score += levelBonus;
         window.ashRunnerProgress = { level: this.level, score: this.score };
 
-        this.helpText.setText(this.level >= 3 ? "Yarik sustu · kampanya tamamlandi" : (this.level >= 2 ? "Kalkis tamamlandi · Devam Et" : "Askeri kapı acildi · Devam Et ile kislaya gir"));
+        this.helpText.setText(this.level >= 3 ? "Yarık sustu · oyun bitti" : (this.level >= 2 ? "Gemi kalktı · Devam Et" : "Askerî kapı açıldı · Devam Et'e bas, kışlaya gir"));
         this.scoreText.setText(String(Math.floor(this.score)).padStart(6, "0"));
         const hudTitle = document.getElementById("hud-title");
-        if (hudTitle) hudTitle.textContent = `KUL HATTI // BOLUM ${this.level} OK`;
+        if (hudTitle) hudTitle.textContent = `KÜL HATTI // BÖLÜM ${this.level} TAMAM`;
 
-        document.getElementById("level-title").textContent = this.level >= 3 ? "Yörünge yarığı mühürlendi" : (this.level >= 2 ? "Robot üssü temizlendi" : `Bölüm ${this.level} tamamlandı`);
+        document.getElementById("level-title").textContent = this.level >= 3 ? "Yörünge yarığı kapandı" : (this.level >= 2 ? "Robot üssü temizlendi" : `Bölüm ${this.level} bitti`);
         document.getElementById("level-score").textContent = String(Math.floor(this.score)).padStart(6, "0");
         document.getElementById("level-bonus").textContent = `+${levelBonus}`;
         document.getElementById("level-health").textContent = String(Math.round(this.player.health));
@@ -3230,31 +3230,31 @@
           if (guest) {
             const link = document.createElement("a");
             link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
-            link.textContent = "Skoru kaydetmek için giriş yap";
+            link.textContent = "Puanını kaydetmek için giriş yap";
             saveNote.replaceChildren(link);
           }
           saveNote.hidden = !guest;
         }
         const achievementText = this.level >= 3
-          ? `Başarılar: ${defeated} faz bekçisi devre dışı, ${this.storyClues}/${this.clueGoal} yörünge izi toplandı, en iyi zincir x${Math.max(1, this.maxChain)}, rift çekirdeği kapatıldı.`
+          ? `Başarılar: ${defeated} yarık bekçisini indirdin, ${this.storyClues}/${this.clueGoal} yörünge izi topladın, en iyi zincirin x${Math.max(1, this.maxChain)}. Yarığın çekirdeğini de kapattın.`
           : (this.level >= 2
-            ? `Başarılar: ${defeated} savunma sistemi devre dışı, ana mech indirildi, ${this.storyClues}/${this.clueGoal} üs izi toplandı, gemi kalkışı başlatıldı.`
-            : `Başarılar: ${defeated} robot devre dışı, ${this.storyClues}/${this.clueGoal} iz toplandı, en iyi zincir x${Math.max(1, this.maxChain)}, askeri kışla yolu açıldı.`);
+            ? `Başarılar: ${defeated} savunmayı indirdin, büyük robotu devirdin, ${this.storyClues}/${this.clueGoal} üs izi topladın ve gemiyi kaldırdın.`
+            : `Başarılar: ${defeated} robotu indirdin, ${this.storyClues}/${this.clueGoal} iz topladın, en iyi zincirin x${Math.max(1, this.maxChain)}. Askerî kışlanın yolu açıldı.`);
         const achievements = document.getElementById("level-achievements");
         if (achievements) achievements.textContent = achievementText;
         const lastNote = this.routeNotes[this.routeNotes.length - 1];
         const copy = this.level >= 3
           ? (lastNote
-            ? `Yörünge yarığı kapandı. Son iz: ${lastNote}. Kül Hattı artık yalnızca arkada kalan bir yankı.`
-            : "Yörünge yarığı kapandı. Kül Hattı artık yalnızca arkada kalan bir yankı.")
+            ? `Yörünge yarığı kapandı. Son iz: ${lastNote}. Kül Hattı artık geride kaldı, arada bir yankısı duyuluyor.`
+            : "Yörünge yarığı kapandı. Kül Hattı artık geride kaldı, arada bir yankısı duyuluyor.")
           : (this.level >= 2
-            ? "İki bacaklı ağır güvenlik mech devrildi. Hangardaki gemi kalkışa geçti; rota artık atmosferin dışında."
+            ? "İki bacaklı büyük robot devrildi. Hangardaki gemi kalkıyor, sıradaki durak atmosferin dışında."
             : (lastNote
-              ? `Askeri bölge kapısı açıldı. Son iz: ${lastNote}. Sıradaki hat robotların kışla üssü.`
-              : "Askeri bölge kapısı açıldı. Sıradaki hat robotların kışla üssü."));
+              ? `Askerî bölgenin kapısı açıldı. Son iz: ${lastNote}. Sırada robotların kışlası var.`
+              : "Askerî bölgenin kapısı açıldı. Sırada robotların kışlası var."));
         document.getElementById("level-copy").textContent = copy;
         const nextButton = document.getElementById("next-level");
-        if (nextButton) nextButton.textContent = this.level >= 3 ? "Baştan Koş" : (this.level >= 2 ? "Yörünge Yarığına Gir" : "Kışlaya Gir");
+        if (nextButton) nextButton.textContent = this.level >= 3 ? "Baştan Başla" : (this.level >= 2 ? "Yörünge Yarığına Gir" : "Kışlaya Gir");
         const card = document.getElementById("level-card");
         card?.classList.add("is-open");
         card?.setAttribute("aria-hidden", "false");
@@ -3326,7 +3326,7 @@
         this.drones.push(drone);
         this.rearThreatTimer = 4.5;
         this.areaPulse(spawnX, spawnY, 38, this.level >= 3 ? 0xff42d0 : 0xf05a4a);
-        this.lastLoot = this.level >= 3 ? "faz izi arkadan kapandi / sola don" : "arkadan drone sesi / sola don";
+        this.lastLoot = this.level >= 3 ? "iz arkandan kapandı / sola dön" : "arkadan drone sesi geliyor / sola dön";
         this.rearAmbushIndex += 1;
       }
 
@@ -3382,7 +3382,7 @@
                 prop.vx *= -0.22;
                 prop.vz = 86 / prop.mass;
               }
-              this.addScore(Math.round(130 * prop.mass), "hurda isabet");
+              this.addScore(Math.round(130 * prop.mass), "hurda isabeti");
               this.impactAt(drone.x, drone.y, 0.42);
               this.hitStop(92);
             }
@@ -3466,13 +3466,13 @@
           if (this.level >= 3) {
             if (this.bossDefeated) this.completeLevel();
             else {
-              this.lastLoot = "rift cekirdegi kilitli / once bekci";
+              this.lastLoot = "yarığın çekirdeği kilitli / önce bekçiyi indir";
               this.player.x = WORLD_W - 126;
             }
           } else if (this.level >= 2) {
             if (this.bossDefeated) this.beginShipLaunch();
             else {
-              this.lastLoot = "hangar kilitli / once ana mech";
+              this.lastLoot = "hangar kilitli / önce büyük robotu indir";
               this.player.x = WORLD_W - 126;
             }
           } else {
@@ -3484,7 +3484,7 @@
         const hudState = document.getElementById("hud-state");
         if (hudState) {
           const activeEnemies = this.drones.filter(drone => !drone.defeated).length;
-          hudState.textContent = `FSM: ${this.player.fsm.name} · zip: ${Math.round(this.player.z)} · buffer: ${this.inputBuffer.label(time)} · dusman: ${activeEnemies}`;
+          hudState.textContent = `FSM: ${this.player.fsm.name} · zıplama: ${Math.round(this.player.z)} · buffer: ${this.inputBuffer.label(time)} · düşman: ${activeEnemies}`;
         }
         this.updateHud();
       }

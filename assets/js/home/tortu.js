@@ -63,30 +63,30 @@
     };
 
     const renderCore = (core, depth, total) => {
-      if (!core) return 'kaz: bu derinlikte tabaka yok.';
+      if (!core) return 'kaz: o kadar derinde bir şey yok.';
       const lines = [
-        `] COMMIT ${pad(depth + 1, 3)}/${total}  ${total - depth - 1} commit geride`,
+        `] COMMIT ${pad(depth + 1, 3)}/${total}  ${total - depth - 1} commit önce`,
         `  tarih   ${core.date}`,
         `  commit  ${core.sha}`,
         `  dosya   ${core.path}`,
-        `  kayit   ${core.subject}`
+        `  kayıt   ${core.subject}`
       ];
       if (Array.isArray(core.coauthors) && core.coauthors.length) {
         // Ortak-yazar atfi korunur ve GOSTERILIR (Madde 3: mekanizma sirri olmaz).
-        lines.push(`  ortak   ${core.coauthors.join(', ')}`);
+        lines.push(`  birlikte ${core.coauthors.join(', ')}`);
       }
       const era = eraOf(core);
-      if (era) lines.push(`  katman  ${era.no}. ${era.label}  (${era.from} -> ${era.to})`);
-      lines.push('', '  --- kazilan katman ---');
+      if (era) lines.push(`  dönem   ${era.no}. ${era.label}  (${era.from} -> ${era.to})`);
+      lines.push('', '  --- çıkan değişiklik ---');
       (core.lines || []).forEach((line) => lines.push(`  ${line}`));
-      lines.push('', `  bu tabaka uydurulmadi; ${core.sha} commit'inden kazildi.`);
+      lines.push('', `  bu uydurma değil, ${core.sha} commit'inden kazıldı.`);
       return lines.join('\n');
     };
 
     // `kaz` — argumansiz gunun karotu, sayiyla belirli derinlik, sha ile tam hedef.
     const dig = (raw = '') => {
       if (!ready()) {
-        return 'kaz: tortu katmani henuz yuklenmedi. Birazdan tekrar dene.';
+        return 'kaz: sitenin geçmişi henüz yüklenmedi. Birazdan tekrar dene.';
       }
       const list = byDepth();
       const query = String(raw || '').trim().toLowerCase();
@@ -99,28 +99,28 @@
       if (/^\d+$/.test(query)) {
         const index = Number(query) - 1;
         if (index < 0 || index >= list.length) {
-          return `kaz: derinlik 1-${list.length} arasinda olmali.`;
+          return `kaz: derinlik 1 ile ${list.length} arasında olmalı.`;
         }
         return renderCore(list[index], index, list.length);
       }
 
       const found = list.findIndex((core) => String(core.sha).toLowerCase().startsWith(query));
-      if (found === -1) return `kaz: "${raw.trim()}" ile baslayan bir tabaka yok.`;
+      if (found === -1) return `kaz: "${raw.trim()}" ile başlayan bir değişiklik yok.`;
       return renderCore(list[found], found, list.length);
     };
 
     // `taban` — commit frekansi cok yuksek dosyalar bir damar degil, TABAN KAYADIR.
     const bedrock = () => {
       const data = getData();
-      if (!ready()) return 'taban: veri henuz yuklenmedi.';
+      if (!ready()) return 'taban: sitenin geçmişi henüz yüklenmedi.';
       const rocks = Array.isArray(data.bedrock) ? data.bedrock : [];
-      if (!rocks.length) return 'taban: bu depoda cekirdek dosya cikmadi.';
+      if (!rocks.length) return 'taban: neredeyse her seferinde değişen bir dosya yok.';
 
       const lines = [
-        '] CORE FILES  (cekirdek dosyalar)',
-        '  Neredeyse her commit\'te degisen dosyalar bir CLUSTER degildir —',
-        '  sitenin uzerinde durdugu zemindir. Analiz bunlari ayri tutar,',
-        '  yoksa butun cluster\'lari birbirine baglayip yapiyi yok ederler.',
+        '] CORE FILES  (ana dosyalar)',
+        '  Neredeyse her commit\'te değişen dosyalar bir CLUSTER sayılmaz,',
+        '  çünkü site zaten onların üstünde duruyor. Ayrı tutulmazlarsa',
+        '  bütün cluster\'ları birbirine bağlar, ortada küme kalmaz.',
         ''
       ];
       rocks.forEach((rock) => {
@@ -128,7 +128,7 @@
         const bar = '#'.repeat(Math.max(1, Math.round(percent / 4)));
         lines.push(`  ${pad(percent, 3)}%  ${bar}  ${rock.path}`);
       });
-      lines.push('', `  ${data.repo.commits} commit / ${data.repo.activeDays} aktif gun`);
+      lines.push('', `  ${data.repo.commits} commit / ${data.repo.activeDays} gün çalışılmış`);
       return lines.join('\n');
     };
 
@@ -136,28 +136,28 @@
     // bulunur; takvim gununde degil. Gerekce: 574 commit / 62 aktif gun,
     // gun serisinin ~%89'u sifir olurdu.
     const layers = () => {
-      if (!ready()) return 'tabaka: veri henuz yuklenmedi.';
+      if (!ready()) return 'tabaka: sitenin geçmişi henüz yüklenmedi.';
       const list = eras();
-      if (!list.length) return 'tabaka: epoch hesaplanmamis.';
+      if (!list.length) return 'tabaka: dönemler henüz hesaplanmamış.';
 
       const data = getData();
       const lines = [
-        `] EPOCHS — deponun ${list.length} donemi`,
+        `] EPOCHS: sitenin ${list.length} dönemi`,
         '',
-        '  Bir donem, deponun "neyle ugrastigi"nin degismedigi araliktir.',
-        '  Sinirlar ELLE YAZILMAZ, PELT ile bulunur.',
+        '  Bir dönem, sitede hep aynı tür işle uğraşıldığı zaman aralığı.',
+        '  Sınırlarını kimse ELLE YAZMIYOR, PELT buluyor.',
         ''
       ];
       list.forEach((era) => {
-        const mix = (era.mix || []).map((m) => `${m.key} %${m.pct}`).join(' · ');
+        const mix = (era.mix || []).map((m) => `${({ arac: 'araç', govde: 'gövde', altyapi: 'altyapı', varlik: 'görsel' })[m.key] || m.key} %${m.pct}`).join(' · ');
         const bar = '#'.repeat(Math.max(1, Math.round(era.commits / 8)));
         lines.push(`  ${String(era.no).padStart(2)}. ${era.label}`);
         lines.push(`      ${era.from} -> ${era.to}   ${String(era.commits).padStart(3)} commit  ${bar}`);
         lines.push(`      ${mix}`);
       });
       lines.push('');
-      lines.push(`  ${data.repo.commits} commit · ${data.repo.activeDays} aktif gun`);
-      lines.push('  Nasil bulundu: `whatis PELT` · Kesiti gor: `kaz`');
+      lines.push(`  ${data.repo.commits} commit · ${data.repo.activeDays} gün çalışılmış`);
+      lines.push('  Nasıl bulundu: `whatis PELT` · Birini aç: `kaz`');
       return lines.join('\n');
     };
 
@@ -165,23 +165,23 @@
     // topluluk tespiti Louvain. Taban kaya grafa hic girmez; girerse butun
     // damarlari birbirine baglayip yapiyi yok eder.
     const veins = () => {
-      if (!ready()) return 'damar: veri henuz yuklenmedi.';
+      if (!ready()) return 'damar: sitenin geçmişi henüz yüklenmedi.';
       const data = getData();
       const block = data.veins || {};
       const list = Array.isArray(block.veins) ? block.veins : [];
-      if (!list.length) return 'damar: bu depoda cluster olusmamis.';
+      if (!list.length) return 'damar: birlikte değişen bir dosya grubu çıkmadı.';
 
       // Metin ONCE SONUCU verir, sonra anlamini, en sonda sonraki adimi.
       // Onceki hali uc satir algoritma anlatip ancak ondan sonra veriyi
       // gosteriyordu: yol gostermek yerine ders veriyordu.
       const anlam = Number(block.modularity) >= 0.30
-        ? 'kumeler gercekten ayrisiyor'
-        : 'ayrisma zayif — kume yapisi belirsiz';
+        ? 'kümeler birbirinden iyi ayrılıyor'
+        : 'kümeler birbirinden pek ayrılmıyor';
       const lines = [
-        `] CLUSTERS — birlikte degisen ${list.length} dosya kumesi`,
+        `] CLUSTERS: birlikte değişen ${list.length} dosya kümesi`,
         '',
-        `  Bir kume, ayni commit'lerde birlikte degisen dosyalar demek.`,
-        `  Q = ${block.modularity} → ${anlam}.  (0.30 ustu anlamli sayilir)`,
+        `  Bir küme, hep aynı commit'lerde birlikte değişen dosyalar demek.`,
+        `  Q = ${block.modularity} → ${anlam}.  (0.30'un üstü anlamlı sayılır)`,
         ''
       ];
       list.forEach((vein) => {
@@ -190,8 +190,8 @@
         if (vein.size > 4) lines.push(`      ... +${vein.size - 4}`);
       });
       lines.push('');
-      lines.push('  Cekirdek dosyalar bu grafa girmez — `taban` ile ayri bak.');
-      lines.push('  Nasil bulundu: `whatis Louvain` · `whatis cluster`');
+      lines.push('  Ana dosyalar burada yok, onlara `taban` ile bak.');
+      lines.push('  Nasıl bulundu: `whatis Louvain` · `whatis cluster`');
       return lines.join('\n');
     };
 

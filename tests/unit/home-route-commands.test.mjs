@@ -58,7 +58,7 @@ test('route registry snapshot preserves every label, alias and target', () => {
   const digest = createHash('sha256').update(snapshot).digest('hex');
 
   assert.equal(home.routeCommandRegistry.reduce((total, entry) => total + entry.aliases.length, 0), 114);
-  assert.equal(digest, '26e7181a33b1d1b8d48bbac53ec2ec4d0f2b7db593d9dcfd997cde01de418bce');
+  assert.equal(digest, 'acd0dcab3e9d03e74946d97416e4a1602d08e67e135b96e860cbe97784cea917');
 });
 
 test('factory preserves route targets, fallbacks and origin behavior', () => {

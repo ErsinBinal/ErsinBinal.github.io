@@ -28,17 +28,17 @@ const okkam = context.window.ConviviumHome.createOkkam({});
 // Aday diziler. Hepsi tanidik oruntuler — ziyaretci "bunu ben de yazabilirim"
 // diyebilmeli, yoksa duello anlamsiz.
 const CANDIDATES = [
-  ['dogal sayilar', [1, 2, 3, 4]],
-  ['ciftler', [2, 4, 6, 8]],
+  ['doğal sayılar', [1, 2, 3, 4]],
+  ['çiftler', [2, 4, 6, 8]],
   ['ucun katlari', [3, 6, 9]],
   ['sabit bir', [1, 1, 1]],
-  ['sifirlar', [0, 0, 0]],
-  ['geri sayim', [-1, -2, -3]],
+  ['sıfırlar', [0, 0, 0]],
+  ['geri sayım', [-1, -2, -3]],
   ['kareler', [1, 4, 9]],
   ['besin katlari', [5, 10, 15]],
   ['dorder artan', [4, 8, 12]],
   ['bir eksik', [0, 1, 2, 3]],
-  ['ikiser geri', [-2, -4, -6]],
+  ['ikişer geri', [-2, -4, -6]],
   ['yediler', [7, 14, 21]]
 ];
 

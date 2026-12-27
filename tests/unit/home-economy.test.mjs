@@ -88,13 +88,13 @@ test('Economy cloud merge always preserves the higher local or remote balance', 
 test('Economy preserves the shards terminal summary', () => {
   const { economy } = createFixture(17);
   assert.equal(economy.summary(), [
-    '] SIGNAL SHARDS',
+    "] SHARD'LARIM",
     '',
-    '  bakiye: 17 shard',
+    '  sende: 17 shard',
     '',
-    '  kazanim: gunluk ilk ziyaret +2, yeni esik kesfi +2, take +3,',
+    '  nasıl kazanılır: günün ilk ziyareti +2, yeni bir oda +2, take +3,',
     '           unlock +5, ritual +1, rezonans +3',
-    '  harcama: shop (kozmetik dukkan)',
+    '  nerede harcanır: shop (renkler ve süsler)',
     ']'
   ].join('\n'));
 });

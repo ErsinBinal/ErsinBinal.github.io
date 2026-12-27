@@ -553,10 +553,10 @@ function sayfaUret(kayit) {
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="yazi-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <div class="site yazi-site">
-    <nav class="yazi-nav" aria-label="Site navigasyonu">
+    <nav class="yazi-nav" aria-label="Sayfalar">
       <a href="/" class="btn">&#8592; Ana Sayfa</a>
       <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
     </nav>
@@ -581,7 +581,7 @@ ${GOVDE_BIT}
       <h2 class="yorumlar-baslik">Yorumlar</h2>
       <p class="yorumlar-durum">Yorumun takma adınla görünür.</p>
       <p class="yorumlar-durum" id="yorumlarDurum" aria-live="polite">Yorumlar yükleniyor…</p>
-      <noscript><p class="yorumlar-durum">Yorumlar için JavaScript gerekir; yazının kendisi onsuz da okunur.</p></noscript>
+      <noscript><p class="yorumlar-durum">Yorumlar için JavaScript gerekiyor. Yazıyı onsuz da okuyabilirsin.</p></noscript>
     </section>` : ''}
 
     <footer class="yazi-alt">
@@ -735,7 +735,7 @@ function feedUret(hepsi) {
     '  <channel>',
     `    <title>${kacis(FEED_BASLIK)}</title>`,
     `    <link>${SITE}/pages/makaleler.html</link>`,
-    '    <description>Ersin Binal\'ın yazıları: makaleler, kitap ve film notları, karalamalar.</description>',
+    '    <description>Ersin Binal\'in yazıları, kitap ve film notları, karalamaları.</description>',
     '    <language>tr</language>',
     '    <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>',
     enYeni ? `    <lastBuildDate>${enYeni.toUTCString()}</lastBuildDate>` : null,

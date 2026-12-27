@@ -125,7 +125,7 @@
 
     const whoCommand = () => {
       if (!connected) {
-        return 'who: sinyal yok. (baglanti disi ya da presence agi kapali)';
+        return 'who: kimseyi göremiyorum. (bağlantın yok ya da liste kapalı)';
       }
       const lines = [
         '] WHO',
@@ -133,9 +133,9 @@
         `  sen        : ${tag} ${typeof getRoom === 'function' ? getRoom() : '/'}`
       ];
       if (!entries.length) {
-        lines.push('  cevre      : sessiz. su an baska gezgin yok.');
+        lines.push('  çevrende   : şu an senden başka kimse yok.');
       } else {
-        lines.push(`  yakinlarda : ${entries.length} sinyal`);
+        lines.push(`  çevrende   : ${entries.length} kişi`);
         entries.slice(0, 12).forEach((entry) => {
           lines.push(`    ${entry.tag}  ${entry.room}`);
         });

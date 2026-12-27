@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cyber Barista | Convivium</title>
-    <meta name="description" content="İnteraktif kahve önerici — ruh haline göre kahve önerileri.">
+    <meta name="description" content="Nasıl hissettiğini söyle, sana bir kahve önersin.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/tools/barista.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="Cyber Barista | Convivium">
-    <meta property="og:description" content="İnteraktif kahve önerici.">
+    <meta property="og:description" content="Nasıl hissettiğini söyle, sana bir kahve önersin.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ersinbinal.github.io/tools/barista.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cyber Barista | Convivium">
-    <meta name="twitter:description" content="İnteraktif kahve önerici.">
+    <meta name="twitter:description" content="Nasıl hissettiğini söyle, sana bir kahve önersin.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
@@ -46,7 +46,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
     <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-    <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="cyber-barista" data-item-type="app" data-item-title="Cyber Barista"></script>
+    <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="cyber-barista" data-item-type="app" data-item-title="Cyber Barista"></script>
 
     <style>
         /* ============================
@@ -329,11 +329,11 @@
 </head>
 <body>
 
-    <nav><a href="/">[ ← ANA MENÜ ]</a></nav>
+    <nav><a href="/">[ ← ANA SAYFA ]</a></nav>
 
     <main class="container">
         <h1 class="sr-only">Cyber Barista</h1>
-        <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+        <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
         <p class="sr-only" id="sr-status" aria-live="polite"></p>
         
         <div class="stage-area" id="stage-area">
@@ -343,7 +343,7 @@
                 <div class="hud-ring ring-2"></div>
                 <div class="hud-ring ring-3"></div>
                 <div class="hud-scanner"></div>
-                <div class="barista-holo" role="img" aria-label="Cyber Barista hologramı: önlüklü robot barista"></div>
+                <div class="barista-holo" role="img" aria-label="Cyber Barista: önlüklü robot barista"></div>
                 
                 <div class="hud-data data-tl">
                     SYS: ONLINE<br>
@@ -412,12 +412,12 @@
                 <p id="drink-desc" style="color:#b0a093; margin-bottom:20px; font-style:italic;"></p>
                 
                 <div class="recipe-block">
-                    <span class="recipe-title">> İÇERİK:</span>
+                    <span class="recipe-title">> İÇİNDEKİLER:</span>
                     <div id="drink-recipe" style="color:#ddd; font-size:0.9rem;"></div>
                 </div>
 
                 <div class="barista-note">
-                    <strong>💡 Barista Tüyo:</strong> <span id="drink-tip"></span>
+                    <strong>💡 Barista'dan:</strong> <span id="drink-tip"></span>
                 </div>
 
                 <div class="playlist-box">
@@ -425,7 +425,7 @@
                     <div id="playlist-container"></div>
                 </div>
                 
-                <button type="button" id="reload-btn" class="btn-action">YENİ SİPARİŞ OLUŞTUR</button>
+                <button type="button" id="reload-btn" class="btn-action">YENİ BİR KAHVE SEÇ</button>
                 <p class="save-hint" id="save-hint" hidden>Kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fbarista.html">giriş yap</a>.</p>
             </div>
         </div>
@@ -457,43 +457,43 @@
         // --- VERİTABANI ---
         const coffeeDB = [
             // STARBUCKS
-            { name: "White Chocolate Mocha", brand: "Starbucks", temp: "hot", mood: "indulge", desc: "Beyaz çikolata sosu, espresso ve sütün tatlı uyumu.", content: "Espresso (2 shot) + Beyaz Çikolata + Süt + Krema", cal: "350 kcal", tip: "Çok tatlı geldiyse 'Half Sweet' (yarım pompa) isteyin.", playlist: ["Sweater Weather - The Neighbourhood", "Coffee - beabadoobee"] },
-            { name: "Caffè Americano", brand: "Starbucks", temp: "hot", mood: "focus", desc: "Sıcak su ile inceltilmiş yoğun espresso.", content: "Espresso (3 shot) + Sıcak Su", cal: "15 kcal", tip: "Daha yumuşak içim için 'Misto' (yarım su yarım süt) deneyin.", playlist: ["Deep Focus", "Lo-Fi Beats"] },
-            { name: "Iced White Mocha", brand: "Starbucks", temp: "cold", mood: "indulge", desc: "Buzlu beyaz çikolata lezzeti.", content: "Espresso + Beyaz Çikolata + Süt + Buz", cal: "300 kcal", tip: "Kremasız isteyerek 100 kalori tasarruf edebilirsiniz.", playlist: ["Summer Vibes", "Watermelon Sugar"] },
-            { name: "Cold Brew", brand: "Starbucks", temp: "cold", mood: "energy", desc: "20 saat soğuk demlenmiş, yumuşak ama güçlü.", content: "Soğuk Demleme Kahve + Buz", cal: "5 kcal", tip: "Vanilla Sweet Cream ekleterek lezzeti katlayın.", playlist: ["Work Hard Play Hard", "Power Workout"] },
-            { name: "Caramel Macchiato", brand: "Starbucks", temp: "hot", mood: "social", desc: "Vanilya şurubu, süt ve üzerine espresso ile karamel.", content: "Süt + Vanilya + Espresso + Karamel Sos", cal: "250 kcal", tip: "Karıştırmadan için, her yudumda farklı katmanı tadın.", playlist: ["Pop Hits", "Happy Mood"] },
-            { name: "Cool Lime Refresha", brand: "Starbucks", temp: "cold", mood: "fit", desc: "Gerçek misket limonu özüyle ferahlatıcı.", content: "Lime Özü + Su + Kurutulmuş Limon + Buz", cal: "90 kcal", tip: "Su yerine Hindistan Cevizi sütüyle isteyin (Pink Drink tarzı).", playlist: ["Tropical House", "Poolside"] },
+            { name: "White Chocolate Mocha", brand: "Starbucks", temp: "hot", mood: "indulge", desc: "Espresso ve sütün beyaz çikolatalı, tatlı hâli.", content: "Espresso (2 shot) + Beyaz Çikolata + Süt + Krema", cal: "350 kcal", tip: "Çok tatlı gelirse şurubun yarısını iste ('Half Sweet').", playlist: ["Sweater Weather - The Neighbourhood", "Coffee - beabadoobee"] },
+            { name: "Caffè Americano", brand: "Starbucks", temp: "hot", mood: "focus", desc: "Sıcak suyla açılmış yoğun espresso.", content: "Espresso (3 shot) + Sıcak Su", cal: "15 kcal", tip: "Daha yumuşak içmek istersen 'Misto' dene (yarısı su, yarısı süt).", playlist: ["Deep Focus", "Lo-Fi Beats"] },
+            { name: "Iced White Mocha", brand: "Starbucks", temp: "cold", mood: "indulge", desc: "Beyaz çikolatanın buzlusu.", content: "Espresso + Beyaz Çikolata + Süt + Buz", cal: "300 kcal", tip: "Kremasız istersen 100 kalori azalır.", playlist: ["Summer Vibes", "Watermelon Sugar"] },
+            { name: "Cold Brew", brand: "Starbucks", temp: "cold", mood: "energy", desc: "20 saat soğukta demlenmiş. Yumuşak ama güçlü.", content: "Soğuk Demleme Kahve + Buz", cal: "5 kcal", tip: "Üstüne Vanilla Sweet Cream eklet, bambaşka oluyor.", playlist: ["Work Hard Play Hard", "Power Workout"] },
+            { name: "Caramel Macchiato", brand: "Starbucks", temp: "hot", mood: "social", desc: "Vanilyalı süt, üstünde espresso ve karamel.", content: "Süt + Vanilya + Espresso + Karamel Sos", cal: "250 kcal", tip: "Karıştırmadan iç, her yudumda başka bir katman gelsin.", playlist: ["Pop Hits", "Happy Mood"] },
+            { name: "Cool Lime Refresha", brand: "Starbucks", temp: "cold", mood: "fit", desc: "Gerçek misket limonlu, ferahlatıcı.", content: "Lime Özü + Su + Kurutulmuş Limon + Buz", cal: "90 kcal", tip: "Su yerine hindistan cevizi sütüyle iste (Pink Drink gibi olur).", playlist: ["Tropical House", "Poolside"] },
 
             // ESPRESSOLAB
-            { name: "Lotus Latte", brand: "Espressolab", temp: "hot", mood: "indulge", desc: "Karamelize bisküvi tadında latte.", content: "Lotus Ezmesi + Espresso + Süt + Bisküvi", cal: "380 kcal", tip: "Yulaf sütüyle içerseniz bisküvi tadı daha çok ortaya çıkar.", playlist: ["Cozy Autumn", "Dream A Little Dream"] },
-            { name: "Cortado", brand: "Espressolab", temp: "hot", mood: "focus", desc: "Eşit oranda espresso ve süt.", content: "Espresso + Süt (1:1 Oran)", cal: "60 kcal", tip: "Sabah uyanamayanlar için ideal doz.", playlist: ["Indie Folk", "Acoustic Covers"] },
-            { name: "Iced Lotus Latte", brand: "Espressolab", temp: "cold", mood: "indulge", desc: "Buzlu Lotus lezzeti.", content: "Lotus Ezmesi + Espresso + Süt + Buz", cal: "350 kcal", tip: "Ekstra bisküvi kırıntısı istemeyi unutmayın.", playlist: ["Chill Hits", "Good Vibes Only"] },
-            { name: "Chemex", brand: "Espressolab", temp: "hot", mood: "melancholy", desc: "Özel filtreleme ile berrak ve aromatik.", content: "Single Origin Kahve Çekirdeği + Sıcak Su", cal: "5 kcal", tip: "Şeker atmayın, kahvenin meyvemsi notalarını keşfedin.", playlist: ["Bon Iver", "Rainy Day Jazz"] },
+            { name: "Lotus Latte", brand: "Espressolab", temp: "hot", mood: "indulge", desc: "Karamelli bisküvi tadında latte.", content: "Lotus Ezmesi + Espresso + Süt + Bisküvi", cal: "380 kcal", tip: "Yulaf sütüyle içersen bisküvi tadı daha çok çıkar.", playlist: ["Cozy Autumn", "Dream A Little Dream"] },
+            { name: "Cortado", brand: "Espressolab", temp: "hot", mood: "focus", desc: "Yarı espresso, yarı süt.", content: "Espresso + Süt (1:1 Oran)", cal: "60 kcal", tip: "Sabah bir türlü uyanamayanlara göre.", playlist: ["Indie Folk", "Acoustic Covers"] },
+            { name: "Iced Lotus Latte", brand: "Espressolab", temp: "cold", mood: "indulge", desc: "Lotus'lu kahvenin buzlusu.", content: "Lotus Ezmesi + Espresso + Süt + Buz", cal: "350 kcal", tip: "Üstüne biraz daha bisküvi kırıntısı istemeyi unutma.", playlist: ["Chill Hits", "Good Vibes Only"] },
+            { name: "Chemex", brand: "Espressolab", temp: "hot", mood: "melancholy", desc: "Özel filtreden geçmiş, berrak ve kokulu.", content: "Tek bölgeden kahve çekirdeği + Sıcak Su", cal: "5 kcal", tip: "Şeker atma, kahvenin meyvemsi tadını yakala.", playlist: ["Bon Iver", "Rainy Day Jazz"] },
 
             // CAFFE NERO
-            { name: "Cappuccino", brand: "Caffè Nero", temp: "hot", mood: "relax", desc: "Bol köpüklü İtalyan klasiği.", content: "Espresso + Süt + Bol Köpük + Kakao", cal: "110 kcal", tip: "Ekstra sıcak isteyin, köpüğü daha uzun süre dayanır.", playlist: ["Italian Coffee House", "Dean Martin"] },
-            { name: "Flat White", brand: "Caffè Nero", temp: "hot", mood: "focus", desc: "İnce köpüklü, yoğun kahve tadı.", content: "Ristretto (2 shot) + Süt", cal: "90 kcal", tip: "Kısa ve yoğun bir mola için en iyi seçenek.", playlist: ["Morning Focus", "Jazz Vibes"] },
-            { name: "Milano Hot Chocolate", brand: "Caffè Nero", temp: "hot", mood: "melancholy", desc: "Erimiş çikolata kıvamında yoğun lezzet.", content: "Çikolata + Süt + Krema", cal: "400 kcal", tip: "Naneli şurup ekleterek 'After Eight' tadı yakalayabilirsiniz.", playlist: ["Winter Wonderland", "Comfort Songs"] },
+            { name: "Cappuccino", brand: "Caffè Nero", temp: "hot", mood: "relax", desc: "Bol köpüklü İtalyan klasiği.", content: "Espresso + Süt + Bol Köpük + Kakao", cal: "110 kcal", tip: "Çok sıcak iste, köpüğü daha geç söner.", playlist: ["Italian Coffee House", "Dean Martin"] },
+            { name: "Flat White", brand: "Caffè Nero", temp: "hot", mood: "focus", desc: "İnce köpüklü, kahvesi bol.", content: "Ristretto (2 shot) + Süt", cal: "90 kcal", tip: "Kısa ve yoğun bir mola için birebir.", playlist: ["Morning Focus", "Jazz Vibes"] },
+            { name: "Milano Hot Chocolate", brand: "Caffè Nero", temp: "hot", mood: "melancholy", desc: "Neredeyse erimiş çikolata kadar yoğun.", content: "Çikolata + Süt + Krema", cal: "400 kcal", tip: "Nane şurubu eklet, 'After Eight' gibi olsun.", playlist: ["Winter Wonderland", "Comfort Songs"] },
 
             // KAHVE DÜNYASI
-            { name: "Türk Kahvesi", brand: "Kahve Dünyası", temp: "hot", mood: "relax", desc: "Geleneksel, telveli ve yoğun.", content: "Türk Kahvesi + Su (+Şeker)", cal: "20 kcal", tip: "Yanında mutlaka çifte kavrulmuş lokum yiyin.", playlist: ["Zeki Müren", "Klasik Türk Müziği"] },
-            { name: "Soğuk Türk Kahvesi", brand: "Kahve Dünyası", temp: "cold", mood: "energy", desc: "Modern ve serinletici.", content: "Türk Kahvesi + Süt + Buz", cal: "120 kcal", tip: "Damla sakızlı versiyonunu denediniz mi?", playlist: ["Modern Pop", "Yaz Hitleri"] },
-            { name: "Filtre Kahve", brand: "Kahve Dünyası", temp: "hot", mood: "fit", desc: "Sade, taze demlenmiş ve şekersiz.", content: "Filtre Kahve + Sıcak Su", cal: "5 kcal", tip: "Süt tozu yerine az miktarda gerçek süt kullanın.", playlist: ["Focus Flow", "Deep House"] },
+            { name: "Türk Kahvesi", brand: "Kahve Dünyası", temp: "hot", mood: "relax", desc: "Bildiğimiz telveli, yoğun Türk kahvesi.", content: "Türk Kahvesi + Su (+Şeker)", cal: "20 kcal", tip: "Yanında mutlaka çifte kavrulmuş lokum ye.", playlist: ["Zeki Müren", "Klasik Türk Müziği"] },
+            { name: "Soğuk Türk Kahvesi", brand: "Kahve Dünyası", temp: "cold", mood: "energy", desc: "Türk kahvesinin serinleten hâli.", content: "Türk Kahvesi + Süt + Buz", cal: "120 kcal", tip: "Damla sakızlısını denedin mi?", playlist: ["Modern Pop", "Yaz Hitleri"] },
+            { name: "Filtre Kahve", brand: "Kahve Dünyası", temp: "hot", mood: "fit", desc: "Sade, taze demlenmiş, şekersiz.", content: "Filtre Kahve + Sıcak Su", cal: "5 kcal", tip: "Süt tozu yerine biraz gerçek süt kullan.", playlist: ["Focus Flow", "Deep House"] },
 
             // TCHIBO
-            { name: "Davids Kaffee", brand: "Tchibo", temp: "hot", mood: "focus", desc: "Alman usulü, yoğun ve asiditesi düşük.", content: "%100 Arabica Filtre Kahve", cal: "5 kcal", tip: "Yanında Tchibo'nun Brezellerinden birini alın.", playlist: ["Classical Essentials", "Piano Study"] },
-            { name: "Mazagran", brand: "Tchibo", temp: "cold", mood: "energy", desc: "Limonlu ve konyaklı (opsiyonel) buzlu kahve.", content: "Espresso + Limon + Buz + Şeker", cal: "120 kcal", tip: "Çok ferahlatıcıdır, yazın vazgeçilmezi.", playlist: ["Upbeat Funk", "Summer Drive"] },
+            { name: "Davids Kaffee", brand: "Tchibo", temp: "hot", mood: "focus", desc: "Alman usulü. Yoğun, asidi düşük.", content: "%100 Arabica Filtre Kahve", cal: "5 kcal", tip: "Yanına Tchibo'nun brezellerinden birini al.", playlist: ["Classical Essentials", "Piano Study"] },
+            { name: "Mazagran", brand: "Tchibo", temp: "cold", mood: "energy", desc: "Limonlu buzlu kahve, istersen konyaklı.", content: "Espresso + Limon + Buz + Şeker", cal: "120 kcal", tip: "Çok ferahlatır, yazın vazgeçemezsin.", playlist: ["Upbeat Funk", "Summer Drive"] },
 
             // CARIBOU COFFEE
-            { name: "Turtle Mocha", brand: "Caribou Coffee", temp: "hot", mood: "indulge", desc: "Çikolata, karamel ve fındık üçlüsü.", content: "Espresso + Çikolata + Karamel + Fındık + Krema", cal: "450 kcal", tip: "Bitter çikolata ile yapılırsa tadı dengelenir.", playlist: ["Pop Rock", "Road Trip"] },
-            { name: "Mint Condition", brand: "Caribou Coffee", temp: "hot", mood: "melancholy", desc: "Nane ferahlığı ve çikolata sıcaklığı.", content: "Espresso + Nane Şurubu + Çikolata + Süt", cal: "380 kcal", tip: "Soğuk günlerde boğazı yumuşatır.", playlist: ["Indie Chill", "Acoustic Pop"] }
+            { name: "Turtle Mocha", brand: "Caribou Coffee", temp: "hot", mood: "indulge", desc: "Çikolata, karamel ve fındık bir arada.", content: "Espresso + Çikolata + Karamel + Fındık + Krema", cal: "450 kcal", tip: "Bitter çikolatayla yapılırsa tadı dengeleniyor.", playlist: ["Pop Rock", "Road Trip"] },
+            { name: "Mint Condition", brand: "Caribou Coffee", temp: "hot", mood: "melancholy", desc: "Nanenin ferahlığı, çikolatanın sıcaklığı.", content: "Espresso + Nane Şurubu + Çikolata + Süt", cal: "380 kcal", tip: "Soğuk günlerde boğazı yumuşatır.", playlist: ["Indie Chill", "Acoustic Pop"] }
         ];
 
         // --- AKIŞ ---
         const questions = [
-            { text: "Konumunu bildir: Hangi dükkandasın?", key: "brand", options: [ { l: "Starbucks", v: "Starbucks" }, { l: "EspressoLab", v: "Espressolab" }, { l: "Caffè Nero", v: "Caffè Nero" }, { l: "Kahve Dünyası", v: "Kahve Dünyası" }, { l: "Tchibo", v: "Tchibo" }, { l: "Caribou", v: "Caribou Coffee" } ] },
-            { text: "Sıcaklık tercihin?", key: "temp", options: [ { l: "Sıcak (Isınmak istiyorum)", v: "hot" }, { l: "Soğuk (Ferahlamak istiyorum)", v: "cold" } ] },
-            { text: "Şu anki modun nedir?", key: "mood", options: [ { l: "Enerji / Uyan", v: "energy" }, { l: "Keyif / Şımart Beni", v: "indulge" }, { l: "Odaklanma / İş", v: "focus" }, { l: "Rahatlama / Mola", v: "relax" }, { l: "Fit / Hafif", v: "fit" }, { l: "Melankolik / Duygusal", v: "melancholy" }, { l: "Sosyal / Sohbet", v: "social" } ] }
+            { text: "Neredesin? Hangi kahveciden içeceksin?", key: "brand", options: [ { l: "Starbucks", v: "Starbucks" }, { l: "EspressoLab", v: "Espressolab" }, { l: "Caffè Nero", v: "Caffè Nero" }, { l: "Kahve Dünyası", v: "Kahve Dünyası" }, { l: "Tchibo", v: "Tchibo" }, { l: "Caribou", v: "Caribou Coffee" } ] },
+            { text: "Sıcak mı, soğuk mu?", key: "temp", options: [ { l: "Sıcak (içim ısınsın)", v: "hot" }, { l: "Soğuk (ferahlayayım)", v: "cold" } ] },
+            { text: "Şu an nasılsın?", key: "mood", options: [ { l: "Uyanmam lazım", v: "energy" }, { l: "Kendimi şımartayım", v: "indulge" }, { l: "Odaklanmam lazım", v: "focus" }, { l: "Rahatlama / Mola", v: "relax" }, { l: "Hafif bir şey", v: "fit" }, { l: "Melankolik / Duygusal", v: "melancholy" }, { l: "Sosyal / Sohbet", v: "social" } ] }
         ];
 
         let currentStep = 0;
@@ -565,7 +565,7 @@
             
             layerBrew.style.opacity = 1;
             
-            type("Sipariş işleniyor... Barista hazırlıyor...", () => {
+            type("Siparişini aldım, hazırlıyorum...", () => {
                 // Akış Başlasın
                 setTimeout(() => { 
                     streams.forEach(s => s.classList.add('stream-active'));
@@ -609,7 +609,7 @@
             plBox.innerHTML = "";
             coffee.playlist.forEach(song => { plBox.innerHTML += `<div class="song-item"><span class="song-icon">♪</span> ${song}</div>`; });
 
-            dialogue.textContent = "Hazır. Mükemmel sıcaklıkta.";
+            dialogue.textContent = "Hazır, tam kıvamında.";
             if (srStatus) srStatus.textContent = `Hazır: ${coffee.name}. ${coffee.desc}`;
             saveOrHint({
                 recommendation_title: coffee.name,

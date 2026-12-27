@@ -135,7 +135,7 @@ test('VFS preserves path resolution, navigation callbacks and locked-room behavi
 
   assert.equal(
     vfs.cd('vault'),
-    'cd: /vault: muhurlu. "unlock vault" ile ya da dogru anahtarla ac.'
+    'cd: /vault: kilitli. "unlock vault" yaz ya da doğru anahtarı bul.'
   );
   assert.equal(vfs.getCwd(), '/notes');
   assert.deepEqual(cwdChanges, ['/notes']);
@@ -179,13 +179,13 @@ test('VFS preserves directory, personal file and public document output', () => 
     '  (oku: cat <dosya>)'
   ].join('\n'));
   assert.equal(vfs.ls('missing'), 'ls: /missing: not found');
-  assert.equal(vfs.cat('a.txt'), '(bos dosya)');
+  assert.equal(vfs.cat('a.txt'), '(boş dosya)');
   assert.equal(vfs.cat('note.md'), 'merhaba');
   assert.equal(
     vfs.cat(),
-    'Convivium: public deneysel terminal alanı. Route, oyun, oracle ve not katmanları browser içinde çalışır.'
+    'Convivium: Ersin Binal\'in kişisel sitesi. Yazılar, oyunlar, oracle ve notlar tarayıcının içinde çalışıyor.'
   );
-  assert.equal(vfs.cat('audio'), 'audio: on / preference persisted locally.');
+  assert.equal(vfs.cat('audio'), 'audio: on / bu cihazda hatırlanıyor.');
   assert.equal(vfs.cat('missing'), 'cat: missing: public document not found');
 });
 
@@ -197,7 +197,7 @@ test('Persistent /home engine preserves names, write, append, list and remove ou
   assert.equal(vfs.normalizeFileName('a'.repeat(33)), null);
   assert.equal(
     vfs.writeFile('Not.TXT', 'ilk'),
-    'yazildi: /home/not.txt (3 karakter)'
+    'yazıldı: /home/not.txt (3 karakter)'
   );
   assert.equal(vfs.readFile('not.txt'), 'ilk');
   assert.deepEqual(Array.from(vfs.listFiles()), ['not.txt']);
@@ -211,7 +211,7 @@ test('Persistent /home engine preserves names, write, append, list and remove ou
   assert.equal(vfs.removeFile('not.txt'), 'silindi: /home/not.txt');
   assert.equal(vfs.readFile('not.txt'), null);
   assert.deepEqual(JSON.parse(storage.value('convivium.shell.files')), {});
-  assert.equal(vfs.removeFile('not.txt'), 'rm: not.txt: /home altinda boyle bir dosya yok');
+  assert.equal(vfs.removeFile('not.txt'), 'rm: not.txt: /home altında böyle bir dosya yok');
 });
 
 test('Persistent /home engine preserves file count and content ceilings', () => {
@@ -223,18 +223,18 @@ test('Persistent /home engine preserves file count and content ceilings', () => 
 
   assert.equal(
     vfs.writeFile('yeni', 'x'),
-    'yaz: /home dolu (en cok 24 dosya). "rm <ad>" ile yer ac.'
+    'yaz: /home doldu (en çok 24 dosya). "rm <ad>" yazıp yer aç.'
   );
-  assert.equal(vfs.writeFile('f0', 'guncel'), 'yazildi: /home/f0 (6 karakter)');
+  assert.equal(vfs.writeFile('f0', 'guncel'), 'yazıldı: /home/f0 (6 karakter)');
   assert.equal(vfs.readFile('f0'), 'guncel');
   assert.equal(
     vfs.writeFile('f0', 'x'.repeat(4001)),
-    'yaz: dosya cok buyuk (tavan 4000 karakter).'
+    'yaz: dosya çok büyük (en çok 4000 karakter).'
   );
   assert.equal(vfs.readFile('f0'), 'guncel');
   assert.equal(
     vfs.writeFile('?', 'x'),
-    'yaz: gecersiz dosya adi (kucuk harf, rakam, tire; en cok 32 karakter).'
+    'yaz: bu dosya adı olmaz (küçük harf, rakam ve tire, en çok 32 karakter).'
   );
 });
 
@@ -249,10 +249,10 @@ test('Persistent /home storage remains best-effort when data is corrupt or block
 
   const blockedWrite = createStorage({}, { failSet: true });
   const blockedWriteVfs = createFixture({ storage: blockedWrite }).vfs;
-  assert.equal(blockedWriteVfs.writeFile('not', 'metin'), 'yazildi: /home/not (5 karakter)');
+  assert.equal(blockedWriteVfs.writeFile('not', 'metin'), 'yazıldı: /home/not (5 karakter)');
   assert.equal(blockedWriteVfs.readFile('not'), null);
   blockedWrite.setItem = () => { throw new Error('storage set blocked'); };
-  assert.equal(blockedWriteVfs.removeFile('not'), 'rm: not: /home altinda boyle bir dosya yok');
+  assert.equal(blockedWriteVfs.removeFile('not'), 'rm: not: /home altında böyle bir dosya yok');
 });
 
 test('Presence sync and chat payload consume the same live VFS room', () => {

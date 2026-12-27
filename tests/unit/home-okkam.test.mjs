@@ -117,16 +117,16 @@ test('cikti MDL kazancini ve arama maliyetini gosteriyor', () => {
   const out = okkam.solve('1 2 3 4');
   assert.match(out, /INC OUT JNZ/);
   assert.match(out, /bit/);
-  assert.match(out, /kazanc/);
+  assert.match(out, /kazanç/);
   assert.match(out, /program denendi/);
 });
 
 test('makine pes ettiginde SINIRINI ilan ediyor', () => {
   const okkam = loadOkkam();
   const out = okkam.solve('7 13 2 99');
-  assert.match(out, /PES ETTI|BULAMADI/);
-  assert.match(out, /8 katina cikiyor/, 'ustel tavan aciklanmali');
-  assert.match(out, /Sen daha kisasini bulabilirsen/, 'insanin kazanabilecegi soylenmeli');
+  assert.match(out, /PES ETTİ|BULAMADI/);
+  assert.match(out, /8 katına çıkıyor/, 'ustel tavan aciklanmali');
+  assert.match(out, /Sen daha kısasını bulursan/, 'insanin kazanabilecegi soylenmeli');
 });
 
 // --- Gunun bulmacasi ------------------------------------------------------
@@ -144,7 +144,7 @@ test('farkli gun farkli bulmaca acabiliyor', () => {
 test('havuz yoksa fail-soft', () => {
   const okkam = loadOkkam(null);
   assert.equal(okkam.ready(), false);
-  assert.match(okkam.solve(''), /yuklenmedi/);
+  assert.match(okkam.solve(''), /yüklenemedi/);
   // Ama dil ve calistir havuz gerektirmemeli.
   assert.match(okkam.solve('dil'), /OKK-8/);
   assert.match(okkam.solve('calistir INC OUT JNZ'), /1, 2, 3/);
@@ -182,7 +182,7 @@ test('kareler ornegi artik kareler diye SUNULMUYOR', () => {
   const text = loadOkkam().solve('dil');
   // Yakin-isabet ACIKCA anlatilmali; sessizce duzeltmek de bir gizlemedir.
   assert.match(text, /kareler gibi duruyor/);
-  assert.match(text, /sonra ayriliyor/);
+  assert.match(text, /sonra ayrılıyor/);
 });
 
 // --- Kullanici programi calistirma ---------------------------------------
@@ -196,9 +196,9 @@ test('kullanici programi calistirilabiliyor', () => {
 
 test('bozuk opcode ve asiri uzun program reddediliyor', () => {
   const okkam = loadOkkam();
-  assert.match(okkam.solve('calistir ZZZ OUT'), /bilinmeyen opcode/);
-  assert.match(okkam.solve('calistir ' + 'INC '.repeat(30)), /1-24 talimat/);
-  assert.match(okkam.solve('5'), /en az iki sayi/);
+  assert.match(okkam.solve('calistir ZZZ OUT'), /böyle bir talimat yok/);
+  assert.match(okkam.solve('calistir ' + 'INC '.repeat(30)), /1 ile 24 talimat/);
+  assert.match(okkam.solve('5'), /en az iki sayı/);
   assert.match(okkam.solve('1 2 3 4 5 6 7 8 9'), /en fazla sekiz/);
 });
 

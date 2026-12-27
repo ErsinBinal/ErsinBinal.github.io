@@ -14,7 +14,7 @@ function loadShelf() {
   return context.window.ConviviumHome.chatSymbols;
 }
 
-test('SMS donemi sembol rafi 24 salt-okunur ASCII ifade sunar', () => {
+test('SMS dönemi sembol rafi 24 salt-okunur ASCII ifade sunar', () => {
   const shelf = loadShelf();
   const items = Array.from(shelf.categories, (category) => Array.from(category.items)).flat();
 

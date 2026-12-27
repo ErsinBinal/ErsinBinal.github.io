@@ -101,7 +101,7 @@
           state.winner = slot;
           render();
           host.audioCue('game.win');
-          host.showOverlay('Tamamlandı', ['{0} tüm hedefleri bitirdi.', display(slot)], true);
+          host.showOverlay('Bitti', ['{0} bütün sayıları vurdu.', display(slot)], true);
           if (host.onComplete) host.onComplete(slot);
           return;
         }
@@ -181,7 +181,7 @@
       var slot = state.currentTurn;
       var tgt = labelOf(currentTarget(slot));
       if (isOnline()) {
-        return [slot === host.localSlot() ? 'Sıra sende — Hedef {0}' : 'Rakip oynuyor — Hedef {0}', tgt];
+        return [slot === host.localSlot() ? 'Sıra sende: {0}' : 'Rakip atıyor: {0}', tgt];
       }
       if (cpuFor(slot)) return ['{0} düşünüyor... (Hedef {1})', display(slot), tgt];
       return ['Sıradaki: {0} — Hedef {1}', display(slot), tgt];

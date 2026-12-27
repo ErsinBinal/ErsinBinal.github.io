@@ -47,7 +47,7 @@ test('red sebepleri YAYINLANIYOR — filter ne attigini saklamaz', () => {
     assert.ok(Array.isArray(r.target), 'reddedilen hedef kayitli olmali');
     assert.ok(typeof r.why === 'string' && r.why.length > 3, 'her red gerekceli olmali');
   }
-  assert.match(loadFiliz().overview(), /filtreden neden gecemediler/);
+  assert.match(loadFiliz().overview(), /neden elendiler/);
 });
 
 // --- MADDE 6/1: dogrulayicisi olmayan sey uretilmez --------------------------
@@ -103,14 +103,14 @@ test('ACIK cevabi gercekten DOGRULANABILIYOR (muhur calisiyor)', () => {
   }
   assert.ok(bulunan, 'acik hedefi ureten program bulunabilmeli');
   const cevap = filiz.verify(bulunan.map((op) => OPS[op]).join(' '), OPS, okkam._run);
-  assert.match(cevap, /DOGRULANDI|MAKINE KAYBETTI|ESIT UZUNLUKTA/);
+  assert.match(cevap, /DOĞRU!|MAKİNE KAYBETTİ|AYNI UZUNLUKTA/);
 });
 
 test('yanlis cevap KABUL EDILMIYOR', () => {
   const okkam = loadOkkam();
   const OPS = Array.from(okkam._ops);
   const cevap = loadFiliz().verify('OUT OUT OUT', OPS, okkam._run);
-  assert.match(cevap, /hicbirini tutturmuyor/);
+  assert.match(cevap, /hiçbirine uymuyor/);
 });
 
 // --- MADDE 6/4: uretec kendi uretecini uretemez ------------------------------
@@ -267,6 +267,6 @@ test('filiz nasil calistigini ANLATIYOR (Madde 3)', () => {
   assert.match(how, /GENERATOR/);
   assert.match(how, /FILTER/);
   assert.match(how, /GATE/);
-  assert.match(how, /Dogrulayicisi olmayan sey uretilmez/);
+  assert.match(how, /Doğruluğu kontrol edilemeyen bir şey üretilmez/);
   assert.match(how, /kendi filtresini/);
 });

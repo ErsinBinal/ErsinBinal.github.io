@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Content Studio | Convivium</title>
-  <meta name="description" content="Convivium makale yönetimi ve yayınlama paneli.">
+  <meta name="description" content="Yazıların hazırlanıp yayınlandığı yönetim sayfası.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/admin/">
   <meta name="robots" content="noindex, nofollow">
@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="admin-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
-  <noscript><p>Content Studio için JavaScript gerekli.</p></noscript>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
+  <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
 
   <main id="content" class="content-studio" role="main">
     <section id="adminGate" class="studio-gate" aria-live="polite">Yükleniyor...</section>
@@ -39,32 +39,32 @@
       <header class="studio-topbar">
         <div class="studio-title">
           <p>CONVIVIUM / CONTENT STUDIO</p>
-          <h1>Makale Merkezi</h1>
-          <span id="adminStatus" aria-live="polite">Hazir.</span>
+          <h1>Yazılar</h1>
+          <span id="adminStatus" aria-live="polite">Hazır.</span>
         </div>
-        <nav class="studio-actions" aria-label="Editor aksiyonlari">
+        <nav class="studio-actions" aria-label="Yazı düğmeleri">
           <a class="btn" href="/">&#8592; Ana Sayfa</a>
-          <a class="btn" href="/pages/makaleler.html">Makaleler</a>
+          <a class="btn" href="/pages/makaleler.html">Okuma Odası</a>
           <a class="btn" href="/tools/bugy-studio.html">Bugy Studio</a>
           <button id="clearForm" class="btn" type="button">Yeni</button>
           <button id="saveDraft" class="btn" type="button">Taslak Kaydet</button>
-          <button id="publishArticle" class="btn btn-primary" type="button">Yayinla</button>
+          <button id="publishArticle" class="btn btn-primary" type="button">Yayınla</button>
         </nav>
       </header>
 
       <div class="studio-grid">
-        <aside class="studio-sidebar" aria-label="Makale arsivi">
+        <aside class="studio-sidebar" aria-label="Bütün yazılar">
           <div class="sidebar-head">
-            <strong>Arsiv</strong>
+            <strong>Arşiv</strong>
             <span id="articleTotal">0</span>
           </div>
           <div class="sidebar-tools">
-            <input id="articleSearch" class="studio-input" type="search" placeholder="Makalelerde ara" aria-label="Makalelerde ara">
-            <select id="statusFilter" class="studio-input" aria-label="Durum filtrele">
-              <option value="all">Tum durumlar</option>
+            <input id="articleSearch" class="studio-input" type="search" placeholder="Yazılarda ara" aria-label="Yazılarda ara">
+            <select id="statusFilter" class="studio-input" aria-label="Durumuna göre süz">
+              <option value="all">Hepsi</option>
               <option value="draft">Taslak</option>
-              <option value="published">Yayinda</option>
-              <option value="archived">Arsiv</option>
+              <option value="published">Yayında</option>
+              <option value="archived">Arşivde</option>
             </select>
           </div>
           <ul id="articleList" class="studio-list"></ul>
@@ -74,8 +74,8 @@
           <input type="hidden" name="id">
           <textarea id="content_html" name="content_html" hidden required></textarea>
 
-          <section class="studio-panel title-panel" aria-label="Icerik bilgileri">
-            <div class="kind-row" role="radiogroup" aria-label="Icerik turu">
+          <section class="studio-panel title-panel" aria-label="Yazının bilgileri">
+            <div class="kind-row" role="radiogroup" aria-label="Yazının türü">
               <label class="kind-option"><input type="radio" name="kind" value="makale" checked><span>Makale</span></label>
               <label class="kind-option"><input type="radio" name="kind" value="kitap"><span>Kitap</span></label>
               <label class="kind-option"><input type="radio" name="kind" value="film"><span>Film</span></label>
@@ -89,25 +89,25 @@
                 <input id="slug" name="slug" class="studio-input" type="text" maxlength="96" pattern="[a-z0-9-]*" placeholder="otomatik-olusturulur">
               </label>
               <label>
-                Yayin zamani
+                Ne zaman yayınlansın
                 <input name="published_at" class="studio-input" type="datetime-local">
               </label>
             </div>
             <label>
-              Ozet
-              <textarea name="summary" class="studio-input summary-input" rows="3" maxlength="320" placeholder="Okuyucunun listede gorecegi kisa ozet"></textarea>
+              Özet
+              <textarea name="summary" class="studio-input summary-input" rows="3" maxlength="320" placeholder="Listede görünecek kısa özet"></textarea>
             </label>
             <label>
               Etiketler
-              <input name="tags" class="studio-input" type="text" maxlength="160" placeholder="virgulle ayir - en fazla 6">
+              <input name="tags" class="studio-input" type="text" maxlength="160" placeholder="virgülle ayır, en fazla 6">
             </label>
 
             <div id="kunyeKitap" class="kunye-set" role="group" aria-labelledby="kunyeKitapBaslik" hidden>
-              <p id="kunyeKitapBaslik" class="kunye-baslik">Kitap kunyesi</p>
+              <p id="kunyeKitapBaslik" class="kunye-baslik">Kitap bilgileri</p>
               <div class="kunye-grid">
                 <label>Yazar<input name="meta_yazar" class="studio-input" type="text" maxlength="120"></label>
-                <label>Ceviri<input name="meta_cevirmen" class="studio-input" type="text" maxlength="120"></label>
-                <label>Yil<input name="meta_kitap_yil" class="studio-input" type="number" min="0" max="2100"></label>
+                <label>Çeviri<input name="meta_cevirmen" class="studio-input" type="text" maxlength="120"></label>
+                <label>Yıl<input name="meta_kitap_yil" class="studio-input" type="number" min="0" max="2100"></label>
                 <label>Sayfa<input name="meta_sayfa" class="studio-input" type="number" min="0" max="20000"></label>
                 <label>Puan (0-10)<input name="meta_kitap_puan" class="studio-input" type="number" min="0" max="10" step="0.5"></label>
                 <label>Kapak URL<input name="meta_kapak" class="studio-input" type="text" maxlength="200" placeholder="/assets/img/..."></label>
@@ -115,51 +115,51 @@
             </div>
 
             <div id="kunyeFilm" class="kunye-set" role="group" aria-labelledby="kunyeFilmBaslik" hidden>
-              <p id="kunyeFilmBaslik" class="kunye-baslik">Film kunyesi</p>
+              <p id="kunyeFilmBaslik" class="kunye-baslik">Film bilgileri</p>
               <div class="kunye-grid">
-                <label>Yonetmen<input name="meta_yonetmen" class="studio-input" type="text" maxlength="120"></label>
-                <label>Ulke<input name="meta_ulke" class="studio-input" type="text" maxlength="120"></label>
-                <label>Yil<input name="meta_film_yil" class="studio-input" type="number" min="0" max="2100"></label>
-                <label>Sure (dk)<input name="meta_sure" class="studio-input" type="number" min="0" max="1000"></label>
+                <label>Yönetmen<input name="meta_yonetmen" class="studio-input" type="text" maxlength="120"></label>
+                <label>Ülke<input name="meta_ulke" class="studio-input" type="text" maxlength="120"></label>
+                <label>Yıl<input name="meta_film_yil" class="studio-input" type="number" min="0" max="2100"></label>
+                <label>Süre (dk)<input name="meta_sure" class="studio-input" type="number" min="0" max="1000"></label>
                 <label>Puan (0-10)<input name="meta_film_puan" class="studio-input" type="number" min="0" max="10" step="0.5"></label>
-                <label>Afis URL<input name="meta_afis" class="studio-input" type="text" maxlength="200" placeholder="/assets/img/..."></label>
+                <label>Afiş URL<input name="meta_afis" class="studio-input" type="text" maxlength="200" placeholder="/assets/img/..."></label>
               </div>
             </div>
           </section>
 
-          <section class="studio-panel composer-panel" aria-label="Makale editoru">
-            <div class="composer-toolbar" aria-label="Bicimlendirme araclari">
-              <button class="tool-btn" type="button" data-command="formatBlock" data-value="h2" title="Bolum basligi">H2</button>
-              <button class="tool-btn" type="button" data-command="formatBlock" data-value="h3" title="Alt baslik">H3</button>
-              <button class="tool-btn" type="button" data-command="bold" title="Kalin">B</button>
-              <button class="tool-btn" type="button" data-command="italic" title="Italik">I</button>
-              <button class="tool-btn" type="button" data-command="formatBlock" data-value="blockquote" title="Alinti">"</button>
+          <section class="studio-panel composer-panel" aria-label="Yazı alanı">
+            <div class="composer-toolbar" aria-label="Biçim düğmeleri">
+              <button class="tool-btn" type="button" data-command="formatBlock" data-value="h2" title="Bölüm başlığı">H2</button>
+              <button class="tool-btn" type="button" data-command="formatBlock" data-value="h3" title="Alt başlık">H3</button>
+              <button class="tool-btn" type="button" data-command="bold" title="Kalın">B</button>
+              <button class="tool-btn" type="button" data-command="italic" title="İtalik">I</button>
+              <button class="tool-btn" type="button" data-command="formatBlock" data-value="blockquote" title="Alıntı">"</button>
               <button class="tool-btn" type="button" data-command="insertUnorderedList" title="Liste">•</button>
-              <button class="tool-btn" type="button" data-insert="link" title="Link">↗</button>
-              <button class="tool-btn" type="button" data-insert="image" title="Gorsel">□</button>
+              <button class="tool-btn" type="button" data-insert="link" title="Bağlantı">↗</button>
+              <button class="tool-btn" type="button" data-insert="image" title="Görsel">□</button>
               <button class="tool-btn" type="button" data-insert="video" title="Video">▶</button>
-              <button class="tool-btn" type="button" data-command="removeFormat" title="Format temizle">Tx</button>
+              <button class="tool-btn" type="button" data-command="removeFormat" title="Biçimi temizle">Tx</button>
             </div>
 
-            <div id="visualEditor" class="visual-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Makale icerigi" data-placeholder="Buraya yazmaya baslayin. Baslik, gorsel, video ve alintilar editor araclarindan eklenebilir."></div>
+            <div id="visualEditor" class="visual-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Yazının içeriği" data-placeholder="Buraya yazmaya başla. Başlık, görsel, video ve alıntıları üstteki araçlarla ekleyebilirsin."></div>
 
             <footer class="editor-stats">
               <span id="wordCount">0 kelime</span>
               <span id="readTime">~1 dk okuma</span>
-              <span id="dirtyState">Degisiklik yok</span>
+              <span id="dirtyState">Değişiklik yok</span>
             </footer>
           </section>
         </form>
 
-        <aside class="studio-inspector" aria-label="Yayin ayarlari">
+        <aside class="studio-inspector" aria-label="Yayın ayarları">
           <section class="studio-panel inspector-card">
-            <h2>Yayin</h2>
+            <h2>Yayın</h2>
             <label>
               Durum
               <select name="status" form="articleForm" class="studio-input">
                 <option value="draft">Taslak</option>
-                <option value="published">Yayinda</option>
-                <option value="archived">Arsiv</option>
+                <option value="published">Yayında</option>
+                <option value="archived">Arşivde</option>
               </select>
             </label>
             <div class="publish-actions">
@@ -169,23 +169,23 @@
           </section>
 
           <section class="studio-panel inspector-card">
-            <h2>Icerik Aktar</h2>
+            <h2>Dosyadan Aktar</h2>
             <label class="file-import-label">
-              Dosya sec
+              Dosya seç
               <input id="articleImportFile" type="file" accept=".txt,.md,.markdown,.html,.htm,.docx,.pdf,text/plain,text/markdown,text/html,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
             </label>
             <div class="import-actions">
-              <button id="pasteAsMarkdown" class="btn" type="button">Markdown Yapistir</button>
-              <button id="cleanHtml" class="btn" type="button">Icerigi Temizle</button>
+              <button id="pasteAsMarkdown" class="btn" type="button">Markdown Yapıştır</button>
+              <button id="cleanHtml" class="btn" type="button">İçeriği Temizle</button>
             </div>
-            <p id="importStatus" class="editor-helper" aria-live="polite">TXT, Markdown, HTML, DOCX ve metin tabanli PDF aktarimi desteklenir.</p>
+            <p id="importStatus" class="editor-helper" aria-live="polite">TXT, Markdown, HTML, DOCX ve içinde metin olan PDF dosyaları aktarılabilir.</p>
           </section>
 
           <section class="studio-panel inspector-card">
-            <h2>Canli Onizleme</h2>
+            <h2>Önizleme</h2>
             <div class="preview-frame studio-preview">
               <div id="articlePreview" class="reader-content">
-                <p>Onizleme burada gorunur.</p>
+                <p>Önizleme burada görünür.</p>
               </div>
             </div>
           </section>
@@ -199,8 +199,8 @@
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/articles.js?v=12" defer></script>
-  <script src="/assets/js/admin.js?v=40" defer></script>
+  <script src="/assets/js/articles.js?v=13" defer></script>
+  <script src="/assets/js/admin.js?v=41" defer></script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌‌​​​‌‌​​​‌​​‌‌​​‌‌​‌​​​‌​​​‌​​​‌​​​‌​​​‌​​​‌​​​‌​​​‌​​​​‌‌​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>
   <script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/origin-beacon.js?v=1"></script>

@@ -155,15 +155,15 @@
       kart.hidden = true;
       kart.setAttribute('aria-hidden', 'true');   // yardimci teknoloji icin gurultu degil
       kart.innerHTML =
-        '<div class="pulse-card-bar">TERMINALDE NE VAR</div>' +
+        '<div class="pulse-card-bar">TERMİNALDE NE VAR</div>' +
         '<dl class="pulse-card-list">' +
-        `<div><dt>yazilabilir</dt><dd>${tr(n.yazilabilir)}</dd></div>` +
+        `<div><dt>yazabileceğin</dt><dd>${tr(n.yazilabilir)}</dd></div>` +
         `<div><dt>oyun komutu</dt><dd>${tr(n.oyunKomut)}</dd></div>` +
-        `<div><dt>okkam bulmacasi</dt><dd>${tr(o.bulmaca || 0)}</dd></div>` +
-        `<div><dt>sozluk terimi</dt><dd>${tr(n.sozlukTerim)}</dd></div>` +
+        `<div><dt>okkam bulmacası</dt><dd>${tr(o.bulmaca || 0)}</dd></div>` +
+        `<div><dt>sözlükteki terim</dt><dd>${tr(n.sozlukTerim)}</dd></div>` +
         '</dl>' +
         '<canvas class="pulse-card-grid"></canvas>' +
-        `<p class="pulse-card-foot">${tr(n.komut)} komut · ${tr(n.takmaAd)} takma ad</p>`;
+        `<p class="pulse-card-foot">${tr(n.komut)} komut · ${tr(n.takmaAd)} farklı yazılış</p>`;
       buton.parentElement.appendChild(kart);
 
       const cv = kart.querySelector('.pulse-card-grid');
@@ -229,7 +229,7 @@
       sarmal.setAttribute('role', 'button');
       sarmal.setAttribute('tabindex', '0');
       sarmal.setAttribute('aria-label',
-        `${toplam} commit, ${eras.length} donem — terminalde tabaka komutunu calistir`);
+        `${toplam} değişiklik, ${eras.length} dönem. Terminalde tabaka komutunu çalıştır`);
       yuva.insertAdjacentElement('afterend', sarmal);
 
       const cv = sarmal.querySelector('.pulse-strip-canvas');
@@ -261,7 +261,7 @@
       const donemAdi = (oran) => {
         const d = Math.floor(oran * toplam);
         let a = 0;
-        for (const e of eras) { a += e.n; if (d < a) return `${e.ad} · ${e.n} commit`; }
+        for (const e of eras) { a += e.n; if (d < a) return `${e.ad} · ${e.n} değişiklik`; }
         return eras[eras.length - 1].ad;
       };
       const uzerinde = (event) => {
@@ -364,9 +364,9 @@
       sarmal.innerHTML =
         '<canvas class="pulse-workshop-canvas"></canvas>' +
         `<span class="pulse-workshop-text">${tr(aday)} aday · ${tr(elenen)} elendi · ` +
-        `<b>${tr(acik)}</b> acik</span>`;
+        `<b>${tr(acik)}</b> çözülmeyi bekliyor</span>`;
       sarmal.setAttribute('aria-label',
-        `Atolye: ${aday} adaydan ${elenen} elendi, ${acik} acik meydan okuma kaldi`);
+        `Atölye: ${aday} adaydan ${elenen} elendi, ${acik} bulmaca çözülmeyi bekliyor`);
       yuva.insertAdjacentElement('afterend', sarmal);
 
       const cv = sarmal.querySelector('.pulse-workshop-canvas');
@@ -483,10 +483,10 @@
       sarmal.className = 'pulse-visits';
       sarmal.innerHTML =
         '<canvas class="pulse-visits-canvas"></canvas>' +
-        `<span class="pulse-visits-text">${tr(toplam)} sayfa açılışı · ` +
+        `<span class="pulse-visits-text">${tr(toplam)} sayfa açıldı · ` +
         `<b>${acikGun}</b>/30 gün</span>`;
       sarmal.setAttribute('aria-label',
-        `Son 30 gunde ${toplam} sayfa acilisi, ${acikGun} gun hareketli`);
+        `Son 30 günde ${toplam} sayfa açıldı, ${acikGun} günde ziyaretçi vardı`);
       yuva.insertAdjacentElement('afterend', sarmal);
 
       const cv = sarmal.querySelector('.pulse-visits-canvas');

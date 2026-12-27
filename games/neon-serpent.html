@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Neon Serpent | Convivium</title>
-  <meta name="description" content="Neon ızgarada klasik yılan: sinyalleri topla, ızgarayı aşma, skorunu Convivium tablosuna yaz.">
+  <meta name="description" content="Bildiğin yılan oyununun neon hâli. Sinyalleri topla, duvara çarpma, puanını tabloya yazdır.">
   <meta name="author" content="Ersin Binal">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ersinbinal.github.io/games/neon-serpent.html">
@@ -25,7 +25,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Neon Serpent | Convivium">
-  <meta property="og:description" content="Neon ızgarada klasik yılan; skor tablosu Supabase'te.">
+  <meta property="og:description" content="Bildiğin yılan oyununun neon hâli. Puanın tabloya yazılır.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/games/neon-serpent.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Neon Serpent | Convivium">
-  <meta name="twitter:description" content="Neon ızgarada klasik yılan; skor tablosu Supabase'te.">
+  <meta name="twitter:description" content="Bildiğin yılan oyununun neon hâli. Puanın tabloya yazılır.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <!-- PWA -->
@@ -45,7 +45,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="neon-serpent" data-item-type="game" data-item-title="Neon Serpent"></script>
+  <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="neon-serpent" data-item-type="game" data-item-title="Neon Serpent"></script>
 
   <style>
     :root {
@@ -142,11 +142,11 @@
 <body>
   <header class="bar">
     <a href="/">&larr; Convivium</a>
-    <span class="score" id="score" aria-live="polite">SKOR 0</span>
+    <span class="score" id="score" aria-live="polite">PUAN 0</span>
     <span class="best" id="best">EN İYİ 0</span>
     <button class="neo" id="mute" type="button" style="padding:4px 10px;min-height:30px;font-size:0.66rem" aria-pressed="false">ses açık</button>
   </header>
-  <noscript><p class="hint" style="text-align:center">Bu oyun JavaScript gerektirir.</p></noscript>
+  <noscript><p class="hint" style="text-align:center">Bu oyun için JavaScript gerekiyor.</p></noscript>
 
   <main id="stage" aria-label="Neon Serpent oyun alanı">
     <canvas id="game" width="576" height="576" aria-label="Neon Serpent oyun alanı" role="img"></canvas>
@@ -154,26 +154,26 @@
     <div class="card" id="intro">
       <div>
         <h1>Neon Serpent</h1>
-        <p>Izgaradaki sinyalleri topla, kendi kuyruğuna ve duvara çarpma.
-        Mor <strong>glitch</strong> sinyali kısa süreliğine belirir — bonus puan.
-        Hız, skorunla birlikte artar.</p>
+        <p>Sinyalleri topla, kuyruğuna ve duvara çarpma.
+        Mor <strong>glitch</strong> sinyal kısa süre görünür, daha çok puan verir.
+        Puanın arttıkça hızlanırsın.</p>
         <button class="neo" id="start" type="button">Başlat</button>
-        <p class="hint">yön: ok / WASD / kaydırma · duraklat: P · yeniden: R</p>
+        <p class="hint">yön: ok / WASD / parmağını kaydır · duraklat: P · yeniden: R</p>
       </div>
     </div>
 
     <div class="card is-hidden" id="over">
       <div>
-        <h2 id="over-title">Sinyal kesildi</h2>
-        <p id="over-copy">Yılan kendi izine bastı.</p>
+        <h2 id="over-title">Oyun bitti</h2>
+        <p id="over-copy">Kendi kuyruğuna çarptın.</p>
         <div class="lb" id="lb"></div>
-        <button class="neo" id="again" type="button">Tekrar</button>
+        <button class="neo" id="again" type="button">Yeniden Oyna</button>
         <p class="hint" id="save-note" aria-live="polite"></p>
       </div>
     </div>
 
     <div class="card is-hidden" id="paused">
-      <div><h2>Duraklatıldı</h2><p>Devam etmek için P ya da dokun.</p></div>
+      <div><h2>Duraklatıldı</h2><p>Devam etmek için P'ye bas ya da ekrana dokun.</p></div>
     </div>
   </main>
 
@@ -226,7 +226,7 @@
     try { best = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0; } catch { best = 0; }
     const scoreEl = document.getElementById("score");
     const bestEl = document.getElementById("best");
-    const drawHud = () => { scoreEl.textContent = `SKOR ${score || 0}`; bestEl.textContent = `EN İYİ ${best}`; };
+    const drawHud = () => { scoreEl.textContent = `PUAN ${score || 0}`; bestEl.textContent = `EN İYİ ${best}`; };
     drawHud();
 
     const randCell = () => ({ x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) });
@@ -322,8 +322,8 @@
       clearTimeout(timer);
       if (score > best) { best = score; try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* dolu */ } }
       drawHud();
-      document.getElementById("over-title").textContent = hitWall ? "Izgara sınırı" : "Kendi izine bastın";
-      document.getElementById("over-copy").textContent = `Skor ${score} · uzunluk ${maxLen} · en iyi ${best}`;
+      document.getElementById("over-title").textContent = hitWall ? "Duvara çarptın" : "Kendi kuyruğuna çarptın";
+      document.getElementById("over-copy").textContent = `Puan ${score} · uzunluk ${maxLen} · en iyi ${best}`;
       document.getElementById("over").classList.remove("is-hidden");
       saveScore();
       renderLeaderboard();
@@ -337,7 +337,7 @@
       if (!document.body.classList.contains("auth-granted")) {
         const link = document.createElement("a");
         link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
-        link.textContent = "Skoru kaydetmek için giriş yap";
+        link.textContent = "Puanını kaydetmek için giriş yap";
         note.replaceChildren(link);
         return;
       }
@@ -349,7 +349,7 @@
             duration_seconds: window.ConviviumActivity.getElapsedSeconds?.() || 0,
             best_streak: maxLen
           });
-          note.textContent = "skor tabloya gönderildi";
+          note.textContent = "puanın tabloya yazıldı";
         }
       } catch { note.textContent = ""; }
     }

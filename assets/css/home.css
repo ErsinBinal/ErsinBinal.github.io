@@ -4020,12 +4020,12 @@ body {
 }
 
 .gate-drawer::after {
-  content: 'YAN ROTALAR / PUBLIC';
+  content: 'HERKESE AÇIK';
   top: 58px;
 }
 
 .journey-gate.is-unlocked .gate-drawer::after {
-  content: 'ROTA HAZIR';
+  content: 'AÇIK';
 }
 
 .sealed-gate .gate-drawer::after {

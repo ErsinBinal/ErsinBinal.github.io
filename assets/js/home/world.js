@@ -11,77 +11,77 @@
 
   const ROOMS = deepFreeze({
     '/': {
-      look: 'Convivium ana hattindasin. Dort esik soluk soluk yaniyor: routes, lab, notes, system. Zeminde tek bir cizik isaret var.',
+      look: 'Convivium\'un girişindesin. Önünde dört oda var, kapılarından soluk bir ışık sızıyor: routes, lab, notes, system. Yerde çizilmiş bir işaret var.',
       objects: {
-        'isaret': 'Zemindeki cizik bir glyph. Dikkatle bakinca dort esigin ortak bir merkeze baktigini gosteriyor. Merkez muhurlu: /vault.',
-        'glyph': 'Ayni cizik. /vault adli muhurlu bir duguma isaret ediyor. Onu acan sey notlarin arasinda saklı.'
+        'isaret': 'Yere kazınmış bir işaret. Dikkatli bakınca dört odanın da aynı ortaya baktığını görüyorsun. Ortadaki oda kilitli: /vault.',
+        'glyph': 'Aynı işaret. /vault adlı kilitli odayı gösteriyor. Onu açacak şey notların arasında saklı.'
       }
     },
     '/routes': {
-      look: 'Rotalar esigi. Public sayfalara acilan kapilar burada dizili: home, map, archive, dossier.',
+      look: 'Sayfalar odası. Sitenin sayfalarına buradan geçiliyor: home, map, archive, dossier.',
       objects: {
-        'dossier': 'Yarisi acik bir dosya. Erisim seviyen yukseldikce daha fazla satir okunuyor.'
+        'dossier': 'Yarısı açık bir dosya. Sitede gezdikçe daha fazla satırı okunuyor.'
       }
     },
     '/lab': {
-      look: 'Lab esigi. Oynanabilir deneyler ve companion ritleri burada calisir. Bir kosede pipe reaktoru, yaninda tozlu bir arcade kabini bekliyor.',
+      look: 'Lab. Oyunlar ve araçlar burada. Bir köşede pipe reaktörü, yanında tozlanmış bir oyun makinesi duruyor.',
       objects: {
-        'reactor': 'Pipe reaktoru bekleme modunda. "pipe" yazip coolant hattini cekirdege ulastiran birine /core mühru acilir.',
-        'pipe': 'Reaktorun kontrol paneli. pipe komutu ile coolant bulmacasini baslat; cozersen cekirdek (/core) erisilir olur.',
-        'cabinet': "1986 yapimi bir OUT RUN kabini. Anahtar uzerinde. \"outrun\" yaz, kontagi cevir, sahili tuttur.",
-        'arcade': "Tozlu arcade kabini: OUT RUN '86. \"outrun\" komutu motoru calistirir."
+        'reactor': 'Reaktör beklemede. "pipe" yazıp soğutma suyunu çekirdeğe ulaştıran, /core odasının kilidini açar.',
+        'pipe': 'Reaktörün kontrol paneli. Bulmacayı başlatmak için pipe yaz. Çözersen çekirdeğe (/core) girebilirsin.',
+        'cabinet': "1986\'dan kalma bir OUT RUN makinesi. Anahtarı üstünde. \"outrun\" yaz, kontağı çevir, sahil yoluna çık.",
+        'arcade': "Tozlanmış oyun makinesi: OUT RUN \'86. Motoru çalıştırmak için \"outrun\" yaz."
       }
     },
     '/notes': {
-      look: 'Saha notlari esigi. Alintilar, ritueller ve yarim birakilmis izler. Bir kosede sicacik parlayan bir clue var.',
+      look: 'Notlar odası. Alıntılar, küçük alışkanlıklar, yarım kalmış yazılar. Bir köşede ışıldayan bir clue var.',
       objects: {
-        'clues': 'Notlarin arasinda kucuk, sicak bir parca: bir shard. Almak icin: take shard.',
-        'ritual': 'Tekrarlanan kucuk bir jest. Her tekrar bir ritmi pekistirir.'
+        'clues': 'Notların arasında küçük, sıcacık bir parça: bir shard. Almak için: take shard.',
+        'ritual': 'Her gün tekrarlanan küçük bir hareket. Tekrarladıkça alışkanlık oluyor.'
       },
       grants: { item: 'shard' }
     },
     '/system': {
-      look: 'Sistem esigi. whoami, uptime, memory, power. Soguk ve duzenli.',
+      look: 'Sistem odası. whoami, uptime, memory, power. Serin ve düzenli.',
       objects: {
-        'memory': 'Bellek haritasi. 0400: companion bus satiri yeni acilmis gibi titreseyor.'
+        'memory': 'Bellek haritası. 0400 numaralı satır yeni açılmış gibi titriyor.'
       }
     },
     '/vault': {
-      look: 'Kasa. Muhur cozuldu. Iceride tek satir var: "Arayuz, dusunme bicimini degistiren kucuk bir sistemdir." Convivium burada baslar.',
+      look: 'Kasa. Kilidi açtın. İçeride tek bir satır var: "Bir ekran, düşünme biçimimizi değiştirebilir." Convivium bu cümleyle başladı.',
       locked: true,
       key: 'shard',
       objects: {
-        'satir': 'Kurucu cumle. Ilk iz tamamlandi; terminal bunu hatirlayacak.'
+        'satir': 'Sitenin çıkış cümlesi. İlk izi tamamladın, terminal bunu unutmayacak.'
       }
     },
     '/core': {
-      look: 'Cekirdek. Coolant hatti kilitlendi, sicaklik dustu. Burasi sitenin nabzi: her deney, her route buradan beslenir. Duvarda bir gunluk asili.',
+      look: 'Çekirdek. Soğutma hattı oturdu, sıcaklık düştü. Sitenin kalbi burada atıyor. Duvarda bir günlük asılı.',
       locked: true,
       key: 'coolant',
       objects: {
-        'cekirdek': 'Soguyan cekirdek. Reaktoru sen soguttun; ikinci iz tamamlandi.',
-        'gunluk': 'Gunluk: "Bir sistemi anlamak, onu soguk tutabilmektir." Notun altinda: "shard ile coolant bir araya gelince yol acilir."'
+        'cekirdek': 'Çekirdek soğuyor. Reaktörü sen soğuttun, ikinci izi de tamamladın.',
+        'gunluk': 'Günlükte şöyle yazıyor: "Bir sistemi anlıyorsan onu serin tutmayı da bilirsin." Altına bir not düşülmüş: "shard ile coolant bir araya gelince yol açılır."'
       }
     },
     '/atlas': {
-      look: 'Atlas. Convivium\'un gizli haritasi: tum esikler, tum izler tek bir desende. Burayi yalnizca iki izi de tamamlayip prizmayi doku biri gorur.',
+      look: 'Atlas. Convivium\'un gizli haritası. Bütün odalar ve bütün izler tek bir desende birleşiyor. Burayı yalnızca iki izi de tamamlayıp prizmayı döken görür.',
       locked: true,
       key: 'prism',
       objects: {
-        'harita': 'Butun rotalarin ortak deseni. Artik kabugu sen de okuyabiliyorsun.',
-        'imza': 'Kosede tek satir: "Burayi gormus biri artik bir ARCHITECT\'tir. Convivium senin de evindir."'
+        'harita': 'Bütün yolları birleştiren desen. Artık sen de okuyabiliyorsun.',
+        'imza': 'Köşede tek bir satır: "Burayı gördüysen artık bir ARCHITECT\'sin. Convivium senin de evin."'
       }
     }
   });
 
   const ROOM_TITLES = Object.freeze({
-    '/': 'Ana Hat',
-    '/routes': 'Rotalar',
+    '/': 'Giriş',
+    '/routes': 'Sayfalar',
     '/lab': 'Laboratuvar',
-    '/notes': 'Saha Notlari',
+    '/notes': 'Kısa Notlar',
     '/system': 'Sistem',
     '/vault': 'Kasa',
-    '/core': 'Cekirdek',
+    '/core': 'Çekirdek',
     '/atlas': 'Atlas'
   });
 
@@ -167,22 +167,22 @@
       const inv = new Set(inventory());
       const unlocked = new Set(unlockedRooms());
       if (!unlocked.has('/vault')) {
-        if (!inv.has('shard')) return "notes odasina gir (cd notes), 'clue'yu incele ve shard'i al";
-        return "shard'in var -> 'unlock vault' ile kasayi ac, sonra cd vault";
+        if (!inv.has('shard')) return "notes odasına gir (cd notes), 'clue'ya bak ve shard'ı al";
+        return "shard'ın var -> 'unlock vault' ile kasayı aç, sonra cd vault";
       }
-      if (!unlocked.has('/core')) return 'lab odasina gir (cd lab), pipe bulmacasini coz -> cekirdek acilir';
+      if (!unlocked.has('/core')) return 'lab odasına gir (cd lab), pipe bulmacasını çöz -> çekirdek açılır';
       if (!unlocked.has('/atlas')) {
-        if (!inv.has('prism')) return "cekirdekteki coolant'i shard ile birlestir: use shard on coolant -> prizma";
-        return "prizman var -> 'unlock atlas' ile son odayi ac, sonra cd atlas";
+        if (!inv.has('prism')) return "çekirdekteki coolant'ı shard ile birleştir: use shard on coolant -> prizma";
+        return "prizman var -> 'unlock atlas' ile son odayı aç, sonra cd atlas";
       }
-      return 'her sey tamam. ARCHITECT. wall ile iz birak, daily ile gunun sinyali.';
+      return 'hepsini bitirdin, ARCHITECT. wall\'a izini bırak, daily ile günün sözüne bak.';
     };
 
     const rankTitle = () => {
       const unlocked = new Set(unlockedRooms());
       if (unlocked.has('/atlas')) return 'ARCHITECT';
       const done = (unlocked.has('/vault') ? 1 : 0) + (unlocked.has('/core') ? 1 : 0);
-      return done >= 2 ? 'KEEPER' : done === 1 ? 'INITIATE' : 'GEZGIN';
+      return done >= 2 ? 'KEEPER' : done === 1 ? 'INITIATE' : 'GEZGİN';
     };
 
     const prodosPath = (path) => path === '/' ? '/CONVIVIUM' : `/CONVIVIUM${path.toUpperCase()}`;
@@ -190,15 +190,15 @@
 
     // Oda isimlerine duz-dil aciklama (onramp: kullanici tahmin etmesin).
     const ROOM_GLOSS = {
-      '/': 'ana hat', '/routes': 'sayfalar', '/lab': 'oyunlar', '/notes': 'saha notlari',
-      '/system': 'sistem araclari', '/net': 'ag bulmacasi', '/ruins': 'kalintilar',
-      '/core': 'cekirdek', '/vault': 'kasa', '/atlas': 'gizli harita'
+      '/': 'giriş', '/routes': 'sayfalar', '/lab': 'oyunlar', '/notes': 'kısa notlar',
+      '/system': 'sistem araçları', '/net': 'ağ bulmacası', '/ruins': 'kalıntılar',
+      '/core': 'çekirdek', '/vault': 'kasa', '/atlas': 'gizli harita'
     };
 
     const roomPanel = (path) => {
       const room = getRoom(path);
       if (!room) return `?NO SUCH VOLUME: ${path}`;
-      const title = (roomTitles[path] || path).toUpperCase();
+      const title = (roomTitles[path] || path).toLocaleUpperCase('tr-TR');
       const objects = Object.keys(room.objects || {});
       const inv = inventory();
       const unlocked = new Set(unlockedRooms());
@@ -222,16 +222,16 @@
       lines.push(`  ${title}  ::  ${rankTitle()}`);
       lines.push(`  ${room.look}`);
       lines.push('');
-      lines.push(`  ${padField('SIRADAKI')}${currentObjective()}`);
-      lines.push(`  ${padField('GIT')}${open.join('  ·  ')}`);
+      lines.push(`  ${padField('SIRADA')}${currentObjective()}`);
+      lines.push(`  ${padField('GİT')}${open.join('  ·  ')}`);
       const tail = [];
       if (locked.length) tail.push(`kilitli: ${locked.join(' · ')}`);
-      tail.push('tam liste: map');
+      tail.push('hepsi: map');
       lines.push(`  ${padField('')}${tail.join('   ·   ')}`);
-      if (objects.length) lines.push(`  ${padField('BAK')}${objects.join(' · ')}   (examine <sey>)`);
-      lines.push(`  ${padField('CANTA')}${inv.length ? inv.join(' · ') : '(bos)'}`);
+      if (objects.length) lines.push(`  ${padField('BAK')}${objects.join(' · ')}   (yakından bakmak için: examine <sey>)`);
+      lines.push(`  ${padField('ÇANTA')}${inv.length ? inv.join(' · ') : '(boş)'}`);
       lines.push('');
-      lines.push('  kaybolursan: basla · yardim: help');
+      lines.push('  yolunu kaybedersen: basla · yardım: help');
       lines.push(']');
       return lines.join('\n');
     };
@@ -247,17 +247,17 @@
 
     const examine = (target = '') => {
       const room = getCurrentRoom();
-      if (!room) return 'examine: burada inceleyecek bir sey yok.';
-      if (!target.trim()) return 'examine: usage examine <nesne> (once look yaz).';
+      if (!room) return 'examine: burada bakılacak bir şey yok.';
+      if (!target.trim()) return 'examine: usage examine <nesne> (önce look yaz).';
       const key = roomObjectKey(room, target);
-      if (!key) return `examine: "${target}" burada yok. look ile etrafa bak.`;
+      if (!key) return `examine: "${target}" burada yok. ne olduğunu görmek için look yaz.`;
       return room.objects[key];
     };
 
     const look = (target = '') => {
       const cwd = getCwd();
       const room = getRoom(cwd);
-      if (!room) return `look: ${cwd}: bu esikte gorulecek bir sey yok.`;
+      if (!room) return `look: ${cwd}: bu odada görülecek bir şey yok.`;
       if (target.trim()) return examine(target);
       if (!discoveredRooms().includes(cwd)) onDiscoverRoom(cwd);
       return roomPanel(cwd);

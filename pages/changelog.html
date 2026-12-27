@@ -13,8 +13,8 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-792B517A">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Son Sinyaller | Convivium</title>
-    <meta name="description" content="Convivium sitesine eklenen yeni özellikler, oyunlar ve deneyler. Sitenin değişim günlüğü.">
+    <title>Yenilikler | Convivium</title>
+    <meta name="description" content="Siteye eklenen özellikler, oyunlar ve denemeler.">
     <meta name="author" content="Ersin Binal">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ersinbinal.github.io/pages/changelog.html">
@@ -25,8 +25,8 @@
 
     <!-- OpenGraph Meta Tags -->
     <meta property="og:site_name" content="Convivium">
-    <meta property="og:title" content="Son Sinyaller | Convivium">
-    <meta property="og:description" content="Siteye eklenen yeni özellikler, oyunlar ve deneyler.">
+    <meta property="og:title" content="Yenilikler | Convivium">
+    <meta property="og:description" content="Siteye eklenen özellikler, oyunlar ve denemeler.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ersinbinal.github.io/pages/changelog.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,8 +34,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Son Sinyaller | Convivium">
-    <meta name="twitter:description" content="Siteye eklenen yeni özellikler, oyunlar ve deneyler.">
+    <meta name="twitter:title" content="Yenilikler | Convivium">
+    <meta name="twitter:description" content="Siteye eklenen özellikler, oyunlar ve denemeler.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
@@ -149,14 +149,13 @@
 </head>
 <body>
     <main class="wrap">
-        <a class="back-link" href="/">&larr; ana terminale don</a>
+        <a class="back-link" href="/">&larr; ana sayfaya dön</a>
 
         <header>
-            <h1>son sinyaller</h1>
-            <p>Convivium surekli evrilen bir web laboratuvari. Bu sayfa siteye dusen
-            yeni ozellikleri, oyunlari ve deneyleri kronolojik olarak listeler.
-            Ana terminalde <strong>changelog</strong> yazarak da buraya ulasabilirsin.
-            Abone olmak icin: <a href="/signals.xml">RSS feed &rarr;</a></p>
+            <h1>yenilikler</h1>
+            <p>Siteye yeni ne geldiyse burada, en yenisi en üstte.
+            Terminalde <strong>changelog</strong> yazarak da buraya gelebilirsin.
+            Yenilikleri takip etmek için: <a href="/signals.xml">RSS feed &rarr;</a></p>
         </header>
 
         <article class="entry">
@@ -271,663 +270,661 @@
         </article>
         <article class="entry">
             <time datetime="2026-09-27">2026-09-27</time><span class="tag">sistem</span>
-            <h2>Sizmis sifre kontrolu</h2>
-            <p>Supabase'in leaked-password korumasi Pro plana kilitli. Ayni isi HaveIBeenPwned'in ucretsiz Pwned Passwords API'siyle kendimiz yapiyoruz. Sifre hicbir yere gitmiyor: tarayici SHA-1 ozetini KENDI hesapliyor ve yalnizca ilk 5 hex karakterini gonderiyor. Bes karakter 1.048.576 kovadan biri demek; icinde yaklasik 800 ozet var, hangisi oldugu anlasilmiyor. Eslestirme yine tarayicida yapiliyor. Ne sifre ne tam ozet disari cikiyor — bir test bunu dogruluyor: giden her istekte yalniz bes hex karakter var. Istek HIBP'ye DOGRUDAN degil Cloudflare Worker uzerinden gidiyor; boylece ziyaretcinin IP'si ucuncu tarafa ulasmiyor ve tarayicinin CSP'sine ucuncu bir host eklemek gerekmiyor. Worker yaniti Add-Padding ile istiyor: padding olmadan yanit BOYUTU tek basina bilgi sizdirir. Kontrol arizada ACIK kalir — Worker kapaliysa, baglanti yoksa veya zaman asimina ugrarsa kayit ENGELLENMEZ; bu bir ek katman, kapinin kendisi degil. Yazarken 700 ms sessizlikten sonra uyariyor, gonderirken engelliyor; politika kurallari saglanmadan ag istegi hic atilmiyor. Ilginc olan su: bes politika kurali da yesil olan bir sifre yine de milyonlarca kez sizmis olabiliyor — kurallarin yakalayamadigi sey tam olarak bu.</p>
+            <h2>Sızmış şifre kontrolü</h2>
+            <p>Supabase'in leaked-password koruması Pro plana kilitli. Aynı işi HaveIBeenPwned'in ücretsiz Pwned Passwords API'siyle kendimiz yapıyoruz. Şifre hiçbir yere gitmiyor: tarayıcı SHA-1 özetini KENDİ hesaplıyor ve yalnızca ilk 5 hex karakterini gönderiyor. Beş karakter 1.048.576 kovadan biri demek; içinde yaklaşık 800 özet var, hangisi olduğu anlaşılmıyor. Eşleştirme yine tarayıcıda yapılıyor. Ne şifre ne tam özet dışarı çıkıyor — bir test bunu doğruluyor: giden her istekte yalnız beş hex karakter var. İstek HIBP'ye DOĞRUDAN değil Cloudflare Worker üzerinden gidiyor; böylece ziyaretçinin IP'si üçüncü tarafa ulaşmıyor ve tarayıcının CSP'sine üçüncü bir host eklemek gerekmiyor. Worker yanıtı Add-Padding ile istiyor: padding olmadan yanıt BOYUTU tek başına bilgi sızdırır. Kontrol arızada AÇIK kalır — Worker kapalıysa, bağlantı yoksa veya zaman aşımına uğrarsa kayıt ENGELLENMEZ; bu bir ek katman, kapının kendisi değil. Yazarken 700 ms sessizlikten sonra uyarıyor, gönderirken engelliyor; politika kuralları sağlanmadan ağ isteği hiç atılmıyor. İlginç olan şu: beş politika kuralı da yeşil olan bir şifre yine de milyonlarca kez sızmış olabiliyor — kuralların yakalayamadığı şey tam olarak bu.</p>
         </article>
         <article class="entry">
             <time datetime="2026-09-21">2026-09-21</time><span class="tag">sistem</span>
-            <h2>Yorumlar acildi</h2>
-            <p>Kalici adres sayfalarina ziyaretci yorumlari geldi. Supabase SDK'si KULLANILMADI: SDK jsDelivr'dan geliyor ve bu sayfaya baglamak CSP'ye ucuncu taraf bir script kaynagi eklemek demekti. Sayfanin SDK'dan ihtiyaci olan sey iki RPC cagrisi; onlari fetch ile yapmak 220 satir. Boylece CSP script-src 'self' kaliyor — inline yok, ucuncu taraf yok. Yorum adasi ILERLEYICI bir katman: sayfa JS olmadan da tam render oluyor, ada yuklenmezse yalniz yorumlar gorunmez, yazi degil. Yazma tabloya degil hiz sinirli fonksiyona gidiyor (10 dakikada 5, gunde 30) ve ziyaretci metni textContent ile basiliyor, HTML olarak asla yorumlanmiyor. Site oturumu sessionStorage'da tutuldugu icin paylasilan bir baglantiyla yeni sekmede gelen kisi oturumsuzdur: yorumlari okur, yazmak icin giris yapar — bunu gizlemiyoruz, arayuzde soyluyoruz. Bu arada eski bir hata da cikti: permalink sayfalari components.css cekmedigi icin .btn butonlari tarayici varsayilani olarak kaliyordu. Surum artik sablona YAZILMIYOR, her uretimde okuma odasinin HTML'inden turetiliyor — o an dogru olan bir sayi ilk bump'ta yalan olurdu. On uc uctan uca test eklendi.</p>
+            <h2>Yorumlar açıldı</h2>
+            <p>Kalıcı adres sayfalarına ziyaretçi yorumları geldi. Supabase SDK'sı KULLANILMADI: SDK jsDelivr'dan geliyor ve bu sayfaya bağlamak CSP'ye üçüncü taraf bir script kaynağı eklemek demekti. Sayfanın SDK'dan ihtiyacı olan şey iki RPC çağrısı; onları fetch ile yapmak 220 satır. Böylece CSP script-src 'self' kalıyor — inline yok, üçüncü taraf yok. Yorum adası İLERLEYİCİ bir katman: sayfa JS olmadan da tam render oluyor, ada yüklenmezse yalnız yorumlar görünmez, yazı değil. Yazma tabloya değil hız sınırlı fonksiyona gidiyor (10 dakikada 5, günde 30) ve ziyaretçi metni textContent ile basılıyor, HTML olarak asla yorumlanmıyor. Site oturumu sessionStorage'da tutulduğu için paylaşılan bir bağlantıyla yeni sekmede gelen kişi oturumsuzdur: yorumları okur, yazmak için giriş yapar — bunu gizlemiyoruz, arayüzde söylüyoruz. Bu arada eski bir hata da çıktı: permalink sayfaları components.css çekmediği için .btn butonları tarayıcı varsayılanı olarak kalıyordu. Sürüm artık şablona YAZILMIYOR, her üretimde okuma odasının HTML'inden türetiliyor — o an doğru olan bir sayı ilk bump'ta yalan olurdu. On üç uçtan uca test eklendi.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-21">2026-09-21</time><span class="tag">arayuz</span>
-            <h2>Okuma odasi dort mercek kazandi</h2>
-            <p>Makaleler sayfasi artik yalniz makale tasimadigi icin adi Okuma Odasi oldu; adresi degismedi. Ust satira kategori menusu geldi: Tumu, Makaleler, Kitaplar, Filmler, Karalamalar. Menu yalniz DOLU turleri gosteriyor — bos bir Filmler sekmesi bir vaat degil hayal kirikligidir, icerik gelince kendiliginden beliriyor. Her sekmede sayi var cunku bu sitede hicbir sey sadece etiket degil, olculuyor. Kitap ve film satirlarinda konu degil KUNYE okunuyor: Ozdemir Asaf / 1978 / 9 uzerinden 10. Puan bir sayi degil olcu — rakamin yaninda uzunluk olarak da goruluyor. Karalamalar baslik listesi DEGIL akis: basligi yok, ozeti yok, okunacak sey metnin kendisi; kartlar kronolojik akiyor ve her birinin kendi kalici adresi var. Konu cipleri artik secili turun icinde uretiliyor, tek konu kaldiginda gizleniyor: kitaplara bakarken makale konularini gostermek yanlis bir harita cizer. Devam rotalari da once ayni turden geliyor — bir karalamanin ardindan film onermek okuma akisini bozuyordu. Paylas baglantisi artik sayfa ici capa degil yazinin kendi adresi. Yedi uctan uca test eklendi: menu, suzgec, kunye, akis gorunumu ve kalici adres.</p>
-        </article>
-        <article class="entry">
-            <time datetime="2026-09-21">2026-09-21</time><span class="tag">sistem</span>
-            <h2>Icerik dort ture acildi</h2>
-            <p>Makaleler alani tek bir seyi taniyordu: uzun yazi. Artik dort tur var ve dorduda AYNI omurgada: makale, kitap, film, karalama. Ayri tablo acilmadi cunku bunlar ayri bolum degil, ayni omurganin mercekleri — ayri tablo dort sorgu, dort RLS seti ve dort yayin yolu demekti; alti ay sonra biri bayatlardi. Kitap ve film birer degerlendirme, yani bir KONUSU var: yazar, yonetmen, yil, puan, kapak. Bu alanlar meta jsonb'de duruyor, ayri kolonlarda degil — filmin yazari yok, notun ikisi de yok; her tur icin kolon acsak tablo bos kolonla dolardi. Puan sayi degil OLCU: rakamin yaninda uzunluk olarak da okunuyor. Karalama basliksiz olabiliyor ve slug'ini tarihten kendisi uretiyor; baslik zorunlu kalsaydi kisa not yazma surtunmesi geri gelirdi. Ziyaretci yorumlari icin tablo, RLS ve hiz sinirli RPC kuruldu (10 dakikada 5, gunde 30); yazma tabloya degil fonksiyona gidiyor cunku hiz sinirini uygulayacak baska yer yok. Anon okuyabiliyor, yazamiyor, dogrudan INSERT ile RLS'i de atlatamiyor — ucu de canli veritabaninda sinandi. Admin paneli tur secici, etiket alani ve kunye formlariyla geldi; kitap kunyesi film yazarken gorunmuyor.</p>
+            <time datetime="2026-09-21">2026-09-21</time><span class="tag">arayüz</span>
+            <h2>Okuma odası dört mercek kazandı</h2>
+            <p>Makaleler sayfası artık yalnız makale taşımadığı için adı Okuma Odası oldu; adresi değişmedi. Üst satıra kategori menüsü geldi: Tümü, Makaleler, Kitaplar, Filmler, Karalamalar. Menü yalnız DOLU türleri gösteriyor — boş bir Filmler sekmesi bir vaat değil hayal kırıklığıdır, içerik gelince kendiliğinden beliriyor. Her sekmede sayı var çünkü bu sitede hiçbir şey sadece etiket değil, ölçülüyor. Kitap ve film satırlarında konu değil KÜNYE okunuyor: Özdemir Asaf / 1978 / 9 üzerinden 10. Puan bir sayı değil ölçü — rakamın yanında uzunluk olarak da görülüyor. Karalamalar başlık listesi DEĞİL akış: başlığı yok, özeti yok, okunacak şey metnin kendisi; kartlar kronolojik akıyor ve her birinin kendi kalıcı adresi var. Konu çipleri artık seçili türün içinde üretiliyor, tek konu kaldığında gizleniyor: kitaplara bakarken makale konularını göstermek yanlış bir harita çizer. Devam rotaları da önce aynı türden geliyor — bir karalamanın ardından film önermek okuma akışını bozuyordu. Paylaş bağlantısı artık sayfa içi çapa değil yazının kendi adresi. Yedi uçtan uca test eklendi: menü, süzgeç, künye, akış görünümü ve kalıcı adres.</p>
         </article>
         <article class="entry">
             <time datetime="2026-09-21">2026-09-21</time><span class="tag">sistem</span>
-            <h2>Yazilarin artik adresi var</h2>
-            <p>Blogun sorunu tasarim degil adresti. Bugune kadar bir yazinin kendi URL'si yoktu: paylas baglantisi makaleler.html#slug uretiyordu, yani her yazi tek bir sayfanin icindeki bir capaydi. Disaridan link verilemiyor, arama motoru ayri ayri dizine alamiyor, yaziya ozel onizleme gorseli olamiyordu. Artik yayimlanmis her icerik kendi sayfasinda duruyor: /y/&lt;slug&gt;.html — sifir JS, kati CSP (script-src none), surumsuz CSS ve sitemap'e kendiliginden dusen bir girdi. Arkasinda tek bir omurga var: assets/data/icerik.json. Retro okuma odasi da ileride gelecek modern yuzey de ayni veriyi okuyacak; icerik bolunmuyor, yuzey boluniyor. Uzun yazinin yanina kisa not turu geldi, bir de hata duzeldi: slugify yalniz birlesik Turkce harfi taniyordu, macOS'tan yapistirilan ayrisik metinde Otesinde kelimesi o-tesinde diye ikiye boluniyordu.</p>
+            <h2>İçerik dört türe açıldı</h2>
+            <p>Makaleler alanı tek bir şeyi tanıyordu: uzun yazı. Artık dört tür var ve dördü de AYNI omurgada: makale, kitap, film, karalama. Ayrı tablo açılmadı çünkü bunlar ayrı bölüm değil, aynı omurganın mercekleri — ayrı tablo dört sorgu, dört RLS seti ve dört yayın yolu demekti; altı ay sonra biri bayatlardı. Kitap ve film birer değerlendirme, yani bir KONUSU var: yazar, yönetmen, yıl, puan, kapak. Bu alanlar meta jsonb'de duruyor, ayrı kolonlarda değil — filmin yazarı yok, notun ikisi de yok; her tür için kolon açsak tablo boş kolonla dolardı. Puan sayı değil ÖLÇÜ: rakamın yanında uzunluk olarak da okunuyor. Karalama başlıksız olabiliyor ve slug'ini tarihten kendisi üretiyor; başlık zorunlu kalsaydı kısa not yazma sürtünmesi geri gelirdi. Ziyaretçi yorumları için tablo, RLS ve hız sınırlı RPC kuruldu (10 dakikada 5, günde 30); yazma tabloya değil fonksiyona gidiyor çünkü hız sınırını uygulayacak başka yer yok. Anon okuyabiliyor, yazamıyor, doğrudan INSERT ile RLS'i de atlatamıyor — üçü de canlı veritabanında sınandı. Admin paneli tür seçici, etiket alanı ve künye formlarıyla geldi; kitap künyesi film yazarken görünmüyor.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-09">2026-09-09</time><span class="tag">arayuz</span>
-            <h2>Kenar dili siteye yayildi</h2>
-            <p>Kenar dili artik yalniz ana sayfada degil: 22 sayfaya yayildi — makaleler, changelog, arsiv, ozgecmis, oracle, hesap, admin, araclar. Site 34 HTML sayfasindan olusuyor ve yalniz 11i common.css cekiyordu; bu yuzden dil ayri bir dosyaya alindi (kenar.css) ve her sayfaya tek satirla baglandi: tek kaynak, kopya yok. Oyun sayfalari ve ekran koruyuculari bilerek disarida — tam ekran tuval, kendi sanat yonleri var. Ayrica hover tepkisi degisti: donen kenar enerjisi "radar" gibi okunuyordu, kaldirildi. Yerine mekanik bir tepki geldi: uzerine gelince kesik kose ACILIYOR. Donme yok, surekli animasyon yok.</p>
+            <time datetime="2026-09-21">2026-09-21</time><span class="tag">sistem</span>
+            <h2>Yazıların artık adresi var</h2>
+            <p>Blogun sorunu tasarım değil adresti. Bugüne kadar bir yazının kendi URL'si yoktu: paylaş bağlantısı makaleler.html#slug üretiyordu, yani her yazı tek bir sayfanın içindeki bir çapaydı. Dışarıdan link verilemiyor, arama motoru ayrı ayrı dizine alamıyor, yazıya özel önizleme görseli olamıyordu. Artık yayımlanmış her içerik kendi sayfasında duruyor: /y/&lt;slug&gt;.html — sıfır JS, katı CSP (script-src none), sürümsüz CSS ve sitemap'e kendiliğinden düşen bir girdi. Arkasında tek bir omurga var: assets/data/icerik.json. Retro okuma odası da ileride gelecek modern yüzey de aynı veriyi okuyacak; içerik bölünmüyor, yüzey bölünüyor. Uzun yazının yanına kısa not türü geldi, bir de hata düzeldi: slugify yalnız birleşik Türkçe harfi tanıyordu, macOS'tan yapıştırılan ayrışık metinde Ötesinde kelimesi o-tesinde diye ikiye bölünüyordu.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-09">2026-09-09</time><span class="tag">arayuz</span>
+            <time datetime="2026-09-09">2026-09-09</time><span class="tag">arayüz</span>
+            <h2>Kenar dili siteye yayıldı</h2>
+            <p>Kenar dili artık yalnız ana sayfada değil: 22 sayfaya yayıldı — makaleler, changelog, arşiv, özgeçmiş, oracle, hesap, admin, araçlar. Site 34 HTML sayfasından oluşuyor ve yalnız 11'i common.css çekiyordu; bu yüzden dil ayrı bir dosyaya alındı (kenar.css) ve her sayfaya tek satırla bağlandı: tek kaynak, kopya yok. Oyun sayfaları ve ekran koruyucuları bilerek dışarıda — tam ekran tuval, kendi sanat yönleri var. Ayrıca hover tepkisi değişti: dönen kenar enerjisi "radar" gibi okunuyordu, kaldırıldı. Yerine mekanik bir tepki geldi: üzerine gelince kesik köşe AÇILIYOR. Dönme yok, sürekli animasyon yok.</p>
+        </article>
+        <article class="entry">
+            <time datetime="2026-09-09">2026-09-09</time><span class="tag">arayüz</span>
             <h2>Kenar dili</h2>
-            <p>Sitede 74 kenar bildirimi vardi ve hepsi ayni: 1px solid, sifir clip-path. Kenar artik bir uslup degil bir DIL: uzerine basilan seyler (butonlar, kartlar) kesik koseli; izlenen seyler (terminal penceresi, HUD) kose ayracli — kenar cizilmiyor, ima ediliyor; dolasan kenar enerjisi ise yalniz hover ve odakta calisiyor, durgun sayfada sifir animasyon. HUD satirlari tekrarli oldugu icin tam ayrac yerine iki kose aldi: yarim murekkep, ayni okuma. Lab listesindeki 13 satira dokunulmadi — 13 centik yan yana liste gurultusu olurdu.</p>
+            <p>Sitede 74 kenar bildirimi vardı ve hepsi aynı: 1px solid, sıfır clip-path. Kenar artık bir üslup değil bir DİL: üzerine basılan şeyler (butonlar, kartlar) kesik köşeli; izlenen şeyler (terminal penceresi, HUD) köşe ayraçlı — kenar çizilmiyor, ima ediliyor; dolaşan kenar enerjisi ise yalnız hover ve odakta çalışıyor, durgun sayfada sıfır animasyon. HUD satırları tekrarlı olduğu için tam ayraç yerine iki köşe aldı: yarım mürekkep, aynı okuma. Lab listesindeki 13 satıra dokunulmadı — 13 çentik yan yana liste gürültüsü olurdu.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-09">2026-09-09</time><span class="tag">arayuz</span>
-            <h2>Yakindaki ve ziyaret nabzi</h2>
-            <p>Iki canli yuzey daha. YAKINDAKI: HUD un SIGNALS satirinda kucuk bir takimyildizi — her ziyaretci bir nokta, biri girince beliriyor cikinca soniyor. Supabase gercek zamanli presence kanali zaten bagliydi, yalniz metinle gosteriliyordu; artik goruluyor. Sitede baska bir insan yuzunden degisen tek sey bu. ZIYARET NABZI: son 30 gunun gunluk sayfa acilisi. Tek bir buyuk sayi degil SEKIL — cunku olcum gelistirme gunlerinde patliyor ve bunu gizlemek yerine gostermek dogru. Etiket de ziyaretci degil sayfa acilisi: olculen sey tekil insan degil.</p>
+            <time datetime="2026-09-09">2026-09-09</time><span class="tag">arayüz</span>
+            <h2>Yakındaki ve ziyaret nabzı</h2>
+            <p>İki canlı yüzey daha. YAKINDAKİ: HUD'un SİGNALS satırında küçük bir takımyıldızı — her ziyaretçi bir nokta, biri girince beliriyor çıkınca sönüyor. Supabase gerçek zamanlı presence kanalı zaten bağlıydı, yalnız metinle gösteriliyordu; artık görülüyor. Sitede başka bir insan yüzünden değişen tek şey bu. ZİYARET NABZI: son 30 günün günlük sayfa açılışı. Tek bir büyük sayı değil ŞEKİL — çünkü ölçüm geliştirme günlerinde patlıyor ve bunu gizlemek yerine göstermek doğru. Etiket de ziyaretçi değil sayfa açılışı: ölçülen şey tekil insan değil.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-08">2026-09-08</time><span class="tag">arayuz</span>
-            <h2>Terminal oyunlarina kisayol</h2>
-            <p>Terminal oyunlari (pipe, outrun, bugy, deb, screen saver) Lab bolumunun proje listesinde HIC yoktu — yalniz yazarak ulasiliyorlardi. Artik listenin altinda tek tikla girilen kisayollar var; her biri terminali acip komutu kosuyor. Ayrica terminal penceresi OKUMAK icin optimize edildi: cikti tavani 320 pikseldi (950px ekranda ~19 satir), ekranin yarisindan fazlasini kullanabiliyor artik; punto 12,5 ten 13,1 e, satir araligi 1,3 ten 1,55 e cikti. Uzun bir cikti okurken 19 yerine 25 satir goruyorsun.</p>
+            <time datetime="2026-09-08">2026-09-08</time><span class="tag">arayüz</span>
+            <h2>Terminal oyunlarına kısayol</h2>
+            <p>Terminal oyunları (pipe, outrun, bugy, deb, screen saver) Lab bölümünün proje listesinde HİÇ yoktu — yalnız yazarak ulaşılıyorlardı. Artık listenin altında tek tıkla girilen kısayollar var; her biri terminali açıp komutu koşuyor. Ayrıca terminal penceresi OKUMAK için optimize edildi: çıktı tavanı 320 pikseldi (950px ekranda ~19 satır), ekranın yarısından fazlasını kullanabiliyor artık; punto 12,5'ten 13,1'e, satır aralığı 1,3'ten 1,55'e çıktı. Uzun bir çıktı okurken 19 yerine 25 satır görüyorsun.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-08">2026-09-08</time><span class="tag">arayuz</span>
-            <h2>Ana sayfa nabzi</h2>
-            <p>Terminale koydugumuz canli grafiklerin ayni mantigi ana sayfaya tasindi. Dort yuzey: CMD butonuna gelince acilan kart (434 yazilabilir, 16 oyun komutu, 7 okkam bulmacasi, 27 sozluk terimi), hero altinda 575 commit ve 8 donemi tasiyan kazi seridi, dort kartin kosesinde kendi verisinden beslenen rozetler, ve FILIZ in gece calistigini gosteren atolye nabzi. Hicbiri yeni bir kutu ya da baslik eklemiyor; hepsi var olan elemanlara tutunuyor. Ana sayfada gorunen hicbir sayi elle yazilmadi: hepsi build de turetiliyor ve bayatlarsa kapi calıyor.</p>
+            <time datetime="2026-09-08">2026-09-08</time><span class="tag">arayüz</span>
+            <h2>Ana sayfa nabzı</h2>
+            <p>Terminale koyduğumuz canlı grafiklerin aynı mantığı ana sayfaya taşındı. Dört yüzey: CMD butonuna gelince açılan kart (434 yazılabilir, 16 oyun komutu, 7 okkam bulmacası, 27 sözlük terimi), hero altında 575 commit ve 8 dönemi taşıyan kazı şeridi, dört kartın köşesinde kendi verisinden beslenen rozetler, ve FİLİZ'in gece çalıştığını gösteren atölye nabzı. Hiçbiri yeni bir kutu ya da başlık eklemiyor; hepsi var olan elemanlara tutunuyor. Ana sayfada görünen hiçbir sayı elle yazılmadı: hepsi build'de türetiliyor ve bayatlarsa kapı çalıyor.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
-            <h2>Tek tema, yol gosteren metin</h2>
-            <p>Terminal tek font ailesine dondu. Baslik cubugunu ve gorsel altyazisini IBM Plex Mono ile yazmistim; terminalin geri kalani sitenin fontu Share Tech Mono kullaniyordu ve ikisi yan yana temadan kopuk duruyordu. Bes farkli boyut vardi, tutarli olcege indi. Ayrica sergi metinleri yeniden yazildi: once SONUC, sonra anlami, en sonda sonraki adim. Onceki hali uc satir algoritma anlatip ancak ondan sonra veriyi gosteriyordu — yol gostermek yerine ders veriyordu. Ekran okuyucu anonsu da ciktinin ilk 220 karakteri yerine yalniz ILK SATIRI duyuruyor.</p>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
+            <h2>Tek tema, yol gösteren metin</h2>
+            <p>Terminal tek font ailesine döndü. Başlık çubuğunu ve görsel altyazısını IBM Plex Mono ile yazmıştım; terminalin geri kalanı sitenin fontu Share Tech Mono kullanıyordu ve ikisi yan yana temadan kopuk duruyordu. Beş farklı boyut vardı, tutarlı ölçeğe indi. Ayrıca sergi metinleri yeniden yazıldı: önce SONUÇ, sonra anlamı, en sonda sonraki adım. Önceki hâli üç satır algoritma anlatıp ancak ondan sonra veriyi gösteriyordu — yol göstermek yerine ders veriyordu. Ekran okuyucu anonsu da çıktının ilk 220 karakteri yerine yalnız İLK SATIRI duyuruyor.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
-            <h2>Gorseller tek tikla</h2>
-            <p>Gorsel acan alti komut artik yardim seridinde TEK TIKLA duruyor: CANLI GORSEL etiketi altinda kaz, tabaka, damar, okkam, step, iz. Onceden komutu bilmek ya da help yazip satiri gormek gerekiyordu. Cipler camgobegi — gorsel katmanin vurgu rengi — yani yesil komut ciplerinden ayrisiyorlar.</p>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
+            <h2>Görseller tek tıkla</h2>
+            <p>Görsel açan altı komut artık yardım şeridinde TEK TIKLA duruyor: CANLI GÖRSEL etiketi altında kaz, tabaka, damar, okkam, step, iz. Önceden komutu bilmek ya da help yazıp satırı görmek gerekiyordu. Çipler camgöbeği — görsel katmanın vurgu rengi — yani yeşil komut çiplerinden ayrışıyorlar.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
-            <h2>Komut satiri nefes aldi</h2>
-            <p>Komut satiri artik butun satiri kapliyor. Girisin etrafindaki parlak yesil kutu bir cerceve degil ODAK HALKASIYDI; kaldirmak erisilebilirlik gerilemesi olurdu, o yuzden odak gostergesi kutudan cikip SATIRIN kendisine tasindi — ust kenar canlaniyor, zemin isiniyor, imlec parliyor. Ayrica .command-row hala uc sutunluydu; ucuncu sutun basliga tasidigimiz kapatma butonu icindi ve 0px olcusunde olu duruyordu. Cikti dolgusu 12px den 18px e cikti: metin artik cerceveye degmiyor.</p>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
+            <h2>Komut satırı nefes aldı</h2>
+            <p>Komut satırı artık bütün satırı kaplıyor. Girişin etrafındaki parlak yeşil kutu bir çerçeve değil ODAK HALKASIYDI; kaldırmak erişilebilirlik gerilemesi olurdu, o yüzden odak göstergesi kutudan çıkıp SATIRIN kendisine taşındı — üst kenar canlanıyor, zemin ısınıyor, imleç parlıyor. Ayrıca .command-row hâlâ üç sütunluydu; üçüncü sütun başlığa taşıdığımız kapatma butonu içindi ve 0px ölçüsünde ölü duruyordu. Çıktı dolgusu 12px'ten 18px'e çıktı: metin artık çerçeveye değmiyor.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
             <h2>Terminal penceresi</h2>
-            <p>Terminal artik gercek bir pencere: ust tarafta baslik cubugu var — canli lamba, kimlik ve GERCEK yol (cd yapinca degisiyor), sagda Esc ipucu ve kapatma. Kapatma butonu imlecin yanindan buraya tasindi; orada bir pencere kontrolu gibi degil, girise ilistirilmis bir dugme gibi duruyordu. Ayrica birincil butonun olcegi duzeldi: .action-link font-size vermiyordu, bu yuzden &lt;a&gt; etiketleri 16px alirken &lt;button&gt; tarayici varsayilani 13.3px kullaniyordu — birincil butonun yazisi ikincillerden kucuktu. Ayni siniftan ikinci hata: &lt;button&gt; metni ortaliyordu, &lt;a&gt; sola yasliyordu.</p>
+            <p>Terminal artık gerçek bir pencere: üst tarafta başlık çubuğu var — canlı lamba, kimlik ve GERÇEK yol (cd yapınca değişiyor), sağda Esc ipucu ve kapatma. Kapatma butonu imlecin yanından buraya taşındı; orada bir pencere kontrolü gibi değil, girişe iliştirilmiş bir düğme gibi duruyordu. Ayrıca birincil butonun ölçeği düzeldi: .action-link font-size vermiyordu, bu yüzden &lt;a&gt; etiketleri 16px alırken &lt;button&gt; tarayıcı varsayılanı 13.3px kullanıyordu — birincil butonun yazısı ikincillerden küçüktü. Aynı sınıftan ikinci hata: &lt;button&gt; metni ortalıyordu, &lt;a&gt; sola yaslıyordu.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
             <h2>CMD / Terminal</h2>
-            <p>Ana buton kardeslerinin kalibina dondu: kisa etiket + kisa ad. "Buradan basla / Rehberli terminali ac" yerine CMD / Terminal — mobildeki buton zaten CMD diyordu, artik iki yuzey ayni dili konusuyor. Buton "rehberli" demedigi icin 20+ satirlik rehberi de zorla acmiyor: terminal temiz aciliyor, panelin ust satirlari yukari kacmiyor. Rehber isteyen basla yazar. Ayrica gorsel acan komutlar pusulada listelendi.</p>
+            <p>Ana buton kardeşlerinin kalıbına döndü: kısa etiket + kısa ad. "Buradan başla / Rehberli terminali aç" yerine CMD / Terminal — mobildeki buton zaten CMD diyordu, artık iki yüzey aynı dili konuşuyor. Buton "rehberli" demediği için 20+ satırlık rehberi de zorla açmıyor: terminal temiz açılıyor, panelin üst satırları yukarı kaçmıyor. Rehber isteyen başla yazar. Ayrıca görsel açan komutlar pusulada listelendi.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
-            <h2>Gorseller telefonda da duruyor</h2>
-            <p>Gorsel katman telefonda kiriliyordu ve sebebi tekti: canvas orani sabitti. 720x300 orani telefonda 390x163 demek — DP tablosunun alt yarisi kayboluyor, kuvvet yerlesimi kumeleri ayiramiyor, izgara tasiyordu. Dar ekranda oran uzatildi. Ustune: basliklar artik olculup cakismiyor, ince katmanlarin etiketleri ust uste binmiyor, dondurulmus donem adlari yerine numara yaziliyor, kume sayisi dar ekranda azaliyor. Ayrica gorsel acan komutlar artik pusulada yazili: CANLI GORSEL kaz, tabaka, damar, okkam, step, iz.</p>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
+            <h2>Görseller telefonda da duruyor</h2>
+            <p>Görsel katman telefonda kırılıyordu ve sebebi tekti: canvas oranı sabitti. 720x300 oranı telefonda 390x163 demek — DP tablosunun alt yarısı kayboluyor, kuvvet yerleşimi kümeleri ayıramıyor, ızgara taşıyordu. Dar ekranda oran uzatıldı. Üstüne: başlıklar artık ölçülüp çakışmıyor, ince katmanların etiketleri üst üste binmiyor, dondurulmuş dönem adları yerine numara yazılıyor, küme sayısı dar ekranda azalıyor. Ayrıca görsel açan komutlar artık pusulada yazılı: CANLI GÖRSEL kaz, tabaka, damar, okkam, step, iz.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
-            <h2>Makineyi gormek</h2>
-            <p>Terminaldeki alti sergi guzel seyler hesapliyor ama hepsini ASCII tablo olarak basiyordu: 0 canvas, 0 animasyon. Artik hesap CIZILIYOR. kaz kazi kesitini gosteriyor (katman kalinligi gercek commit yogunlugu), tabaka PELT taramasini, damar Louvain kumelerinin yerine oturmasini, okkam arama uzayinin taranmasini, step Levenshtein tablosunun dolmasini, iz muhrun bir yuruyus olarak dogusunu. Dekorasyon eklenmedi: zaten hesaplanan sey gorunur kilindi. Metin ciktisi hic degismedi — gorsel onu anlatiyor, yerini almiyor.</p>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
+            <h2>Makineyi görmek</h2>
+            <p>Terminaldeki altı sergi güzel şeyler hesaplıyor ama hepsini ASCII tablo olarak basıyordu: 0 canvas, 0 animasyon. Artık hesap ÇİZİLİYOR. kaz kazı kesitini gösteriyor (katman kalınlığı gerçek commit yoğunluğu), tabaka PELT taramasını, damar Louvain kümelerinin yerine oturmasını, okkam arama uzayının taranmasını, step Levenshtein tablosunun dolmasını, iz mührün bir yürüyüş olarak doğuşunu. Dekorasyon eklenmedi: zaten hesaplanan şey görünür kılındı. Metin çıktısı hiç değişmedi — görsel onu anlatıyor, yerini almıyor.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayuz</span>
+            <time datetime="2026-09-05">2026-09-05</time><span class="tag">arayüz</span>
             <h2>Ana yolculuk: retro kabuk, daha berrak yön</h2>
             <p>Ana sayfanın retro terminal kimliği korunarak başlangıç sırası, kamusal yan rotalar, ritüel kilidi, Oracle onayı, klavye erişimi, mobil akış ve Bugy performansı baştan sona cilalandı.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-09-04">2026-09-04</time><span class="tag">arayuz</span>
-            <h2>Terminal artik kelime uydurmuyor</h2>
-            <p>Terminal kendi kelimelerini uydurmayi birakti. Bize ozgu terimler (karot, taban kaya, damar, muhur, elek, zar, uretec, kalinti) yerine git-unix-bilgisayar bilimi terimleri kondu: commit, core files, cluster, epoch, checksum, filter, gate, generator, artifact. Sergi adlari kaldi ama artik her biri basliginda Ingilizce karsiligini basiyor. Iki yeni komut ikisi de GERCEK unix komutu: whatis &lt;terim&gt; bir kelimenin ne demek oldugunu VE nereden geldigini yazar, apropos &lt;kelime&gt; sozlukte arar. 27 terim kayitli; her biri kaynagini soyluyor, boylece hangisinin evrensel hangisinin bize ozgu oldugu ekranda belli.</p>
+            <time datetime="2026-09-04">2026-09-04</time><span class="tag">arayüz</span>
+            <h2>Terminal artık kelime uydurmuyor</h2>
+            <p>Terminal kendi kelimelerini uydurmayı bıraktı. Bize özgü terimler (karot, taban kaya, damar, mühür, elek, zar, üreteç, kalıntı) yerine git-unix-bilgisayar bilimi terimleri kondu: commit, core files, cluster, epoch, checksum, filter, gate, generator, artifact. Sergi adları kaldı ama artık her biri başlığında İngilizce karşılığını basıyor. İki yeni komut ikisi de GERÇEK unix komutu: whatis &lt;terim&gt; bir kelimenin ne demek olduğunu VE nereden geldiğini yazar, apropos &lt;kelime&gt; sözlükte arar. 27 terim kayıtlı; her biri kaynağını söylüyor, böylece hangisinin evrensel hangisinin bize özgü olduğu ekranda belli.</p>
         </article>
         <article class="entry">
             <time datetime="2026-09-04">2026-09-04</time><span class="tag">filiz</span>
-            <h2>FILIZ - sitenin atolyesi</h2>
-            <p>Site artik kendi bulmacalarini URETIYOR. Uretec butun kisa OKK-8 programlarini tarar, elek mekanik olarak eler ve neyi neden eledigini yayinlar (ilk gecede 2414 adaydan 1624 elendi). Iki raf var: COZULEN, OKKAM in bulabildikleri; ACIK ise sitenin kendi cozemedigi sorular — FILIZ programi biliyor cunku kendisi uretti, ama arama onu bulamiyor. Uretim gece calisir ve main e ASLA dokunmaz, yalniz PR acar. Komutlar: filiz, filiz acik, filiz coz &lt;program&gt;, filiz nasil</p>
+            <h2>FİLİZ - sitenin atölyesi</h2>
+            <p>Site artık kendi bulmacalarını ÜRETİYOR. Üreteç bütün kısa OKK-8 programlarını tarar, elek mekanik olarak eler ve neyi neden elediğini yayınlar (ilk gecede 2414 adaydan 1624 elendi). İki raf var: ÇÖZÜLEN, OKKAM'ın bulabildikleri; AÇIK ise sitenin kendi çözemediği sorular — FİLİZ programı biliyor çünkü kendisi üretti, ama arama onu bulamıyor. Üretim gece çalışır ve main'e ASLA dokunmaz, yalnız PR açar. Komutlar: filiz, filiz acik, filiz coz &lt;program&gt;, filiz nasıl</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-29">2026-08-29</time><span class="tag">okkam</span>
-            <h2>OKKAM dil ekrani artik yalan soyleyemiyor</h2>
-            <p>okkam dil ekrani INC SWP ADD OUT INC JNZ icin "1, 4, 9, 16" yaziyordu; o program 1, 4, 9, 17, 30 uretiyor. Makine uretmedigi bir ciktiyi ilan ediyordu. Ornek ciktilar artik elle yazilmiyor, ekran basilirken calistirilarak turetiliyor. Yakin-isabet silinmedi, serginin konusu yapildi: kisa ve YANLIS bir kural, uzun ve dogru olandan once bulunur.</p>
+            <h2>OKKAM dil ekranı artık yalan söyleyemiyor</h2>
+            <p>okkam dil ekranı INC SWP ADD OUT INC JNZ için "1, 4, 9, 16" yazıyordu; o program 1, 4, 9, 17, 30 üretiyor. Makine üretmediği bir çıktıyı ilan ediyordu. Örnek çıktılar artık elle yazılmıyor, ekran basılırken çalıştırılarak türetiliyor. Yakın-isabet silinmedi, serginin konusu yapıldı: kısa ve YANLIŞ bir kural, uzun ve doğru olandan önce bulunur.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-29">2026-08-29</time><span class="tag">okkam</span>
-            <h2>OKKAM - en kisa program</h2>
-            <p>Terminal artik bir oruntuyu ureten EN KISA programi evrensel (Levin) aramasiyla ariyor ve sonucu bit cinsinden olcuyor (MDL). Sekiz komutluk OKK-8 makinesinin hicbir talimati operand tasimaz; arama uzayi her talimatta 8 katina cikar. Makine bir yerde durur ve bunu saklamadan yazar: sen daha kisasini bulabilirsen makine kaybetmis olur. Komutlar: okkam, okkam dil, okkam calistir INC OUT JNZ</p>
+            <h2>OKKAM - en kısa program</h2>
+            <p>Terminal artık bir örüntüyü üreten EN KISA programı evrensel (Levin) aramasıyla arıyor ve sonucu bit cinsinden ölçüyor (MDL). Sekiz komutluk OKK-8 makinesinin hiçbir talimatı operand taşımaz; arama uzayı her talimatta 8 katına çıkar. Makine bir yerde durur ve bunu saklamadan yazar: sen daha kısasını bulabilirsen makine kaybetmiş olur. Komutlar: okkam, okkam dil, okkam calistir INC OUT JNZ</p>
         </article>
         <article class="entry">
-            <time datetime="2026-08-29">2026-08-29</time><span class="tag">arayuz</span>
-            <h2>Ilk ziyaret 1,2 MB hafifledi</h2>
-            <p>Her ilk ziyaretci, Crude Buster'in sekiz sprite sheet'ini (yaklasik 1,2 MB) hic oynamasa bile onbellege indiriyordu. Bu dosyalar precache listesinden cikarildi. Kayip yok: calisma ani onbellegi ilk oynayista zaten sakliyor, yani bir kez oynadiktan sonra cevrimdisi oynanabilirlik korunuyor. Hic oynamayan ise artik o 1,2 MB'i indirmiyor. Onbellek 5,1 MB'tan 3,9 MB'a, oge sayisi 139'dan 132'ye dustu.</p>
+            <time datetime="2026-08-29">2026-08-29</time><span class="tag">arayüz</span>
+            <h2>İlk ziyaret 1,2 MB hafifledi</h2>
+            <p>Her ilk ziyaretçi, Crude Buster'ın sekiz sprite sheet'ini (yaklaşık 1,2 MB) hiç oynamasa bile önbelleğe indiriyordu. Bu dosyalar precache listesinden çıkarıldı. Kayıp yok: çalışma anı önbelleği ilk oynayışta zaten saklıyor, yani bir kez oynadıktan sonra çevrimdışı oynanabilirlik korunuyor. Hiç oynamayan ise artık o 1,2 MB'ı indirmiyor. Önbellek 5,1 MB'tan 3,9 MB'a, öğe sayısı 139'dan 132'ye düştü.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-08-29">2026-08-29</time><span class="tag">arayuz</span>
-            <h2>Makaleler panelindeki uc satir da artik yasiyor</h2>
-            <p>Okuma odasinin ust panelindeki uc degerden biri hicbir zaman degismiyordu: Okuma satiri id'siz sabit bir metindi ve hangi makaleyi acarsan ac hep Odak modu yaziyordu. Ucu de gercek veriye baglandi. Durum artik arsivin kaynagini ve son yayin tarihini birlikte gosteriyor. Yazi filtre degisince gorunen/toplam olarak guncelleniyor: bir klasore girdiginde 5 / 16 diyor, filtreyi kaldirinca 16. Okuma ise acik makalenin okuma ilerlemesini yuzde olarak veriyor ve kaydirdikca artiyor; hicbir makale acik degilse hazir yaziyor.</p>
+            <time datetime="2026-08-29">2026-08-29</time><span class="tag">arayüz</span>
+            <h2>Makaleler panelindeki üç satır da artık yaşıyor</h2>
+            <p>Okuma odasının üst panelindeki üç değerden biri hiçbir zaman değişmiyordu: Okuma satırı id'siz sabit bir metindi ve hangi makaleyi açarsan aç hep Odak modu yazıyordu. Üçü de gerçek veriye bağlandı. Durum artık arşivin kaynağını ve son yayın tarihini birlikte gösteriyor. Yazı filtre değişince görünen/toplam olarak güncelleniyor: bir klasöre girdiğinde 5 / 16 diyor, filtreyi kaldırınca 16. Okuma ise açık makalenin okuma ilerlemesini yüzde olarak veriyor ve kaydırdıkça artıyor; hiçbir makale açık değilse hazır yazıyor.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-29">2026-08-29</time><span class="tag">rehber</span>
-            <h2>Okuma odasina Kullanim Kilavuzu klasoru</h2>
-            <p>Makaleler bolumune yeni bir klasor dustu: Kullanim Kilavuzu. Bes bolumden olusuyor — terminale baslangic, kazi ve arsiv, mekanizmayi gormek, uyelikle acilanlar ve ileri kullanim (odalar, ag bulmacasi, kabuk). Icindeki ekran goruntuleri elle cizilmedi: her biri gercek terminalden, komut calistirilarak uretiliyor, yani komut degisirse gorsel de degisiyor. Kilavuz herkese acik ve cevrimdisi da okunabiliyor; gorseller tembel yuklenir.</p>
+            <h2>Okuma odasına Kullanım Kılavuzu klasörü</h2>
+            <p>Makaleler bölümüne yeni bir klasör düştü: Kullanım Kılavuzu. Beş bölümden oluşuyor — terminale başlangıç, kazı ve arşiv, mekanizmayı görmek, üyelikle açılanlar ve ileri kullanım (odalar, ağ bulmacası, kabuk). İçindeki ekran görüntüleri elle çizilmedi: her biri gerçek terminalden, komut çalıştırılarak üretiliyor, yani komut değişirse görsel de değişiyor. Kılavuz herkese açık ve çevrimdışı da okunabiliyor; görseller tembel yüklenir.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-28">2026-08-28</time><span class="tag">terminal</span>
-            <h2>ARSIV: cevrimdisi arama, skoru gorunur</h2>
-            <p>ara komutu arsivi tamamen tarayicida ve tamamen cevrimdisi tariyor: 272 pasaj, 1752 terim, BM25 artı MMR cesitlilik, sifir Worker cagrisi. Onemli olan sonuc degil gerekce: her sonucun altinda hangi terimin ne kadar katki verdigi yaziyor (df, tf ve puan). Gomu bu soruyu cevaplayamazdi, o yuzden leksik omurga secildi. Indeks build-time'da uretiliyor, tembel cekiliyor ve precache'e girmiyor; ana sayfa ilk yuku degismedi. Iki icerik karari: /net bulmacasi indekse hic girmiyor ve bulmaca cevaplari otomatik redakte ediliyor — cunku bir bulmacanin cevabi mesru bir icerik sirridir, mekanizma ise asla sir degildir.</p>
+            <h2>ARŞİV: çevrimdışı arama, skoru görünür</h2>
+            <p>ara komutu arşivi tamamen tarayıcıda ve tamamen çevrimdışı tarıyor: 272 pasaj, 1752 terim, BM25 artı MMR çeşitlilik, sıfır Worker çağrısı. Önemli olan sonuç değil gerekçe: her sonucun altında hangi terimin ne kadar katkı verdiği yazıyor (df, tf ve puan). Gömü bu soruyu cevaplayamazdı, o yüzden leksik omurga seçildi. İndeks build-time'da üretiliyor, tembel çekiliyor ve precache'e girmiyor; ana sayfa ilk yükü değişmedi. İki içerik kararı: /net bulmacası indekse hiç girmiyor ve bulmaca cevapları otomatik redakte ediliyor — çünkü bir bulmacanın cevabı meşru bir içerik sırrıdır, mekanizma ise asla sır değildir.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-28">2026-08-28</time><span class="tag">terminal</span>
-            <h2>STEP: komutu calistirmadan gerekcesini calistir</h2>
-            <p>step komutu bir komutu CALISTIRMAZ; kararin nasil verildigini gosterir. step cd hepl yazinca yazim mesafesinin dinamik programlama matrisi ciziliyor, geri izleme yolu koseli parantezle isaretleniyor ve her hucrede hangi secenegin neden kazandigi yaziyor. step suggest hepl oneri siralamasinin gerekcesini dokuyor. Onemli bir durustluk notu: navigator.js rolling DP kullaniyor ve matris tutmuyor, bu yuzden sergi icin ikinci bir uygulama yazildi; ikisinin ayni mesafeyi vermesi bir kabul kriteri ve on alti kelime cifti uzerinde capraz dogrulaniyor. Makinenin erken cikisi da gizlenmiyor: uzunluk farki ikiyi asinca hic hesaplamiyor ve sergi bunu BUDANDI diye soyluyor.</p>
+            <h2>STEP: komutu çalıştırmadan gerekçesini çalıştır</h2>
+            <p>step komutu bir komutu ÇALIŞTIRMAZ; kararın nasıl verildiğini gösterir. step cd hepl yazınca yazım mesafesinin dinamik programlama matrisi çiziliyor, geri izleme yolu köşeli parantezle işaretleniyor ve her hücrede hangi seçeneğin neden kazandığı yazıyor. step suggest hepl öneri sıralamasının gerekçesini döküyor. Önemli bir dürüstlük notu: navigator.js rolling DP kullanıyor ve matris tutmuyor, bu yüzden sergi için ikinci bir uygulama yazıldı; ikisinin aynı mesafeyi vermesi bir kabul kriteri ve on altı kelime çifti üzerinde çapraz doğrulanıyor. Makinenin erken çıkışı da gizlenmiyor: uzunluk farkı ikiyi aşınca hiç hesaplamıyor ve sergi bunu BUDANDI diye söylüyor.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-28">2026-08-28</time><span class="tag">terminal</span>
-            <h2>SIGIL: kazdigin sey artik paylasilabilir</h2>
-            <p>Terminalde bugune kadar tek bir tarayici gecmisi cagrisi yoktu: kesfettigin hicbir seyin adresi yoktu, geri tusu dusuncede calismiyordu. Artik kaz, tabaka, damar, taban ve neden birer adres yaziyor. Adres icerik TASIMAZ; yalniz tur ve girdi tasir ve cikti alici cihazda YENIDEN TURETILIR — sunucuda depolama yok, link 10-19 karakter. Her adres FNV-1a muhru tasiyor: tek karakteri degisirse sessizce yanlis sey acmak yerine acikca reddediliyor. iz komutu bulundugun ciktinin adresini, alti haneli muhrunu ve Drunken Bishop gorsel parmak izini gosteriyor. Geri tusu artik terminalde de calisiyor.</p>
+            <h2>SIGIL: kazdığın şey artık paylaşılabilir</h2>
+            <p>Terminalde bugüne kadar tek bir tarayıcı geçmişi çağrısı yoktu: keşfettiğin hiçbir şeyin adresi yoktu, geri tuşu düşüncede çalışmıyordu. Artık kaz, tabaka, damar, taban ve neden birer adres yazıyor. Adres içerik TAŞIMAZ; yalnız tür ve girdi taşır ve çıktı alıcı cihazda YENİDEN TÜRETİLİR — sunucuda depolama yok, link 10-19 karakter. Her adres FNV-1a mührü taşıyor: tek karakteri değişirse sessizce yanlış şey açmak yerine açıkça reddediliyor. iz komutu bulunduğun çıktının adresini, altı haneli mührünü ve Drunken Bishop görsel parmak izini gösteriyor. Geri tuşu artık terminalde de çalışıyor.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-28">2026-08-28</time><span class="tag">terminal</span>
-            <h2>TORTU tamamlandi: /ruins artik uydurdugunu soyluyor</h2>
-            <p>Sitenin uc eski kalintisi — 1997 BBS oturumu, 2004 TODO'su, kurtarilmis arcade ekrani — hicbiri gercek degildi. Silinmediler; sitenin kurulus anlatisinin parcasilar. Ama artik KURULUS MITI rozeti tasiyorlar ve rozet hem incelerken hem okurken gorunuyor. Gunun ortak buluntusu ise artik o uydurma listeden gelmiyor: deponun gercek git gecmisinden kaziliyor. Oda tasvirI ikisini acikca ayiriyor. Ilke basit: site icerik hakkinda sir tutabilir, mekanizma hakkinda asla; eski diyorsa ya gercekten eski olmali ya da uydurma oldugunu soylemeli.</p>
+            <h2>TORTU tamamlandı: /ruins artık uydurduğunu söylüyor</h2>
+            <p>Sitenin üç eski kalıntısı — 1997 BBS oturumu, 2004 TODO'su, kurtarılmış arcade ekranı — hiçbiri gerçek değildi. Silinmediler; sitenin kuruluş anlatısının parçasılar. Ama artık KURULUŞ MİTİ rozeti taşıyorlar ve rozet hem incelerken hem okurken görünüyor. Günün ortak buluntusu ise artık o uydurma listeden gelmiyor: deponun gerçek git geçmişinden kazılıyor. Oda tasviri ikisini açıkça ayırıyor. İlke basit: site içerik hakkında sır tutabilir, mekanizma hakkında asla; eski diyorsa ya gerçekten eski olmalı ya da uydurma olduğunu söylemeli.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-28">2026-08-28</time><span class="tag">terminal</span>
             <h2>TORTU: damarlar bulundu, Q=0.637</h2>
-            <p>damar komutu birlikte degisen dosya kumelerini gosteriyor. Kenar agirligi ham sayim degil Jaccard; topluluk tespiti Louvain, deterministik dugum sirasiyla. Modulerlik Q=0.637 — anlamli yapi esiginin (0.30) iki kati. Taban kaya grafa hic girmiyor: girseydi index.html ve service-worker.js butun damarlari birbirine baglayip yapiyi yok ederdi. 20+ dosyaya dokunan supurme commit'leri de dislaniyor, cunku onlar anlamsal baglilik degil toplu bakim isaretidir. Cikan damarlar gercek tarihi doküyor: /tools/a tasinmadan onceki kok seviye arac donemi, depodan tamamen kaybolmus bir Godot denemesi, terk edilmis Candy_Pop prototipi. Ve graf, yayin ritueli bagliligini kimse soylemeden buldu.</p>
+            <p>damar komutu birlikte değişen dosya kümelerini gösteriyor. Kenar ağırlığı ham sayım değil Jaccard; topluluk tespiti Louvain, deterministik düğüm sırasıyla. Modülerlik Q=0.637 — anlamlı yapı eşiğinin (0.30) iki katı. Taban kaya grafa hiç girmiyor: girseydi index.html ve service-worker.js bütün damarları birbirine bağlayıp yapıyı yok ederdi. 20+ dosyaya dokunan süpürme commit'leri de dışlanıyor, çünkü onlar anlamsal bağlılık değil toplu bakım işaretidir. Çıkan damarlar gerçek tarihi döküyor: /tools/a taşınmadan önceki kök seviye araç dönemi, depodan tamamen kaybolmuş bir Godot denemesi, terk edilmiş Candy_Pop prototipi. Ve graf, yayın ritüeli bağlılığını kimse söylemeden buldu.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-27">2026-08-27</time><span class="tag">terminal</span>
-            <h2>TORTU: deponun eralari bulundu</h2>
-            <p>Kazi artik katmanli. tabaka komutu deponun sekiz erasini Turkce adlariyla listeliyor: Atolye Katmani, Oyun Katmani, Zemin Katmani, Dokum Katmani... Eralar PELT degisim noktasi tespitiyle bulunuyor ve seri takvim gunu degil COMMIT INDEKSI — cunku 574 commit var ama yalniz 62 aktif gun, gun serisinin %89'u sifir olurdu ve bosluklar degisim sanilirdi. Gozlem her commit'in sekiz kategoriye dagilimi, maliyet cok terimli negatif log-olabilirlik. Era adi baskin kategoriden degil taban ortalamadan sapmadan uretiliyor. Kazilan her karot artik hangi katmana dustugunu da soyluyor. En carpici bulgu: algoritma 2026-07-17'yi tek gunluk ayri bir era olarak isaretledi — o gun uretim sertlestirme gunuydu.</p>
+            <h2>TORTU: deponun eraları bulundu</h2>
+            <p>Kazı artık katmanlı. tabaka komutu deponun sekiz erasını Türkçe adlarıyla listeliyor: Atölye Katmanı, Oyun Katmanı, Zemin Katmanı, Döküm Katmanı... Eralar PELT değişim noktası tespitiyle bulunuyor ve seri takvim günü değil COMMİT İNDEKSİ — çünkü 574 commit var ama yalnız 62 aktif gün, gün serisinin %89'u sıfır olurdu ve boşluklar değişim sanılırdı. Gözlem her commit'in sekiz kategoriye dağılımı, maliyet çok terimli negatif log-olabilirlik. Era adı baskın kategoriden değil taban ortalamadan sapmadan üretiliyor. Kazılan her karot artık hangi katmana düştüğünü da söylüyor. En çarpıcı bulgu: algoritma 2026-07-17'yi tek günlük ayrı bir era olarak işaretledi — o gün üretim sertleştirme günüydü.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-27">2026-08-27</time><span class="tag">terminal</span>
-            <h2>TORTU: site artik kalinti yazmiyor, kaziyor</h2>
-            <p>Convivium'un /ruins kalintilari uydurmaydi. Artik gercek bir katman var: deponun 573 commit'lik git tarihi build-time'da kaziliyor ve terminalde kaz komutuyla bir karot cikariliyor. Karot suzgeci pazarliksiz — olculdu, hunk'larin %57'si surum bumpi ya da uc satirdan kisa gurultu; suzgec olmasa kazi surum bumpi arkeolojisine donerdi. taban komutu sitenin uzerinde durdugu zemini ayri gosteriyor: index.html %43, service-worker.js %42; bunlar bir damar degil taban kaya. Ortak-yazar atfi korunuyor ve gosteriliyor. Yazar e-postasi asla yayinlanmiyor: icerik redakte ediliyor ve yazim sonrasi bir kapi dosyayi tariyor.</p>
+            <h2>TORTU: site artık kalıntı yazmıyor, kazıyor</h2>
+            <p>Convivium'un /ruins kalıntıları uydurmaydı. Artık gerçek bir katman var: deponun 573 commit'lik git tarihi build-time'da kazılıyor ve terminalde kaz komutuyla bir karot çıkarılıyor. Karot süzgeci pazarlıksız — ölçüldü, hunk'ların %57'si sürüm bump'ı ya da üç satırdan kısa gürültü; süzgeç olmasa kazı sürüm bump'ı arkeolojisine dönerdi. taban komutu sitenin üzerinde durduğu zemini ayrı gösteriyor: index.html %43, service-worker.js %42; bunlar bir damar değil taban kaya. Ortak-yazar atfı korunuyor ve gösteriliyor. Yazar e-postası asla yayınlanmıyor: içerik redakte ediliyor ve yazım sonrası bir kapı dosyayı tarıyor.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-08-27">2026-08-27</time><span class="tag">arayuz</span>
-            <h2>Terminal okunur oldu: tek birincil yol, sakin arayuz</h2>
-            <p>Terminal paneli yari saydamdi ve arkasindaki sayfa metni ciktinin icinden geciyordu; artik opak zemin ve arka plan bulanikligi var, saydamlik estetigi blur ile korundu. Dort esit agirlikli buton yerine tek birincil yol: Terminali ac. Uc buyuk telemetri kutusu tek sessiz satira indi. HUD'daki Oracle slotu artik 2.8 saniyede bir aforizma dondurmuyor, gercek durum gosteriyor; aforizmalar sinyal konsoluna tasindi ve dongu 9 saniyeye cikti, sayfa surekli kimildamiyor. Sol ray bir menu degil bu sayfadaki ilerleme gostergesi olarak geri cekildi; mobilde sekiz ciplak rakam yerine nokta seridi ve yalniz bulundugun adimin etiketi var. Gizli bolumun adi artik ekranda yazmiyor.</p>
+            <time datetime="2026-08-27">2026-08-27</time><span class="tag">arayüz</span>
+            <h2>Terminal okunur oldu: tek birincil yol, sakin arayüz</h2>
+            <p>Terminal paneli yarı saydamdı ve arkasındaki sayfa metni çıktının içinden geçiyordu; artık opak zemin ve arka plan bulanıklığı var, saydamlık estetiği blur ile korundu. Dört eşit ağırlıklı buton yerine tek birincil yol: Terminali aç. Üç büyük telemetri kutusu tek sessiz satıra indi. HUD'daki Oracle slotu artık 2.8 saniyede bir aforizma döndürmüyor, gerçek durum gösteriyor; aforizmalar sinyal konsoluna taşındı ve döngü 9 saniyeye çıktı, sayfa sürekli kımıldamıyor. Sol ray bir menü değil bu sayfadaki ilerleme göstergesi olarak geri çekildi; mobilde sekiz çıplak rakam yerine nokta şeridi ve yalnız bulunduğun adımın etiketi var. Gizli bölümün adı artık ekranda yazmıyor.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-26">2026-08-26</time><span class="tag">terminal</span>
-            <h2>Mekanizma gorunur: neden komutu ve girissiz dusunsel yuzeyler</h2>
-            <p>Terminal artik kendi kararini gosteriyor: neden &lt;girdi&gt; yazinca oneri motorunun o komutu neden sectigi etken etken dokuluyor (komut oneki, bulundugun baglam, cekirdek komut, yazim mesafesi) ve katkilarin toplami ilan edilen skora esit. Oracle hangi motorun cevapladigini artik gizlemiyor, cevabin altina motor imzasi dusuyor; model yoksa bunu acikca soyluyor. Ekol Aynasi, Paradoks Terminali ve Oracle giris istemeden aciliyor: dusunmeyi gosteren hicbir sey duvarin arkasinda durmuyor, giris yalnizca kaliciligi aciyor.</p>
+            <h2>Mekanizma görünür: neden komutu ve girişsiz düşünsel yüzeyler</h2>
+            <p>Terminal artık kendi kararını gösteriyor: neden &lt;girdi&gt; yazınca öneri motorunun o komutu neden seçtiği etken etken dökülüyor (komut öneki, bulunduğun bağlam, çekirdek komut, yazım mesafesi) ve katkıların toplamı ilan edilen skora eşit. Oracle hangi motorun cevapladığını artık gizlemiyor, cevabın altına motor imzası düşüyor; model yoksa bunu açıkça söylüyor. Ekol Aynası, Paradoks Terminali ve Oracle giriş istemeden açılıyor: düşünmeyi gösteren hiçbir şey duvarın arkasında durmuyor, giriş yalnızca kalıcılığı açıyor.</p>
         </article>
         <article class="entry">
             <time datetime="2026-08-18">2026-08-18</time><span class="tag">uygulama</span>
-            <h2>Demir At Terazisi: motosiklet kiyas terminali</h2>
-            <p>Garaja bir terazi kuruldu: <strong>Demir At Terazisi</strong>. Bes sinif
+            <h2>Demir At Terazisi: motosiklet kıyas terminali</h2>
+            <p>Garaja bir terazi kuruldu: <strong>Demir At Terazisi</strong>. Beş sınıf
             (naked, cruiser, bobber, adventure, scrambler) x iki marka = <strong>on
-            motosiklet</strong>; agirlik, beygir ve tork yan yana tartiliyor. Asil
-            hikaye ham rakamda degil <strong>turetilmis oranlarda</strong>: hp/ton,
-            Nm/100kg ve sasi borcu (kg/hp). Barlar iki kipte okunur &mdash; garajin
-            %5-%95 araligina gore mutlak, ya da motorun kendi sinifinin medyanina orani.
-            Sacilimda <strong>Pareto siniri</strong> isaretli: kendi agirliginda daha
-            guclusu olmayanlar. Bilanco cumlesi deterministik bir kural tablosundan
-            uretilir; ayni cift her zaman ayni cumleyi verir. Kareler Wikimedia
-            Commons'un ozgur lisansli fotograflarindan <strong>fosfor-yesil tarama
-            maskesiyle</strong> uretildi. Terminalde <strong>moto</strong> yaz.</p>
+            motosiklet</strong>; ağırlık, beygir ve tork yan yana tartılıyor. Asıl
+            hikâye ham rakamda değil <strong>türetilmiş oranlarda</strong>: hp/ton,
+            Nm/100kg ve şasi borcu (kg/hp). Barlar iki kipte okunur &mdash; garajın
+            %5-%95 aralığına göre mutlak, ya da motorun kendi sınıfının medyanına oranı.
+            Saçılımda <strong>Pareto sınırı</strong> işaretli: kendi ağırlığında daha
+            güçlüsü olmayanlar. Bilanço cümlesi deterministik bir kural tablosundan
+            üretilir; aynı çift her zaman aynı cümleyi verir. Kareler Wikimedia
+            Commons'un özgür lisanslı fotoğraflarından <strong>fosfor-yeşil tarama
+            maskesiyle</strong> üretildi. Terminalde <strong>moto</strong> yaz.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-27">2026-07-27</time><span class="tag">deney</span>
-            <h2>Hologram Kasasi: Kurtarilmis Sehir (prosedurel wireframe skyline)</h2>
-            <p>Kasaya bir gece silueti dustu: <strong>Kurtarilmis Sehir</strong>.
-            Nefertiti ve Dunya gibi GLB'siz &mdash; terminalin icinde <strong>three.js
-            ile prosedurel</strong>: merkeze dogru yukselen bina bloklari (downtown
-            cekirdegi), setback'li kuleler, antenler ve altta akan yesil hologram
-            izgara. Yerlesim <strong>deterministik</strong> (mulberry32), yani siluet
-            her yuklemede ayni. Ayni yesil fresnel + tarama-cizgisi shader'i altinda
-            donuyor; surukle-cevir, tekerlekle yakinlas.</p>
+            <h2>Hologram Kasası: Kurtarılmış Şehir (prosedürel wireframe skyline)</h2>
+            <p>Kasaya bir gece silueti düştü: <strong>Kurtarılmış Şehir</strong>.
+            Nefertiti ve Dünya gibi GLB'siz &mdash; terminalin içinde <strong>three.js
+            ile prosedürel</strong>: merkeze doğru yükselen bina blokları (downtown
+            çekirdeği), setback'li kuleler, antenler ve altta akan yeşil hologram
+            ızgara. Yerleşim <strong>deterministik</strong> (mulberry32), yani siluet
+            her yüklemede aynı. Aynı yeşil fresnel + tarama-çizgisi shader'i altında
+            dönüyor; sürükle-çevir, tekerlekle yakınlaş.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-27">2026-07-27</time><span class="tag">deney</span>
-            <h2>Hologram Kasasi: Dunya (prosedurel graticule globe)</h2>
-            <p>Kasaya sinyalin dogdugu gezegen dustu: <strong>Dunya</strong>. Nefertiti
-            Tapinagi gibi GLB'siz &mdash; terminalin icinde <strong>three.js ile
-            prosedurel</strong>: govde kuresi, enlem/boylam halkalari (graticule),
-            yuzeye yapisik stilize kitalar, <strong>23.5 derece egik eksen</strong> ve
-            yorungede tek uydu. Ayni yesil fresnel + tarama-cizgisi hologram shader'i
-            altinda donuyor; surukle-cevir, tekerlekle yakinlas.</p>
+            <h2>Hologram Kasası: Dünya (prosedürel graticule globe)</h2>
+            <p>Kasaya sinyalin doğduğu gezegen düştü: <strong>Dünya</strong>. Nefertiti
+            Tapınağı gibi GLB'siz &mdash; terminalin içinde <strong>three.js ile
+            prosedürel</strong>: gövde küresi, enlem/boylam halkaları (graticule),
+            yüzeye yapışık stilize kıtalar, <strong>23.5 derece eğik eksen</strong> ve
+            yörüngede tek uydu. Aynı yeşil fresnel + tarama-çizgisi hologram shader'i
+            altında dönüyor; sürükle-çevir, tekerlekle yakınlaş.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-27">2026-07-27</time><span class="tag">deney</span>
-            <h2>Hologram Kasasi: Nefertiti Tapinagi (prosedurel kalinti)</h2>
-            <p>Kasaya yeni bir anit dustu: <strong>Nefertiti'nin gunes tapinagi</strong>.
-            Digerlerinden farki, bu kalinti bir GLB dosyasindan gelmiyor &mdash;
-            terminalin icinde <strong>three.js ile prosedurel</strong> olarak orguluyor:
-            iki egik pilon ve gecit, obelisk cifti, papirus baslikli kolonad ve tacli
-            muhafiz heykelleri. Ayni yesil fresnel + tarama-cizgisi hologram shader'i
-            altinda donuyor; surukle-cevir, tekerlekle yakinlas. Boylece kasa artik
-            hem taranmis (GLB) hem hafizadan orulen kalintilari yan yana tutuyor.</p>
+            <h2>Hologram Kasası: Nefertiti Tapınağı (prosedürel kalıntı)</h2>
+            <p>Kasaya yeni bir anıt düştü: <strong>Nefertiti'nin güneş tapınağı</strong>.
+            Diğerlerinden farkı, bu kalıntı bir GLB dosyasından gelmiyor &mdash;
+            terminalin içinde <strong>three.js ile prosedürel</strong> olarak örgülüyor:
+            iki eğik pilon ve geçit, obelisk çifti, papirus başlıklı kolonad ve taçlı
+            muhafız heykelleri. Aynı yeşil fresnel + tarama-çizgisi hologram shader'i
+            altında dönüyor; sürükle-çevir, tekerlekle yakınlaş. Böylece kasa artık
+            hem taranmış (GLB) hem hafızadan örülen kalıntıları yan yana tutuyor.</p>
         </article>
 
         <article class="entry">
-            <time datetime="2026-07-25">2026-07-25</time><span class="tag">duzeltme</span>
-            <h2>Profil kaydi tamir edildi (bugy dahil ayarlar sunucuda kalici)</h2>
-            <p>Kok neden bulundu (Supabase incelemesiyle): profiles tablosuna
-            eklenen <code>handle</code> sutunu NOT NULL; client profil kaydini
-            <em>upsert</em> ile yapiyor ve handle'i gondermedigi icin upsert'in
-            insert fazi NOT NULL'a takilip <strong>tum profil guncellemesini
-            dusuruyordu</strong> &mdash; 2026-07-22'den beri companion_pref (ve
-            diger profil alanlari) sunucuya yazilamiyordu. Duzeltme: kayit artik
-            kismi <em>UPDATE</em> ile yapiliyor (satir yoksa handle uretip insert).
-            Boylece bugy secimi ve kisisel ayarlar sunucuda kalici olur; baska
-            cihazda oturum acinca da gecerli. (Pet zaten bugy_pets tablosunda
+            <time datetime="2026-07-25">2026-07-25</time><span class="tag">düzeltme</span>
+            <h2>Profil kaydı tamir edildi (bugy dahil ayarlar sunucuda kalıcı)</h2>
+            <p>Kök neden bulundu (Supabase incelemesiyle): profiles tablosuna
+            eklenen <code>handle</code> sütunu NOT NULL; client profil kaydını
+            <em>upsert</em> ile yapıyor ve handle'i göndermediği için upsert'in
+            insert fazı NOT NULL'a takılıp <strong>tüm profil güncellemesini
+            düşürüyordu</strong> &mdash; 2026-07-22'den beri companion_pref (ve
+            diğer profil alanları) sunucuya yazılamıyordu. Düzeltme: kayıt artık
+            kısmı <em>UPDATE</em> ile yapılıyor (satır yoksa handle üretip insert).
+            Böylece bugy seçimi ve kişisel ayarlar sunucuda kalıcı olur; başka
+            cihazda oturum açınca da geçerli. (Pet zaten bugy_pets tablosunda
             tutuluyordu.)</p>
         </article>
 
         <article class="entry">
-            <time datetime="2026-07-25">2026-07-25</time><span class="tag">duzeltme</span>
-            <h2>Bugy secimi ana sayfada artik degismiyor</h2>
-            <p>Sorun: kontrol panelinden farkli bir bugy secince ana sayfa hep
-            eskisine donuyordu. Neden: ana sayfada bugy'yi iki sistem yonetiyor
+            <time datetime="2026-07-25">2026-07-25</time><span class="tag">düzeltme</span>
+            <h2>Bugy seçimi ana sayfada artık değişmiyor</h2>
+            <p>Sorun: kontrol panelinden farklı bir bugy seçince ana sayfa hep
+            eskisine dönüyordu. Neden: ana sayfada bugy'yi iki sistem yönetiyor
             ve <strong>sunucu tercihi</strong> (companion_pref) yereldeki taze
-            secimi eziyordu &mdash; sunucu kaydi takiliysa (yazilamiyorsa) hep ona
-            donuyordu. Duzeltme: cihazdaki son secim (localStorage) sunucudan
-            oncelikli sayilir ve sunucu da tazelenir; iki kontrolor tutarli
-            calisir. (Supabase kontrolu: companion_pref sutunu + RLS saglam;
-            takilan sunucu degeri artik secimi engellemiyor.) Ayrica net bir
-            yerel ayna (pref) eklendi &mdash; artik <strong>Surpriz Bugy (pet)</strong>
-            secilince ana sayfada pet ve <strong>bakim/ihtiyaclar menusu</strong>
-            (besle/temizle) da geliyor (engine anahtari pet ile v4'u ayirt
+            seçimi eziyordu &mdash; sunucu kaydı takılıysa (yazılamıyorsa) hep ona
+            dönüyordu. Düzeltme: cihazdaki son seçim (localStorage) sunucudan
+            öncelikli sayılır ve sunucu da tazelenir; iki kontrolör tutarlı
+            çalışır. (Supabase kontrolü: companion_pref sütunu + RLS sağlam;
+            takılan sunucu değeri artık seçimi engellemiyor.) Ayrıca net bir
+            yerel ayna (pref) eklendi &mdash; artık <strong>Sürpriz Bugy (pet)</strong>
+            seçilince ana sayfada pet ve <strong>bakım/ihtiyaçlar menüsü</strong>
+            (besle/temizle) da geliyor (engine anahtarı pet ile v4'ü ayırt
             edemiyordu).</p>
         </article>
 
         <article class="entry">
-            <time datetime="2026-07-25">2026-07-25</time><span class="tag">duzeltme</span>
-            <h2>Surpriz Bugy (pet) ana sayfada kaybolmuyor</h2>
-            <p>Sorun: Surpriz Bugy'i secince ana sayfada gorunmuyor ve besleme/
-            temizlik bakim menusu cikmiyordu. Neden: pet sunucuya kaydedilemediginde
-            (sessiz senkron hatasi) ana sayfa yereldeki peti "guvenme" deyip yok
-            sayiyordu. Duzeltme: sunucuda pet bulunamazsa yereldeki gecerli pet'e
-            guvenilir ve sunucuya geri yazilir (kendini onarir) &mdash; pet ve
-            bakim menusu artik kaybolmuyor.</p>
+            <time datetime="2026-07-25">2026-07-25</time><span class="tag">düzeltme</span>
+            <h2>Sürpriz Bugy (pet) ana sayfada kaybolmuyor</h2>
+            <p>Sorun: Sürpriz Bugy'i seçince ana sayfada görünmüyor ve besleme/
+            temizlik bakım menüsü çıkmıyordu. Neden: pet sunucuya kaydedilemediğinde
+            (sessiz senkron hatası) ana sayfa yereldeki peti "güvenme" deyip yok
+            sayıyordu. Düzeltme: sunucuda pet bulunamazsa yereldeki geçerli pet'e
+            güvenilir ve sunucuya geri yazılır (kendini onarır) &mdash; pet ve
+            bakım menüsü artık kaybolmuyor.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-25">2026-07-25</time><span class="tag">oyun</span>
-            <h2>Crude Buster: vurma ve kaldirma pozlari elden gecti</h2>
-            <p>Geri bildirim: saldiri (boks kombosu) ve tutus (yerden-alma egilmesi)
-            net okunmuyordu. Yumruk 3/4 kucuk olcekte belirsiz kaliyordu &mdash;
-            <strong>net bir ileri tekmeyle</strong> (Spartan kick) degistirildi, artik
-            "saldiri" bariz. Tutus icin egilme yerine <strong>kollar onde kavrama</strong>
-            (carry) pozu. Tum kadroya (8 karakter) uygulandi. Ayrica onceki turda
-            duzeltilen bir bug: karakter yon aynalamasi tersti (geri geri yuruyordu).</p>
+            <h2>Crude Buster: vurma ve kaldırma pozları elden geçti</h2>
+            <p>Geri bildirim: saldırı (boks kombosu) ve tutuş (yerden-alma eğilmesi)
+            net okunmuyordu. Yumruk 3/4 küçük ölçekte belirsiz kalıyordu &mdash;
+            <strong>net bir ileri tekmeyle</strong> (Spartan kick) değiştirildi, artık
+            "saldırı" bariz. Tutuş için eğilme yerine <strong>kollar önde kavrama</strong>
+            (carry) pozu. Tüm kadroya (8 karakter) uygulandı. Ayrıca önceki turda
+            düzeltilen bir bug: karakter yön aynalaması tersti (geri geri yürüyordu).</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-25">2026-07-25</time><span class="tag">oyun</span>
-            <h2>Crude Buster: sanat butunlugu gecisi (kadro dunyaya oturdu)</h2>
-            <p>Karakterler "yapistirilmis pürüzsüz 3B" gibi duruyordu &mdash;
-            chunky-piksel + CRT dunyayla catisiyordu. Tum kadro yeniden render
-            edildi: <strong>koyu kontur</strong> (siluet tanimi), <strong>posterize
-            palet</strong> (el-yapimi pixel-art hissi), <strong>fosfor-noir isik +
+            <h2>Crude Buster: sanat bütünlüğü geçişi (kadro dünyaya oturdu)</h2>
+            <p>Karakterler "yapıştırılmış pürüzsüz 3B" gibi duruyordu &mdash;
+            chunky-piksel + CRT dünyayla çatışıyordu. Tüm kadro yeniden render
+            edildi: <strong>koyu kontur</strong> (siluet tanımı), <strong>posterize
+            palet</strong> (el-yapımı pixel-art hissi), <strong>fosfor-noir ışık +
             arka rim</strong> (dramatik kontrast, karakterler pop yapar) ve daha
-            baskin boyut. Artik dovuscular dunyaya ait ve okunuyor &mdash; Streets
+            baskın boyut. Artık dövüşçüler dünyaya ait ve okunuyor &mdash; Streets
             of Rage dokusu. Meshy maliyeti yok (mevcut 3B modellerden yeniden render).</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-25">2026-07-25</time><span class="tag">oyun</span>
-            <h2>Crude Buster: tum kadro elle render 3D karakter (Faz 1 tamam)</h2>
-            <p>Kutu tavani kirildi. Artik <strong>ekrandaki her dovuscu</strong>
-            &mdash; kahramanlar (E.Binal, De.Binal) ve <strong>tum dusmanlar</strong>
+            <h2>Crude Buster: tüm kadro elle render 3D karakter (Faz 1 tamam)</h2>
+            <p>Kutu tavanı kırıldı. Artık <strong>ekrandaki her dövüşçü</strong>
+            &mdash; kahramanlar (E.Binal, De.Binal) ve <strong>tüm düşmanlar</strong>
             (punk, knife, brute, thrower) ile <strong>iki boss</strong> (Dev
-            Kabadayi, Buyuk Vadi Siborg) &mdash; Meshy 3D'den render edilmis,
-            8 durumlu detayli sprite'lar. Tek bir prosedurel dikdortgen kalmadi.
-            Palet fosfor-noir; brute'lar ve boss'lar olcekce buyuk. Sirada Faz 2:
-            dovus hissi ve kurgu sagalamligi.</p>
+            Kabadayı, Büyük Vadi Siborg) &mdash; Meshy 3D'den render edilmiş,
+            8 durumlu detaylı sprite'lar. Tek bir prosedürel dikdörtgen kalmadı.
+            Palet fosfor-noir; brute'lar ve boss'lar ölçekçe büyük. Sırada Faz 2:
+            dövüş hissi ve kurgu sağlamlığı.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-25">2026-07-25</time><span class="tag">oyun</span>
-            <h2>Crude Buster: co-op ortagi De.Binal da render sprite + kult plani</h2>
-            <p>"Phosphor Big Apple" kult plani basladi: baba (E.Binal) ve ogul
-            (De.Binal) fosfor New York'u co-op temizler. <strong>De.Binal artik
-            render edilmis 3B sprite</strong> (cyan, daha genc/atletik siluet) &mdash;
-            co-op ortagi da kutu degil. Altyapi cok-karakterli sprite kayit
-            defterine cevrildi: yeni karakter eklemek artik tek satir. Sirada
-            dusmanlar ve boss'lar; hedef ekranda tek prosedurel kutu birakmamak.</p>
+            <h2>Crude Buster: co-op ortağı De.Binal da render sprite + kült planı</h2>
+            <p>"Phosphor Big Apple" kült planı başladı: baba (E.Binal) ve oğul
+            (De.Binal) fosfor New York'u co-op temizler. <strong>De.Binal artık
+            render edilmiş 3B sprite</strong> (cyan, daha genç/atletik siluet) &mdash;
+            co-op ortağı da kutu değil. Altyapı çok-karakterli sprite kayıt
+            defterine çevrildi: yeni karakter eklemek artık tek satır. Sırada
+            düşmanlar ve boss'lar; hedef ekranda tek prosedürel kutu bırakmamak.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-25">2026-07-25</time><span class="tag">oyun</span>
-            <h2>Crude Buster: E.Binal artik render edilmis 3D karakter</h2>
-            <p>Kutu tavanini kirdik. E.Binal artik prosedurel dikdortgenlerle
-            degil, <strong>3D'den render edilmis detayli bir sprite</strong> ile
-            ciziliyor &mdash; kasli govde, kirmizi atlet, kot, postal, belirgin
-            yuz. Uretim hatti: Meshy ile 3D model &rarr; otomatik iskelet (rig)
-            &rarr; animasyonlar (idle / yuru / yumruk / hasar) &rarr; yan
-            ortografik render &rarr; sprite sheet. Oyunda sag/sol aynalanir,
-            duruma gore animasyon secilir. Dusmanlar simdilik prosedurel;
-            gecis kademeli &mdash; once bir karakterde ispat, sonra yayilim.
-            <br><strong>Guncelleme:</strong> ilk saldiri klibi (donen kung-fu)
-            bukusuk goruntu veriyordu; temiz bir <em>yumruk kombosu</em> ile
-            degistirildi. Set genisletildi &mdash; artik <em>idle, yuru,
-            yumruk, zipla, firlat, kap/tut, darbe, dusme</em> ve durum basina
-            daha cok kare (3D akiciligi karelere pisirildi).</p>
+            <h2>Crude Buster: E.Binal artık render edilmiş 3D karakter</h2>
+            <p>Kutu tavanını kırdık. E.Binal artık prosedürel dikdörtgenlerle
+            değil, <strong>3D'den render edilmiş detaylı bir sprite</strong> ile
+            çiziliyor &mdash; kaslı gövde, kırmızı atlet, kot, postal, belirgin
+            yüz. Üretim hattı: Meshy ile 3D model &rarr; otomatik iskelet (rig)
+            &rarr; animasyonlar (idle / yürü / yumruk / hasar) &rarr; yan
+            ortografik render &rarr; sprite sheet. Oyunda sağ/sol aynalanır,
+            duruma göre animasyon seçilir. Düşmanlar şimdilik prosedürel;
+            geçiş kademeli &mdash; önce bir karakterde ispat, sonra yayılım.
+            <br><strong>Güncelleme:</strong> ilk saldırı klibi (dönen kung-fu)
+            büküşük görüntü veriyordu; temiz bir <em>yumruk kombosu</em> ile
+            değiştirildi. Set genişletildi &mdash; artık <em>idle, yürü,
+            yumruk, zıpla, fırlat, kap/tut, darbe, düşme</em> ve durum başına
+            daha çok kare (3D akıcılığı karelere pişirildi).</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-24">2026-07-24</time><span class="tag">oyun</span>
-            <h2>Crude Buster: gorsel cila gecisi</h2>
-            <p>Dovus alanina tam bir cila kati eklendi &mdash; oynanis aynen
-            korundu, degisen yalniz goruntu. Kahramanlar artik <strong>konturlu
-            ve golgeli</strong> (arka plandan ayriliyor), vurusta beyaz flas,
-            ziplarken/yumrukta squash&amp;stretch. Her darbe <em>hasar sayisi</em>,
-            darbe halkasi ve toz cikariyor; KO'da kisa <em>freeze-frame</em> +
-            ekran flasi. Sahneye <strong>CRT tarama + vignette</strong> katmani,
-            ufuk parlakligi, titresen isik kaynagi ve ucusan korlar bindi.
-            Ust HUD'da segmentli can barlari ve parildayan skor.
-            Arkasindan arka plan derinlestirildi: <strong>pencereleri yanip
-            sonen binalar</strong>, uzak pus katmani, baca dumani; metroda
-            fayans duvar, borular ve sinyal isiklari. <strong>Zemin</strong>
-            artik dokulu &mdash; kaldirim derzleri, catlaklar, cakil ve
-            yansimali su birikintileri (metroda ray + traversler). Kahraman
-            yuzu detaylandi: <strong>belirgin kas</strong>, goz pariltisi,
-            burun/cene golgesi.</p>
+            <h2>Crude Buster: görsel cila geçişi</h2>
+            <p>Dövüş alanına tam bir cila katı eklendi &mdash; oynanış aynen
+            korundu, değişen yalnız görüntü. Kahramanlar artık <strong>konturlu
+            ve gölgeli</strong> (arka plandan ayrılıyor), vuruşta beyaz flaş,
+            zıplarken/yumrukta squash&amp;stretch. Her darbe <em>hasar sayısı</em>,
+            darbe halkası ve toz çıkarıyor; KO'da kısa <em>freeze-frame</em> +
+            ekran flaşı. Sahneye <strong>CRT tarama + vignette</strong> katmanı,
+            ufuk parlaklığı, titreşen ışık kaynağı ve uçuşan korlar bindi.
+            Üst HUD'da segmentli can barları ve parıldayan skor.
+            Arkasından arka plan derinleştirildi: <strong>pencereleri yanıp
+            sönen binalar</strong>, uzak pus katmanı, baca dumanı; metroda
+            fayans duvar, borular ve sinyal ışıkları. <strong>Zemin</strong>
+            artık dokulu &mdash; kaldırım derzleri, çatlaklar, çakıl ve
+            yansımalı su birikintileri (metroda ray + traversler). Kahraman
+            yüzü detaylandı: <strong>belirgin kas</strong>, göz parıltısı,
+            burun/çene gölgesi.</p>
         </article>
 
         <article class="entry">
-            <time datetime="2026-07-24">2026-07-24</time><span class="tag">arayuz</span>
+            <time datetime="2026-07-24">2026-07-24</time><span class="tag">arayüz</span>
             <h2>Terminal: daha az kaybolma</h2>
-            <p>Terminal onramp'i sadelesti. Acilista dost bir karsilama + net
-            ilk adimlar (<em>look</em> &middot; <em>open dossier</em> &middot;
-            <em>basla</em>). <em>look</em> artik dagi&#775;nik degil: tek
-            "SIRADAKI" onerisi, oda isimlerinin yaninda duz-dil aciklama
-            (lab = oyunlar, notes = saha notlari&hellip;), tam liste
-            <em>map</em>'te. Imlec artik <strong>altta</strong> &mdash; cikti
-            yukari akiyor, gercek terminal gibi. Komutlar/odalar/puzzle'lar
-            aynen korundu; yalniz sunum netlesti.</p>
+            <p>Terminal onramp'i sadeleşti. Açılışta dost bir karşılama + net
+            ilk adımlar (<em>look</em> &middot; <em>open dossier</em> &middot;
+            <em>başla</em>). <em>look</em> artık dağınık değil: tek "SIRADAKİ" önerisi, oda isimlerinin yanında düz-dil açıklama (lab = oyunlar, notes = saha notları&hellip;), tam liste
+            <em>map</em>'te. İmleç artık <strong>altta</strong> &mdash; çıktı
+            yukarı akıyor, gerçek terminal gibi. Komutlar/odalar/puzzle'lar
+            aynen korundu; yalnız sunum netleşti.</p>
         </article>
         <article class="entry">
             <time datetime="2026-07-24">2026-07-24</time><span class="tag">terminal</span>
-            <h2>Sinyal Agi: kasa + hologram ekran koruyucular (Faz 3)</h2>
-            <p>Zincirin sonu geldi. Son halkayi cozunce (GSM-TEL) gizli kasanin
-            (10.13.13.66) MAC'i ve son sifresi acilir: <em>wake</em> ile uyandir,
-            <em>pass</em> ile ac (ipucu: ilk iki anahtarin toplami). Iceride odul:
-            <em>download &lt;dosya&gt;</em> ile indirilebilen, tam-ekran donen
-            <strong>hologram ekran koruyucular</strong> (terminal, avuc konsolu,
-            drone). Bagimsiz HTML: Windows ve Mac'te, internetsiz calisir; tikla
-            tam ekran, Esc cikis. Ilerleme kalici.</p>
+            <h2>Sinyal Ağı: kasa + hologram ekran koruyucular (Faz 3)</h2>
+            <p>Zincirin sonu geldi. Son halkayı çözünce (GSM-TEL) gizli kasanın
+            (10.13.13.66) MAC'i ve son şifresi açılır: <em>wake</em> ile uyandır,
+            <em>pass</em> ile aç (ipucu: ilk iki anahtarın toplamı). İçeride ödül:
+            <em>download &lt;dosya&gt;</em> ile indirilebilen, tam-ekran dönen
+            <strong>hologram ekran koruyucular</strong> (terminal, avuç konsolu,
+            drone). Bağımsız HTML: Windows ve Mac'te, internetsiz çalışır; tıkla
+            tam ekran, Esc çıkış. İlerleme kalıcı.</p>
         </article>
         <article class="entry">
             <time datetime="2026-07-24">2026-07-24</time><span class="tag">terminal</span>
-            <h2>Sinyal Agi: sifre bulmacasi (Faz 2)</h2>
-            <p>/net katmanina bilmece zinciri geldi. Kilitli dugumlerin
-            sifreleri ipuclarinda saklı: <em>connect</em> ile bagla,
-            <em>pass &lt;deneme&gt;</em> ile dene, takilinca <em>hint</em>. Ilk
-            halka CAM-BALKON (ipucu dugumun kendi notunda saklidir).
-            Zincir NAS-EV'e, oradan uykudaki bir dugume uzaniyor:
-            <em>wake &lt;mac&gt;</em> ile Wake-on-LAN. Ilerleme kalici. Odul
-            hologram ekran koruyucular Faz 3'te acilir.</p>
+            <h2>Sinyal Ağı: şifre bulmacası (Faz 2)</h2>
+            <p>/net katmanına bilmece zinciri geldi. Kilitli düğümlerin
+            şifreleri ipuçlarında saklı: <em>connect</em> ile bağla,
+            <em>pass &lt;deneme&gt;</em> ile dene, takılınca <em>hint</em>. İlk
+            halka CAM-BALKON (ipucu düğümün kendi notunda saklıdır).
+            Zincir NAS-EV'e, oradan uykudaki bir düğüme uzanıyor:
+            <em>wake &lt;mac&gt;</em> ile Wake-on-LAN. İlerleme kalıcı. Ödül
+            hologram ekran koruyucular Faz 3'te açılır.</p>
         </article>
         <article class="entry">
             <time datetime="2026-07-24">2026-07-24</time><span class="tag">terminal</span>
-            <h2>Sinyal Agi: ag kesfi (Faz 1)</h2>
-            <p>Terminale yeni bir katman dustu. <em>cd net</em> ile Sinyal
-            Agi'na gir, <em>nmap</em> ile cevredeki dugumleri tara
-            (online/offline, son gorulme; isimler o an gezen kullanicilardan,
-            yetmezse uydurma). <em>connect &lt;ip&gt;</em> ile online sifresiz
-            bir dugume baglan, <em>ls/cat/cd</em> ile dosyalarina bak,
-            <em>disconnect</em> ile cik. Deterministik ve cevrimdisi calisir;
-            her tarama farkli. Sifre bulmacasi, Wake-on-LAN ve odul ekran
+            <h2>Sinyal Ağı: ağ keşfi (Faz 1)</h2>
+            <p>Terminale yeni bir katman düştü. <em>cd net</em> ile Sinyal
+            Ağı'na gir, <em>nmap</em> ile çevredeki düğümleri tara
+            (online/offline, son görülme; isimler o an gezen kullanıcılardan,
+            yetmezse uydurma). <em>connect &lt;ip&gt;</em> ile online şifresiz
+            bir düğüme bağlan, <em>ls/cat/cd</em> ile dosyalarına bak,
+            <em>disconnect</em> ile çık. Deterministik ve çevrimdışı çalışır;
+            her tarama farklı. Şifre bulmacası, Wake-on-LAN ve ödül ekran
             koruyucular sonraki katmanlarda.</p>
         </article>
         <article class="entry">
             <time datetime="2026-07-23">2026-07-23</time><span class="tag">deney</span>
-            <h2>Kasaya dort retro kalinti daha</h2>
-            <p>Hologram Kasasi 15'ten 19 kayda cikti: bir <strong>bobber
+            <h2>Kasaya dört retro kalıntı daha</h2>
+            <p>Hologram Kasası 15'ten 19 kayda çıktı: bir <strong>bobber
             motosiklet</strong>, bir <strong>kaykay</strong>, bir ev
-            <strong>oyun konsolu</strong> ve bir <strong>avuc konsolu</strong>
-            (game boy) &mdash; hepsi 3D taranip terminalin yesil hologramina
-            cevrildi. Nostaljik objeler kurtarilmis kalintilar arasinda doner.</p>
+            <strong>oyun konsolu</strong> ve bir <strong>avuç konsolu</strong>
+            (game boy) &mdash; hepsi 3D taranıp terminalin yeşil hologramına
+            çevrildi. Nostaljik objeler kurtarılmış kalıntılar arasında döner.</p>
         </article>
         <article class="entry">
-            <time datetime="2026-07-23">2026-07-23</time><span class="tag">arayuz</span>
-            <h2>Anasayfa sinyali hologram tariyor</h2>
-            <p>CONVIVIUM basligindaki sinyal kutusu, glyph'lerin arasinda ara
-            sira kurtarilmis bir kalintiya kilitleniyor &mdash; terminal, arcade,
-            drone, yayin kulesi, sinyal fosili. Kasadaki hologramlarin onceden
-            render'li minik kareleri; WebGL yuklenmez, acilis yorulmaz
-            (bes kare ~63KB, dusuk oncelik).</p>
-        </article>
-        <article class="entry">
-            <time datetime="2026-07-23">2026-07-23</time><span class="tag">deney</span>
-            <h2>Hane kayitlari: aile, kasaya girdi</h2>
-            <p>Hologram Kasasi'na uc yeni kayit dustu &mdash; ama bunlar kalinti
-            degil: <strong>ERSINUS</strong>, <strong>EBUS</strong> ve
-            <strong>DEB</strong>. Fotograftan taranip terminalin yesil
-            hologramina cevrildi; kasada diger buluntularla birlikte doner
-            ama tonlari sicak: terk edilmedi, hala evde. DEB'i belki
-            taniyorsun &mdash; De.Binal, Crude Buster co-op'unun diger eli.
-            Kasa artik 15 kayit.</p>
+            <time datetime="2026-07-23">2026-07-23</time><span class="tag">arayüz</span>
+            <h2>Anasayfa sinyali hologram tarıyor</h2>
+            <p>CONVIVIUM başlığındaki sinyal kutusu, glyph'lerin arasında ara
+            sıra kurtarılmış bir kalıntıya kilitleniyor &mdash; terminal, arcade,
+            drone, yayın kulesi, sinyal fosili. Kasadaki hologramların önceden
+            render'li minik kareleri; WebGL yüklenmez, açılış yorulmaz
+            (beş kare ~63KB, düşük öncelik).</p>
         </article>
         <article class="entry">
             <time datetime="2026-07-23">2026-07-23</time><span class="tag">deney</span>
-            <h2>Kurtarilmis Esyalar: piksel envanteri</h2>
-            <p>Hologram Kasasi anitlari tutar; yeni <em>/arsiv/</em> ise kucuk
-            buluntulari. Sekiz esya 3D taranip terminalin yesiline dusuruldu:
-            sogutucu bidonu, devre parcasi, ses kaseti, erisim karti, tahta
-            sandik, celik fici, dart tahtasi ve ritual takimi. Her biri sitenin
-            kendi mitolojisine bagli; ustune gelince kimlik kartini gorursun,
-            <em>kaynak</em> etiketi seni esyanin ait oldugu odaya goturur.
-            Terminalden <em>esyalar</em> (ya da Ruins odasindan bir kapi) acar.
-            WebGL gerekmez; her yerde calisir.</p>
+            <h2>Hane kayıtları: aile, kasaya girdi</h2>
+            <p>Hologram Kasası'na üç yeni kayıt düştü &mdash; ama bunlar kalıntı
+            değil: <strong>ERSINUS</strong>, <strong>EBUS</strong> ve
+            <strong>DEB</strong>. Fotoğraftan taranıp terminalin yeşil
+            hologramına çevrildi; kasada diğer buluntularla birlikte döner
+            ama tonları sıcak: terk edilmedi, hâlâ evde. DEB'i belki
+            tanıyorsun &mdash; De.Binal, Crude Buster co-op'ünün diğer eli.
+            Kasa artık 15 kayıt.</p>
+        </article>
+        <article class="entry">
+            <time datetime="2026-07-23">2026-07-23</time><span class="tag">deney</span>
+            <h2>Kurtarılmış Eşyalar: piksel envanteri</h2>
+            <p>Hologram Kasası anıtları tutar; yeni <em>/arsiv/</em> ise küçük
+            buluntuları. Sekiz eşya 3D taranıp terminalin yeşiline düşürüldü:
+            soğutucu bidonu, devre parçası, ses kaseti, erişim kartı, tahta
+            sandık, çelik fıçı, dart tahtası ve ritüel takımı. Her biri sitenin
+            kendi mitolojisine bağlı; üstüne gelince kimlik kartını görürsün,
+            <em>kaynak</em> etiketi seni eşyanın ait olduğu odaya götürür.
+            Terminalden <em>eşyalar</em> (ya da Ruins odasından bir kapı) açar.
+            WebGL gerekmez; her yerde çalışır.</p>
         </article>
         <article class="entry">
             <time datetime="2026-07-22">2026-07-22</time><span class="tag">deney</span>
-            <h2>Hologram Kasasi: kurtarilmis 3D kalintilar</h2>
-            <p>Sinyal Arkeolojisi artik uc boyutlu. <em>hologram</em> komutu
-            (ya da Ruins odasindan bir kapi) kurtarilmis kalintilarin yesil
-            tel-kafes taramasini acar: bozuk terminal, sinyal rolesi, arcade
-            dolabi, prizma, atil drone ve veri cekirdegi. Surukleyip cevir,
-            her gun bir kalinti "gunun buluntusu" olur. Modeller siteye ozel
-            uretildi; gercekci degil, terminalin taradigi bir hologram gibi
-            gorunur — kimlik bozulmadan 3D. <strong>Guncelleme:</strong> kasa
-            6'dan 12 kalintiya cikti — akustik modem, kirik pusula, yayin
-            kulesi, sisedeki mesaj, veri dikilitasi ve kehribardaki sinyal
+            <h2>Hologram Kasası: kurtarılmış 3D kalıntılar</h2>
+            <p>Sinyal Arkeolojisi artık üç boyutlu. <em>hologram</em> komutu
+            (ya da Ruins odasından bir kapı) kurtarılmış kalıntıların yeşil
+            tel-kafes taramasını açar: bozuk terminal, sinyal rölesi, arcade
+            dolabı, prizma, atıl drone ve veri çekirdeği. Sürükleyip çevir,
+            her gün bir kalıntı "günün buluntusu" olur. Modeller siteye özel
+            üretildi; gerçekçi değil, terminalin taradığı bir hologram gibi
+            görünür — kimlik bozulmadan 3D. <strong>Güncelleme:</strong> kasa
+            6'dan 12 kalıntıya çıktı — akustik modem, kırık pusula, yayın
+            kulesi, şişedeki mesaj, veri dikilitaşı ve kehribardaki sinyal
             fosili eklendi.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-22">2026-07-22</time><span class="tag">sohbet</span>
             <h2>finger ve kart hediyesi</h2>
-            <p>Eski internetin <em>finger</em> protokolu geri dondu:
-            <em>finger @handle</em> bir gezginin acik kartini gosterir —
-            shards, kart sayisi, acilan odalar. Varsayilan KAPALI;
-            <em>finger on</em> ile kendi kartini acarsin. Ayrica
-            <em>gift card:YYYY-MM-DD @handle</em> ile karsilikli arkadaslara
-            sinyal karti hediye edebilirsin: kart senden silinir, onun
-            koleksiyonuna gecer ve ozel sohbetinize hediye notu duser.
-            Kacan gunlerin kartlari boylece dolasima girdi.</p>
+            <p>Eski internetin <em>finger</em> protokolü geri döndü:
+            <em>finger @handle</em> bir gezginin açık kartını gösterir —
+            shards, kart sayısı, açılan odalar. Varsayılan KAPALI;
+            <em>finger on</em> ile kendi kartını açarsın. Ayrıca
+            <em>gift card:YYYY-MM-DD @handle</em> ile karşılıklı arkadaşlara
+            sinyal kartı hediye edebilirsin: kart senden silinir, onun
+            koleksiyonuna geçer ve özel sohbetinize hediye notu düşer.
+            Kaçan günlerin kartları böylece dolaşıma girdi.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-22">2026-07-22</time><span class="tag">terminal</span>
-            <h2>Ruya Gunlugu: site her gece ruya goruyor</h2>
-            <p>Terminale <em>dream</em> (ruya) komutu geldi: dunun kimliksiz
-            sinyal toplamlari — acilan kapilar, sorulan sorular, toplanan
-            kartlar — gunun seed'iyle deterministik bir ruya metnine dokunur;
-            herkes ayni gece ayni ruyayi gorur. Yedi gun onceki ruya ise
-            <em>/ruins</em>'e duser: kelimeleri asinmis bir kalinti olarak
-            (<em>cat ruya-arsivi.log</em>). Site artik kendi arkeolojisini
-            kendisi uretiyor.</p>
+            <h2>Rüya Günlüğü: site her gece rüya görüyor</h2>
+            <p>Terminale <em>dream</em> (rüya) komutu geldi: dünün kimliksiz
+            sinyal toplamları — açılan kapılar, sorulan sorular, toplanan
+            kartlar — günün seed'iyle deterministik bir rüya metnine dokunur;
+            herkes aynı gece aynı rüyayı görür. Yedi gün önceki rüya ise
+            <em>/ruins</em>'e düşer: kelimeleri aşınmış bir kalıntı olarak
+            (<em>cat ruya-arsivi.log</em>). Site artık kendi arkeolojisini
+            kendisi üretiyor.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-22">2026-07-22</time><span class="tag">terminal</span>
-            <h2>Kolektif Rituel: frekans esigi</h2>
-            <p>Gunluk kart toplamalari artik yalniz senin degil; site genelinde
-            kimliksiz sayiliyor. Gun icinde 5 gezgin <em>collect</em> yaparsa
-            frekans esigi asilir: o gun kartini toplamis herkes bir kez
-            <strong>+2 shard</strong> ortak rezonans bonusu alir ve terminalde
-            kisa bir firtina dokunusu oynar. <em>frekans</em> komutu (nabiz)
-            gunun toplamini ve esik durumunu ASCII barla gosterir.</p>
+            <h2>Kolektif Ritüel: frekans eşiği</h2>
+            <p>Günlük kart toplamaları artık yalnız senin değil; site genelinde
+            kimliksiz sayılıyor. Gün içinde 5 gezgin <em>collect</em> yaparsa
+            frekans eşiği aşılır: o gün kartını toplamış herkes bir kez
+            <strong>+2 shard</strong> ortak rezonans bonusu alır ve terminalde
+            kısa bir fırtına dokunuşu oynar. <em>frekans</em> komutu (nabız)
+            günün toplamını ve eşik durumunu ASCII barla gösterir.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-20">2026-07-20</time><span class="tag">sohbet</span>
-            <h2>Ozel mesaj merkezi ve tuslu telefon sembolleri</h2>
-            <p>Chat guvertesinde uyelerin kalici birebir mesajlari artik
-            <em>OZEL MESAJ</em> adiyla ortak ucucu kanaldan acikca ayriliyor.
-            Kisi engelleme arama, arkadas listesi ve aktif konusmada gorunur;
-            arkadaslik ile birebir kanali kapatan bu islem sonucunu onceden
-            anlatiyor. Ortak ve ozel mesaj kutusuna emoji kullanmayan 24
-            parcalik SMS donemi sembol rafi de eklendi: <em>:)</em>,
-            <em>:(</em>, <em>;)</em>, <em>^_^</em> ve daha fazlasi.</p>
+            <h2>Özel mesaj merkezi ve tuşlu telefon sembolleri</h2>
+            <p>Chat güvertesinde üyelerin kalıcı birebir mesajları artık
+            <em>ÖZEL MESAJ</em> adıyla ortak uçucu kanaldan açıkça ayrılıyor.
+            Kişi engelleme arama, arkadaş listesi ve aktif konuşmada görünür;
+            arkadaşlık ile birebir kanalı kapatan bu işlem sonucunu önceden
+            anlatıyor. Ortak ve özel mesaj kutusuna emoji kullanmayan 24
+            parçalık SMS dönemi sembol rafı de eklendi: <em>:)</em>,
+            <em>:(</em>, <em>;)</em>, <em>^_^</em> ve daha fazlası.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-18">2026-07-18</time><span class="tag">sistem</span>
-            <h2>Pusulanin eski govdesi sokuldu</h2>
-            <p><em>help all</em> artik elle yazilmis eski bir liste degil;
-            terminalin 132 kanonik komutundan anlik uretilen tek bir indeks.
-            Yazim duzeltmesi de iki ayri motordan degil yalniz Pusuladan geliyor.
-            Mevcut alias'lar, gizli ilerleme komutlari ve kisisel kisayollar
-            korunurken, tam eslesen kisisel alias artik onerilerden once calisiyor.</p>
+            <h2>Pusulanın eski gövdesi söküldü</h2>
+            <p><em>help all</em> artık elle yazılmış eski bir liste değil;
+            terminalin 132 kanonik komutundan anlık üretilen tek bir indeks.
+            Yazım düzeltmesi de iki ayrı motordan değil yalnız Pusuladan geliyor.
+            Mevcut alias'lar, gizli ilerleme komutları ve kişisel kısayollar
+            korunurken, tam eşleşen kişisel alias artık önerilerden önce çalışıyor.</p>
         </article>
 
         <article class="entry">
-            <time datetime="2026-07-18">2026-07-18</time><span class="tag">arayuz</span>
-            <h2>Sinyal Pusulasi: terminal yolunu isaretliyor</h2>
-            <p><em>help</em> artik alti niyetli kisa bir pusula; eski tam dokum
-            <em>help all</em> altinda. Komut yazarken en fazla uc baglamsal
-            secenek beliriyor: kanonik komutlar, Turkce esanlamlilar, oda ve
-            nesne adlari ile guvenli yazim duzeltmeleri ayni akista. Tab,
-            ok tuslari, dokunma ve ekran okuyucu sozlesmesi destekleniyor;
-            ilk cevrimdisi kurulum da acik terminali artik yenilemiyor.</p>
+            <time datetime="2026-07-18">2026-07-18</time><span class="tag">arayüz</span>
+            <h2>Sinyal Pusulası: terminal yolunu işaretliyor</h2>
+            <p><em>help</em> artık altı niyetli kısa bir pusula; eski tam döküm
+            <em>help all</em> altında. Komut yazarken en fazla üç bağlamsal
+            seçenek beliriyor: kanonik komutlar, Türkçe eşanlamlılar, oda ve
+            nesne adları ile güvenli yazım düzeltmeleri aynı akışta. Tab,
+            ok tuşları, dokunma ve ekran okuyucu sözleşmesi destekleniyor;
+            ilk çevrimdışı kurulum da açık terminali artık yenilemiyor.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-18">2026-07-18</time><span class="tag">deneyim</span>
-            <h2>Sinyal Arkeolojisi: /ruins kazisi</h2>
-            <p>Terminalin altinda unutulmus bir hacim bulundu. <em>ls /</em>
-            ile izini gor, <em>cd ruins</em> ile in: kurmaca bir 1997 BBS
-            kaydi, yarim bir TODO parcasi ve kayip bir arcade ekrani
+            <h2>Sinyal Arkeolojisi: /ruins kazısı</h2>
+            <p>Terminalin altında unutulmuş bir hacim bulundu. <em>ls /</em>
+            ile izini gör, <em>cd ruins</em> ile in: kurmaca bir 1997 BBS
+            kaydı, yarım bir TODO parçası ve kayıp bir arcade ekranı
             <em>look</em>, <em>examine</em> ve <em>cat</em> ile okunuyor. Her
-            gun herkes icin ayni kalinti yuzeye cikiyor; kazi tamamen statik ve
-            cevrimdisi da calisiyor.</p>
+            gün herkes için aynı kalıntı yüzeye çıkıyor; kazı tamamen statik ve
+            çevrimdışı da çalışıyor.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">sistem</span>
-            <h2>Bugy sohbeti balonunda soyluyor</h2>
-            <p>Bugy V4 companion aktifken, gelen sohbet mesajlari artik onun
-            konusma balonunda gerceklen okunuyor: "Sana wanderer-7f2 selam!
-            yazdı." kalibiyla. Canavarlastiginda ilgisizlesir: "Hey! ilgisiz
-            wanderer-7f2 sana bir mesaj attı." der, icerigi umursamaz. Sol-alt
-            sinyal cipi de artik kucuk bir elektrik kivilcimiyla dikkat cekiyor.</p>
+            <h2>Bugy sohbeti balonunda söylüyor</h2>
+            <p>Bugy V4 companion aktifken, gelen sohbet mesajları artık onun
+            konuşma balonunda gerçekten okunuyor: "Sana wanderer-7f2 selam!
+            yazdı." kalıbıyla. Canavarlaştığında ilgisizleşir: "Hey! ilgisiz
+            wanderer-7f2 sana bir mesaj attı." der, içeriği umursamaz. Sol-alt
+            sinyal çipi de artık küçük bir elektrik kıvılcımıyla dikkat çekiyor.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">terminal</span>
-            <h2>Chat Guvertesi: fisilti + oyun davetleri</h2>
-            <p><em>chat</em> komutu artik tam ekran bir guverte aciyor: solda
-            canli akis ve mesaj satiri, sagda o an sitedeki aktif gezginler.
-            Bir rumuza tiklayinca fisilti (ozel mesaj) paneli aciliyor; oradan
-            tek tikla <strong>Crude Buster co-op</strong> veya <strong>Dart
-            online</strong> daveti gonderebiliyorsun. Davet eden "odayi kur",
-            kabul eden "kabul et" linkiyle ayni odaya otomatik duser. Guverte
-            yalniz EXIT ile kapanir; kanal ucucudur, hicbir mesaj kaydedilmez.</p>
+            <h2>Chat Güvertesi: fısıltı + oyun davetleri</h2>
+            <p><em>chat</em> komutu artık tam ekran bir güverte açıyor: solda
+            canlı akış ve mesaj satırı, sağda o an sitedeki aktif gezginler.
+            Bir rumuza tıklayınca fısıltı (özel mesaj) paneli açılıyor; oradan
+            tek tıkla <strong>Crude Buster co-op</strong> veya <strong>Dart
+            online</strong> daveti gönderebiliyorsun. Davet eden "odayı kur",
+            kabul eden "kabul et" linkiyle aynı odaya otomatik düşer. Güverte
+            yalnız EXIT ile kapanır; kanal uçucudur, hiçbir mesaj kaydedilmez.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">sistem</span>
             <h2>Ortak ekran koruyucu</h2>
-            <p>GB-CVM Orbital View artik yalniz degil: <em>screen saver</em>
-            acildiginda o an sitede gezen diger ziyaretciler galakside kucuk
-            uydular olarak dolasiyor (rumuz + oda etiketiyle). Sohbet kanali
-            acik biri <em>say</em> yazarsa mesaji ekranda kayan yildiz olarak
-            geciyor. Bos ekran koruyucu, canli bir gozlem guvertesine donustu.</p>
+            <p>GB-CVM Orbital View artık yalnız değil: <em>screen saver</em>
+            açıldığında o an sitede gezen diğer ziyaretçiler galakside küçük
+            uydular olarak dolaşıyor (rumuz + oda etiketiyle). Sohbet kanalı
+            açık biri <em>say</em> yazarsa mesajı ekranda kayan yıldız olarak
+            geçiyor. Boş ekran koruyucu, canlı bir gözlem güvertesine dönüştü.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">terminal</span>
-            <h2>Canli sohbet: chat + say</h2>
-            <p>Canli varlik katmani artik konusuyor: <em>chat</em> ile kanali ac,
+            <h2>Canlı sohbet: chat + say</h2>
+            <p>Canlı varlık katmanı artık konuşuyor: <em>chat</em> ile kanalı aç,
             <em>say &lt;mesaj&gt;</em> ile o an sitede olan gezginlere yaz.
-            Herkes presence rumuzuyla (wanderer-xxxx) konusur; kanal ucucudur —
-            mesajlar hicbir yere kaydedilmez, yalniz o an kanali acik olanlar
-            duyar. <em>chat log</em> oturumdaki son duyulanlari gosterir.</p>
+            Herkes presence rumuzuyla (wanderer-xxxx) konuşur; kanal uçucudur —
+            mesajlar hiçbir yere kaydedilmez, yalnız o an kanalı açık olanlar
+            duyar. <em>chat log</em> oturumdaki son duyulanları gösterir.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">terminal</span>
             <h2>Convivium Radio</h2>
-            <p>Terminale prosedurel ambient radyo geldi: <em>radio</em> ile ac,
-            <em>radio next</em> ile istasyon degistir (drift / pulse / rain).
-            Yayin tamamen tarayicida uretilir, dis kaynak yok; gunun tarihi
-            seed oldugu icin herkes ayni gun ayni yayini duyar. Ses kapaliyken
+            <p>Terminale prosedürel ambient radyo geldi: <em>radio</em> ile aç,
+            <em>radio next</em> ile istasyon değiştir (drift / pulse / rain).
+            Yayın tamamen tarayıcıda üretilir, dış kaynak yok; günün tarihi
+            seed olduğu için herkes aynı gün aynı yayını duyar. Ses kapalıyken
             radyo da susar.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">sistem</span>
-            <h2>Gece frekansi</h2>
-            <p>Ana terminal artik saate bakiyor: 00:00-05:59 arasi site alcak
-            kontrastli soluk bir banda gecer, HUD'a "low frequency" ibaresi
-            duser, oracle daha alcak sesle konusur. Ve soylentiye gore arka
-            odada yalnizca o saatlerde gorunen bir kapi var.</p>
+            <h2>Gece frekansı</h2>
+            <p>Ana terminal artık saate bakıyor: 00:00-05:59 arası site alçak
+            kontrastlı soluk bir banda geçer, HUD'a "low frequency" ibaresi
+            düşer, oracle daha alçak sesle konuşur. Ve söylentiye göre arka
+            odada yalnızca o saatlerde görünen bir kapı var.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">sistem</span>
             <h2>Convivium Wrapped: iz raporu</h2>
-            <p>Giris yapmis kullanicilar icin kisisel ozet: oyun skorlari,
-            protokollerde gecen sure, favori uygulama, dart ve oracle izleri tek
+            <p>Giriş yapmış kullanıcılar için kişisel özet: oyun skorları,
+            protokollerde geçen süre, favori uygulama, dart ve oracle izleri tek
             kartta. Terminalde <em>wrapped</em> yaz ya da dashboard'daki
-            "Iz Raporu" panelinden retro PNG kartini indir. Veri yoksa rapor
-            sabirla bekler.</p>
+            "İz Raporu" panelinden retro PNG kartını indir. Veri yoksa rapor
+            sabırla bekler.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">terminal</span>
-            <h2>Gunun sinyal karti</h2>
-            <p>Her gun tum ziyaretcilere ayni prosedurel kart dogar: gunun
-            tarihinden turetilen glif kombinasyonu, ton kodu ve kisa bir soz.
-            <em>card</em> ile gor, <em>collect</em> ile koleksiyona ekle (gunde 1,
-            kacan gun kacar; +1 shard), <em>cards</em> ile biriktirdiklerini
+            <h2>Günün sinyal kartı</h2>
+            <p>Her gün tüm ziyaretçilere aynı prosedürel kart doğar: günün
+            tarihinden türetilen glif kombinasyonu, ton kodu ve kısa bir söz.
+            <em>card</em> ile gör, <em>collect</em> ile koleksiyona ekle (günde 1,
+            kaçan gün kaçar; +1 shard), <em>cards</em> ile biriktirdiklerini
             listele.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">terminal</span>
             <h2>Signal Shards ekonomisi</h2>
-            <p>Kesiflerin artik karsiligi var: gunluk ilk ziyaret, yeni esik
-            kesfi, take/unlock ve ritueller kucuk <em>signal shard</em> oduller
-            veriyor. <em>shards</em> bakiyeni gosterir; <em>shop</em> ile kozmetik
-            acarsin: magenta/ice terminal temalari, ekran koruyucu mor drift
-            varyanti, bugy bayragi. Giris yaptiysan bakiye cihazlar arasi tasinir.</p>
+            <p>Keşiflerin artık karşılığı var: günlük ilk ziyaret, yeni eşik
+            keşfi, take/unlock ve ritüeller küçük <em>signal shard</em> ödüller
+            veriyor. <em>shards</em> bakiyeni gösterir; <em>shop</em> ile kozmetik
+            açarsın: magenta/ice terminal temaları, ekran koruyucu mor drift
+            varyantı, bugy bayrağı. Giriş yaptıysan bakiye cihazlar arası taşınır.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">terminal</span>
-            <h2>Sisedeki mesaj: bottle</h2>
-            <p>Terminale asenkron rastlantisal posta geldi: <em>bottle throw
-            &lt;mesaj&gt;</em> ile bir sise birakiyorsun (gunde 3; giris gerekir),
-            baska bir kullanici <em>bottle catch</em> ile okyanustan rastgele bir
-            sise yakaliyor. Kimin eline gececegini secemezsin — okyanus karar
-            verir. <em>bottle list</em> attigin ve yakaladigin siseleri gosterir.</p>
+            <h2>Şişedeki mesaj: bottle</h2>
+            <p>Terminale asenkron rastlantısal posta geldi: <em>bottle throw
+            &lt;mesaj&gt;</em> ile bir şişe bırakıyorsun (günde 3; giriş gerekir),
+            başka bir kullanıcı <em>bottle catch</em> ile okyanustan rastgele bir
+            şişe yakalıyor. Kimin eline geçeceğini seçemezsin — okyanus karar
+            verir. <em>bottle list</em> attığın ve yakaladığın şişeleri gösterir.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">terminal</span>
-            <h2>Canli varlik katmani: who</h2>
-            <p>Site artik yalniz oldugunu hissettirmiyor: ana terminaldeki HUD'a
-            "Signals" satiri geldi — o an sitede gezen anonim ziyaretcileri sayar.
+            <h2>Canlı varlık katmanı: who</h2>
+            <p>Site artık yalnız olduğunu hissettirmiyor: ana terminaldeki HUD'a
+            "Signals" satırı geldi — o an sitede gezen anonim ziyaretçileri sayar.
             Terminale <em>who</em> yaz: kendi gezgin rumuzunu (wanderer-xxxx) ve
-            baskalarinin hangi esikte oldugunu goruyorsun. Sinyal haritasindaki
-            dugumler de icinde o an insan olan odalara gore parlar. Kimlik yok,
-            kayit yok; yalnizca gecici bir iz.</p>
+            başkalarının hangi eşikte olduğunu görüyorsun. Sinyal haritasındaki
+            düğümler de içinde o an insan olan odalara göre parlar. Kimlik yok,
+            kayıt yok; yalnızca geçici bir iz.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-17">2026-07-17</time><span class="tag">sistem</span>
-            <h2>Sinyal aboneligi: RSS feed</h2>
-            <p>Convivium artik disariya tek abonelik kanali sunuyor:
-            <a href="/signals.xml">/signals.xml</a>. Yeni oyunlar, araclar ve
-            deneyler dustukce bu frekansa duser; RSS okuyucuna ekle, sinyali
-            kacirma.</p>
+            <h2>Sinyal aboneliği: RSS feed</h2>
+            <p>Convivium artık dışarıya tek abonelik kanalı sunuyor:
+            <a href="/signals.xml">/signals.xml</a>. Yeni oyunlar, araçlar ve
+            deneyler düştükçe bu frekansa düşer; RSS okuyucuna ekle, sinyali
+            kaçırma.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-14">2026-07-14</time><span class="tag">oyun</span>
             <h2>Crude Buster — online co-op beat 'em up</h2>
-            <p>Data East'in 1990 klasigi Crude Buster'in sifirdan remake'i: harabe
-            Big Apple'da E.Binal ve De.Binal, dusmanlari ve arabalari — her seyi —
-            kaldirip firlatir, hatta partnerini. Yumruk kombosu, ziplama tekmesi,
-            kavra-firlat, ozel hamle, takim atisi, bosslar. Solo, yerel co-op ve
-            <strong>iki giris yapmis kullaniciyla online co-op</strong> (Supabase
+            <p>Data East'in 1990 klasiği Crude Buster'ın sıfırdan remake'i: harabe
+            Big Apple'da E.Binal ve De.Binal, düşmanları ve arabaları — her şeyi —
+            kaldırıp fırlatır, hatta partnerini. Yumruk kombosu, zıplama tekmesi,
+            kavra-fırlat, özel hamle, takım atışı, bosslar. Solo, yerel co-op ve
+            <strong>iki giriş yapmış kullanıcıyla online co-op</strong> (Supabase
             Realtime, host-otoriter). Klavye + mobil dokunmatik.
             <a href="/games/crude-buster.html">Oyna &rarr;</a></p>
         </article>
@@ -935,87 +932,87 @@
         <article class="entry">
             <time datetime="2026-07-02">2026-07-02</time><span class="tag">oyun</span>
             <h2>Neon Serpent</h2>
-            <p>Neon izgarada klasik yilan: nabiz atan sinyaller, sureli glitch
-            bonusu, artan hiz, combo puani ve Supabase skor tablosu. Klavye +
-            dokunmatik kaydirma destekli.
+            <p>Neon ızgarada klasik yılan: nabız atan sinyaller, süreli glitch
+            bonusu, artan hız, combo puanı ve Supabase skor tablosu. Klavye +
+            dokunmatik kaydırma destekli.
             <a href="/games/neon-serpent.html">Oyna &rarr;</a></p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-02">2026-07-02</time><span class="tag">terminal</span>
-            <h2>Kabuk cekirdegi: gercek terminal hissi</h2>
-            <p>Ana terminale boru hatti (<em>help | grep oyun</em>), kalici
-            /home dosyalari (<em>echo not &gt; not.txt</em>), degiskenler
-            (<em>export AD=neo</em>), komut zinciri (&amp;&amp;), gecmis
-            genisletme (!!, !3, Ctrl+R) ve fortune / cowsay / sudo geldi.
-            Terminalde <em>shell</em> yazarak kilavuzu ac.</p>
+            <h2>Kabuk çekirdeği: gerçek terminal hissi</h2>
+            <p>Ana terminale boru hattı (<em>help | grep oyun</em>), kalıcı
+            /home dosyaları (<em>echo not &gt; not.txt</em>), değişkenler
+            (<em>export AD=neo</em>), komut zinciri (&amp;&amp;), geçmiş
+            genişletme (!!, !3, Ctrl+R) ve fortune / cowsay / sudo geldi.
+            Terminalde <em>shell</em> yazarak kılavuzu aç.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-07-02">2026-07-02</time><span class="tag">sistem</span>
-            <h2>Yeni surum bildirimi + bu sayfa</h2>
-            <p>Site guncellenince acik sekmelerde artik "yeni surum hazir — yenile"
-            cipi beliriyor; bayat onbellekte kalma derdi bitti. Ayrica bu changelog
-            sayfasi ve terminale <em>changelog</em> komutu eklendi.</p>
+            <h2>Yeni sürüm bildirimi + bu sayfa</h2>
+            <p>Site güncellenince açık sekmelerde artık "yeni sürüm hazır — yenile"
+            çipi beliriyor; bayat önbellekte kalma derdi bitti. Ayrıca bu changelog
+            sayfası ve terminale <em>changelog</em> komutu eklendi.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-06-29">2026-06-29</time><span class="tag">oyun</span>
-            <h2>Kul Hatti II — Yorunge</h2>
-            <p>Kul Hatti'nin uzayda gecen devam oyunu: istasyon icinde yaya
-            beat'em-up + gemiyle yatay shmup hibrit dongusu, 12 modullu yetenek
-            agaci, boss savaslari, bloom/vignette gorsel efektler.
+            <h2>Kül Hattı II — Yörünge</h2>
+            <p>Kül Hattı'nın uzayda geçen devam oyunu: istasyon içinde yaya
+            beat'em-up + gemiyle yatay shmup hibrit döngüsü, 12 modüllü yetenek
+            ağacı, boss savaşları, bloom/vignette görsel efektler.
             <a href="/games/ash-runner-2.html">Oyna &rarr;</a></p>
         </article>
 
         <article class="entry">
             <time datetime="2026-06-29">2026-06-29</time><span class="tag">sayfa</span>
-            <h2>Interaktif ozgecmis terminali</h2>
-            <p>Ozgecmis sayfasi gercek bir komut kabuguna donustu:
-            <em>whoami / experience / skills / contact</em> komutlariyla gezilir,
-            Tab tamamlama ve komut gecmisi destekli.
+            <h2>İnteraktif özgeçmiş terminali</h2>
+            <p>Özgeçmiş sayfası gerçek bir komut kabuğuna dönüştü:
+            <em>whoami / experience / skills / contact</em> komutlarıyla gezilir,
+            Tab tamamlama ve komut geçmişi destekli.
             <a href="/pages/ozgecmisim.html">Dene &rarr;</a></p>
         </article>
 
         <article class="entry">
-            <time datetime="2026-06-26">2026-06-26</time><span class="tag">ozellik</span>
-            <h2>"Bugy seni arastirsin" — profil zenginlestirme</h2>
-            <p>Kayitli kullanicilar icin Bugy, adiyla internette gercek bir arama
-            yapip meslek/egitim tahmini sunar; sonuc yalnizca kullanici onaylarsa
-            profile yazilir ve Bugy diyaloglari kisisellesir.</p>
+            <time datetime="2026-06-26">2026-06-26</time><span class="tag">özellik</span>
+            <h2>"Bugy seni araştırsın" — profil zenginleştirme</h2>
+            <p>Kayıtlı kullanıcılar için Bugy, adıyla internette gerçek bir arama
+            yapıp meslek/eğitim tahmini sunar; sonuç yalnızca kullanıcı onaylarsa
+            profile yazılır ve Bugy diyalogları kişiselleşir.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-06-25">2026-06-25</time><span class="tag">bugy</span>
             <h2>Sinematik imza yetenekleri</h2>
-            <p>Her Bugy yaratigi kendi imza yetenegini kazandi: Yildirim, Dalga,
-            Yangin, Asiri Yuk, Cicek, Tipi, Ay Tozu. Sarj gostergeli yetenek
-            butonu, combo sayaci ve nadir "overdrive" varyantlariyla.</p>
+            <p>Her Bugy yaratığı kendi imza yeteneğini kazandı: Yıldırım, Dalga,
+            Yangın, Aşırı Yük, Çiçek, Tipi, Ay Tozu. Şarj göstergeli yetenek
+            butonu, combo sayacı ve nadir "overdrive" varyantlarıyla.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-06-25">2026-06-25</time><span class="tag">bugy</span>
-            <h2>Yaratiklar cyberpunk formuna evrildi</h2>
-            <p>7 retro yaratik; optik visor gozler, neon kenar isigi, evrimle
-            buyuyen govde ve yeni uzuvlar. Ihtiyaclarini kendi soyler, ihmal
-            edilirse "sistem arizasi"na girer — bakimla normale doner.</p>
+            <h2>Yaratıklar cyberpunk formuna evrildi</h2>
+            <p>7 retro yaratık; optik visor gözler, neon kenar ışığı, evrimle
+            büyüyen gövde ve yeni uzuvlar. İhtiyaçlarını kendi söyler, ihmal
+            edilirse "sistem arızası"na girer — bakımla normale döner.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-06-25">2026-06-25</time><span class="tag">gizem</span>
-            <h2>Kulucka hakki</h2>
-            <p>Yeni bir yol ancak sinyal tamamen kaybolunca acilir. Fazlasini
-            soylemek olmaz; kopan baglantilar bazen bir kapidir.</p>
+            <h2>Kuluçka hakkı</h2>
+            <p>Yeni bir yol ancak sinyal tamamen kaybolunca açılır. Fazlasını
+            söylemek olmaz; kopan bağlantılar bazen bir kapıdır.</p>
         </article>
 
         <article class="entry">
             <time datetime="2026-06-24">2026-06-24</time><span class="tag">sistem</span>
-            <h2>Tema tutarliligi + dashboard trendleri</h2>
-            <p>Kayitli tema tercihi artik tum hesap/arac sayfalarinda uygulanir;
-            dashboard'a oyun skoru ve oturum suresi sparkline grafikleri eklendi.</p>
+            <h2>Tema tutarlılığı + dashboard trendleri</h2>
+            <p>Kayıtlı tema tercihi artık tüm hesap/araç sayfalarında uygulanır;
+            dashboard'a oyun skoru ve oturum süresi sparkline grafikleri eklendi.</p>
         </article>
 
-        <p class="hint">eski sinyaller arsivde soluyor &mdash; yenileri dustukce bu liste buyur</p>
+        <p class="hint">eski yenilikler listenin altında duruyor</p>
     </main>
 
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​‌‌‌​​‌‌‌​​‌​​‌‌​​‌​​‌​​​​‌​​​‌‌​‌​‌​​‌‌​​​‌​​‌‌​‌‌‌​‌​​​​​‌​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>

@@ -127,7 +127,7 @@ test.describe('Okuma odasi — dort tur', () => {
     await page.locator('#articles .article-row').first().click();
     await expect(page.locator('#reader .yazi-kunye')).toBeVisible();
     await expect(page.locator('#reader .yazi-puan-sayi')).toHaveText('9');
-    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' }))
+    await expect(page.locator('#reader a.btn', { hasText: 'Yazının bağlantısı' }))
       .toHaveAttribute('href', '/y/yalnizlik-paylasilmaz.html');
   });
 
@@ -136,7 +136,7 @@ test.describe('Okuma odasi — dort tur', () => {
     await page.getByRole('button', { name: /Makaleler/ }).click();
     await page.locator('#articles .article-row').first().click();
     await expect(page.locator('#reader .reader-title')).toHaveText('Gelir Modelleri');
-    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' })).toHaveCount(0);
+    await expect(page.locator('#reader a.btn', { hasText: 'Yazının bağlantısı' })).toHaveCount(0);
     await page.locator('#reader [data-reader-copy]').click();
     const kopya = await page.evaluate(() => navigator.clipboard.readText());
     expect(kopya).toMatch(/\/pages\/makaleler\.html#gelir-modelleri$/);
@@ -154,7 +154,7 @@ test.describe('Okuma odasi — dort tur', () => {
     await expect(satirlar.first()).toHaveAttribute('href', /^\/y\/[a-z0-9-]+\.html$/);
     await satirlar.first().click();
     await expect(page).toHaveURL(/makaleler\.html#/);
-    await expect(page.locator('#reader a.btn', { hasText: 'Kalıcı adres' })).toHaveCount(1);
+    await expect(page.locator('#reader a.btn', { hasText: 'Yazının bağlantısı' })).toHaveCount(1);
   });
 
   test('satir gercek baglanti: degistirici tusla yeni sekmede acilir', async ({ page, context }) => {

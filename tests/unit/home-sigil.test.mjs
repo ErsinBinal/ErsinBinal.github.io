@@ -154,7 +154,7 @@ test('adres icerik TASIMIYOR — yalnizca tur ve girdi', () => {
   assert.ok(encoded.length < 25, 'adres bir karotun icerigini tasiyamayacak kadar kisa olmali');
 });
 
-test('arayuz dondurulmus', () => {
+test('arayüz dondurulmus', () => {
   const sigil = loadSigil();
   assert.ok(Object.isFrozen(sigil));
   assert.ok(Object.isFrozen(sigil.decode(sigil.encode('kaz', 'x'))));

@@ -352,7 +352,7 @@
         `SCORE    : ${String(outrun.score).padStart(7, '0')}`,
         `BEST     : ${String(outrun.best || 0).padStart(7, '0')}`,
         '',
-        'tekrar: outrun new   ·   cikis: outrun quit'
+        'tekrar: outrun new   ·   çıkış: outrun quit'
       ].filter(l => l !== '').join('\n');
     };
 
@@ -413,7 +413,7 @@
         outrun.playerX += Math.sign(outrun.playerX) * 0.018 * k;
         outrun.shake = 2;
         outrun.combo = 0;
-        if (!outrun.offMsgAt || outrun.dist - outrun.offMsgAt > 40) { outrun.msg = '⚠ CIMDE — yola don!'; outrun.offMsgAt = outrun.dist; }
+        if (!outrun.offMsgAt || outrun.dist - outrun.offMsgAt > 40) { outrun.msg = '⚠ ÇİMDESİN — yola dön!'; outrun.offMsgAt = outrun.dist; }
       }
       outrun.playerX = clamp(outrun.playerX, -2.3, 2.3);
       outrun.speed = clamp(outrun.speed, 0, 1);
@@ -445,7 +445,7 @@
             outrun.time -= 2.0;
             outrun.combo = 0;
             outrun.shake = 3;
-            outrun.msg = c.truck ? '✸ KAMYON! spin-out -2s' : '✸ CARPISMA! spin-out -2s';
+            outrun.msg = c.truck ? '✸ KAMYONA ÇARPTIN! -2s' : '✸ ÇARPTIN! -2s';
             audioCue('terminal.error');
             pulse(70, 0.12);
             c.dist = outrun.pos - 26;
@@ -536,7 +536,7 @@
       if (reduceMotion || !commandOutput) {
         outrunIntroActive = false;
         launchOutrun(outrunRadio[0].label);
-        return outrun ? 'OUT RUN: kontak acildi (oklarla sur, outrun quit ile cik)' : '';
+        return outrun ? 'OUT RUN: motor çalıştı (oklarla sür, çıkmak için outrun quit)' : '';
       }
       // Donem dokunusu: motor kontagi + radyo istasyonu secim sekansi (normal kutuda, kompakt).
       outrunIntroActive = true;
@@ -574,31 +574,31 @@
     };
 
     const outrunHelpText = () => [
-      "OUT RUN '86 — kontroller:",
+      "OUT RUN '86 — tuşlar:",
       '  ← →  : direksiyon   ↑/SPACE : gaz   ↓ : fren',
-      '  (oklar her zaman; giris alanina yazi da yazabilirsin)',
+      '  (oklar her zaman çalışır, bu arada komut da yazabilirsin)',
       '',
-      'puf noktasi:',
-      '  • Viraja YUKSEK hizda girersen merkezkac seni cime atar.',
-      '    CURVE gostergesine bak, gerekirse FRENLE + viraja kir.',
-      '  • Cim = agir yavaslama. Trafige carpma = spin-out + -2s.',
-      '  • Trafigi yuksek hizda siyirip gec -> NEAR MISS combo skoru.',
-      '  • Her checkpoint sure ekler; ileri etaplar daha sert.',
+      'ipuçları:',
+      '  • Viraja hızlı girersen çime savrulursun.',
+      '    CURVE göstergesine bak, gerekirse FREN yap ve direksiyonu kır.',
+      '  • Çimde çok yavaşlarsın. Çarparsan araba döner, 2 saniye kaybedersin.',
+      '  • Hızla giderken arabaların dibinden geçersen NEAR MISS puanı alırsın.',
+      '  • Her checkpoint süreni uzatır. Yol ilerledikçe zorlaşır.',
       'komutlar: outrun new | outrun quit | outrun help'
     ].join('\n');
 
     const outrunCommand = (action = '') => {
       const command = normalizeCommand(action || 'new');
-      if (outrunIntroActive) return 'outrun: motor isiniyor...';
+      if (outrunIntroActive) return 'outrun: motor ısınıyor...';
       if (['quit', 'exit', 'q', 'stop', 'kapat'].includes(command)) {
         clearOutrun();
         setOutrunMode(false);
         outrun = null;
-        return 'OUT RUN: kontak kapatildi';
+        return 'OUT RUN: motoru kapattın';
       }
       if (['help', '?', 'yardim', 'yardım'].includes(command)) return outrunHelpText();
       if (!outrun?.active || ['new', 'start', 'play', 'restart', 'yeni'].includes(command)) return startOutrun();
-      return 'OUT RUN: surus devam ediyor (oklarla sur, outrun quit ile cik)';
+      return 'OUT RUN: zaten yoldasın (oklarla sür, çıkmak için outrun quit)';
     };
 
     return {

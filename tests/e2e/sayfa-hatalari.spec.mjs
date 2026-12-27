@@ -64,7 +64,7 @@ test.describe('Sitemap: sayfalar hatasiz acilir', () => {
       await page.route(/\.supabase\.co\//, (route) => {
         const method = route.request().method();
         if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return route.continue();
-        return route.fulfill({ status: 401, contentType: 'application/json', body: '{"message":"e2e: yazma kapali"}' });
+        return route.fulfill({ status: 401, contentType: 'application/json', body: '{"message":"e2e: yazma kapalı"}' });
       });
       const errors = [];
       page.on('pageerror', (error) => {

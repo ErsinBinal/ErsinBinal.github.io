@@ -33,11 +33,11 @@
         'hidden room partially visible'
       ];
       const oracleLines = [
-        'Varsayımını küçült.',
-        'Hız, niyetin düşmanıdır.',
-        'Yanıtın parlaksa soruyu tekrar oku.',
-        'Bir sistem önce davranış üretir.',
-        'Gizli kapı genelde menü değildir.'
+        'Neyden eminsen önce ondan şüphelen.',
+        'Acele edersen neden başladığını unutursun.',
+        'Cevap çok parlaksa soruyu bir daha oku.',
+        'Bir sistemi anlamak istiyorsan ne yaptırdığına bak.',
+        'Gizli kapılar menüde yazmaz.'
       ];
       const routeNames = ['ORIGIN', 'INDEX', 'LAB', 'TRACE', 'MAP', 'ARCHIVE', 'NOTES', 'HIDDEN'];
       const levels = ['GUEST', 'READER', 'OPERATOR', 'INITIATE'];
@@ -85,11 +85,11 @@
       const route = (key, fallback = '/') => routes[key] || fallback;
       const oracleWaitLines = [
         'oracle channel opening...',
-        'signal queued. cevap bekleniyor...',
-        'oracle hala dusunuyor. baglanti aktif...',
-        'yanit paketleri toplanıyor...',
-        'biraz gecikti ama islem devam ediyor...',
-        'terminal hatta. cevabi bekliyorum...'
+        'sorun gitti, cevap bekleniyor...',
+        'oracle hâlâ düşünüyor. bağlantı duruyor...',
+        'cevap parça parça geliyor...',
+        'biraz uzadı ama hâlâ çalışıyor...',
+        'hâlâ hatta, cevabını bekliyorum...'
       ];
       const state = readState();
       state.visits = Number.isFinite(state.visits) ? state.visits : 0;
@@ -341,10 +341,10 @@
         if (accessChipButton) {
           accessChipButton.setAttribute('aria-label', authState.granted
             ? `Access granted: ${authState.user?.email || localLevel}`
-            : 'Access initiate: giris ekranina git');
+            : 'Üyelik: giriş sayfasına git');
           accessChipButton.title = authState.granted
-            ? `Oturum aktif: ${authState.user?.email || 'user'}`
-            : 'Giris yapmak icin tikla';
+            ? `Giriş yapıldı: ${authState.user?.email || 'user'}`
+            : 'Giriş yapmak için tıkla';
         }
       };
 
@@ -569,7 +569,7 @@
 
       uxMod = window.ConviviumHome?.createUx?.({
         commandShell, commandLaunch, mobileCommandButton, commandStatus,
-        isUnlocked: gate => gate?.classList.contains('is-unlocked'), onSealedGate: () => { openCommand(); printTerminal('hidden: mühürlü. Sırayla signal · oracle · manifest, ardından unlock hidden.'); },
+        isUnlocked: gate => gate?.classList.contains('is-unlocked'), onSealedGate: () => { openCommand(); printTerminal('hidden: kapı kilitli. Sırayla signal, oracle ve manifest yaz, sonra unlock hidden.'); },
         onGateToggle: gate => {
           if (!gate.classList.contains('is-unlocked')) return unlockGate(gate, true);
           const open = !gate.classList.contains('is-open');
@@ -629,11 +629,11 @@
         'OK: terminal ready'
       ];
       const commandReadyText = () => [
-        `] ${state.visits > 1 ? 'Sinyalin tanındı; kaldığın yerden devam.' : 'Convivium terminaline hoş geldin.'}`,
-        '  look          etrafina bak — neredesin, nereye gidilir',
-        '  open dossier  makaleleri ac',
-        `  ${state.visits > 1 ? 'next          sıradaki açılmamış rotaya git' : 'basla         adım adım rehber'}`,
-        `  yardim: help · kapat: Esc    ${levels[state.level] || levels[0]} · nodes ${state.opened.length}`
+        `] ${state.visits > 1 ? 'Seni tanıdım. Kaldığın yerden devam edebilirsin.' : 'Convivium\'a hoş geldin.'}`,
+        '  look          neredesin, buradan nereye gidilir',
+        '  open dossier  yazıları aç',
+        `  ${state.visits > 1 ? 'next          henüz görmediğin bir sayfaya git' : 'basla         adım adım anlatayım'}`,
+        `  yardım: help · kapat: Esc    ${levels[state.level] || levels[0]} · nodes ${state.opened.length}`
       ].join('\n');
       const renderCommandBoot = () => {
         if (!commandShell || !commandOutput || commandInFlight) return;
@@ -823,33 +823,33 @@
       };
 
       const quickSignals = [
-        'signal: karar gecikmesi dusuyor; once kucuk varsayimi test et.',
-        'signal: rota acik. Bir sonraki iyi hamle, fazla aciklama istemez.',
-        'signal: sistem cevap vermeden once davranisi gosterir.',
-        'signal: harita tamam degil; eksik nokta dikkatin girdigi yerdir.',
-        'signal: hiz iyi, ama sadece dogru soruyu tasiyorsa.'
+        'signal: Karar vermekte zorlanıyorsan en küçük parçasını dene, gerisi gelir.',
+        'signal: Yolun açık. İyi bir adımı uzun uzun açıklaman gerekmez.',
+        'signal: Bir sistemin ne dediğine değil, ne yaptığına bak.',
+        'signal: harita daha tamamlanmadı, eksik yeri sen bulacaksın.',
+        'signal: Hızlı olmak iyidir, doğru soruyla uğraşıyorsan.'
       ];
 
       const fieldNoteLines = [
-        'note: Fiyatlandirma, musteriye neyi ertelemeyecegini soyleyen sessiz arayuzdur.',
-        'note: AI workflow degeri, guzel metinden cok karar tekrarini azaltmasinda.',
-        'note: Oyun, menuye sigmayan bir geri bildirim sistemidir.',
-        'note: Ritual, dikkati sifirlayan kucuk bir protokoldur.'
+        'note: Fiyat, müşteriye neyi daha fazla ertelememesi gerektiğini sessizce söyler.',
+        'note: Yapay zekâ güzel yazdığı için değil, aynı kararı elli kere vermekten kurtardığı için işe yarar.',
+        'note: Oyun oynarken yaptığının sonucunu hemen görürsün. Menüler bunu pek beceremez.',
+        'note: Her gün aynı saatte içilen bir kahve bile insanın kafasını toplar.'
       ];
 
       const ritualLines = [
-        'ritual: Bir projeyi ac, 90 saniye bak, tek bir iyilestirme notu cikar.',
-        'ritual: Dossier oku; sonra ayni fikri bir oyun mekanigi gibi yeniden adlandir.',
-        'ritual: Oracle kanalina bir soru sor, cevaptan sadece bir fiil sec.',
-        'ritual: Dashboard ac; sayilardan cok hangi kararlarin eksik olduguna bak.',
-        'ritual: Bir kahve protokolu sec; bekleme suresince tek cumlelik saha notu yaz.'
+        'ritual: Bir projeni aç, 90 saniye bak, düzelteceğin tek bir şey yaz.',
+        'ritual: Bir yazı oku, sonra anlattığı fikri bir oyun kuralı gibi anlatmayı dene.',
+        'ritual: Oracle\'a bir soru sor, cevabından yalnızca bir fiil seç.',
+        'ritual: Panelini aç. Sayılara değil, hâlâ vermediğin kararlara bak.',
+        'ritual: Kendine bir kahve seç. Demlenirken aklından geçeni tek cümleyle yaz.'
       ];
 
       const quoteLines = [
-        'quote: "Bir sistem once davranis uretir."',
-        'quote: "Menu degil, esik."',
-        'quote: "Deger, karar gecikmesini dusurmesinde."',
-        'quote: "Her sey menude olmak zorunda degil."'
+        'quote: "Bir sistemi, sana yaptırdıklarından tanırsın."',
+        'quote: "Menü sandığın şey bazen bir kapıdır."',
+        'quote: "İyi araç, karar vermeyi kolaylaştırandır."',
+        'quote: "Her şey menüde yazmak zorunda değil."'
       ];
 
       const randomRoutes = [
@@ -874,7 +874,7 @@
         const trail = state.easterTrail.join('>');
         const progressCount = trail.endsWith('signal>oracle>manifest') ? 3 : trail.endsWith('signal>oracle') ? 2 : trail.endsWith('signal') ? 1 : 0;
         const feedback = document.querySelector('.sealed-feedback');
-        if (feedback) feedback.textContent = `Ritüel anahtarı bekleniyor · ${progressCount}/3`; persist();
+        if (feedback) feedback.textContent = `Kelimeler bekleniyor · ${progressCount}/3`; persist();
       };
 
       const hasEasterKey = () => {
@@ -906,9 +906,9 @@
         const node = readOfflineNode();
         if (!node.solved) {
           return [
-            'blackout: paket yok.',
-            'offline node sadece gercek kesinti aninda cozulur.',
-            'rota: hidden -> Offline Node'
+            'blackout: burada teslim edilecek bir şey yok.',
+            'Çevrimdışı oda yalnızca internetin gerçekten kesildiğinde açılır.',
+            'yolu: hidden -> Offline Node'
           ].join('\n');
         }
 
@@ -926,24 +926,24 @@
         return [
           'blackout packet / recovered',
           'code: blackout.seed',
-          'internet kesilince site kaybolmadi; kendi hafizasina dustu.',
+          'internet kesildi ama site kaybolmadı, hafızasındakiyle açıldı.',
           '',
-          '>> KULUCKA HAKKI VERILDI.',
-          firstClaim ? '   Artik bir Bugy yaratigi buyutebilirsin (gizli odul acildi).'
-                     : '   Kulucka hakkin zaten aktifti.',
-          '   Bir icerik sayfasina gec (orn. /pages/makaleler.html) — yumurtan seni bekliyor.'
+          '>> BİR YARATIK KAZANDIN.',
+          firstClaim ? '   Artık kendi Bugy\'ni büyütebilirsin. Gizli ödülü buldun.'
+                     : '   Bu hakkı zaten kazanmıştın.',
+          '   Yazılar sayfasına git (/pages/makaleler.html), yumurtan seni orada bekliyor.'
         ].join('\n');
       };
 
       const unlockHiddenCommand = () => {
         const ritualKeyAccepted = hasEasterKey();
         registerProtocolStep('unlock');
-        if (!ritualKeyAccepted && !state.unlocked?.includes('hidden')) return 'hidden: mühür tutmadı. Sıra: signal → oracle → manifest → unlock hidden';
+        if (!ritualKeyAccepted && !state.unlocked?.includes('hidden')) return 'hidden: olmadı. Sıra şöyle: signal → oracle → manifest → unlock hidden';
         const gate = document.getElementById('hidden');
         gate?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         unlockGate(gate, true);
         const feedback = gate?.querySelector('.sealed-feedback');
-        if (feedback) feedback.textContent = 'Ritüel anahtarı kabul edildi · oda açık';
+        if (feedback) feedback.textContent = 'Kelimeler doğru · oda açık';
         award(3);
         return 'hidden layer unlocked / ritual key accepted';
       };
@@ -957,11 +957,11 @@
       };
       // Gece frekansinda oracle daha alcak sesle konusur.
       const nightOracleLines = [
-        'Bu saatte sorular cevaplardan agirdir.',
-        'Frekans dusuk; iyi duyulmak istiyorsan fisilda.',
-        'Gece acilan kapi, gunduz yerinde olmayabilir.',
-        'Uyku da bir protokoldur; atlama.',
-        'Simdi yazdigin sey, sabah baska anlama gelecek.'
+        'Bu saatte sorular cevaplardan ağır gelir.',
+        'Ses buraya zor geliyor. Duyulmak istiyorsan fısılda.',
+        'Gece açılan kapıyı gündüz bulamayabilirsin.',
+        'Uyumak da işin parçası, atlama.',
+        'Şimdi yazdığın şeyi sabah başka türlü okuyacaksın.'
       ];
 
       const oracleCommand = () => {
@@ -984,7 +984,7 @@
 
       const manifestCommand = () => {
         registerProtocolStep('manifest');
-        return 'manifest: residue indexed. devam etmek icin "unlock hidden" yaz veya "open manifest" ile dosyayi ac.';
+        return 'manifest: kaydedildi. Devam etmek için "unlock hidden" yaz ya da "open manifest" ile dosyayı aç.';
       };
 
       const cluesCommand = () => {
@@ -1009,12 +1009,12 @@
         return [
           '] WHOAMI',
           '',
-          `  kimlik  : ${auth}`,
+          `  üye     : ${auth}`,
           `  unvan   : ${rankTitle()}   (access: ${level})`,
           `  izler   : ${threads}/2 tamam`,
-          `  canta   : ${inv.length ? inv.join(', ') : 'bos'}`,
-          `  shards  : ${state.shards}`,
-          `  ziyaret : ${state.visits}   komut: ${state.commands}   node: ${(state.opened || []).length}`,
+          `  çanta   : ${inv.length ? inv.join(', ') : 'boş'}`,
+          `  shard   : ${state.shards}`,
+          `  ziyaret : ${state.visits}   komut: ${state.commands}   sayfa: ${(state.opened || []).length}`,
           ']'
         ].join('\n');
       };
@@ -1034,7 +1034,7 @@
         state.rituals += 1;
         if (state.rituals >= 2) award(Math.max(state.level, 2));
         persist();
-        if (!economyMod) return `${sample(ritualLines)}\n(shard ekonomisi unavailable)`;
+        if (!economyMod) return `${sample(ritualLines)}\n(shard hesabı şu an yüklenemedi)`;
         awardShards(1, 'ritual');
         return `${sample(ritualLines)}\n(+1 shard)`;
       };
@@ -1064,10 +1064,10 @@
         try { localStorage.setItem(ENV_KEY, JSON.stringify(vars)); } catch { /* sessiz */ }
       };
       const envSet = (name, value) => {
-        if (!/^[A-Za-z_]\w{0,15}$/.test(name)) return 'export: gecersiz ad (harf/alt cizgi ile baslar, en cok 16 karakter).';
+        if (!/^[A-Za-z_]\w{0,15}$/.test(name)) return 'export: bu ad olmaz. Harfle ya da alt çizgiyle başlamalı, en çok 16 karakter olmalı.';
         const vars = envLoad();
         if (!Object.prototype.hasOwnProperty.call(vars, name) && Object.keys(vars).length >= ENV_MAX_VARS) {
-          return `export: degisken tavani (${ENV_MAX_VARS}). "unset <AD>" ile yer ac.`;
+          return `export: değişken sayısı sınıra geldi (${ENV_MAX_VARS}). "unset <AD>" yazıp yer aç.`;
         }
         vars[name] = String(value ?? '').slice(0, 120);
         envSave(vars);
@@ -1076,7 +1076,7 @@
       // Tek gecisli genisletme (ic ice/tekrarli cozum yok -> dongu kurulamaz).
       const envExpand = (text) => String(text).replace(/\$\{?([A-Za-z_]\w{0,15})\}?/g, (m, name) => {
         if (name === 'CWD') return vfsMod?.getCwd?.() || '/';
-        if (name === 'USER') return 'ziyaretci';
+        if (name === 'USER') return 'ziyaretçi';
         if (name === 'RANDOM') return String(Math.floor(Math.random() * 32768));
         if (name === 'DATE') return new Date().toLocaleDateString('tr-TR');
         if (name === 'CMDS') return String(state.commands || 0);
@@ -1103,7 +1103,7 @@
       const vfsName = (input = '') => vfsMod?.normalizeFileName?.(input) ?? null;
       const vfsRead = (name) => vfsMod?.readFile?.(name) ?? null;
       const vfsWrite = (name, content, append = false) => (
-        vfsMod?.writeFile?.(name, content, append) || 'yaz: virtual filesystem unavailable'
+        vfsMod?.writeFile?.(name, content, append) || 'yaz: dosya sistemi yüklenemedi'
       );
       const vfsRemove = (name) => (
         vfsMod?.removeFile?.(name) || `rm: ${name || '?'}: virtual filesystem unavailable`
@@ -1132,8 +1132,8 @@
         '|   |-- memory',
         '|   |-- ps',
         '|   `-- power',
-        '|-- home  [kisisel: echo/touch/rm]',
-        '`-- vault  [muhurlu]'
+        '|-- home  [senin dosyaların: echo/touch/rm]',
+        '`-- vault  [kilitli]'
       ].join('\n');
 
       const findCommand = (target = '') => {
@@ -1383,7 +1383,7 @@
             fetchStats: (dateKey) => {
               const backend = window.ConviviumBackend;
               if (!backend?.fetchDreamStats || !backend.isConfigured?.()) {
-                return Promise.reject(new Error('dream backend yok'));
+                return Promise.reject(new Error('rüya kaydına ulaşılamıyor'));
               }
               return backend.fetchDreamStats(dateKey);
             },
@@ -1407,12 +1407,12 @@
           path: base.path,
           title: base.title,
           room: {
-            look: `${base.room.look} Kosede asinmis bir ruya kaydi: ${ruinsRelic.id}. Kalintilarin 3D taramasi icin: hologram. Kucuk buluntularin envanteri: esyalar.`,
+            look: `${base.room.look} Köşede silinmeye yüz tutmuş bir rüya kaydı var: ${ruinsRelic.id}. Kalıntıları 3D görmek için: hologram. Küçük buluntuların listesi için: esyalar.`,
             objects: {
               ...base.room.objects,
-              ruya: `Yedi gun onceki ruyanin tozu (${ruinsRelic.dateKey}). Oku: cat ${ruinsRelic.id}`,
-              hologram: 'Kalintilarin yesil hologram taramasi. Ac: hologram',
-              esyalar: 'Kurtarilmis kucuk esyalarin piksel envanteri. Ac: esyalar'
+              ruya: `Yedi gün önceki rüyadan geriye kalanlar (${ruinsRelic.dateKey}). Oku: cat ${ruinsRelic.id}`,
+              hologram: 'Kalıntıların yeşil hologramları. Aç: hologram',
+              esyalar: 'Bulunmuş küçük eşyaların piksel çizimleri. Aç: esyalar'
             },
             navigation: [...base.room.navigation, `cat ${ruinsRelic.id}`, 'hologram', 'esyalar']
           }
@@ -1551,15 +1551,15 @@
 
       const inventoryCommand = () => {
         const items = state.inventory || [];
-        if (!items.length) return 'inventory: canta bos. Esikleri look + examine ile tara.';
+        if (!items.length) return 'inventory: çantan boş. Odalarda look ve examine yazarak etrafa bak.';
         return ['inventory:', ...items.map(item => `  ${item}`)].join('\n');
       };
 
       // Oracle'a sorulan soruya dunya durumunu (konum + canta + seviye) baglam olarak ekler.
       const buildWorldContext = () => {
-        const items = (state.inventory || []).join(', ') || 'bos';
+        const items = (state.inventory || []).join(', ') || 'boş';
         const levelName = levels[Math.min(state.level, levels.length - 1)];
-        return `[Convivium terminali. Konum: ${getVirtualCwd()}. Canta: ${items}. Seviye: ${levelName}.]`;
+        return `[Convivium terminali. Konum: ${getVirtualCwd()}. Çanta: ${items}. Seviye: ${levelName}.]`;
       };
 
       // ask/sor girdisinden saf konuyu cikarir (oracle about / hakkinda gibi sarmalari atar).
@@ -1572,10 +1572,10 @@
       // Gunluk sinyal (Faz 3): bulut tablosundan; yoksa deterministik lokal havuzdan.
       const dailySignalFallback = () => {
         const pool = [
-          'sinyal: Bir esik sec, examine et, gerisi acilir.',
-          'sinyal: Cantanda ne tasidigin, hangi muhru acacagini soyler.',
-          'sinyal: Bugun hic girmedigin bir dizine cd et.',
-          'sinyal: Soguk tutulan sistem uzun yasar. pipe hattini tamamla.'
+          'sinyal: Bir oda seç, içindeki bir şeyi examine et. Gerisi gelir.',
+          'sinyal: Hangi kapıyı açacağın çantanda ne olduğuna bağlı.',
+          'sinyal: Bugün hiç girmediğin bir odaya cd et.',
+          'sinyal: Serin kalan sistem uzun yaşar. pipe oyununu bitir.'
         ];
         const day = Math.floor(Date.now() / 86400000);
         return pool[day % pool.length];
@@ -1610,8 +1610,10 @@
 
       const CARD_GLYPHS = ['∴', '∑', 'λ', '◇', '∞', 'Ψ', 'Ω', '∆', '⌁', '✶', '☍', '⌘'];
       const CARD_TONES = ['JADE', 'CYAN', 'AMBER', 'MAGENTA', 'ICE', 'VIOLET'];
-      const CARD_NOUNS = ['sabir', 'frekans', 'esik', 'yanki', 'kivilcim', 'harita', 'golge', 'isik', 'dalga', 'muhur', 'pusula', 'tohum'];
-      const CARD_VERBS = ['cagirir', 'buyutur', 'sakinlestirir', 'keskinlestirir', 'acar', 'tasir', 'yankilar', 'toplar'];
+      const CARD_NOUNS = ['sabır', 'frekans', 'eşik', 'yankı', 'kıvılcım', 'harita', 'gölge', 'ışık', 'dalga', 'mühür', 'pusula', 'tohum'];
+      // Belirtme eki elle yazilir: ek kurali "haritayu" gibi sonuclar veriyordu.
+      const CARD_NOUNS_ACC = ['sabrı', 'frekansı', 'eşiği', 'yankıyı', 'kıvılcımı', 'haritayı', 'gölgeyi', 'ışığı', 'dalgayı', 'mührü', 'pusulayı', 'tohumu'];
+      const CARD_VERBS = ['çağırır', 'büyütür', 'sakinleştirir', 'keskinleştirir', 'açar', 'taşır', 'yankılar', 'toplar'];
 
       const cardDateKey = () => new Date().toISOString().slice(0, 10);
 
@@ -1629,7 +1631,7 @@
         return {
           glyphs,
           code: `${tone}-${grade}`,
-          text: `${nounA}, ${nounB}${/[aiou]$/.test(nounB) ? 'yu' : 'u'} ${verb}`
+          text: `${nounA}, ${CARD_NOUNS_ACC[CARD_NOUNS.indexOf(nounB)]} ${verb}`
         };
       };
 
@@ -1640,14 +1642,14 @@
         const inner = 22;
         const line = (text = '') => `  | ${text.padEnd(inner)} |`;
         return [
-          `] SINYAL KARTI ${dateKey}`,
+          `] GÜNÜN KARTI ${dateKey}`,
           `  +${'-'.repeat(inner + 2)}+`,
           line(`${card.glyphs.join('   ')}`),
           line(),
           line(card.code),
           line(`"${card.text}"`),
           `  +${'-'.repeat(inner + 2)}+`,
-          owned ? '  koleksiyonda [x] (cards ile bak)' : '  topla: collect (gunde 1; kacan gun kacar)',
+          owned ? '  koleksiyonunda [x] (bakmak için: cards)' : '  topla: collect (günde 1 kart, kaçırdığın gün geri gelmez)',
           ']'
         ].join('\n');
       };
@@ -1666,7 +1668,7 @@
             fetchPulse: () => {
               const backend = window.ConviviumBackend;
               if (!backend?.fetchCollectPulse || !backend.isConfigured?.()) {
-                return Promise.reject(new Error('pulse backend yok'));
+                return Promise.reject(new Error('günün sayısına ulaşılamıyor'));
               }
               return backend.fetchCollectPulse();
             },
@@ -1682,8 +1684,8 @@
             onStorm: (count) => {
               audioCue('game.power');
               pulse(640, 0.09);
-              if (consoleLine) consoleLine.textContent = `frekans esigi asildi: ${count} gezgin`;
-              screenSaverMod?.pushSignal?.(`frekans esigi asildi: ${count} gezgin`);
+              if (consoleLine) consoleLine.textContent = `günün hedefi tuttu: ${count} kişi kart topladı`;
+              screenSaverMod?.pushSignal?.(`günün hedefi tuttu: ${count} kişi kart topladı`);
             }
           });
         } catch (error) {
@@ -1693,21 +1695,21 @@
       })();
 
       const collectCommand = async () => {
-        if (!economyMod) return 'collect: economy unavailable';
+        if (!economyMod) return 'collect: shard hesabı şu an yüklenemedi';
         const dateKey = cardDateKey();
         const key = `card:${dateKey}`;
         if ((state.inventory || []).includes(key)) {
-          return 'collect: bugunun karti zaten koleksiyonda. yarin yeni kart dogar.';
+          return 'collect: bugünün kartını zaten aldın. Yarın yenisi gelecek.';
         }
         state.inventory = [...new Set([...(state.inventory || []), key])];
         persist();
         scheduleWorldSave();
-        awardShards(1, 'sinyal karti');
+        awardShards(1, 'günün kartı');
         audioCue('game.pickup');
         // Kimliksiz kolektif sayaca dus (tablo/anahtar yoksa sessiz no-op).
         window.ConviviumBackend?.recordSiteEvent?.('card.collect', '/');
         const card = buildDailyCard(dateKey);
-        const base = `collect: ${card.code} karti koleksiyona eklendi (+1 shard). cards ile bak.`;
+        const base = `collect: ${card.code} kartı koleksiyonuna eklendi (+1 shard). bakmak için: cards`;
         if (!ritualPulseMod) return base;
         // recordSiteEvent async; sayaca dusmesi icin kisa bir nefes.
         await new Promise((resolve) => window.setTimeout(resolve, 400));
@@ -1716,46 +1718,46 @@
       };
 
       const frequencyCommand = async () => {
-        if (!ritualPulseMod) return 'frekans: modul hazir degil.';
+        if (!ritualPulseMod) return 'frekans: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         return ritualPulseMod.report();
       };
 
       // --- finger @handle: opt-in kamusal gezgin karti -----------------------
       const fingerErrorText = (error) => {
         const msg = String(error?.message || '');
-        if (/login_required|giris|jwt/i.test(msg)) return 'finger: bu islem icin once giris yap (/account/auth.html).';
-        if (/does not exist|could not find|schema cache|function/i.test(msg)) return 'finger: kayit defteri henuz kurulmamis.';
-        return 'finger: kayit okunamadi.';
+        if (/login_required|giri[sş]|jwt/i.test(msg)) return 'finger: bunun için önce giriş yap (/account/auth.html).';
+        if (/does not exist|could not find|schema cache|function/i.test(msg)) return 'finger: gezgin kartları henüz açılmadı.';
+        return 'finger: kart okunamadı.';
       };
 
       const fingerCommand = async (rawArg = '') => {
         const backend = window.ConviviumBackend;
-        if (!backend?.fingerProfile || !backend.isConfigured?.()) return 'finger: kayit defteri cevrimdisi.';
+        if (!backend?.fingerProfile || !backend.isConfigured?.()) return 'finger: gezgin kartlarına şu an ulaşılamıyor.';
         const arg = String(rawArg || '').trim();
         const norm = arg.toLowerCase();
         if (!arg) return 'finger: usage finger @handle | finger on | finger off';
         if (norm === 'on' || norm === 'off') {
-          if (!authState.granted) return 'finger: gorunurluk ayari icin once giris yap.';
+          if (!authState.granted) return 'finger: kartını açıp kapatmak için önce giriş yap.';
           try {
             const enabled = await backend.setPublicProfile(norm === 'on');
             return enabled
-              ? 'finger: gezgin kartin artik HERKESE ACIK. (kapat: finger off)'
-              : 'finger: gezgin kartin gizlendi.';
+              ? 'finger: kartını artık HERKES görebilir. (gizlemek için: finger off)'
+              : 'finger: kartını gizledin.';
           } catch (error) {
             return fingerErrorText(error);
           }
         }
         try {
           const row = await backend.fingerProfile(arg);
-          if (!row) return `finger: @${arg.replace(/^@/, '')} — kayit yok ya da kart kapali. (sahibi acmak icin: finger on)`;
+          if (!row) return `finger: @${arg.replace(/^@/, '')} diye biri yok ya da kartı gizli. (kendi kartını açmak için: finger on)`;
           return [
             `] FINGER @${row.handle}`,
             '',
             `  gezgin   : ${row.display_name}`,
-            `  kayit    : ${row.member_since}`,
+            `  üyelik   : ${row.member_since}`,
             `  shards   : ${row.shards}`,
             `  kartlar  : ${row.cards}`,
-            `  acilan oda: ${row.unlocked_rooms}`,
+            `  açtığı oda: ${row.unlocked_rooms}`,
             ']'
           ].join('\n');
         } catch (error) {
@@ -1766,25 +1768,25 @@
       // --- gift: arkadasa sinyal karti hediyesi ------------------------------
       const giftErrorText = (error) => {
         const msg = String(error?.message || '');
-        if (/login_required|giris|jwt/i.test(msg)) return 'gift: hediye icin once giris yap (/account/auth.html).';
-        if (/card_invalid/i.test(msg)) return 'gift: kart bicimi card:YYYY-MM-DD olmali. (cards ile listele)';
-        if (/target_invalid/i.test(msg)) return 'gift: boyle bir gezgin yok (kendine de hediye olmaz).';
-        if (/not_friends/i.test(msg)) return 'gift: hediye yalniz engellenmemis KARSILIKLI arkadaslara gider.';
-        if (/card_not_owned/i.test(msg)) return 'gift: bu kart koleksiyonunda yok. (cards ile bak)';
-        if (/already_owned/i.test(msg)) return 'gift: o gezginde bu kart zaten var; kart sende kaldi.';
-        if (/does not exist|could not find|schema cache|function/i.test(msg)) return 'gift: hediye agi henuz kurulmamis.';
-        return 'gift: hediye gonderilemedi.';
+        if (/login_required|giri[sş]|jwt/i.test(msg)) return 'gift: hediye göndermek için önce giriş yap (/account/auth.html).';
+        if (/card_invalid/i.test(msg)) return 'gift: kartı card:YYYY-MM-DD diye yazman gerekiyor. (kartların: cards)';
+        if (/target_invalid/i.test(msg)) return 'gift: öyle bir gezgin yok. Kendine de hediye gönderemezsin.';
+        if (/not_friends/i.test(msg)) return 'gift: yalnızca birbirini eklemiş ve engellememiş arkadaşlar hediyeleşebilir.';
+        if (/card_not_owned/i.test(msg)) return 'gift: bu kart sende yok. (kartların: cards)';
+        if (/already_owned/i.test(msg)) return 'gift: bu kart onda zaten var, sende kaldı.';
+        if (/does not exist|could not find|schema cache|function/i.test(msg)) return 'gift: hediyeleşme henüz açılmadı.';
+        return 'gift: hediyen gönderilemedi.';
       };
 
       const giftCommand = async (rawArg = '') => {
         const backend = window.ConviviumBackend;
-        if (!backend?.giftCard || !backend.isConfigured?.()) return 'gift: hediye agi cevrimdisi.';
+        if (!backend?.giftCard || !backend.isConfigured?.()) return 'gift: hediyeleşmeye şu an ulaşılamıyor.';
         const match = String(rawArg || '').trim().match(/^(card:\d{4}-\d{2}-\d{2})\s+@?([\w-]{3,24})$/i);
-        if (!match) return 'gift: usage gift card:YYYY-MM-DD @handle  (kartlarin: cards)';
+        if (!match) return 'gift: usage gift card:YYYY-MM-DD @handle  (kartların: cards)';
         const card = match[1].toLowerCase();
         const handle = match[2];
         if (!(state.inventory || []).includes(card)) {
-          return 'gift: bu kart koleksiyonunda yok. (cards ile bak)';
+          return 'gift: bu kart sende yok. (kartların: cards)';
         }
         try {
           await backend.giftCard(handle, card);
@@ -1798,8 +1800,8 @@
         scheduleWorldSave(true);
         audioCue('game.pickup');
         return [
-          `gift: ${card} karti @${handle} gezginine ucuruldu.`,
-          'ozel sohbetine hediye notu dustu; kart artik onun koleksiyonunda.'
+          `gift: ${card} kartını @${handle} adlı gezgine yolladın.`,
+          'özel mesajlarınıza bir not düştü, kart artık onun koleksiyonunda.'
         ].join('\n');
       };
 
@@ -1809,13 +1811,13 @@
           .map((item) => item.slice(5))
           .sort()
           .reverse();
-        if (!collected.length) return 'cards: koleksiyon bos. bugunun kartini "card" ile gor, "collect" ile topla.';
+        if (!collected.length) return 'cards: henüz kartın yok. bugünün kartını görmek için: card, almak için: collect';
         const rows = collected.slice(0, 14).map((dateKey) => {
           const card = buildDailyCard(dateKey);
           return `  ${dateKey}  ${card.glyphs.join(' ')}  ${card.code.padEnd(10)} "${card.text}"`;
         });
         return [
-          `] KART KOLEKSIYONU (${collected.length})`,
+          `] KARTLARIM (${collected.length})`,
           '',
           ...rows,
           collected.length > 14 ? `  ... ve ${collected.length - 14} kart daha` : '',
@@ -1827,8 +1829,8 @@
       // Yeni tablo yok; her kaynak ayri ayri, hatada sessizce atlanir.
       const wrappedCommand = async () => {
         const backend = window.ConviviumBackend;
-        if (!backend?.isConfigured?.()) return 'wrapped: bulut cevrimdisi.';
-        if (!authState.granted) return 'wrapped: iz raporu icin once giris yap (/account/auth.html).';
+        if (!backend?.isConfigured?.()) return 'wrapped: raporuna şu an ulaşılamıyor.';
+        if (!authState.granted) return 'wrapped: iz raporun için önce giriş yap (/account/auth.html).';
         const safe = (promise) => (promise || Promise.resolve(null)).catch(() => null);
         const [scores, sessions, oracleProfile, dartStats] = await Promise.all([
           safe(backend.fetchUserGameScores?.(30)),
@@ -1847,21 +1849,21 @@
           ? ['x01', 'atc', 'cricket'].reduce((sum, mode) => sum + (dartStats.byMode?.[mode]?.wins || 0), 0)
           : 0;
         if (!gameRows.length && !sessionRows.length && !dartStats?.totalMatches && !oracleProfile) {
-          return 'wrapped: henuz yeterli iz yok. oyun oyna, oracle\'a sor, dart at — rapor kendini yazar.';
+          return 'wrapped: rapor çıkarmaya yetecek kadar iz yok. Biraz oyun oyna, oracle\'a soru sor, dart at, gerisi kendiliğinden gelir.';
         }
         const lines = [
-          '] IZ RAPORU (WRAPPED)',
+          '] İZ RAPORU (WRAPPED)',
           '',
-          `  oyun skoru      : ${gameRows.length} kayit`
+          `  oyun puanı      : ${gameRows.length} kayıt`
         ];
-        if (best) lines.push(`  en iyi skor     : ${Number(best.score || 0).toLocaleString('tr-TR')} (${best.game_key})`);
-        lines.push(`  protokol suresi : ${totalMinutes} dk`);
-        if (topApp) lines.push(`  favori protokol : ${topApp[0]} (${topApp[1]}x)`);
-        if (dartStats?.totalMatches) lines.push(`  dart            : ${dartStats.totalMatches} mac / ${dartWins} galibiyet`);
+        if (best) lines.push(`  en iyi puan     : ${Number(best.score || 0).toLocaleString('tr-TR')} (${best.game_key})`);
+        lines.push(`  geçirdiğin süre : ${totalMinutes} dk`);
+        if (topApp) lines.push(`  favorin         : ${topApp[0]} (${topApp[1]}x)`);
+        if (dartStats?.totalMatches) lines.push(`  dart            : ${dartStats.totalMatches} maç / ${dartWins} galibiyet`);
         if (oracleProfile?.reading_count) {
-          lines.push(`  oracle          : ${oracleProfile.reading_count} okuma${oracleProfile.dominant_axis ? ` (baskin eksen: ${oracleProfile.dominant_axis})` : ''}`);
+          lines.push(`  oracle          : ${oracleProfile.reading_count} okuma${oracleProfile.dominant_axis ? ` (ağır basan yönün: ${oracleProfile.dominant_axis})` : ''}`);
         }
-        lines.push('', '  gorsel kart: dashboard -> Iz Raporu (PNG indirilebilir)', ']');
+        lines.push('', '  resim olarak indir: panelin -> İz Raporu (PNG)', ']');
         return lines.join('\n');
       };
 
@@ -1878,34 +1880,34 @@
         const t = new Date(iso).getTime();
         if (Number.isNaN(t)) return '';
         const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
-        if (s < 60) return 'az once';
+        if (s < 60) return 'az önce';
         const m = Math.floor(s / 60);
-        if (m < 60) return `${m} dk once`;
+        if (m < 60) return `${m} dk önce`;
         const h = Math.floor(m / 60);
-        if (h < 24) return `${h} saat once`;
-        return `${Math.floor(h / 24)} gun once`;
+        if (h < 24) return `${h} saat önce`;
+        return `${Math.floor(h / 24)} gün önce`;
       };
 
       const readWallCommand = async () => {
         const backend = window.ConviviumBackend;
         if (!backend?.fetchWallMarks || !backend.isConfigured?.()) {
-          return 'wall: duvar cevrimdisi.';
+          return 'wall: duvara şu an ulaşılamıyor.';
         }
         try {
           const marks = await backend.fetchWallMarks(getVirtualCwd(), 50); // presence icin genis cek
-          if (!marks.length) return `wall ${getVirtualCwd()}: henuz iz yok. ilk izi sen birak: "mark <mesaj>"`;
+          if (!marks.length) return `wall ${getVirtualCwd()}: duvar boş. ilk izi sen bırak: "mark <mesaj>"`;
           const newest = relativeTime(marks[0].created_at);
           const shown = marks.slice(0, 8);
           const lines = shown.map((m) => `  ${formatWallStamp(m.created_at)} | ${m.body}`);
           return [
             `] DUVAR ${prodosPath(getVirtualCwd())}`,
-            `  ${marks.length} iz · en yeni: ${newest}`,
+            `  ${marks.length} iz · en yenisi: ${newest}`,
             '',
             ...lines,
             ']'
           ].join('\n');
         } catch {
-          return 'wall: duvar simdilik okunamiyor.';
+          return 'wall: duvar şu an okunamıyor.';
         }
       };
 
@@ -1914,16 +1916,16 @@
         const body = (text || '').trim();
         if (!body) return 'mark: usage mark <mesaj>';
         if (!backend?.leaveWallMark || !backend.isConfigured?.()) {
-          return 'mark: duvar cevrimdisi.';
+          return 'mark: duvara şu an ulaşılamıyor.';
         }
         try {
           await backend.leaveWallMark({ room: getVirtualCwd(), body });
           audioCue('system.unlock');
-          return `iz birakildi: ${getVirtualCwd()}. (wall ile oku)`;
+          return `izini bıraktın: ${getVirtualCwd()}. (okumak için: wall)`;
         } catch (error) {
           const msg = String(error?.message || '');
-          if (/giris/i.test(msg)) return 'mark: iz birakmak icin once giris yap (/account/auth.html).';
-          return 'mark: iz birakilamadi.';
+          if (/giri[sş]/i.test(msg)) return 'mark: iz bırakmak için önce giriş yap (/account/auth.html).';
+          return 'mark: izin bırakılamadı, tekrar dene.';
         }
       };
 
@@ -1933,27 +1935,27 @@
       const bottleUsage = () => [
         '] BOTTLE',
         '',
-        '  bottle throw <mesaj>  bir sise birak (gunde 3; giris gerekir)',
-        '  bottle catch          okyanustan rastgele bir sise yakala',
-        '  bottle list           attigin ve yakaladigin siseler',
+        '  bottle throw <mesaj>  denize bir şişe bırak (günde 3, üyelik gerekir)',
+        '  bottle catch          denizden rastgele bir şişe al',
+        '  bottle list           bıraktığın ve bulduğun şişeler',
         '',
-        '  kural: kimin eline gececegini secemezsin. okyanus karar verir.',
+        '  kural: şişen kimin eline geçer, bilemezsin. deniz karar verir.',
         ']'
       ].join('\n');
 
       const bottleErrorText = (error) => {
         const msg = String(error?.message || '');
-        if (/login_required|giris|jwt|auth/i.test(msg)) return 'bottle: sise birakmak icin once giris yap (/account/auth.html).';
-        if (/daily_limit/i.test(msg)) return 'bottle: gunluk sise hakkin doldu (24 saatte 3). okyanus sabir ister.';
-        if (/body_invalid/i.test(msg)) return 'bottle: mesaj 1-280 karakter olmali.';
-        if (/does not exist|could not find|schema cache|function/i.test(msg)) return 'bottle: sise agi henuz kurulmamis. deniz sakin.';
-        return 'bottle: dalga ters vurdu; islem tamamlanamadi.';
+        if (/login_required|giri[sş]|jwt|auth/i.test(msg)) return 'bottle: şişe bırakmak için önce giriş yap (/account/auth.html).';
+        if (/daily_limit/i.test(msg)) return 'bottle: bugünlük şişe hakkın doldu (24 saatte 3). deniz sabırlı olanı sever.';
+        if (/body_invalid/i.test(msg)) return 'bottle: mesajın 1 ile 280 karakter arasında olmalı.';
+        if (/does not exist|could not find|schema cache|function/i.test(msg)) return 'bottle: şişeler henüz açılmadı. deniz sakin.';
+        return 'bottle: dalga ters vurdu, olmadı. tekrar dene.';
       };
 
       const bottleCommand = async (rawArg = '') => {
         const backend = window.ConviviumBackend;
         if (!backend?.throwBottle || !backend.isConfigured?.()) {
-          return 'bottle: sise agi cevrimdisi.';
+          return 'bottle: denize şu an ulaşılamıyor.';
         }
         const arg = String(rawArg || '').trim();
         const sub = (arg.split(/\s+/)[0] || '').toLowerCase();
@@ -1964,7 +1966,7 @@
           try {
             await backend.throwBottle(body);
             audioCue('system.unlock');
-            return 'sise suya birakildi. kim bulur, ne zaman bulur — bilinmez.';
+            return 'şişen suda. kim bulur, ne zaman bulur, kimse bilmez.';
           } catch (error) {
             return bottleErrorText(error);
           }
@@ -1972,15 +1974,15 @@
         if (sub === 'catch' || sub === 'yakala') {
           try {
             const row = await backend.catchBottle();
-            if (!row) return 'bottle: okyanus su an bos. sonra tekrar bak — ya da ilk siseyi sen birak.';
+            if (!row) return 'bottle: deniz şu an boş. sonra yine bak ya da ilk şişeyi sen bırak.';
             audioCue('system.unlock');
             return [
-              '] SISE YAKALANDI',
+              '] BİR ŞİŞE BULDUN',
               '',
               `  ${row.body}`,
               '',
-              `  birakilma: ${relativeTime(row.created_at)}`,
-              '  (gonderen anonim. istersen sen de bir sise birak: bottle throw <mesaj>)',
+              `  bırakıldı: ${relativeTime(row.created_at)}`,
+              '  (kimin bıraktığı belli değil. sen de bırakmak istersen: bottle throw <mesaj>)',
               ']'
             ].join('\n');
           } catch (error) {
@@ -1990,13 +1992,13 @@
         if (sub === 'list' || sub === 'liste') {
           try {
             const { userId, rows } = await backend.listBottles(10);
-            if (!rows.length) return 'bottle: kaydin yok. ilk siseni birak: bottle throw <mesaj>';
+            if (!rows.length) return 'bottle: henüz şişen yok. ilkini bırak: bottle throw <mesaj>';
             const lines = rows.map((row) => {
               const mine = row.sender_id === userId;
               const dir = mine ? '>>' : '<<';
               const stateTag = mine
-                ? (row.status === 'caught' ? 'yakalandi' : 'suda')
-                : 'yakaladin';
+                ? (row.status === 'caught' ? 'bulundu' : 'suda')
+                : 'buldun';
               return `  ${dir} [${stateTag}] ${row.body.slice(0, 60)}${row.body.length > 60 ? '...' : ''}`;
             });
             return ['] SISELERIN', '', ...lines, ']'].join('\n');
@@ -2070,9 +2072,9 @@
             .concat(Object.keys(premium).filter((key) => owned.has(`shop:${premium[key]}`)));
           return open.join('|');
         };
-        if (!colors[theme]) return `theme: usage theme ${themeList()} (yenileri shop'ta)`;
+        if (!colors[theme]) return `theme: usage theme ${themeList()} (yenileri: shop)`;
         if (premium[theme] && !(state.inventory || []).includes(`shop:${premium[theme]}`)) {
-          return `theme: ${theme} kilitli. shop'tan ac: shop buy ${premium[theme]}`;
+          return `theme: ${theme} kilitli. açmak için: shop buy ${premium[theme]}`;
         }
         document.documentElement.style.setProperty('--journey-green', colors[theme][0]);
         document.documentElement.style.setProperty('--journey-cyan', colors[theme][1]);
@@ -2105,7 +2107,7 @@
       };
 
       // --- Signal Shards: bakiye + dukkan (kozmetik) ---
-      const shardsCommand = () => economyMod?.summary?.() || 'shards: economy unavailable';
+      const shardsCommand = () => economyMod?.summary?.() || 'shards: shard hesabı şu an yüklenemedi';
 
       const applyShopPurchase = (key) => {
         try {
@@ -2142,7 +2144,7 @@
       })();
 
       const shopCommand = (arg = '') => {
-        if (!economyMod) return 'shop: economy unavailable';
+        if (!economyMod) return 'shop: shard hesabı şu an yüklenemedi';
         return shopMod?.command?.(arg) || 'shop: unavailable';
       };
 
@@ -2231,11 +2233,11 @@
         let text = '';
         if (state.feral) {
           // Canavar modu icerikle ilgilenmez; yalniz kim yazdigini alaycı bildirir.
-          text = `Hey! ilgisiz ${entry?.tag || 'birisi'} sana bir mesaj attı.`;
+          text = `Hey! ${entry?.tag || 'biri'} sana mesaj attı.`;
         } else if (entry?.kind === 'invite') {
-          text = `Sana ${entry.tag} "${CHAT_INVITE_LABELS[entry.game] || entry.game}" daveti gönderdi!`;
+          text = `${entry.tag} seni "${CHAT_INVITE_LABELS[entry.game] || entry.game}" oynamaya çağırdı!`;
         } else if (entry?.body) {
-          text = `Sana ${entry.tag} ${entry.body} yazdı.`;
+          text = `${entry.tag} sana "${entry.body}" yazdı.`;
         }
         if (!text) return;
         bugy.say(text.length > 90 ? `${text.slice(0, 89)}…` : text);
@@ -2293,8 +2295,8 @@
           pulse(640, 0.09);
           printTerminal([
             '',
-            `>> REZONANS: "${code}" — iki sinyal ayni anda titredi.`,
-            '>> rezonans kaydedildi. bir yerlerde bir kapi bunu duydu.',
+            `>> REZONANS: "${code}". iki kişi aynı anda aynı kelimeyi yazdı.`,
+            '>> kaydedildi. bir yerlerde bir kapı bunu duydu.',
             ''
           ].join('\n'));
           if (consoleLine) consoleLine.textContent = `resonance captured: ${code}`;
@@ -2306,10 +2308,10 @@
         const deb = window.DebCompanion || window.NovaCompanion;
         if (deb && !deb.getState?.().active) deb.summon?.();
         const lines = [
-          'deb: ...ilk kez konusuyoruz. ben kabugun icinde dolasan kucuk bir sinyalim.',
-          'deb: geri geldin. esikleri benden once sen aciyorsun; hosuma gidiyor.',
-          'deb: artik tanidik geliyorsun. istersen rotalari fisildayabilirim.',
-          'deb: dostuz sayilir artik. (deb whisper dene)'
+          'deb: ...ilk kez konuşuyoruz. ben bu terminalin içinde dolaşan küçük bir sesim.',
+          'deb: yine geldin. kapıları benden önce açıyorsun, hoşuma gidiyor.',
+          'deb: artık seni tanıyorum. istersen nereye gideceğini fısıldarım.',
+          'deb: arkadaş sayılırız artık. (deb whisper dene)'
         ];
         state.debBond = (state.debBond || 0) + 1;
         persist();
@@ -2322,9 +2324,9 @@
         if (!deb) return 'deb: module not ready';
         if (action === 'talk') return debTalk();
         if (action === 'whisper') {
-          if ((state.debBond || 0) < 4) return 'deb: (henuz o kadar yakin degiliz; biraz daha "deb talk")';
+          if ((state.debBond || 0) < 4) return 'deb: (o kadar yakın değiliz daha. biraz daha konuş: "deb talk")';
           deb.trigger?.('mirror');
-          return `deb (fisilti): ${currentObjective()}`;
+          return `deb (fısıltı): ${currentObjective()}`;
         }
         if (action === 'summon') {
           deb.summon();
@@ -2355,41 +2357,41 @@
         const inv = state.inventory || [];
         const mark = (cond) => (cond ? '[x]' : '[ ]');
         return [
-          '] GOREV KUTUGU',
+          '] GÖREVLER',
           '',
           `  unvan: ${rankTitle()}`,
           '',
           `  ${mark(unlocked.has('/vault'))} iz-1  kasa (/vault)    -- notes: clue -> shard -> unlock vault`,
-          `  ${mark(unlocked.has('/core'))} iz-2  cekirdek (/core)  -- lab: pipe bulmacasini coz`,
+          `  ${mark(unlocked.has('/core'))} iz-2  çekirdek (/core)  -- lab: pipe bulmacasını çöz`,
           '',
-          `  canta: ${inv.length ? inv.join(', ') : 'bos'}`,
-          `  > siradaki: ${currentObjective()}`,
+          `  çanta: ${inv.length ? inv.join(', ') : 'boş'}`,
+          `  > sırada: ${currentObjective()}`,
           ']'
         ].join('\n');
       };
 
       // --- Kabuk cekirdegi (Dalga 9b): terminal komutlari ---
       const FORTUNES = [
-        'Sinyal, onu dinleyecek kadar yavaslayan icin tasir.',
-        'Kirik baglanti bazen bir kapidir. (bkz: sinyal kaybi)',
-        'En hizli kod, yazilmayan koddur; en iyi arayuz, fark edilmeyendir.',
-        'Cache her seyi hatirlar; sen CACHE_NAME bumplamayi unutursun.',
-        'Bir terminalin isigi, soru soranin yuzune vurur.',
-        'Neon soner, log kalir.',
-        'Butun buyuk sistemler kucuk bir "merhaba dunya" ile basladi.',
-        'Once calisir hale getir, sonra dogru hale getir, sonra neon ekle.',
-        'Gercek hata mesaji, kendine durustluktur.',
-        'Bir rota kaybolduysa haritayi buyut: tree.',
-        'Ritual, dikkati sifirlayan kucuk bir protokoldur.',
-        'Yedegi alinmayan veri, cesur bir soylentidir.',
-        'Kabugun derinligi, sordugun sorunun derinligi kadardir.',
-        'Pipe her ciktiyi tasir; anlami sen suzersin. | grep anlam'
+        'Bir sesi, durup dinleyen duyar.',
+        'Kopan bağlantı bazen bir kapıdır. (bir gün internetin giderse bak)',
+        'En hızlı kod, yazmadığın koddur. En iyi ekran, fark etmediğin ekrandır.',
+        'Cache her şeyi hatırlar, CACHE_NAME\'i artırmayı sen unutursun.',
+        'Terminalin ışığı en çok soru soranın yüzüne vurur.',
+        'Neon söner, log kalır.',
+        'Bütün büyük sistemler küçük bir "merhaba dünya" ile başladı.',
+        'Önce çalıştır, sonra doğrusunu yap, neonu en son ekle.',
+        'İyi bir hata mesajı, önce kendine dürüst olmaktır.',
+        'Yolunu kaybettiysen haritayı büyüt: tree.',
+        'Her gün tekrarladığın küçük bir şey, dağılan aklını toplar.',
+        'Yedeğini almadığın veri, var sandığın veridir.',
+        'Terminal, sorduğun soru kadar derindir.',
+        'Pipe ne verirsen taşır, anlamını sen süzersin. | grep anlam'
       ];
       const fortuneCommand = () => `fortune: ${FORTUNES[Math.floor(Math.random() * FORTUNES.length)]}`;
 
       // cowsay: bugy'nin ASCII hali konusur. Metin textContent ile basildigi icin guvenli.
       const cowsayCommand = (text = '') => {
-        const msg = (String(text).trim() || 'pipe beni: fortune | cowsay').slice(0, 120);
+        const msg = (String(text).trim() || 'bana bir şey söylet: fortune | cowsay').slice(0, 120);
         const lines = [];
         for (let i = 0; i < msg.length; i += 38) lines.push(msg.slice(i, i + 38));
         const width = Math.max(...lines.map(l => l.length));
@@ -2412,14 +2414,14 @@
       const envCommand = () => {
         const vars = envLoad();
         const entries = Object.entries(vars);
-        const builtins = '  (yerlesik: $USER $CWD $RANDOM $DATE $CMDS)';
-        if (!entries.length) return ['env: tanimli degisken yok. ornek: export AD=neo', builtins].join('\n');
+        const builtins = '  (hazır gelenler: $USER $CWD $RANDOM $DATE $CMDS)';
+        if (!entries.length) return ['env: henüz değişkenin yok. örnek: export AD=neo', builtins].join('\n');
         return ['] ENV', '', ...entries.map(([k, v]) => `  ${k}=${v}`), '', builtins, ']'].join('\n');
       };
       const unsetCommand = (name = '') => {
         const key = String(name).trim();
         const vars = envLoad();
-        if (!key || !Object.prototype.hasOwnProperty.call(vars, key)) return `unset: "${key || '?'}" tanimli degil.`;
+        if (!key || !Object.prototype.hasOwnProperty.call(vars, key)) return `unset: "${key || '?'}" diye bir değişken yok.`;
         delete vars[key];
         envSave(vars);
         return `unset ${key}`;
@@ -2427,47 +2429,47 @@
 
       const historyCommand = () => {
         const log = state.commandLog || [];
-        if (!log.length) return 'history: gecmis bos.';
+        if (!log.length) return 'history: henüz komut yazmadın.';
         return log.map((cmd, i) => `  ${String(i + 1).padStart(3)}  ${cmd}`).join('\n')
-          + '\n  ("!N" ile tekrar calistir, "!!" son komut)';
+          + '\n  ("!N" yazınca o komut, "!!" yazınca son komut tekrar çalışır)';
       };
 
       const whichCommand = (target = '') => {
         const key = normalizeCommand(target).split(' ')[0];
         if (!key) return 'which: usage which <komut>';
         if ((state.aliases || {})[key]) return `${key}: alias -> ${state.aliases[key]}`;
-        if (COMMAND_SYNONYMS[key]) return `${key}: yerlesik esanlamli -> ${COMMAND_SYNONYMS[key]}`;
-        if (commandFirstWords.has(key)) return `${key}: yerlesik terminal komutu`;
-        return `which: ${key}: bulunamadi (oracle'a duser)`;
+        if (COMMAND_SYNONYMS[key]) return `${key}: şu komutun kısa adı -> ${COMMAND_SYNONYMS[key]}`;
+        if (commandFirstWords.has(key)) return `${key}: terminalin kendi komutu`;
+        return `which: ${key}: böyle bir komut yok (yazarsan oracle'a sorulur)`;
       };
 
       const sudoCommand = (arg = '') => {
         const what = normalizeCommand(arg);
-        if (/sandvic|sandwich/.test(what)) return 'sudo: peki. (bir sandvic yapildi) 🥪';
+        if (/sandvic|sandwich/.test(what)) return 'sudo: peki. (sandviçin hazır) 🥪';
         if (!what) return 'sudo: usage sudo <komut>';
         return [
-          'sudo: yetki reddedildi.',
-          'bu terminalde root yok; herkes ziyaretci, herkes esit.',
-          `(istersen dogrudan dene: ${what})`
+          'sudo: olmaz.',
+          'burada root yok. herkes ziyaretçi, herkes eşit.',
+          `(sudo'suz dene: ${what})`
         ].join('\n');
       };
 
       const shellGuideCommand = () => [
-        '] KABUK KILAVUZU',
+        '] TERMİNAL KILAVUZU',
         '',
-        '  boru hatti : komut | filtre | filtre',
-        '     ornek   : help | grep oyun',
-        '     filtreler: grep [-iv] <desen>, head [n], tail [n], wc [-l],',
+        '  boru       : komut | filtre | filtre',
+        '     örnek   : help | grep oyun',
+        '     filtreler: grep [-iv] <aranan>, head [n], tail [n], wc [-l],',
         '                sort [-r], uniq, rev, nl, cowsay, tee <dosya>',
-        '  yonlendirme: komut > dosya   (yaz)   komut >> dosya (ekle)',
-        '     ornek   : fortune > gunun-sozu.txt   /  cat gunun-sozu.txt',
-        '  zincir     : komut1 && komut2   (basarili olursa devam)',
-        '               komut1 ;  komut2   (her durumda devam)',
-        '  degiskenler: export AD=neo  /  echo selam $AD  /  env  /  unset AD',
-        '               yerlesik: $USER $CWD $RANDOM $DATE $CMDS',
-        '  gecmis     : history, !! (son komut), !N (N. komut), Ctrl+R (ara)',
-        '  dosyalar   : /home altinda kalici: echo, touch, rm, cat, ls home',
-        '  kisayollar : Ctrl+L temizle, Ctrl+U satiri sil, Ctrl+C iptal',
+        '  dosyaya yaz: komut > dosya   (yeniden)   komut >> dosya (sonuna ekle)',
+        '     örnek   : fortune > gunun-sozu.txt   /  cat gunun-sozu.txt',
+        '  art arda   : komut1 && komut2   (ilki olursa ikincisi)',
+        '               komut1 ;  komut2   (ilki olmasa da ikincisi)',
+        '  değişkenler: export AD=neo  /  echo selam $AD  /  env  /  unset AD',
+        '               hazır gelenler: $USER $CWD $RANDOM $DATE $CMDS',
+        '  geçmiş     : history, !! (son komut), !N (N. komut), Ctrl+R (ara)',
+        '  dosyalar   : /home altındakiler kalır: echo, touch, rm, cat, ls home',
+        '  kısayollar : Ctrl+L temizle, Ctrl+U satırı sil, Ctrl+C vazgeç',
         ']'
       ].join('\n');
 
@@ -2476,49 +2478,49 @@
         const norm = normalizeCommand(arg).trim();
         if (!norm) {
           const entries = Object.entries(state.aliases || {});
-          if (!entries.length) return 'alias: tanimli alias yok. ornek: alias l look';
+          if (!entries.length) return 'alias: henüz kısayolun yok. örnek: alias l look';
           return ['] ALIAS', '', ...entries.map(([k, v]) => `  ${k} -> ${v}`), ']'].join('\n');
         }
         const sp = norm.indexOf(' ');
-        if (sp === -1) return 'alias: usage alias <ad> <komut> (ornek: alias l look)';
+        if (sp === -1) return 'alias: usage alias <ad> <komut> (örnek: alias l look)';
         const name = norm.slice(0, sp).trim();
         const target = norm.slice(sp + 1).trim();
         if (!name || !target) return 'alias: usage alias <ad> <komut>';
-        if (COMMAND_SYNONYMS[name]) return `alias: "${name}" yerlesik bir esanlamli, kullanilamaz.`;
-        if (name === target.split(' ')[0]) return 'alias: kendine isaret eden alias olmaz.';
+        if (COMMAND_SYNONYMS[name]) return `alias: "${name}" zaten bir komutun kısa adı, kullanamazsın.`;
+        if (name === target.split(' ')[0]) return 'alias: bir kısayol kendini çağıramaz.';
         state.aliases = { ...(state.aliases || {}), [name]: target };
         persist();
-        return `alias eklendi: ${name} -> ${target}`;
+        return `kısayol eklendi: ${name} -> ${target}`;
       };
       const unaliasCommand = (arg = '') => {
         const name = normalizeCommand(arg).split(' ')[0];
         if (!name) return 'unalias: usage unalias <ad>';
-        if (!(state.aliases || {})[name]) return `unalias: "${name}" diye bir alias yok.`;
+        if (!(state.aliases || {})[name]) return `unalias: "${name}" diye bir kısayolun yok.`;
         const next = { ...state.aliases };
         delete next[name];
         state.aliases = next;
         persist();
-        return `alias silindi: ${name}`;
+        return `kısayol silindi: ${name}`;
       };
 
       // man <komut> (Dalga 5): bir komutun aciklamasi + esanlamlilari.
       const manCommand = (target = '') => {
         const key = normalizeCommand(target);
-        if (!key) return 'man: usage man <komut> (ornek: man examine)';
+        if (!key) return 'man: usage man <komut> (örnek: man examine)';
         const entry = commandDefinitions.find((item) =>
           normalizeCommand(item.command) === key ||
           (item.aliases || []).some((alias) => normalizeCommand(alias) === key)
         );
         if (!entry) {
           const near = navigatorMod?.correct?.(key) || null;
-          return near ? `man: "${target}" yok. bunu mu? -> ${near}` : `man: "${target}" diye bir komut yok.`;
+          return near ? `man: "${target}" diye bir komut yok. şunu mu demek istedin? -> ${near}` : `man: "${target}" diye bir komut yok.`;
         }
         const aliases = (entry.aliases || []).slice(0, 6).join(', ');
         return [
           `] MAN ${entry.command.toUpperCase()}`,
           '',
-          `  ${entry.description || '(aciklama yok)'}`,
-          aliases ? `  esanlamli: ${aliases}` : '',
+          `  ${entry.description || '(açıklaması yok)'}`,
+          aliases ? `  diğer adları: ${aliases}` : '',
           ']'
         ].filter(Boolean).join('\n');
       };
@@ -2529,51 +2531,51 @@
             title: 'TERMINAL GUIDE',
             read: 'read guide',
             lines: [
-              'Terminal once kisa not verir; uzun okuma icin read komutunu kullan.',
-              'Baslangic: help, guide, how to play, app guide, score guide',
-              'Rota: open dossier, open oracle, run logic, dart, dashboard',
-              'Kesif: look, map, archive, notes, terminal games'
+              'Burada kısaca anlatıyorum. Uzununu okumak istersen read ile başlayan komutu yaz.',
+              'Nereden başlasam: help, guide, how to play, app guide, score guide',
+              'Sayfalar: open dossier, open oracle, run logic, dart, dashboard',
+              'Etrafa bak: look, map, archive, notes, terminal games'
             ]
           },
           games: {
             title: 'HOW TO PLAY',
             read: 'read game guide',
             lines: [
-              'Dusunme: run logic / run signal',
-              'Refleks: run ash / run ash2 / run serpent / run flow',
-              'Kurgu: universe',
-              'Terminal ici: pipe / outrun',
-              'Ilk secim: hizli bulmaca icin run logic, hareket icin run ash.'
+              'Kafa yoran: run logic / run signal',
+              'Hızlı parmak isteyen: run ash / run ash2 / run serpent / run flow',
+              'Hikâye: universe',
+              'Terminalde oynanan: pipe / outrun',
+              'Kararsızsan: bulmaca için run logic, hareket için run ash.'
             ]
           },
           apps: {
             title: 'APP GUIDE',
             read: 'read app guide',
             lines: [
-              'Karar aynasi: open oracle',
-              'Rituel icecek: barista / bartender / realists bar',
-              'Dusunce egzersizi: paradox / ekol',
-              'Gorsel deney: bugy studio'
+              'Aklında bir soru varsa: open oracle',
+              'İçecek bir şey için: barista / bartender / realists bar',
+              'Düşünmek için: paradox / ekol',
+              'Kurcalamak için: bugy studio'
             ]
           },
           shellGames: {
             title: 'TERMINAL GAMES',
             read: 'read terminal games',
             lines: [
-              'pipe: boru parcasi dondur, yerlestir, akisi baslat.',
-              'outrun: ASCII yolu oku, hiz ve serit ritmini koru.',
-              'Yardim: pipe help / outrun help',
-              'Cikis: pipe quit / outrun quit'
+              'pipe: boruları çevir, yerine koy, suyu akıt.',
+              'outrun: yola bak, hızını koru, şeridinde kal.',
+              'Yardım: pipe help / outrun help',
+              'Çıkış: pipe quit / outrun quit'
             ]
           },
           score: {
             title: 'SCORE GUIDE',
             read: 'read score guide',
             lines: [
-              'dart: 501, Around the Clock ve Cricket skor akisi.',
-              'dashboard: kayitli skorlar, oturum izleri ve kullanici yuzeyi.',
-              'access: hesap gerektiren kayitlar icin giris.',
-              'history: sadece terminal komut gecmisi.'
+              'dart: 501, Around the Clock ve Cricket maçlarının skorunu tutar.',
+              'dashboard: puanların, oynadığın süre ve profilin.',
+              'access: puanını saklamak için giriş yap.',
+              'history: terminalde yazdığın komutlar.'
             ]
           }
         };
@@ -2583,8 +2585,8 @@
           '',
           ...item.lines.map(line => `  ${line}`),
           '',
-          `  uzun okuma: ${item.read}`,
-          `  English read: ${item.read}`,
+          `  uzunu: ${item.read}`,
+          `  İngilizcesi: ${item.read}`,
           ']'
         ].join('\n');
       };
@@ -2630,313 +2632,313 @@
         ...guideCommandDefinitions,
         {
           command: 'kaz',
-          description: 'deponun gercek gecmisinden bir tabaka kazar',
+          description: 'sitenin geçmişinden rastgele bir değişikliği çıkarır',
           aliases: ['dig', 'tortu'],
           action: () => kazCommand('')
         },
         {
           command: 'okkam',
-          description: 'en kisa program duellosu: makine bir oruntunun kuralini arar',
+          description: 'bir sayı dizisini üreten en kısa programı bulma yarışı',
           aliases: ['mdl', 'en kisa program'],
           action: () => okkamCommand('')
         },
         {
           command: 'whatis',
-          description: 'terim sozlugu: bir kelimenin ne demek oldugunu ve nereden geldigini yazar',
+          description: 'bir terimin ne demek olduğunu ve nereden geldiğini söyler',
           aliases: ['sozluk', 'terim'],
           action: () => whatisCommand('')
         },
         {
           command: 'apropos',
-          description: 'sozlukte kelimeye gore arar (whatis in tersi: tanimdan terime)',
+          description: 'açıklamasında bu kelime geçen terimleri bulur',
           aliases: ['terim ara'],
           action: () => aproposCommand('')
         },
         {
           command: 'filiz',
-          description: 'atolye: sitenin kendi urettigi bulmacalar ve neyi neden eledigi',
+          description: 'atölye: sitenin kendi ürettiği bulmacalar ve elediği adaylar',
           aliases: ['atolye', 'uretim'],
           action: () => filizCommand('')
         },
         {
           command: 'ara',
-          description: 'arsivi cevrimdisi tarar ve skor dokumunu gosterir',
+          description: 'yazılarda arar, neden bu sonucu bulduğunu da gösterir',
           aliases: ['bul', 'tara'],
           action: () => araCommand('')
         },
         {
           command: 'arsiv indeks',
-          description: 'arsiv indeksinin kapsamini gosterir',
+          description: 'aramanın neleri taradığını gösterir',
           aliases: ['index', 'indeks'],
           action: () => arsivCommand()
         },
         {
           command: 'step',
-          description: 'bir komutu calistirmaz, kararin nasil verildigini gosterir',
+          description: 'komutu çalıştırmaz, terminalin nasıl karar verdiğini gösterir',
           aliases: ['adim', 'gerekcesini calistir'],
           action: () => stepCommand('')
         },
         {
           command: 'iz',
-          description: 'bulundugun ciktinin paylasilabilir adresini ve muhrunu gosterir',
+          description: 'ekrandaki sonucun paylaşabileceğin bağlantısını verir',
           aliases: ['adres', 'sigil', 'permalink'],
           action: () => izCommand()
         },
         {
           command: 'tabaka',
-          description: 'deponun eralarini gosterir (PELT ile commit indeksinde bulunur)',
+          description: 'sitenin hangi dönemlerden geçtiğini gösterir',
           aliases: ['tabakalar', 'eras', 'katmanlar'],
           action: () => tabakaCommand()
         },
         {
           command: 'damar',
-          description: 'birlikte degisen dosya kumelerini gosterir (Jaccard + Louvain)',
+          description: 'hangi dosyaların hep birlikte değiştiğini gösterir',
           aliases: ['damarlar', 'veins'],
           action: () => damarCommand()
         },
         {
           command: 'taban',
-          description: 'sitenin uzerinde durdugu taban kayayi gosterir',
+          description: 'neredeyse her değişiklikte elden geçen ana dosyaları gösterir',
           aliases: ['bedrock'],
           action: () => tabanCommand()
         },
         {
           command: 'neden',
-          description: 'oneri motorunun bir girdide neden o komutu sectigini dokur',
+          description: 'terminalin o komutu sana neden önerdiğini açıklar',
           aliases: ['why', 'gerekce'],
           action: () => nedenCommand('')
         },
         {
           command: 'whoami',
-          description: 'ziyaretci, access ve node durumunu gosterir',
+          description: 'kim olduğunu, giriş yapıp yapmadığını ve gezdiklerini gösterir',
           aliases: ['id', 'me', 'status'],
           action: whoamiCommand
         },
         {
           command: 'map',
-          description: 'sinyal haritasina gider',
+          description: 'sitenin haritasına gider',
           aliases: ['signal map', 'harita', 'atlas'],
           action: () => scrollToSection('map', 'signal map')
         },
         {
           command: 'archive',
-          description: 'arsiv odasina gider',
+          description: 'arşiv odasına gider',
           aliases: ['archive room', 'arsiv', 'arşiv', 'files'],
           action: () => scrollToSection('archive', 'archive room')
         },
         {
           command: 'notes',
-          description: 'saha notlari katmanina gider',
+          description: 'kısa notlara gider',
           aliases: ['field notes', 'notlar'],
           action: () => scrollToSection('notes', 'field notes')
         },
         {
           command: 'log',
-          description: 'son komutlari ve gezilen node listesini gosterir',
+          description: 'son yazdığın komutları ve gezdiğin yerleri gösterir',
           aliases: ['trace log'],
           action: logCommand
         },
         {
           command: 'history',
-          description: 'numarali komut gecmisi (!N ile tekrar calistir)',
+          description: 'yazdığın komutları numarayla listeler (!N ile tekrar çalıştır)',
           aliases: ['gecmis', 'geçmiş'],
           action: historyCommand
         },
         {
           command: 'changelog',
-          description: 'siteye dusen son sinyalleri (yeni ozellikleri) acar',
+          description: 'siteye son eklenenleri açar',
           aliases: ['sinyaller', 'son sinyaller', 'news', 'updates', 'yenilikler'],
           action: goTo(route('changelog', '/pages/changelog.html'))
         },
         {
           command: 'shell',
-          description: 'kabuk kilavuzu: pipe, yonlendirme, degisken, gecmis genisletme',
+          description: 'terminal kılavuzu: boru, dosyaya yazma, değişken, geçmiş',
           aliases: ['kabuk', 'pipes', 'kilavuz kabuk'],
           action: shellGuideCommand
         },
         {
           command: 'echo',
-          description: 'metni yazar; $DEGISKEN genisletir; "> dosya" ile /home\'a yazar',
+          description: 'metni yazar, $DEĞİŞKEN yerine değerini koyar, "> dosya" ile /home\'a kaydeder',
           aliases: ['yazdir', 'yazdır'],
           action: () => 'echo: usage echo <metin>  (echo selam $USER > not.txt)'
         },
         {
           command: 'env',
-          description: 'tanimli kabuk degiskenlerini listeler',
+          description: 'tanımladığın değişkenleri listeler',
           aliases: ['printenv', 'degiskenler'],
           action: envCommand
         },
         {
           command: 'export',
-          description: 'kabuk degiskeni tanimlar (export AD=deger)',
+          description: 'bir değişken tanımlar (export AD=değer)',
           aliases: ['set'],
-          action: () => 'export: usage export AD=deger (sonra: echo $AD)'
+          action: () => 'export: usage export AD=değer (sonra: echo $AD)'
         },
         {
           command: 'unset',
-          description: 'kabuk degiskenini siler',
+          description: 'bir değişkeni siler',
           aliases: [],
           action: () => 'unset: usage unset <AD>'
         },
         {
           command: 'touch',
-          description: '/home altinda bos dosya olusturur',
+          description: '/home altında boş bir dosya açar',
           aliases: [],
-          action: () => 'touch: usage touch <dosya-adi>'
+          action: () => 'touch: usage touch <dosya-adı>'
         },
         {
           command: 'rm',
-          description: '/home altindaki bir dosyayi siler',
+          description: '/home altındaki bir dosyayı siler',
           aliases: ['del'],
-          action: () => 'rm: usage rm <dosya-adi> (ls home ile listele)'
+          action: () => 'rm: usage rm <dosya-adı> (dosyaların: ls home)'
         },
         {
           command: 'which',
-          description: 'bir komutun yerlesik mi, alias mi oldugunu soyler',
+          description: 'bir komutun nereden geldiğini söyler',
           aliases: [],
           action: () => 'which: usage which <komut>'
         },
         {
           command: 'grep',
-          description: 'pipe filtresi: satirlari desene gore suzer (komut | grep desen)',
+          description: 'yalnızca aradığın kelimenin geçtiği satırları bırakır (komut | grep kelime)',
           aliases: [],
-          action: () => 'grep: pipe icinde kullanilir. ornek: help | grep oyun  (bkz: shell)'
+          action: () => 'grep: bir komutun arkasına eklenir. örnek: help | grep oyun  (ayrıntısı: shell)'
         },
         {
           command: 'fortune',
-          description: 'gunun terminal kehaneti',
+          description: 'günün falı',
           aliases: ['kehanet', 'soz'],
           action: fortuneCommand
         },
         {
           command: 'cowsay',
-          description: 'ASCII bugy soyler (cowsay <metin> ya da fortune | cowsay)',
+          description: 'yazdığını ASCII bugy söyler (cowsay <metin> ya da fortune | cowsay)',
           aliases: ['bugysay'],
           action: () => cowsayCommand('')
         },
         {
           command: 'sudo',
-          description: 'yetki dener (bu terminalde root yok)',
+          description: 'yetki ister (burada root yok)',
           aliases: [],
           action: () => sudoCommand('')
         },
         {
           command: 'clear',
-          description: 'komut ciktisini temizler',
+          description: 'ekranı temizler',
           aliases: ['cls', 'reset output'],
           action: clearCommand
         },
         {
           command: 'ls',
-          description: 'sanal terminal dizinini listeler',
+          description: 'bulunduğun yerdekileri listeler',
           aliases: ['dir'],
           action: () => lsCommand()
         },
         {
           command: 'pwd',
-          description: 'sanal terminal konumunu gosterir',
+          description: 'nerede olduğunu söyler',
           aliases: ['where'],
           action: pwdCommand
         },
         {
           command: 'cd',
-          description: 'sanal dizin degistirir',
+          description: 'başka bir odaya geçer',
           aliases: ['chdir'],
           action: () => (netMod && netMod.isConnected() ? netMod.cd('/') : 'cd: usage cd routes|lab|notes|system')
         },
         {
           command: 'cat',
-          description: 'public terminal dokumani okur',
+          description: 'bir metin dosyasını okur',
           aliases: ['type'],
           action: () => catCommand('about')
         },
         {
           command: 'tree',
-          description: 'site terminal agacini gosterir',
+          description: 'sitenin ağacını çizer',
           aliases: ['sitemap'],
           action: treeCommand
         },
         {
           command: 'find',
-          description: 'komut ve route arar',
+          description: 'komut ve sayfa arar',
           aliases: ['search'],
           action: () => 'find: usage find <term>'
         },
         {
           command: 'look',
-          description: 'bulundugun esigi tasvir eder, incelenebilirleri listeler',
+          description: 'bulunduğun odayı anlatır, neye bakabileceğini söyler',
           aliases: ['bak', 'l', 'incele etraf'],
           action: () => lookCommand()
         },
         {
           command: 'examine',
-          description: 'bir nesneyi yakindan inceler',
+          description: 'bir şeye yakından bakar',
           aliases: ['ex', 'incele', 'x'],
           action: () => 'examine: usage examine <nesne>'
         },
         {
           command: 'take',
-          description: 'odadaki bir nesneyi cantaya alir',
+          description: 'odadaki bir şeyi çantana koyar',
           aliases: ['al', 'pick', 'pick up'],
           action: () => 'take: usage take <nesne>'
         },
         {
           command: 'inventory',
-          description: 'cantandaki nesneleri listeler',
+          description: 'çantandakileri gösterir',
           aliases: ['inv', 'i', 'canta', 'bag'],
           action: inventoryCommand
         },
         {
           command: 'unlock',
-          description: 'muhurlu bir esigi dogru anahtarla acar',
+          description: 'kilitli bir odayı doğru anahtarla açar',
           aliases: ['ac', 'muhur ac', 'open seal'],
           action: () => 'unlock: usage unlock <oda> [with <anahtar>]'
         },
         {
           command: 'use',
-          description: 'cantadaki bir nesneyi bir hedef uzerinde kullanir',
+          description: 'çantandaki bir şeyi başka bir şeyin üstünde kullanır',
           aliases: ['kullan'],
           action: () => 'use: usage use <nesne> on <hedef>'
         },
         {
           command: 'ask',
-          description: 'oracle\'a dunya baglamiyla soru sorar (deb aciksa onun sesiyle)',
+          description: 'oracle\'a soru sorar, nerede olduğunu da bilir (deb açıksa cevabı deb verir)',
           aliases: ['sor', 'deb ask', 'nova ask'],
-          action: () => 'ask: usage ask <konu> (ornek: ask vault)'
+          action: () => 'ask: usage ask <konu> (örnek: ask vault)'
         },
         {
           command: 'uptime',
-          description: 'oturum suresini ve terminal sayaclarini gosterir',
+          description: 'ne kadardır burada olduğunu gösterir',
           aliases: ['runtime'],
           action: uptimeCommand
         },
         {
           command: 'date',
-          description: 'lokal tarih ve saati gosterir',
+          description: 'bilgisayarının tarihini ve saatini gösterir',
           aliases: ['time', 'saat', 'tarih'],
           action: dateCommand
         },
         {
           command: 'version',
-          description: 'terminal surum bilgisini gosterir',
+          description: 'terminalin sürümünü gösterir',
           aliases: ['ver'],
           action: versionCommand
         },
         {
           command: 'memory',
-          description: 'guvenli kurgu bellek haritasini gosterir',
+          description: 'uydurma bir bellek haritası gösterir',
           aliases: ['mem'],
           action: memoryCommand
         },
         {
           command: 'ps',
-          description: 'aktif public UI sureclerini gosterir',
+          description: 'şu an çalışan parçaları gösterir',
           aliases: ['processes', 'tasks'],
           action: psCommand
         },
         {
           command: 'exit',
-          description: 'komut ekranini kapatir',
+          description: 'terminali kapatır',
           aliases: ['quit', 'close', 'kapat', 'cikis', 'çıkış'],
           action: () => {
             closeCommandWithMatrix();
@@ -2945,418 +2947,418 @@
         },
         {
           command: 'shutdown',
-          description: 'retro guvenli kapanis ekranini baslatir',
+          description: 'eski usul bir kapanış ekranı açar',
           aliases: ['shatdawn', 'shut down', 'poweroff', 'power off', 'kapan', 'kapat sistemi', 'sistemi kapat'],
           action: () => (powerMod ? powerMod.shutdown() : 'shutdown: unavailable')
         },
         {
           command: 'restart',
-          description: 'retro yeniden baslatma sekansini calistirir',
+          description: 'eski usul yeniden başlatır',
           aliases: ['reboot', 'reset', 'warm reboot', 'yeniden baslat', 'yeniden başlat', 'tekrar baslat', 'tekrar başlat'],
           action: () => (powerMod ? powerMod.restart() : 'restart: unavailable')
         },
         {
           command: 'screen saver',
-          description: 'retro Convivium ekran koruyucuyu acar',
+          description: 'Convivium\'un ekran koruyucusunu açar',
           aliases: ['screensaver', 'screen server', 'screen save', 'ekran koruyucu', 'koruyucu', 'idle screen'],
           action: async () => ((await lazyMod('screen-saver', makeScreenSaver)) ? screenSaverMod.command() : 'screen saver: unavailable')
         },
         {
           command: 'pipe',
-          description: 'fuzyon reaktoru sogutma oyunu Pipe-90i acar',
+          description: 'Pipe-90\'ı açar: boruları bağla, reaktörü soğut',
           aliases: ['pipes', 'pipe game', 'pipe86', 'pipe90', 'boru oyunu', 'reactor', 'reaktor', 'coolant'],
           action: async () => ((await lazyMod('pipe-90', makePipe)) ? pipeMod.command('new') : 'pipe: unavailable')
         },
         {
           command: 'outrun',
-          description: "sozde-3B arcade surus oyunu Out Run '86i acar",
+          description: "Out Run '86'yı açar: araba yarışı",
           aliases: ['out run', 'outrun86', 'ferrari', 'drive', 'surus', 'sürüş', 'sur', 'sür', 'race', 'yaris', 'yarış', 'arcade'],
           action: async () => ((await lazyMod('outrun-86', makeOutrun)) ? outrunMod.command('new') : 'outrun: unavailable')
         },
         {
           command: 'random',
-          description: 'rastgele bir deneyim acar',
+          description: 'rastgele bir sayfa açar',
           aliases: ['shuffle', 'surprise', 'rastgele'],
           action: randomCommand
         },
         {
           command: 'deb',
-          description: 'DEB alternatif companion katmanini acar',
+          description: 'sana ekranda eşlik eden DEB\'i çağırır',
           aliases: ['summon deb', 'deb summon', 'deb companion', 'nova', 'summon nova', 'nova summon', 'nova companion'],
           action: () => debCommand('summon')
         },
         {
           command: 'deb talk',
-          description: 'DEB ile konus (konustukca yakinlasir)',
+          description: 'DEB ile konuşursun (konuştukça yakınlaşır)',
           aliases: ['deb konus', 'talk deb', 'nova talk', 'nova konus'],
           action: () => debCommand('talk')
         },
         {
           command: 'deb whisper',
-          description: 'DEB yeterince yakinsa sana siradaki izi fisildar',
+          description: 'DEB seni yeterince tanıyorsa sırada ne olduğunu fısıldar',
           aliases: ['deb fisilti', 'nova whisper'],
           action: () => debCommand('whisper')
         },
         {
           command: 'deb scan',
-          description: 'DEB aktif panelleri tarar',
+          description: 'DEB açık bölümleri tarar',
           aliases: ['scan deb', 'nova scan', 'scan nova'],
           action: () => debCommand('scan')
         },
         {
           command: 'deb rift',
-          description: 'DEB rota hafizasini katlar',
+          description: 'DEB gezdiğin yolları birbirine katlar',
           aliases: ['rift deb', 'nova rift', 'rift nova'],
           action: () => debCommand('rift')
         },
         {
           command: 'deb bloom',
-          description: 'DEB saha notlarini yukler',
+          description: 'DEB kısa notları açar',
           aliases: ['bloom deb', 'nova bloom', 'bloom nova'],
           action: () => debCommand('bloom')
         },
         {
           command: 'deb mirror',
-          description: 'DEB imlec golgesini kopyalar',
+          description: 'DEB imlecinin gölgesini taklit eder',
           aliases: ['mirror deb', 'nova mirror', 'mirror nova'],
           action: () => debCommand('mirror')
         },
         {
           command: 'deb sleep',
-          description: 'DEB sinyalini dusuk guce alir',
+          description: 'DEB\'i uykuya yatırır',
           aliases: ['deb dim', 'nova sleep', 'nova dim'],
           action: () => debCommand('sleep')
         },
         {
           command: 'deb meteor',
-          description: 'DEB meteor formuyla Bugy etkilesimi baslatir',
+          description: 'DEB meteor olup Bugy\'ye dalar',
           aliases: ['meteor deb', 'deb meteorit', 'deb asteroid', 'deb impact', 'deb carpis', 'deb çarpış', 'nova meteor', 'meteor nova', 'nova meteorit', 'nova asteroid', 'nova impact', 'nova carpis', 'nova çarpış'],
           action: () => debCommand('meteor')
         },
         {
           command: 'deb blackhole',
-          description: 'DEB karadelik formuyla Bugy etkilesimi baslatir',
+          description: 'DEB kara delik olup Bugy\'yi çeker',
           aliases: ['deb black hole', 'blackhole deb', 'deb karadelik', 'deb kara delik', 'kara delik deb', 'nova blackhole', 'nova black hole', 'blackhole nova', 'nova karadelik', 'nova kara delik', 'kara delik nova'],
           action: () => debCommand('blackhole')
         },
         {
           command: 'deb deathstar',
-          description: 'DEB orbital lazer sekansini baslatir',
+          description: 'DEB lazerini ateşler',
           aliases: ['deb death star', 'deb deatstar', 'deatstar deb', 'deathstar deb', 'deb laser', 'deb lazer', 'deb beam', 'nova deathstar', 'nova death star', 'nova deatstar', 'deatstar nova', 'deathstar nova', 'nova laser', 'nova lazer', 'nova beam'],
           action: () => debCommand('deathstar')
         },
         {
           command: 'deb off',
-          description: 'DEB katmanini kapatir',
+          description: 'DEB\'i kapatır',
           aliases: ['dismiss deb', 'nova off', 'dismiss nova'],
           action: () => debCommand('off')
         },
         {
           command: 'bugy',
-          description: 'klasik gezinen pet katmanina doner',
+          description: 'klasik Bugy\'ye geri döner',
           aliases: ['classic bugy', 'pet classic'],
           action: bugyCommand
         },
         {
           command: 'theme',
-          description: 'terminal renk modunu degistirir',
+          description: 'terminalin rengini değiştirir',
           aliases: ['color'],
           action: () => 'theme: usage theme green|cyan|amber'
         },
         {
           command: 'crt',
-          description: 'tarama-cizgisi (CRT) gorunumunu acar/kapatir',
+          description: 'eski ekran çizgilerini açar ya da kapatır',
           aliases: ['scanlines', 'retro'],
           action: () => crtCommand('')
         },
         {
           command: 'volume',
-          description: 'terminal sesini komuttan yonetir',
+          description: 'terminalin sesini açar ya da kapatır',
           aliases: ['audio', 'sound'],
           action: () => volumeCommand()
         },
         {
           command: 'scan',
-          description: 'public node tarama efektini baslatir',
+          description: 'açık sayfaları haritada parlatır',
           aliases: ['node scan'],
           action: scanCommand
         },
         {
           command: 'nmap',
-          description: 'Sinyal Agi: cevredeki cihazlari tarar (once cd net)',
+          description: 'Sinyal Ağı: çevredeki cihazları tarar (önce cd net)',
           aliases: ['netscan'],
-          action: () => netMod ? netMod.scan() : 'net: modul hazir degil.'
+          action: () => netMod ? netMod.scan() : 'net: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.'
         },
         {
           command: 'disconnect',
-          description: 'Sinyal Agi: bagli cihazdan cikar',
+          description: 'Sinyal Ağı: bağlı olduğun cihazdan çıkar',
           aliases: ['dc'],
-          action: () => netMod ? netMod.disconnect() : 'net: modul hazir degil.'
+          action: () => netMod ? netMod.disconnect() : 'net: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.'
         },
         {
           command: 'next',
-          description: 'siradaki public node onerisine gider',
+          description: 'henüz görmediğin bir sayfaya götürür',
           aliases: ['continue', 'ileri'],
           action: nextCommand
         },
         {
           command: 'tour',
-          description: 'sayfa rotasini otomatik gezdirir',
+          description: 'sayfayı senin yerine baştan sona gezer',
           aliases: ['walkthrough', 'site tour', 'rota turu'],
           action: tourCommand
         },
         {
           command: 'badge',
-          description: 'terminal rozetini gosterir',
+          description: 'terminal rozetini gösterir',
           aliases: ['rank', 'achievement'],
           action: badgeCommand
         },
         {
           command: 'blackout',
-          description: 'offline node paketini okur',
+          description: 'çevrimdışı odadan getirdiğin paketi açar',
           aliases: ['offline node', 'blackout seed', 'return packet'],
           action: blackoutCommand
         },
         {
           command: 'signal',
-          description: 'kisa yerel sinyal uretir',
+          description: 'kısa bir söz söyler',
           aliases: ['ping', 'pulse'],
           action: signalCommand
         },
         {
           command: 'daily',
-          description: 'gunun sinyalini gosterir (bulut; yoksa lokal)',
+          description: 'bugün herkese gelen ortak sözü okur',
           aliases: ['gunluk', 'gunluk sinyal', 'today', 'gunun sinyali'],
           action: dailySignalCommand
         },
         {
           command: 'radio',
-          description: 'prosedurel ambient radyoyu acar/kapatir (radio next: istasyon)',
+          description: 'kendi kendine çalan radyoyu açar ya da kapatır (radio next: başka istasyon)',
           aliases: ['radyo', 'fm'],
-          action: async () => ((await lazyMod('radio', makeRadio)) ? radioMod.command('') : 'radio: modul hazir degil.')
+          action: async () => ((await lazyMod('radio', makeRadio)) ? radioMod.command('') : 'radio: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.')
         },
         {
           command: 'wrapped',
-          description: 'kisisel iz raporu: skorlar, sureler, oracle, dart (giris gerekir)',
+          description: 'iz raporun: puanların, süren, oracle ve dart (üyelik gerekir)',
           aliases: ['iz raporu', 'rapor', 'yearbook'],
           action: wrappedCommand
         },
         {
           command: 'card',
-          description: 'gunun sinyal kartini gosterir (herkese ayni kart dogar)',
+          description: 'günün kartını gösterir (bugün herkese aynı kart çıkar)',
           aliases: ['kart', 'signal card', 'gunun karti', 'daily card'],
           action: cardCommand
         },
         {
           command: 'collect',
-          description: 'gunun kartini koleksiyona ekler (gunde 1)',
+          description: 'günün kartını koleksiyonuna ekler (günde 1)',
           aliases: ['topla', 'collect card', 'karti topla'],
           action: collectCommand
         },
         {
           command: 'frekans',
-          description: 'kolektif rituel: bugunku toplama sayisi ve esik durumu',
+          description: 'bugün kaç kişinin kart topladığını ve ortak hedefi gösterir',
           aliases: ['frequency', 'kolektif', 'nabiz'],
           action: frequencyCommand
         },
         {
           command: 'dream',
-          description: 'sitenin dun gece gordugu ortak ruyayi okur',
+          description: 'sitenin dün gece gördüğü rüyayı okur',
           aliases: ['ruya', 'rüya', 'dun gece', 'ruya gunlugu'],
-          action: () => dreamsMod ? dreamsMod.dreamCommand() : 'dream: ruya defteri kayip.'
+          action: () => dreamsMod ? dreamsMod.dreamCommand() : 'dream: rüya defteri yüklenemedi.'
         },
         {
           command: 'finger',
-          description: 'gezgin kartina bak: finger @handle · kendi kartin: finger on|off',
+          description: 'bir gezginin kartına bakar: finger @handle · kendi kartın: finger on|off',
           aliases: ['whois'],
           action: () => fingerCommand('')
         },
         {
           command: 'gift',
-          description: 'arkadasa sinyal karti hediye et: gift card:YYYY-MM-DD @handle',
+          description: 'arkadaşına kart hediye eder: gift card:YYYY-MM-DD @handle',
           aliases: ['hediye'],
           action: () => giftCommand('')
         },
         {
           command: 'cards',
-          description: 'toplanan sinyal karti koleksiyonunu listeler',
+          description: 'topladığın kartları listeler',
           aliases: ['kartlar', 'koleksiyon', 'collection'],
           action: cardsCommand
         },
         {
           command: 'shards',
-          description: 'signal shard bakiyesi ve kazanim yollari',
+          description: 'kaç shard\'ın olduğunu ve nasıl kazanılacağını gösterir',
           aliases: ['shard', 'bakiye', 'balance'],
           action: shardsCommand
         },
         {
           command: 'shop',
-          description: 'shard dukkani: kozmetik temalar ve varyantlar',
+          description: 'shard\'larınla yeni renkler alacağın dükkân',
           aliases: ['magaza', 'mağaza', 'store', 'dukkan'],
           action: () => shopCommand('')
         },
         {
           command: 'bottle',
-          description: 'sisedeki mesaj: bottle throw <mesaj> / catch / list',
+          description: 'denize şişeyle mesaj bırak: bottle throw <mesaj> / catch / list',
           aliases: ['sise', 'şişe', 'message in a bottle'],
           action: () => bottleCommand('')
         },
         {
           command: 'who',
-          description: 'su an sitede gezen anonim sinyalleri listeler',
+          description: 'şu an sitede kimler var, onu gösterir',
           aliases: ['kimler', 'nearby', 'presence'],
-          action: () => presenceMod ? presenceMod.whoCommand() : 'who: sinyal yok. (presence agi kapali)'
+          action: () => presenceMod ? presenceMod.whoCommand() : 'who: kimseyi göremiyorum. (çevrimiçi listesi kapalı)'
         },
         {
           command: 'chat',
-          description: 'chat guvertesini acar: canli akis, gezginler, fisilti, oyun davetleri',
+          description: 'sohbeti açar: canlı mesajlar, özel mesajlar, oyun davetleri',
           aliases: ['sohbet', 'chat deck', 'guverte'],
           action: () => {
             if (chatDeckMod) { closeCommand(); return chatDeckMod.open(); }
-            return chatMod ? chatMod.command('') : 'chat: modul hazir degil.';
+            return chatMod ? chatMod.command('') : 'chat: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
           }
         },
         {
           command: 'say',
-          description: 'acik sohbet kanalina mesaj yazar (say <mesaj>)',
+          description: 'herkese açık sohbete yazar (say <mesaj>)',
           aliases: ['soyle', 'söyle'],
-          action: () => 'say: usage say <mesaj> (once chat ile kanali ac; say yazinca da acilir)'
+          action: () => 'say: usage say <mesaj> (sohbet kapalıysa kendisi açılır)'
         },
         {
           command: 'wall',
-          description: 'bulundugun esikteki asenkron izleri okur',
+          description: 'bulunduğun odanın duvarındaki izleri okur',
           aliases: ['read wall', 'duvar', 'duvari oku'],
           action: readWallCommand
         },
         {
           command: 'mark',
-          description: 'bulundugun esige iz birakir (giris gerekir)',
+          description: 'bulunduğun odanın duvarına iz bırakır (üyelik gerekir)',
           aliases: ['leave mark', 'iz birak', 'duvara yaz'],
           action: () => 'mark: usage mark <mesaj>'
         },
         {
           command: 'journal',
-          description: 'gorev kutugu: ilerleme, izler ve siradaki hedef',
+          description: 'görevler: ne yaptın, sırada ne var',
           aliases: ['gorevler', 'görevler', 'quests', 'ilerleme'],
           action: journalCommand
         },
         {
           command: 'man',
-          description: 'bir komutun kilavuzunu gosterir (man <komut>)',
+          description: 'bir komutu anlatır (man <komut>)',
           aliases: ['kilavuz', 'manual'],
-          action: () => 'man: usage man <komut> (ornek: man examine)'
+          action: () => 'man: usage man <komut> (örnek: man examine)'
         },
         {
           command: 'alias',
-          description: 'kisisel kisayol tanimlar/listeler (alias <ad> <komut>)',
+          description: 'kendi kısayolunu tanımlar ya da listeler (alias <ad> <komut>)',
           aliases: ['aliaslar'],
           action: () => aliasCommand()
         },
         {
           command: 'unalias',
-          description: 'bir alias siler (unalias <ad>)',
+          description: 'bir kısayolunu siler (unalias <ad>)',
           aliases: [],
           action: () => 'unalias: usage unalias <ad>'
         },
         {
           command: 'oracle',
-          description: 'yerel oracle sinyali verir',
+          description: 'oracle\'dan hazır bir söz verir',
           aliases: ['omen', 'kahin', 'kâhin'],
           action: oracleCommand
         },
         {
           command: 'oracle status',
-          description: 'oracle ai kanalinin baglanti durumunu gosterir',
+          description: 'oracle\'ın bağlı olup olmadığını gösterir',
           aliases: ['ai status', 'oracle debug', 'ai debug'],
           action: oracleStatusCommand
         },
         {
           command: 'oracle yes',
-          description: 'bilinmeyen sorguyu oracle kanalina onayli gonderir',
+          description: 'bekleyen sorunu oracle\'a gönderir',
           aliases: ['ask oracle', 'confirm oracle'],
           action: () => 'oracle confirmation waiting'
         },
         {
           command: 'manifest',
-          description: 'manifest izini terminalde indeksler',
+          description: 'arka odanın üçüncü kelimesini kaydeder',
           aliases: ['residue', 'manifest residue'],
           action: manifestCommand
         },
         {
           command: 'clues',
-          description: 'hidden katman ipuclarini gosterir (net kilidinde: o dugumun ipucu)',
+          description: 'arka odanın ipuçlarını gösterir (net\'te kilitli cihazın ipucunu)',
           aliases: ['clue', 'ipucu', 'ipuclari', 'hint'],
           action: () => { const nh = netMod ? netMod.hint() : null; return nh != null ? nh : cluesCommand(); }
         },
         {
           command: 'ritual',
-          description: 'kucuk bir kesif gorevi verir',
+          description: 'sana küçük bir iş verir',
           aliases: ['gorev', 'görev', 'task'],
           action: ritualCommand
         },
         {
           command: 'quote',
-          description: 'Convivium tonunda kisa alinti verir',
+          description: 'kısa bir alıntı söyler',
           aliases: ['alinti', 'alıntı'],
           action: () => sample(quoteLines)
         },
         {
           command: 'note',
-          description: 'rastgele saha notu verir',
+          description: 'rastgele bir kısa not okur',
           aliases: ['field note', 'micro note'],
           action: noteCommand
         },
         ...routeCommandDefinitions,
         {
           command: 'unlock hidden',
-          description: 'gizli katmani acar',
+          description: 'arka odayı açar',
           aliases: ['hidden', 'unlock', 'gizli', 'gizli katman'],
           action: unlockHiddenCommand
         },
         {
           command: 'level',
-          description: 'mevcut erisim seviyesini gosterir',
+          description: 'seviyeni gösterir',
           aliases: ['access level', 'seviye'],
           action: () => `access level: ${levels[Math.min(state.level, levels.length - 1)]}`
         }
       ];
 
-      const keyboardHelpText = () => "keyboard: Alt+D dossier, Alt+L logic, Alt+T signal, Alt+B ash, Alt+F flow, Alt+M map, Alt+N notes, Alt+A account (macOS'ta Option; Alt+D/F yalnız macOS'ta), ? / Ctrl+K terminal, Tab complete, Up/Down history, Esc close";
+      const keyboardHelpText = () => "keyboard: Alt+D dossier, Alt+L logic, Alt+T signal, Alt+B ash, Alt+F flow, Alt+M map, Alt+N notes, Alt+A account (Mac'te Option; Alt+D ve Alt+F yalnızca Mac'te), ? / Ctrl+K terminal, Tab tamamla, Yukarı/Aşağı geçmiş, Esc kapat";
 
       // Yeni gelene yonelik kisa, adim adim baslangic rehberi (ProDOS prompt tarzi).
       const baslaCommand = () => [
         '] BAŞLANGIÇ / TERMINAL READY',
         '',
-        '  Convivium bir portfolyo degil; gezilen bir terminal-dunyasi.',
-        '  Makaleler, oyunlar, oracle, rituel araclari ve kiside kalan izler ayni agda durur.',
+        '  Burası komut yazarak gezdiğin bir site.',
+        '  Yazılar, oyunlar, oracle, araçlar ve ziyaretçilerin bıraktığı izler hep burada.',
         '',
-        '  hizli rota:',
-        '    open dossier   makaleler ve notlar',
-        '    run logic      kisa bulmaca oyunu',
-        '    open oracle    isaret ve karar deneyimi',
-        '    dashboard      kaydedilen skorlar ve izler',
+        '  çabuk bir şey istiyorsan:',
+        '    open dossier   yazılar ve notlar',
+        '    run logic      kısa bir bulmaca',
+        '    open oracle    aklındaki soruyu sor',
+        '    dashboard      puanların ve sitede yaptıkların',
         '',
-        '  kesif komutlari:',
-        '  look          neredesin, etrafinda ne var',
-        '  examine <x>   bir seye yakindan bak (ipucu/esya)',
-        '  take <x>      esyayi cebine al',
-        '  cd <oda>      baska esige gec',
-        '  unlock <oda>  dogru esyayla kilidi ac',
+        '  etrafı keşfetmek istiyorsan:',
+        '  look          neredesin, etrafında ne var',
+        '  examine <x>   bir şeye yakından bak',
+        '  take <x>      çantana koy',
+        '  cd <oda>      başka bir odaya geç',
+        '  unlock <oda>  kilitli odayı doğru eşyayla aç',
         '',
-        `  GOREV   ${currentObjective()}`,
-        '  ipucu: once "look", sonra "open dossier" ya da "open oracle" dene.',
+        `  GÖREV   ${currentObjective()}`,
+        '  kararsızsan: önce "look", sonra "open dossier" ya da "open oracle" yaz.',
         ']'
       ].join('\n');
 
       const emergencyCommandHelpText = () => [
-        '] SINYAL PUSULASI / SINIRLI MOD',
+        '] YARDIM / EKSİK YÜKLENDİ',
         '',
-        '  look             bulundugun yeri oku',
-        '  cd <oda>         terminal odasini degistir',
-        '  open dossier     makaleleri ac',
-        '  man <komut>      komut ayrintisini oku',
+        '  look             nerede olduğunu gör',
+        '  cd <oda>         başka bir odaya geç',
+        '  open dossier     yazıları aç',
+        '  man <komut>      bir komutu öğren',
         '',
-        '  tamamlama katmani su an kullanilamiyor; normal komutlar calismaya devam eder.',
+        '  komut önerileri şu an gelmiyor ama komutlar çalışıyor.',
         ']'
       ].join('\n');
 
@@ -3375,7 +3377,7 @@
       }, Object.create(null));
 
       // Gizli komut: resonate oneri/yardim listelerine girmez; yalin yazana ipucu verir.
-      commandMap['resonate'] = () => 'resonate: usage resonate <kelime>. (yankinin karsilik bulmasi icin iki gezgin gerekir)';
+      commandMap['resonate'] = () => 'resonate: usage resonate <kelime>. (karşılık bulması için iki kişi gerekir)';
       commandMap['rezonans'] = commandMap['resonate'];
 
       const commandChoices = commandDefinitions.flatMap(item => [item.command, ...(item.aliases || [])]);
@@ -3451,40 +3453,41 @@
         const query = String(raw || '').trim();
         if (!query) {
           return [
-            'neden: usage neden <girdi>',
-            'ornek: neden hepl  ->  oneri motorunun o girdide neden `help` dedigini gosterir.'
+            'neden: usage neden <yazdığın>',
+            'örnek: neden hepl  ->  terminalin neden `help` önerdiğini gösterir.'
           ].join('\n');
         }
-        if (!navigatorMod) return 'neden: oneri motoru yuklenmedi (SINIRLI MOD).';
+        if (!navigatorMod) return 'neden: öneriler yüklenemedi. Sayfayı yenileyip tekrar dene.';
 
         const suggestions = navigatorMod.suggest(query, { limit: 3 });
-        if (!suggestions.length) return `neden: "${query}" icin oneri yok.`;
+        if (!suggestions.length) return `neden: "${query}" için bir önerim yok.`;
 
-        const lines = [`neden "${query}" -> ${suggestions.length} oneri:`];
+        const izMetni = window.ConviviumHome.izMetni || String;
+        const lines = [`neden "${query}" -> ${suggestions.length} öneri:`];
         suggestions.forEach((item, index) => {
-          lines.push(`${index + 1}. ${item.value}  [${item.reason}] toplam ${item.score}`);
+          lines.push(`${index + 1}. ${item.value}  [${izMetni(item.reason)}] toplam ${item.score}`);
           const why = Array.isArray(item.why) ? item.why : [];
           if (!why.length) {
-            lines.push('     (bu oneri gerekce tasimiyor)');
+            lines.push('     (bunun gerekçesi yazılmamış)');
             return;
           }
           why.forEach((part) => {
             const sign = part.katki >= 0 ? '+' : '';
-            lines.push(`     ${part.etken}: ${part.deger} -> ${sign}${part.katki}`);
+            lines.push(`     ${izMetni(part.etken)}: ${izMetni(part.deger)} -> ${sign}${part.katki}`);
           });
         });
-        lines.push('degerler navigator.js icindeki skorlama tablosundan gelir.');
+        lines.push('puanlar navigator.js içindeki tablodan geliyor.');
         writeAddress('neden', query);
         return lines.join('\n');
       };
 
       // KAZ — sitenin kendi jeolojisini kazar. Kalinti uydurulmaz, kazilir.
       const kazCommand = async (raw) => {
-        if (!tortuMod) return 'kaz: tortu modulu yuklenmedi (SINIRLI MOD).';
+        if (!tortuMod) return 'kaz: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         if (!tortuMod.ready()) {
           await loadTortu();
           if (!tortuMod.ready()) {
-            return 'kaz: tortu katmani alinamadi. Cevrimdisiysan bir kez cevrimici ac.';
+            return 'kaz: sitenin geçmişi yüklenemedi. Çevrimdışıysan bağlanıp bir kez daha aç.';
           }
         }
         const out = tortuMod.dig(raw);
@@ -3494,7 +3497,7 @@
       };
 
       const tabakaCommand = async () => {
-        if (!tortuMod) return 'tabaka: tortu modulu yuklenmedi (SINIRLI MOD).';
+        if (!tortuMod) return 'tabaka: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         if (!tortuMod.ready()) await loadTortu();
         const out = tortuMod.layers();
         if (!/^tabaka:/.test(out)) writeAddress('tabaka');
@@ -3502,7 +3505,7 @@
       };
 
       const damarCommand = async () => {
-        if (!tortuMod) return 'damar: tortu modulu yuklenmedi (SINIRLI MOD).';
+        if (!tortuMod) return 'damar: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         if (!tortuMod.ready()) await loadTortu();
         const out = tortuMod.veins();
         if (!/^damar:/.test(out)) writeAddress('damar');
@@ -3510,7 +3513,7 @@
       };
 
       const tabanCommand = async () => {
-        if (!tortuMod) return 'taban: tortu modulu yuklenmedi (SINIRLI MOD).';
+        if (!tortuMod) return 'taban: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         if (!tortuMod.ready()) await loadTortu();
         const out = tortuMod.bedrock();
         if (!/^taban:/.test(out)) writeAddress('taban');
@@ -3544,7 +3547,7 @@
         if (!sigilMod || !encoded) return false;
         const decoded = sigilMod.decode(encoded);
         if (!decoded) {
-          printTerminal('iz: adres muhru tutmuyor. Link bozulmus ya da eksik kopyalanmis.');
+          printTerminal('iz: bu bağlantı bozulmuş ya da eksik kopyalanmış.');
           return false;
         }
         suppressAddressWrite = true;
@@ -3572,26 +3575,26 @@
       });
 
       const izCommand = () => {
-        if (!sigilMod) return 'iz: adres motoru yuklenmedi (SINIRLI MOD).';
+        if (!sigilMod) return 'iz: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         const encoded = currentAddress();
         if (!encoded) {
           return [
-            'iz: su an adreslenmis bir cikti yok.',
-            'Once adres ureten bir komut calistir: kaz · tabaka · damar · taban · neden <girdi>'
+            'iz: şu an paylaşabileceğin bir sonuç yok.',
+            'Önce şunlardan birini çalıştır: kaz · tabaka · damar · taban · neden <girdi>'
           ].join('\n');
         }
         const decoded = sigilMod.decode(encoded);
-        if (!decoded) return 'iz: adres muhru tutmuyor.';
+        if (!decoded) return 'iz: bu bağlantı bozulmuş.';
         return [
           '] IZ',
-          `  tur     ${decoded.kind}${decoded.input ? ` ${decoded.input}` : ''}`,
-          `  muhur   ${decoded.seal}`,
+          `  tür     ${decoded.kind}${decoded.input ? ` ${decoded.input}` : ''}`,
+          `  sağlama   ${decoded.seal}`,
           `  adres   ${window.location.origin}/#iz=${encoded}`,
           '',
           sigilMod.art(decoded.kind, decoded.input),
           '',
-          '  Bu link icerik tasimaz; alici cihazda yeniden turetilir.',
-          '  Tek karakteri degisirse muhur tutmaz ve adres reddedilir.'
+          '  Bağlantıda sonucun kendisi yok, açan kişinin cihazında yeniden hesaplanır.',
+          '  Tek harfi değişse bile bağlantı açılmaz.'
         ].join('\n');
       };
 
@@ -3602,21 +3605,21 @@
       // hicbir seyi degistirmez. `step` calistiktan sonra sitede hicbir durum
       // degismemis olmali (yan etki gozetleyicisi bunu testte kilitliyor).
       const stepCommand = (raw) => {
-        if (!izMod) return 'step: iz modulu yuklenmedi (SINIRLI MOD).';
+        if (!izMod) return 'step: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         const query = String(raw || '').trim();
         if (!query) {
           return [
             'step: usage step <komut>',
-            '  step cd <yanlisyazim>   yazim mesafesi matrisini ve geri izleme yolunu cizer',
-            '  step suggest <girdi>    oneri siralamasinin gerekcesini dokur',
+            '  step cd <yanlisyazim>   yanlış yazdığın kelimenin doğrusunu nasıl bulduğunu çizer',
+            '  step suggest <girdi>    önerileri neden bu sırayla dizdiğini açıklar',
             '',
-            'step komutu CALISTIRMAZ; kararin nasil verildigini gosterir.'
+            'step komutu ÇALIŞTIRMAZ, terminalin nasıl karar verdiğini gösterir.'
           ].join('\n');
         }
 
         const suggestMatch = query.match(/^(?:suggest|oneri)\s+(.+)$/i);
         if (suggestMatch) {
-          if (!navigatorMod) return 'step: oneri motoru yuklenmedi.';
+          if (!navigatorMod) return 'step: öneriler yüklenemedi.';
           const input = suggestMatch[1].trim();
           return izMod.render(izMod.traceSuggest(input, navigatorMod.suggest(input, { limit: 3 })));
         }
@@ -3639,24 +3642,24 @@
 
       // ARA — arsivi tamamen cevrimdisi tarar ve NEDEN o pasaj oldugunu doker.
       const araCommand = async (raw) => {
-        if (!arsivMod) return 'ara: arsiv modulu yuklenmedi (SINIRLI MOD).';
+        if (!arsivMod) return 'ara: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         if (!arsivMod.ready()) {
           await loadArsiv();
           if (!arsivMod.ready()) {
-            return 'ara: arsiv indeksi alinamadi. Cevrimdisiysan bir kez cevrimici ac.';
+            return 'ara: yazıların dizini yüklenemedi. Çevrimdışıysan bağlanıp bir kez daha aç.';
           }
         }
         return arsivMod.render(raw);
       };
 
       const arsivCommand = async () => {
-        if (!arsivMod) return 'arsiv: modul yuklenmedi (SINIRLI MOD).';
+        if (!arsivMod) return 'arsiv: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         if (!arsivMod.ready()) await loadArsiv();
         return arsivMod.stats();
       };
 
       const okkamCommand = async (raw) => {
-        if (!okkamMod) return 'okkam: modul yuklenmedi (SINIRLI MOD).';
+        if (!okkamMod) return 'okkam: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         const query = String(raw || '').trim();
         // `dil` ve `calistir` havuz gerektirmez; yalniz gunun dizisi gerektirir.
         if (!/^(dil|calistir)/i.test(query) && !okkamMod.ready()) {
@@ -3667,29 +3670,29 @@
 
       // Karar mantigi modulde; burada yalniz veri getirme ve yonlendirme var.
       const filizCommand = async (raw) => {
-        if (!filizMod) return 'filiz: modul yuklenmedi (SINIRLI MOD).';
+        if (!filizMod) return 'filiz: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
         const query = String(raw || '').trim();
         if (!filizMod.ready()) await loadFiliz();
-        if (!filizMod.ready()) return 'filiz: atolye kaydi yuklenmedi. Birazdan tekrar dene.';
+        if (!filizMod.ready()) return 'filiz: atölye yüklenemedi. Birazdan tekrar dene.';
         if (/^nasil$/i.test(query)) return filizMod.how();
         if (/^acik$/i.test(query)) return filizMod.openList();
         const cozMatch = query.match(/^coz\s+(.+)$/i);
         if (cozMatch) {
-          if (!okkamMod) return 'filiz: dogrulayici (okkam) yuklenmedi.';
+          if (!okkamMod) return 'filiz: cevabını kontrol edecek bölüm (okkam) yüklenemedi.';
           return filizMod.verify(cozMatch[1], okkamMod._ops, okkamMod._run);
         }
-        if (query) return `filiz: bilinmeyen alt komut "${query}". Dene: filiz · filiz acik · filiz coz <program> · filiz nasil`;
+        if (query) return `filiz: böyle bir şey bilmiyorum: "${query}". Dene: filiz · filiz acik · filiz coz <program> · filiz nasil`;
         return filizMod.overview();
       };
 
       // whatis / apropos — ikisi de gercek unix komutu.
       const whatisCommand = (raw) => (glossaryMod
         ? glossaryMod.whatis(raw)
-        : 'whatis: sozluk yuklenmedi (SINIRLI MOD).');
+        : 'whatis: sözlük yüklenemedi. Sayfayı yenileyip tekrar dene.');
 
       const aproposCommand = (raw) => (glossaryMod
         ? glossaryMod.apropos(raw)
-        : 'apropos: sozluk yuklenmedi (SINIRLI MOD).');
+        : 'apropos: sözlük yüklenemedi. Sayfayı yenileyip tekrar dene.');
 
       const clearCommandSuggestions = () => {
         commandShell?.classList.remove('has-suggestions');
@@ -3750,7 +3753,7 @@
           value.textContent = suggestion.value;
           const detail = document.createElement('small');
           detail.className = 'command-suggestion-detail';
-          detail.textContent = `${suggestion.reason} · ${suggestion.description}`;
+          detail.textContent = `${(window.ConviviumHome.izMetni || String)(suggestion.reason)} · ${suggestion.description}`;
           button.append(value, detail);
           button.addEventListener('pointerdown', event => event.preventDefault());
           button.addEventListener('click', () => applySuggestion(suggestion.value));
@@ -3789,15 +3792,15 @@
       const localOracleAnswer = (command) => {
         const normalized = normalizeCommand(command);
         if (/kim|yapti|hazirladi|kurdu|tasarladi|sahibi/.test(normalized)) {
-          return 'oracle: Bu site Ersin Binal tarafindan hazirlanan deneysel Convivium alanidir. Public katmanda projeler, notlar, oyunlar ve terminal rotalari gorunur.';
+          return 'oracle: Burası Ersin Binal\'in kişisel sitesi. Yazıları, oyunları, notları ve terminali herkes gezebilir.';
         }
         if (/ne yapabilirsin|komut|yardim|help/.test(normalized)) {
-          return 'oracle: Kisa sorulari yanitlar, rotalari isaret eder ve public site hafizasindan guvenli ipuclari verir. Komut listesi icin help yaz.';
+          return 'oracle: Kısa sorulara cevap veririm, nereye bakacağını söylerim. Yazabileceğin komutlar için help yaz.';
         }
         if (/site|convivium|burasi/.test(normalized)) {
-          return 'oracle: Convivium, public projeler ve deneysel arayuzler icin kurulmus bir terminal bahcesi. Gizli anahtar ya da ozel veri yuklu degil.';
+          return 'oracle: Convivium, Ersin\'in yazılarını, oyunlarını ve denemelerini koyduğu yer. Burada gizli anahtar ya da özel bilgi durmaz.';
         }
-        return 'oracle: Dis kanallar sessiz. Soruyu tek cumleye indir, varsayimi kucult ve tekrar dene; terminal public hafizada kalmaya devam ediyor.';
+        return 'oracle: Şu an dışarıdaki yapay zekâya ulaşamıyorum. Sorunu tek cümleyle yazıp birazdan tekrar dene.';
       };
 
       const askOracleProxy = async (command) => {
@@ -3859,7 +3862,7 @@
       // Worker eski surumdeyse model alani bos gelir; o zaman satir da yazilmaz.
       const oracleEngineSignature = (result) => {
         if (!result) return '';
-        if (result.degraded) return 'motor: yerel yanit zinciri — dis model sessiz';
+        if (result.degraded) return 'motor: hazır cevap (dışarıdaki model cevap vermedi)';
         const engine = result.model || result.provider;
         return engine ? `motor: ${engine}` : '';
       };
@@ -4006,8 +4009,8 @@
         } catch (error) {
           const status = error?.status || 0;
           printTerminal(status === 429
-            ? 'oracle mesgul. dis servis limitine takildi; biraz sonra tekrar dene.'
-            : 'oracle channel noisy. dis servis su an yanit vermiyor; biraz sonra tekrar dene.');
+            ? 'oracle çok yoğun, sınıra takıldı. biraz sonra tekrar dene.'
+            : 'oracle şu an cevap vermiyor. biraz sonra tekrar dene.');
           if (microOracle) microOracle.textContent = 'oracle unavailable';
           pulse(150, 0.08);
         } finally {
@@ -4022,7 +4025,7 @@
       const askOracleAbout = async (topic) => {
         const clean = extractAskTopic(topic);
         if (!clean) {
-          printTerminal('ask: usage ask <konu> (ornek: ask vault, sor convivium nedir).');
+          printTerminal('ask: usage ask <konu> (örnek: ask vault, sor convivium nedir).');
           return;
         }
         const deb = window.DebCompanion || window.NovaCompanion;
@@ -4081,13 +4084,13 @@
         ['audio ', value => volumeCommand(value)],
         ['sound ', value => volumeCommand(value)],
         ['shop ', value => shopCommand(value)],
-        ['radio ', async value => ((await lazyMod('radio', makeRadio)) ? radioMod.command(value) : 'radio: modul hazir degil.')],
-        ['chat ', value => chatMod ? chatMod.command(value) : 'chat: modul hazir degil.'],
-        ['resonate ', value => coopGateMod ? coopGateMod.attempt(value) : 'resonate: kanal kapali.'],
-        ['rezonans ', value => coopGateMod ? coopGateMod.attempt(value) : 'resonate: kanal kapali.'],
+        ['radio ', async value => ((await lazyMod('radio', makeRadio)) ? radioMod.command(value) : 'radio: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.')],
+        ['chat ', value => chatMod ? chatMod.command(value) : 'chat: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.'],
+        ['resonate ', value => coopGateMod ? coopGateMod.attempt(value) : 'resonate: şu an kapalı.'],
+        ['rezonans ', value => coopGateMod ? coopGateMod.attempt(value) : 'resonate: şu an kapalı.'],
         ['pipe ', async value => ((await lazyMod('pipe-90', makePipe)) ? pipeMod.command(value) : 'pipe: unavailable')],
         ['outrun ', async value => ((await lazyMod('outrun-86', makeOutrun)) ? outrunMod.command(value) : 'outrun: unavailable')],
-        ['grep ', value => `grep: tek basina degil, boru hattinda kullanilir. ornek: help | grep ${value || 'oyun'}`]
+        ['grep ', value => `grep: tek başına çalışmaz, bir komutun arkasına eklenir. örnek: help | grep ${value || 'oyun'}`]
       ];
 
       // Ham (buyuk/kucuk harf ve ozel karakter koruyan) argumanli komutlar.
@@ -4105,20 +4108,20 @@
             case 'echo': return { ok: true, out: argRaw };
             case 'export': case 'set': {
               const m = argRaw.match(/^([A-Za-z_]\w*)\s*=\s*(.*)$/) || argRaw.match(/^([A-Za-z_]\w*)\s+(.+)$/);
-              if (!m) return { ok: false, out: 'export: usage export AD=deger' };
+              if (!m) return { ok: false, out: 'export: usage export AD=değer' };
               const res = envSet(m[1], m[2]);
               return { ok: !res.startsWith('export:'), out: res };
             }
             case 'unset': return { ok: true, out: unsetCommand(argRaw) };
             case 'touch': {
               const key = vfsName(argRaw);
-              if (!key) return { ok: false, out: 'touch: gecersiz dosya adi.' };
+              if (!key) return { ok: false, out: 'touch: bu dosya adı olmaz.' };
               if (vfsRead(key) !== null) return { ok: true, out: `touch: /home/${key} zaten var (${vfsRead(key).length}b)` };
               return { ok: true, out: vfsWrite(key, '') };
             }
             case 'rm': case 'del': {
-              if (/^-rf?\b/.test(argRaw)) return { ok: false, out: 'rm: guzel deneme. bu evren korumali; /home disinda silinecek bir sey yok.' };
-              if (!argRaw) return { ok: false, out: 'rm: usage rm <dosya-adi>' };
+              if (/^-rf?\b/.test(argRaw)) return { ok: false, out: 'rm: iyi denemeydi. /home dışında silebileceğin bir şey yok.' };
+              if (!argRaw) return { ok: false, out: 'rm: usage rm <dosya-adı>' };
               const res = vfsRemove(argRaw);
               return { ok: !res.startsWith('rm:'), out: res };
             }
@@ -4140,7 +4143,7 @@
           const result = await action();
           return { ok: true, out: result !== undefined ? String(result) : '' };
         }
-        return { ok: false, out: `bilinmeyen komut: ${command || stage}` };
+        return { ok: false, out: `böyle bir komut yok: ${command || stage}` };
       };
 
       // Boru hatti filtreleri (grep/head/tail/wc/sort/uniq/rev/nl/cowsay/tee).
@@ -4157,11 +4160,11 @@
             flags.v = flags.v || f.includes('v');
           }
           const pattern = parts.join(' ').slice(0, 64);
-          if (!pattern) return { ok: false, out: 'grep: desen gerekli (grep [-iv] <desen>)' };
+          if (!pattern) return { ok: false, out: 'grep: ne arayacağını yaz (grep [-iv] <kelime>)' };
           const needle = flags.i ? pattern.toLowerCase() : pattern;
           const hit = (l) => (flags.i ? l.toLowerCase() : l).includes(needle);
           const outLines = lines.filter(l => (flags.v ? !hit(l) : hit(l)));
-          return { ok: true, out: outLines.length ? outLines.join('\n') : '(eslesme yok)' };
+          return { ok: true, out: outLines.length ? outLines.join('\n') : '(hiçbir satırda geçmiyor)' };
         }
         if (name === 'head' || name === 'tail') {
           let n = 10;
@@ -4176,7 +4179,7 @@
           if (parts.includes('-l')) return { ok: true, out: String(lines.length) };
           if (parts.includes('-w')) return { ok: true, out: String(text.split(/\s+/).filter(Boolean).length) };
           if (parts.includes('-c')) return { ok: true, out: String(text.length) };
-          return { ok: true, out: `${lines.length} satir  ${text.split(/\s+/).filter(Boolean).length} kelime  ${text.length} karakter` };
+          return { ok: true, out: `${lines.length} satır  ${text.split(/\s+/).filter(Boolean).length} kelime  ${text.length} karakter` };
         }
         if (name === 'sort') {
           const numeric = parts.includes('-n');
@@ -4202,11 +4205,11 @@
           return { ok: true, out: cowsayCommand(lines.join(' / ').slice(0, 120)) };
         }
         if (name === 'tee') {
-          if (!parts[0]) return { ok: false, out: 'tee: dosya adi gerekli (tee <dosya>)' };
+          if (!parts[0]) return { ok: false, out: 'tee: dosya adı yaz (tee <dosya>)' };
           const res = vfsWrite(parts[0], input);
           return { ok: true, out: `${String(input)}\n[${res}]` };
         }
-        return { ok: false, out: `${name || '?'}: boru hatti filtresi degil (grep/head/tail/wc/sort/uniq/rev/nl/cowsay/tee — bkz: shell)` };
+        return { ok: false, out: `${name || '?'}: borunun arkasına eklenmez (eklenenler: grep/head/tail/wc/sort/uniq/rev/nl/cowsay/tee. ayrıntısı: shell)` };
       };
 
       // Kabuk satiri operator iceriyor mu? (pipe, zincir, yonlendirme, gecmis, ham komut)
@@ -4227,7 +4230,7 @@
         for (let i = 0; i < chainParts.length; i += 2) {
           const segment = (chainParts[i] || '').trim();
           const joiner = chainParts[i - 1]; // segmentten onceki operator
-          if (joiner === '&&' && !lastOk) { outputs.push('(onceki komut basarisiz; && zinciri durdu)'); break; }
+          if (joiner === '&&' && !lastOk) { outputs.push('(önceki komut çalışmadı, && ile bağladığın devamı da çalışmadı)'); break; }
           if (!segment) continue;
           // Yonlendirme: sondaki "> dosya" / ">> dosya"
           let body = segment;
@@ -4236,7 +4239,7 @@
           if (rd && rd[1].trim()) { body = rd[1].trim(); redirect = { file: rd[3], append: rd[2] === '>>' }; }
           // Boru hatti
           const stages = body.split('|').map(s => s.trim()).filter(Boolean);
-          if (!stages.length) { lastOk = false; outputs.push('kabuk: bos komut'); continue; }
+          if (!stages.length) { lastOk = false; outputs.push('kabuk: boş komut'); continue; }
           let result = await execStage(stages[0]);
           for (let s = 1; s < stages.length && result.ok; s += 1) {
             result = applyFilter(stages[s], result.out);
@@ -4264,7 +4267,7 @@
         else if (rest) resolved = [...log].reverse().find(c => c.startsWith(rest)) || null;
         return resolved
           ? { query: resolved, expanded: true }
-          : { query, expanded: false, error: `kabuk: ${query}: gecmiste bulunamadi (history ile listele)` };
+          : { query, expanded: false, error: `kabuk: ${query}: geçmişte böyle bir komut yok (listesi: history)` };
       };
 
       const runCommand = async (raw) => {
@@ -4307,7 +4310,7 @@
         if (!pipeMod?.isActive() && !outrunMod?.isActive()) transcriptEcho(query);
         if (['oracle yes', 'ask oracle', 'confirm oracle'].includes(command)) {
           if (!pendingOracleQuery) {
-            printTerminal('oracle: bekleyen sorgu yok. Once serbest bir soru yaz.');
+            printTerminal('oracle: bekleyen bir sorun yok. Önce aklındakini yaz.');
             commandInput.value = '';
             clearCommandSuggestions();
             return;
@@ -4320,7 +4323,7 @@
           return;
         }
         if (['oracle no', 'cancel oracle', 'oracle iptal'].includes(command)) {
-          pendingOracleQuery = ''; printTerminal('oracle: bekleyen sorgu iptal edildi.');
+          pendingOracleQuery = ''; printTerminal('oracle: sorundan vazgeçildi.');
           commandInput.value = ''; clearCommandSuggestions();
           return;
         }
@@ -4345,7 +4348,7 @@
         // Canli sohbet: mesaj govdesi ham metin kalsin diye normalize oncesi ele alinir.
         if (/^\s*(say|soyle|söyle)\s+\S/i.test(query)) {
           const rawBody = query.replace(/^\s*(say|soyle|söyle)\s+/i, '');
-          const result = chatMod ? chatMod.say(rawBody) : 'say: sohbet modulu hazir degil.';
+          const result = chatMod ? chatMod.say(rawBody) : 'say: sohbet yüklenemedi. Sayfayı yenileyip tekrar dene.';
           // Basarili gonderim koruyucuda da kayar (hata metinleri "say:" ile baslar).
           if (!result.startsWith('say:')) screenSaverMod?.pushSignal?.(result);
           printTerminal(result);
@@ -4386,7 +4389,7 @@
         // Sinyal Agi connect: IP'deki noktalar normalize'da bozulur; ham ele alinir.
         if (/^\s*connect(\s|$)/i.test(query)) {
           const rawArg = query.replace(/^\s*connect\s*/i, '');
-          const result = netMod ? netMod.connect(rawArg) : 'net: modul hazir degil.';
+          const result = netMod ? netMod.connect(rawArg) : 'net: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
           printTerminal(result);
           audioCue('terminal.complete');
           commandInput.value = '';
@@ -4396,7 +4399,7 @@
         // Sinyal Agi pass/wake: sifre ve MAC ham kalmali (nokta/iki-nokta/buyuk harf).
         if (/^\s*pass(\s|$)/i.test(query)) {
           const rawArg = query.replace(/^\s*pass\s*/i, '');
-          const result = netMod ? netMod.pass(rawArg) : 'net: modul hazir degil.';
+          const result = netMod ? netMod.pass(rawArg) : 'net: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
           printTerminal(result);
           audioCue('terminal.complete');
           commandInput.value = '';
@@ -4405,7 +4408,7 @@
         }
         if (/^\s*wake(\s|$)/i.test(query)) {
           const rawArg = query.replace(/^\s*wake\s*/i, '');
-          const result = netMod ? netMod.wake(rawArg) : 'net: modul hazir degil.';
+          const result = netMod ? netMod.wake(rawArg) : 'net: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
           printTerminal(result);
           audioCue('terminal.complete');
           commandInput.value = '';
@@ -4415,7 +4418,7 @@
         // Sinyal Agi download: dosya adi (.html) normalize'da bozulur; ham ele alinir.
         if (/^\s*download(\s|$)/i.test(query)) {
           const rawArg = query.replace(/^\s*download\s*/i, '');
-          const result = netMod ? netMod.download(rawArg) : 'net: modul hazir degil.';
+          const result = netMod ? netMod.download(rawArg) : 'net: bu bölüm yüklenemedi. Sayfayı yenileyip tekrar dene.';
           printTerminal(result);
           audioCue('terminal.complete');
           commandInput.value = '';
@@ -4461,14 +4464,14 @@
         // Oracle'a dusmeden once: komut-benzeri bir yazim hatasi mi? "bunu mu demek istedin?"
         const suggestion = navigatorMod?.correct?.(command) || null;
         if (suggestion) {
-          printTerminal(`bilinmeyen komut: ${command}\nbunu mu demek istedin? -> ${suggestion}`);
+          printTerminal(`böyle bir komut yok: ${command}\nşunu mu demek istedin? -> ${suggestion}`);
           commandInput.value = '';
           clearCommandSuggestions();
           return;
         }
 
         pendingOracleQuery = query;
-        printTerminal(`Bu ifade bir komut değil: "${query}"\nOracle kanalına göndereyim mi?  oracle yes · iptal: oracle no\nDoğrudan sormak için: ask <soru>`);
+        printTerminal(`Bu bir komut değil: "${query}"\nOracle'a sorayım mı?  evet: oracle yes · hayır: oracle no\nDoğrudan sormak için: ask <soru>`);
         commandInput.value = '';
         clearCommandSuggestions();
       };
@@ -4837,7 +4840,7 @@
       const shardDay = new Date().toISOString().slice(0, 10);
       if (state.lastShardDay !== shardDay) {
         state.lastShardDay = shardDay;
-        awardShards(2, 'gunluk ilk ziyaret');
+        awardShards(2, 'günün ilk ziyareti');
       }
       renderProtocolSurfaces();
       persist();

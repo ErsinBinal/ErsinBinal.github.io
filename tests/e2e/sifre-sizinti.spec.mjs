@@ -43,7 +43,7 @@ async function sizmisKovaKur(page, sifre, sayi) {
   }));
 }
 
-test.describe('Sizmis sifre kontrolu', () => {
+test.describe('Sızmış şifre kontrolü', () => {
   test('sifre ve tam ozet tarayiciyi TERK ETMEZ', async ({ page }) => {
     const istekler = [];
     await page.route('**/pwned*', (route) => {
@@ -69,7 +69,7 @@ test.describe('Sizmis sifre kontrolu', () => {
     await page.goto('/account/auth.html');
     await page.locator('#signUpForm input[name="password"]').fill(TEMIZ);
     await page.locator('#signUpForm input[name="password"]').blur();
-    await expect(page.locator('#signUpSizinti')).toContainText('görünmüyor', { timeout: 5000 });
+    await expect(page.locator('#signUpSizinti')).toContainText('sızıntılarında geçmiyor', { timeout: 5000 });
   });
 
   test('sizmis sifre sayisiyla uyarir', async ({ page }) => {
@@ -107,7 +107,7 @@ test.describe('Sizmis sifre kontrolu', () => {
     expect(istekler).toHaveLength(0);              // yazarken onek gitmez
 
     await alan.blur();
-    await expect(page.locator('#signUpSizinti')).toContainText('görünmüyor', { timeout: 5000 });
+    await expect(page.locator('#signUpSizinti')).toContainText('sızıntılarında geçmiyor', { timeout: 5000 });
     expect(istekler).toHaveLength(1);              // tek sifre, tek onek
   });
 

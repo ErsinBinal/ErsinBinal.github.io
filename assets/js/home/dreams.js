@@ -35,39 +35,39 @@
 
   // Olay anahtarlari -> ruya imgeleri (tekil/cogul dokuma icin).
   const IMAGERY = Object.freeze({
-    'home.view': 'kapi aralandi',
-    'articles.view': 'okuma odasinda sayfa cevrildi',
-    'command.first': 'ilk ses verildi',
+    'home.view': 'kapı aralandı',
+    'articles.view': 'okuma odasında sayfa çevrildi',
+    'command.first': 'ilk söz söylendi',
     'oracle.ask': 'soru soruldu',
-    'game.start': 'oyun makinesi uyandi',
-    'login.done': 'iceri girildi',
-    'offline.node.solved': 'karanlikta bir dugum yandi',
-    'card.collect': 'kart toplandi'
+    'game.start': 'oyun makinesi uyandı',
+    'login.done': 'içeri girildi',
+    'offline.node.solved': 'karanlıkta bir ışık yandı',
+    'card.collect': 'kart toplandı'
   });
 
   const OPENERS = Object.freeze([
-    'Site dun gece ruya gordu.',
-    'Gece, terminal kendi kendine konustu.',
-    'Isiklar sonunce arsiv nefes aldi.',
-    'Dun gece frekans alcakti; ruya net.',
-    'Kapali sekmelerin arasinda bir ruya gezindi.'
+    'Site dün gece bir rüya gördü.',
+    'Gece terminal kendi kendine konuştu.',
+    'Işıklar sönünce arşiv derin bir nefes aldı.',
+    'Dün gece ortalık sessizdi, rüya netti.',
+    'Kapalı sekmelerin arasında bir rüya dolaştı.'
   ]);
 
   const TEXTURES = Object.freeze([
-    'Koridorlar fosfor yesiliydi.',
-    'Atlas haritasi tavana yansiyordu.',
-    'Bir yerlerde radyo kendi kendine calisti.',
-    'Ekran koruyucudan bir uydu dustu, kimse gormedi.',
-    'Vault kapisi ruyada kilitsizdi.',
-    'BBS tasiyici sesi hala aciktir, dedi biri.',
-    'Duvar yazilari yer degistirmisti.'
+    'Koridorlar fosfor yeşiliydi.',
+    'Atlas\'ın haritası tavana vuruyordu.',
+    'Bir yerlerde bir radyo kendi kendine çalmaya başladı.',
+    'Ekran koruyucudan bir uydu düştü, kimse görmedi.',
+    'Rüyada kasanın kapısı kilitli değildi.',
+    'Biri, eski modemin sesi hâlâ geliyor, dedi.',
+    'Duvardaki yazılar yer değiştirmişti.'
   ]);
 
   const CLOSERS = Object.freeze([
-    'Sabah oldugunda hicbiri kaydedilmemisti; yalniz bu satirlar kaldi.',
-    'Uyanirken site bir satiri unuttu; belki de bunu.',
-    'Ruya bitti. Terminal hala acik.',
-    'Bu ruya yarin baska bir seye donusecek.'
+    'Sabah olduğunda hiçbiri kaydedilmemişti, geriye bu satırlar kaldı.',
+    'Site uyanırken bir satırı unuttu, belki de bunu.',
+    'Rüya bitti. Terminal hâlâ açık.',
+    'Bu rüya yarın başka bir şeye dönüşecek.'
   ]);
 
   function createDreams({ fetchStats, getDayKey } = {}) {
@@ -94,7 +94,7 @@
         const image = IMAGERY[row.event_key];
         return count === 1
           ? `Bir kez ${image}.`
-          : `${count} kez ${image}; ${pick(rng, ['sayan olmadi', 'kimse sasirmadi', 'arsiv not etti', 'yankisi hala duruyor'])}.`;
+          : `${count} kez ${image}; ${pick(rng, ['sayan olmadı', 'kimse şaşırmadı', 'arşiv not aldı', 'sesi hâlâ duyuluyor'])}.`;
       });
     };
 
@@ -105,7 +105,7 @@
       if (woven) {
         lines.push(...woven);
       } else {
-        lines.push('Sinyal kaydi eksik; ruya soluk ama gorulmus.');
+        lines.push('Dün geceden pek bir şey kalmamış, rüya soluk ama görülmüş.');
         lines.push(pick(rng, TEXTURES));
       }
       lines.push(pick(rng, TEXTURES));
@@ -129,8 +129,8 @@
         id: 'ruya-arsivi.log',
         dateKey,
         body: [
-          `RUYA ARSIVI // ${dateKey}`,
-          '(kayit asinmis; istatistik tozu silinmis)',
+          `RÜYA ARŞİVİ // ${dateKey}`,
+          '(kayıt silinmeye yüz tutmuş, sayılar okunmuyor)',
           '',
           ...lines
         ].join('\n')
@@ -148,12 +148,12 @@
       }
       const lines = composeDream(dateKey, rows);
       return [
-        `] RUYA ${dateKey}`,
+        `] RÜYA ${dateKey}`,
         '',
         ...lines.map((line) => `  ${line}`),
         '',
-        faded ? '  (sinyal defteri kapali; ruya yalniz seed\'den dokundu)' : '  (herkes bu gece ayni ruyayi gorur)',
-        '  arsiv: cd ruins -> cat ruya-arsivi.log',
+        faded ? '  (ziyaret sayılarına ulaşılamadı, rüya onlarsız kuruldu)' : '  (bu gece herkes aynı rüyayı görüyor)',
+        '  arşivi: cd ruins -> cat ruya-arsivi.log',
         ']'
       ].join('\n');
     };

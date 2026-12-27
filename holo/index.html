@@ -14,20 +14,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hologram Kasası | Convivium</title>
-  <meta name="description" content="Convivium terminalinin kurtarılmış 3D kalıntıları: yeşil hologram olarak taranan sinyal arkeolojisi.">
+  <meta name="description" content="Convivium'da bulunan 3D kalıntılar, yeşil hologramlar hâlinde.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/holo/">
   <meta name="robots" content="index, follow">
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Hologram Kasası | Convivium">
-  <meta property="og:description" content="Convivium terminalinin kurtarılmış 3D kalıntıları: yeşil hologram olarak taranan sinyal arkeolojisi.">
+  <meta property="og:description" content="Convivium'da bulunan 3D kalıntılar, yeşil hologramlar hâlinde.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/holo/">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hologram Kasası | Convivium">
-  <meta name="twitter:description" content="Convivium terminalinin kurtarılmış 3D kalıntıları: yeşil hologram olarak taranan sinyal arkeolojisi.">
+  <meta name="twitter:description" content="Convivium'da bulunan 3D kalıntılar, yeşil hologramlar hâlinde.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://convivium-oracle.convivium.workers.dev; media-src 'self' data: blob:; connect-src 'self'; font-src 'self';">
   <meta name="theme-color" content="#00ff66">
@@ -120,21 +120,21 @@
   <main>
     <canvas id="stage"></canvas>
     <div class="overlay-top" aria-live="polite">
-      <h1 id="relicTitle">SİNYAL ARKEOLOJİSİ</h1>
-      <p class="relic-meta" id="relicMeta">kalıntı taranıyor...</p>
+      <h1 id="relicTitle">KALINTILAR</h1>
+      <p class="relic-meta" id="relicMeta">kalıntılara bakılıyor...</p>
       <p class="relic-note" id="relicNote"></p>
     </div>
     <div class="scan-label">HOLO-SCAN v1<br>GB-CVM ARCHIVE</div>
-    <div class="loader" id="loader">hologram derleniyor...</div>
+    <div class="loader" id="loader">hologram hazırlanıyor...</div>
     <div class="fallback" id="fallback">
-      Bu cihaz 3D hologram taramasını çalıştıramıyor (WebGL yok).<br>
-      Kalıntıları terminalden metin olarak okuyabilirsin: <a href="/">ana terminal</a> &rarr; <em>cd ruins</em>.
+      Bu cihazda 3D hologramlar açılmıyor (WebGL yok).<br>
+      Kalıntıları terminalde yazı olarak okuyabilirsin: <a href="/">ana sayfa</a> &rarr; <em>cd ruins</em>.
     </div>
-    <noscript><p class="fallback" style="display:grid;z-index:5;background:#000"><span>Hologram kasası için JavaScript gerekli. Kalıntılar <a href="/arsiv/">Kurtarılmış Eşyalar</a> sayfasında da duruyor.</span></p></noscript>
+    <noscript><p class="fallback" style="display:grid;z-index:5;background:#000"><span>Hologramlar için JavaScript gerekiyor. Kalıntılara <a href="/arsiv/">Kurtarılmış Eşyalar</a> sayfasından da bakabilirsin.</span></p></noscript>
   </main>
 
-  <nav class="rail" id="rail" aria-label="Kalıntı seçimi"></nav>
-  <p class="hint">Sürükle: çevir &middot; iki parmak / tekerlek: yakınlaş &middot; her gün bir kalıntı "günün buluntusu" olur.</p>
+  <nav class="rail" id="rail" aria-label="Kalıntı seç"></nav>
+  <p class="hint">Sürükleyince döner &middot; iki parmakla ya da tekerlekle yakınlaşır &middot; her gün bir kalıntı "günün buluntusu" olur.</p>
 
   <script type="importmap">
   {
@@ -146,28 +146,28 @@
   </script>
   <script type="module">
     const RELICS = [
-      { file: 'holo-01-terminal', title: 'KAPANMAYAN TERMINAL', meta: 'CONVIVIUM RELAY // NODE 04 — 1997', note: 'Tasiyici sesi kaydin sonunda hala acik.' },
-      { file: 'holo-02-relay', title: 'SINYAL ROLESI', meta: 'terk edilmis anten dizisi', note: 'Frekans hala aliyor; kimse dinlemiyor.' },
-      { file: 'holo-03-arcade', title: 'KAYIP ARCADE', meta: 'RECOVERED SCREEN 03', note: 'Oyun baslamadan once oyuncunun adini unutmus.' },
-      { file: 'holo-04-prism', title: 'PRIZMA', meta: '/vault muhur anahtari', note: 'Shard ve coolant burada birlesti.' },
-      { file: 'holo-05-drone', title: 'ATIL DRONE', meta: 'kulucka oncesi model', note: 'Tek gozu sonuk; yine de seni izliyor gibi.' },
-      { file: 'holo-06-core', title: 'VERI CEKIRDEGI', meta: '/core arsiv yiginı', note: 'Kablolar dolanmis, paneller sonuk.' },
-      { file: 'holo-07-modem', title: 'AKUSTIK MODEM', meta: 'cevir-sesli baglanti, ~1985', note: 'Karsi tarafi hala ariyor; hat cikmiyor.' },
-      { file: 'holo-08-compass', title: 'KIRIK PUSULA', meta: 'yon bulma kalintisi', note: 'Sinyal Pusulasi\'ndan cok once; hala kuzeyi ariyor.' },
-      { file: 'holo-09-radio', title: 'YAYIN KULESI', meta: 'Convivium Radio anteni', note: 'Gunun frekansi hala yayinda; dinleyen yok.' },
-      { file: 'holo-10-bottle', title: 'SISEDEKI MESAJ', meta: 'muhurlu cam, katli kagit', note: 'Icindeki not okunmadan dolasti.' },
-      { file: 'holo-11-obelisk', title: 'VERI DIKILITASI', meta: 'glifli kara monolit', note: 'Yuzeyindeki isaretler henuz cozulmedi.' },
-      { file: 'holo-12-fossil', title: 'SINYAL FOSILI', meta: 'kehribarda kalmis yaratik', note: 'Bir Bugy\'nin atasi mi? Kimse bilmiyor.' },
-      { file: 'holo-13-ersinus', title: 'HANE // ERSINUS', meta: 'kurucu ses — hala kayitta', note: 'Bu terminali kuran el; isik hala onun.' },
-      { file: 'holo-14-ebus', title: 'HANE // EBUS', meta: 'evin sicak frekansi', note: 'Sinyal onunla dengede; ev onunla isiniyor.' },
-      { file: 'holo-15-deb', title: 'HANE // DEB', meta: 'es-mimar — De.Binal', note: 'Crude Buster oyununun diger eli; arsivin gelecege bakan yuzu.' },
-      { file: 'holo-16-bobber', title: 'BOBBER', meta: 'terk edilmis garaj motoru', note: 'Kontagi kayip; yine de gitmeye hazir duruyor.' },
-      { file: 'holo-17-skateboard', title: 'KAYKAY', meta: 'asinmis deck, uc parmak bant', note: 'Bir yaz butunuyle bu tahtada gecti.' },
-      { file: 'holo-18-console', title: 'OYUN KONSOLU', meta: 'kartuslu ev konsolu', note: 'Kayit silinmemis; kaldigin yeri hatirliyor.' },
-      { file: 'holo-19-gameboy', title: 'AVUC KONSOLU', meta: 'tasinabilir piksel ekran', note: 'Pili bitti ama ekran hala bir sey hatirliyor.' },
-      { file: 'nefertiti', proc: 'nefertiti', title: 'NEFERTITI TAPINAGI', meta: 'kayip Amarna sinyali // gunes tapinagi', note: 'Tarama bir GLB\'den gelmiyor; terminal onu hafizadan yeniden orguluyor. Gunese bakan cephe hala isik ariyor.' },
-      { file: 'dunya', proc: 'dunya', title: 'DUNYA', meta: 'mavi noktanin yesil kopyasi // ana gezegen', note: 'Kitalar hafizadan orgulendu; eksen 23.5 derece egik, tek uydu hala yorungede. Butun sinyaller burada dogdu.' },
-      { file: 'sehir', proc: 'sehir', title: 'KURTARILMIS SEHIR', meta: 'wireframe skyline // gece kaydi', note: 'Isiklari cok once sondu; terminal sadece silueti hatirliyor. Zemin izgarasi hala altta akiyor.' }
+      { file: 'holo-01-terminal', title: 'KAPANMAYAN TERMİNAL', meta: 'CONVIVIUM RELAY // NODE 04 — 1997', note: 'Kaydın sonunda modemin sesi hâlâ geliyor.' },
+      { file: 'holo-02-relay', title: 'SİNYAL RÖLESİ', meta: 'terk edilmiş antenler', note: 'Hâlâ yayın alıyor ama dinleyen yok.' },
+      { file: 'holo-03-arcade', title: 'KAYIP OYUN MAKİNESİ', meta: 'RECOVERED SCREEN 03', note: 'Oyun başlamadan oyuncunun adını unutmuş.' },
+      { file: 'holo-04-prism', title: 'PRIZMA', meta: '/vault odasının anahtarı', note: 'Shard ile coolant burada birleşti.' },
+      { file: 'holo-05-drone', title: 'SAHİPSİZ DRONE', meta: 'uçurulmadan önceki model', note: 'Tek gözü sönmüş ama sanki hâlâ seni izliyor.' },
+      { file: 'holo-06-core', title: 'VERİ ÇEKİRDEĞİ', meta: '/core odasından kalanlar', note: 'Kabloları dolanmış, ışıkları sönmüş.' },
+      { file: 'holo-07-modem', title: 'SESLİ MODEM', meta: 'ahizeyi üstüne koyup bağlanılırdı, ~1985', note: 'Hâlâ karşı tarafı arıyor, kimse açmıyor.' },
+      { file: 'holo-08-compass', title: 'KIRIK PUSULA', meta: 'birinin yolunu bulduğu pusula', note: 'Terminaldeki yardımdan çok önce vardı, hâlâ kuzeyi arıyor.' },
+      { file: 'holo-09-radio', title: 'YAYIN KULESİ', meta: 'Convivium Radio\'nun anteni', note: 'Yayın hâlâ sürüyor, dinleyen yok.' },
+      { file: 'holo-10-bottle', title: 'ŞİŞEDEKİ MESAJ', meta: 'ağzı kapalı cam, katlanmış kâğıt', note: 'İçindeki notu kimse okumadan dolaşıp durmuş.' },
+      { file: 'holo-11-obelisk', title: 'VERİ DİKİLİTAŞI', meta: 'üstü işaretli kara bir taş', note: 'Üstündeki işaretleri henüz çözen olmadı.' },
+      { file: 'holo-12-fossil', title: 'SİNYAL FOSİLİ', meta: 'kehribarın içinde kalmış bir yaratık', note: 'Bugy\'nin atası olabilir mi? Kimse bilmiyor.' },
+      { file: 'holo-13-ersinus', title: 'HANE // ERSINUS', meta: 'siteyi kuranın sesi, hâlâ kayıtta', note: 'Bu terminali o kurdu, ışığı da hâlâ onun.' },
+      { file: 'holo-14-ebus', title: 'HANE // EBUS', meta: 'evin sıcak sesi', note: 'Bu evin ışığı onunla dengede, sıcaklığı da ondan.' },
+      { file: 'holo-15-deb', title: 'HANE // DEB', meta: 'birlikte tasarlayan — De.Binal', note: 'Crude Buster\'ın diğer yaratıcısı, arşivin geleceğe bakan yüzü.' },
+      { file: 'holo-16-bobber', title: 'BOBBER', meta: 'garajda unutulmuş motosiklet', note: 'Anahtarı kayıp ama hâlâ yola çıkmaya hazır duruyor.' },
+      { file: 'holo-17-skateboard', title: 'KAYKAY', meta: 'aşınmış bir kaykay, üç parmaklık bant', note: 'Koca bir yaz bu tahtanın üstünde geçti.' },
+      { file: 'holo-18-console', title: 'OYUN KONSOLU', meta: 'kartuşlu ev konsolu', note: 'Kayıt silinmemiş, kaldığın yeri hatırlıyor.' },
+      { file: 'holo-19-gameboy', title: 'EL KONSOLU', meta: 'cepte taşınan piksel ekran', note: 'Pili bitti ama ekranı hâlâ bir şey hatırlıyor.' },
+      { file: 'nefertiti', proc: 'nefertiti', title: 'NEFERTİTİ TAPINAĞI', meta: 'kayıp bir Amarna tapınağı // güneşe adanmış', note: 'Bu bir taramadan gelmiyor, terminal onu ezberinden yeniden çiziyor. Güneşe bakan yüzü hâlâ ışık arıyor.' },
+      { file: 'dunya', proc: 'dunya', title: 'DUNYA', meta: 'mavi noktanın yeşil kopyası // ana gezegen', note: 'Kıtaları ezberden çizildi. Ekseni 23,5 derece eğik, tek uydusu hâlâ yörüngesinde. Her şey burada başladı.' },
+      { file: 'sehir', proc: 'sehir', title: 'KURTARILMIŞ ŞEHİR', meta: 'telden bir şehir // gece kaydı', note: 'Işıkları çok önce söndü, terminal yalnızca siluetini hatırlıyor. Yer çizgileri altından hâlâ akıyor.' }
     ];
 
     const canvas = document.getElementById('stage');
@@ -518,8 +518,8 @@
         group.add(holder);
         dist = 3.2;
       } catch (e) {
-        titleEl.textContent = 'TARAMA HATASI';
-        metaEl.textContent = r.file + '.glb yuklenemedi.';
+        titleEl.textContent = 'GÖRÜNTÜLENEMEDİ';
+        metaEl.textContent = r.file + '.glb yüklenemedi.';
       }
       loader.style.display = 'none';
     }
@@ -563,7 +563,7 @@
 
     boot();
   </script>
-  <script src="/assets/js/service-worker-register.js?v=4" defer></script>
+  <script src="/assets/js/service-worker-register.js?v=5" defer></script>
   <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​‌​​​‌‌​​​‌‌​‌​​​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌​‌​​​​‌‌​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>
   <script src="/assets/js/origin-beacon.js?v=1"></script>
 </body>

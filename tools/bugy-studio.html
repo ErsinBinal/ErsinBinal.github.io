@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bugy Studio | Convivium</title>
-  <meta name="description" content="Convivium bugy motorlarını (v1/v2/v3) ve DEB yoldaşını yöneten gelişmiş kontrol merkezi.">
+  <meta name="description" content="Sitedeki Bugy'leri (v1/v2/v3) ve DEB'i yönettiğim sayfa.">
   <meta name="author" content="Ersin Binal">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://ersinbinal.github.io/tools/bugy-studio.html">
@@ -34,45 +34,45 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="bugy-debug bugy-studio-page">
-  <a class="skip-link" href="#content">Icerigi atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <main id="content" class="bugy-studio bugy-admin-panel" role="main">
-    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+    <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
     <header class="studio-topbar">
       <div class="studio-title">
         <p>CONVIVIUM / BUGY STUDIO</p>
-        <h1>Bugy Kontrol Merkezi</h1>
-        <span id="globalStatus" aria-live="polite">Motorlar baslatiliyor...</span>
+        <h1>Bugy Atölyesi</h1>
+        <span id="globalStatus" aria-live="polite">Bugy'ler hazırlanıyor...</span>
       </div>
-      <nav class="studio-actions" aria-label="Navigasyon">
-        <button id="soundToggle" class="btn" type="button" aria-pressed="false">Ses: kapali</button>
+      <nav class="studio-actions" aria-label="Sayfalar">
+        <button id="soundToggle" class="btn" type="button" aria-pressed="false">Ses: kapalı</button>
         <a class="btn" href="/">&#8592; Ana Sayfa</a>
         <a class="btn" href="/admin/">Content Studio</a>
-        <a class="btn" href="/account/dashboard.html">Dashboard</a>
+        <a class="btn" href="/account/dashboard.html">Panelim</a>
       </nav>
-      <p id="shortcutHint" class="shortcut-hint">Kisayollar: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> motor · <kbd>S</kbd> cagir · <kbd>N</kbd> aksiyon · <kbd>R</kbd> rastgele · <kbd>C</kbd> kaos · <kbd>B</kbd> deb · <kbd>Esc</kbd> v1</p>
+      <p id="shortcutHint" class="shortcut-hint">Kısayollar: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> Bugy seç · <kbd>S</kbd> çağır · <kbd>N</kbd> hareket · <kbd>R</kbd> rastgele · <kbd>C</kbd> kaos · <kbd>B</kbd> deb · <kbd>Esc</kbd> v1</p>
     </header>
 
     <div class="studio-board">
       <!-- ENGINE BAY -->
       <section class="studio-card engine-bay" aria-labelledby="engineBayTitle">
         <div class="card-head">
-          <h2 id="engineBayTitle">Motor Yuvasi</h2>
-          <span class="card-hint">Aktif motoru sec. Esc her zaman v1'e dondurur.</span>
+          <h2 id="engineBayTitle">Bugy'ler</h2>
+          <span class="card-hint">Hangi Bugy'nin çıkacağını seç. Esc her zaman v1'e döndürür.</span>
         </div>
-        <div id="engineGrid" class="engine-grid" role="group" aria-label="Bugy motorlari"></div>
+        <div id="engineGrid" class="engine-grid" role="group" aria-label="Bugy'ler"></div>
       </section>
 
       <!-- LIVE TELEMETRY -->
       <section class="studio-card telemetry" aria-labelledby="telemetryTitle">
         <div class="card-head">
-          <h2 id="telemetryTitle">Canli Telemetri</h2>
+          <h2 id="telemetryTitle">Şu An Ne Yapıyor?</h2>
           <span id="telemetryEngine" class="badge">v1</span>
         </div>
         <dl id="telemetryGrid" class="telemetry-grid"></dl>
-        <div class="stat-strip" aria-label="Oturum istatistikleri">
-          <span><em id="statActions">0</em> aksiyon</span>
-          <span><em id="statUptime">0:00</em> sure</span>
+        <div class="stat-strip" aria-label="Bu açılıştaki sayılar">
+          <span><em id="statActions">0</em> hareket</span>
+          <span><em id="statUptime">0:00</em> süre</span>
           <span class="heartbeat" id="statHeartbeat" aria-hidden="true">●</span>
         </div>
       </section>
@@ -80,27 +80,27 @@
       <!-- POSITION RADAR -->
       <section class="studio-card radar-card" aria-labelledby="radarTitle">
         <div class="card-head">
-          <h2 id="radarTitle">Konum Radari</h2>
-          <span class="card-hint">canli x/y izi</span>
+          <h2 id="radarTitle">Nerede?</h2>
+          <span class="card-hint">ekranda gezdiği yer</span>
         </div>
         <div class="radar-wrap">
-          <canvas id="radar" width="320" height="200" role="img" aria-label="Bugy konum radari"></canvas>
+          <canvas id="radar" width="320" height="200" role="img" aria-label="Bugy'nin ekrandaki yeri"></canvas>
         </div>
       </section>
 
       <!-- SKIN LAB -->
       <section class="studio-card skin-lab" aria-labelledby="skinLabTitle">
         <div class="card-head">
-          <h2 id="skinLabTitle">Skin Laboratuvari</h2>
+          <h2 id="skinLabTitle">Görünümler</h2>
           <span id="skinCurrent" class="card-hint">classic</span>
         </div>
-        <div id="skinGrid" class="chip-grid" role="group" aria-label="Skin secenekleri"></div>
+        <div id="skinGrid" class="chip-grid" role="group" aria-label="Görünüm seçenekleri"></div>
       </section>
 
       <!-- ACTION CONSOLE -->
       <section class="studio-card action-console" aria-labelledby="actionTitle">
         <div class="card-head">
-          <h2 id="actionTitle">Aksiyon Konsolu</h2>
+          <h2 id="actionTitle">Hareketler</h2>
           <span class="switch-row">
             <label class="switch">
               <input id="randomToggle" type="checkbox">
@@ -112,45 +112,45 @@
             </label>
           </span>
         </div>
-        <div id="actionGrid" class="chip-grid" role="group" aria-label="Aktif motor aksiyonlari"></div>
+        <div id="actionGrid" class="chip-grid" role="group" aria-label="Açık Bugy'nin hareketleri"></div>
         <div class="console-row">
-          <button id="summonBtn" class="btn" type="button">Cagir</button>
-          <button id="nextBtn" class="btn" type="button">Siradaki Aksiyon</button>
-          <button id="resetEngineBtn" class="btn btn-danger" type="button">v1'e Don</button>
+          <button id="summonBtn" class="btn" type="button">Çağır</button>
+          <button id="nextBtn" class="btn" type="button">Sıradaki Hareket</button>
+          <button id="resetEngineBtn" class="btn btn-danger" type="button">v1'e Dön</button>
         </div>
       </section>
 
       <!-- DEB COMPANION -->
       <section class="studio-card deb-panel" aria-labelledby="debTitle">
         <div class="card-head">
-          <h2 id="debTitle">DEB Yoldasi</h2>
-          <span id="debStatus" class="badge badge-dim">cevrimdisi</span>
+          <h2 id="debTitle">DEB</h2>
+          <span id="debStatus" class="badge badge-dim">çevrimdışı</span>
         </div>
         <div class="console-row">
-          <button id="debActivate" class="btn btn-primary" type="button">Etkinlestir</button>
-          <button id="debDetail" class="btn" type="button">Detay Panelini Ac/Kapat</button>
+          <button id="debActivate" class="btn btn-primary" type="button">Aç</button>
+          <button id="debDetail" class="btn" type="button">Ayrıntı Panelini Aç/Kapat</button>
           <button id="debDeactivate" class="btn btn-danger" type="button">Kapat</button>
         </div>
-        <div id="debActionGrid" class="chip-grid" role="group" aria-label="DEB aksiyonlari"></div>
+        <div id="debActionGrid" class="chip-grid" role="group" aria-label="DEB'in hareketleri"></div>
       </section>
 
       <!-- PERSISTENCE -->
       <section class="studio-card persistence" aria-labelledby="persistTitle">
         <div class="card-head">
-          <h2 id="persistTitle">Kalicilik & Tercihler</h2>
-          <span class="card-hint">localStorage anahtarlari</span>
+          <h2 id="persistTitle">Saklanan Seçimler</h2>
+          <span class="card-hint">bu tarayıcıda (localStorage)</span>
         </div>
         <dl id="storageGrid" class="telemetry-grid"></dl>
         <div class="console-row">
           <button id="copyStateBtn" class="btn" type="button">Durumu Kopyala (JSON)</button>
-          <button id="resetPrefsBtn" class="btn btn-danger" type="button">Tercihleri Sifirla</button>
+          <button id="resetPrefsBtn" class="btn btn-danger" type="button">Seçimleri Sıfırla</button>
         </div>
       </section>
 
       <!-- EVENT LOG -->
       <section class="studio-card event-log" aria-labelledby="logTitle">
         <div class="card-head">
-          <h2 id="logTitle">Olay Gunlugu</h2>
+          <h2 id="logTitle">Olan Biten</h2>
           <button id="clearLogBtn" class="btn btn-sm" type="button">Temizle</button>
         </div>
         <ul id="eventLog" class="log-list" aria-live="polite"></ul>
@@ -160,13 +160,13 @@
 
   <script src="/assets/js/arcade-kit.js?v=32" defer></script>
   <script src="/assets/js/neon-sheep.js?v=29" defer></script>
-  <script src="/assets/js/bugy-v2.js?v=2" defer></script>
+  <script src="/assets/js/bugy-v2.js?v=3" defer></script>
   <script src="/assets/js/bugy-v3-loader.js?v=8" defer></script>
-  <script src="/assets/js/bugy-v4.js?v=13" defer></script>
+  <script src="/assets/js/bugy-v4.js?v=14" defer></script>
   <script src="/assets/js/bugy-v4-cinema.js?v=5" defer></script>
-  <script src="/assets/js/deb-companion.js?v=4" defer></script>
+  <script src="/assets/js/deb-companion.js?v=5" defer></script>
   <script src="/assets/js/sfx.js?v=22" defer></script>
-  <script src="/assets/js/bugy-studio.js?v=6" defer></script>
+  <script src="/assets/js/bugy-studio.js?v=7" defer></script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​​‌​​​‌‌​‌​‌​​‌‌​‌​‌​​‌‌​‌‌​​​‌‌​​​​​‌​​​​‌​​​‌‌‌​​‌​​‌‌​‌​​​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>
   <script src="/assets/js/theme.js" defer></script>
 <script src="/assets/js/origin-beacon.js?v=1"></script>

@@ -11,11 +11,11 @@
  */
 (() => {
   const CLASSES = Object.freeze([
-    Object.freeze({ key: 'naked', label: 'Naked', blurb: 'Çıplak gövde, dik sürüş, açıkta motor.' }),
-    Object.freeze({ key: 'cruiser', label: 'Cruiser', blurb: 'Uzun aks, alçak sele, düşük devirde tork.' }),
-    Object.freeze({ key: 'bobber', label: 'Bobber', blurb: 'Tek sele, kesik çizgi, gereksiz her şey sökülmüş.' }),
-    Object.freeze({ key: 'adventure', label: 'Adventure', blurb: 'Yüksek süspansiyon, büyük ön tekerlek, yol dışı niyet.' }),
-    Object.freeze({ key: 'scrambler', label: 'Scrambler', blurb: 'Yüksek egzoz, düz sele, şehirle toprak arası.' })
+    Object.freeze({ key: 'naked', label: 'Naked', blurb: 'Kaplaması yok, dik oturulur, motoru açıkta.' }),
+    Object.freeze({ key: 'cruiser', label: 'Cruiser', blurb: 'Uzun, alçak seleli. Düşük devirde güçlü çeker.' }),
+    Object.freeze({ key: 'bobber', label: 'Bobber', blurb: 'Tek kişilik sele, kısa çamurluk, gereksiz hiçbir parça yok.' }),
+    Object.freeze({ key: 'adventure', label: 'Adventure', blurb: 'Yüksek süspansiyon, büyük ön tekerlek, asfalt dışına da uygun.' }),
+    Object.freeze({ key: 'scrambler', label: 'Scrambler', blurb: 'Egzozu yukarıda, selesi düz. Şehirde de toprakta da gider.' })
   ]);
 
   const GARAGE = [
@@ -25,13 +25,13 @@
       model: 'MT-09',
       year: 2024,
       class: 'naked',
-      engine: { cc: 890, cylinders: 3, layout: 'sirali 3' },
+      engine: { cc: 890, cylinders: 3, layout: 'sıralı 3' },
       power: { hp: 117.3, kw: 87.5, rpm: 10000, estimated: false },
       torque: { nm: 93, rpm: 7000 },
       weight: { kg: 193, kind: 'kerb' },
       chassis: { wheelbase: 1430, seatHeight: 825, frontWheel: 17, tank: 14 },
-      source: 'Yamaha AB teknik foyu / Wikipedia MT-09',
-      note: 'Görselde SP donanımı; veri satırı standart MT-09.'
+      source: 'Yamaha AB teknik föyü / Wikipedia MT-09',
+      note: 'Görseldeki motor SP donanımlı, değerler standart MT-09\'un.'
     },
     {
       id: 'cfmoto-700clx',
@@ -44,7 +44,7 @@
       torque: { nm: 68, rpm: 6500 },
       weight: { kg: 196, kind: 'kerb' },
       chassis: { wheelbase: 1420, seatHeight: 800, frontWheel: 18, tank: 13 },
-      source: 'CFMoto teknik foyu / motorcyclespecs'
+      source: 'CFMoto teknik föyü / motorcyclespecs'
     },
     {
       id: 'harley-davidson-fat-boy-114',
@@ -57,8 +57,8 @@
       torque: { nm: 161, rpm: 3000 },
       weight: { kg: 317, kind: 'kerb' },
       chassis: { wheelbase: 1665, seatHeight: 675, frontWheel: 18, tank: 18.9 },
-      source: 'Harley-Davidson 2024 teknik foyu (119 lb-ft / 699 lb)',
-      note: 'Harley, Milwaukee-Eight motorlar için beygir yayımlamaz; değer bağımsız ölçümlerden tahminidir.'
+      source: 'Harley-Davidson 2024 teknik föyü (119 lb-ft / 699 lb)',
+      note: 'Harley, Milwaukee-Eight motorların beygirini açıklamıyor. Bu değer bağımsız ölçümlere dayanan bir tahmin.'
     },
     {
       id: 'kawasaki-vulcan-s',
@@ -71,7 +71,7 @@
       torque: { nm: 62.8, rpm: 6600 },
       weight: { kg: 229, kind: 'kerb' },
       chassis: { wheelbase: 1575, seatHeight: 705, frontWheel: 18, tank: 14 },
-      source: 'Kawasaki AB teknik foyu'
+      source: 'Kawasaki AB teknik föyü'
     },
     {
       id: 'triumph-bonneville-bobber',
@@ -84,7 +84,7 @@
       torque: { nm: 106, rpm: 4000 },
       weight: { kg: 251, kind: 'kerb' },
       chassis: { wheelbase: 1500, seatHeight: 690, frontWheel: 16, tank: 12 },
-      source: 'Triumph resmi teknik foyu'
+      source: 'Triumph resmi teknik föyü'
     },
     {
       id: 'royal-enfield-shotgun-650',
@@ -97,7 +97,7 @@
       torque: { nm: 52.3, rpm: 5650 },
       weight: { kg: 240, kind: 'kerb' },
       chassis: { wheelbase: 1465, seatHeight: 795, frontWheel: 18, tank: 13.8 },
-      source: 'Royal Enfield teknik foyu (PDF)'
+      source: 'Royal Enfield teknik föyü (PDF)'
     },
     {
       id: 'bmw-r-1300-gs',
@@ -110,7 +110,7 @@
       torque: { nm: 149, rpm: 6500 },
       weight: { kg: 237, kind: 'kerb' },
       chassis: { wheelbase: 1518, seatHeight: 850, frontWheel: 19, tank: 19 },
-      source: 'BMW Motorrad teknik foyu'
+      source: 'BMW Motorrad teknik föyü'
     },
     {
       id: 'suzuki-v-strom-800de',
@@ -123,7 +123,7 @@
       torque: { nm: 78, rpm: 6800 },
       weight: { kg: 230, kind: 'kerb' },
       chassis: { wheelbase: 1570, seatHeight: 855, frontWheel: 21, tank: 20 },
-      source: 'Suzuki 2025 teknik foyu'
+      source: 'Suzuki 2025 teknik föyü'
     },
     {
       id: 'honda-cl500',
@@ -136,7 +136,7 @@
       torque: { nm: 43.4, rpm: 6250 },
       weight: { kg: 192, kind: 'kerb' },
       chassis: { wheelbase: 1485, seatHeight: 790, frontWheel: 19, tank: 12 },
-      source: 'Honda AB teknik foyu'
+      source: 'Honda AB teknik föyü'
     },
     {
       id: 'triumph-scrambler-400x',
@@ -149,7 +149,7 @@
       torque: { nm: 37.5, rpm: 6500 },
       weight: { kg: 179, kind: 'kerb' },
       chassis: { wheelbase: 1418, seatHeight: 835, frontWheel: 19, tank: 13 },
-      source: 'Triumph resmi teknik foyu'
+      source: 'Triumph resmi teknik föyü'
     }
   ];
 

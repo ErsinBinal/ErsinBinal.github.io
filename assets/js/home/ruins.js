@@ -19,42 +19,42 @@
   // Silinmiyorlar — sitenin kurulus anlatisinin parcasilar. Ama artik rozetli
   // duruyorlar ve GUNUN BULUNTUSU onlardan gelmiyor: o artik TORTU'dan,
   // deponun gercek git tarihinden kaziliyor.
-  const MYTH_BADGE = '[KURULUS MITI - bu kayit uydurmadir, kazilmadi]';
+  const MYTH_BADGE = '[UYDURMA HİKÂYE: bu kayıt gerçek değil, sitenin efsanesi]';
 
   const ruinsArtifactRegistry = deepFreeze([
     {
       id: 'bbs-1997.log',
       object: 'terminal',
       title: 'Kapanmayan BBS',
-      summary: '1997 tarihli kapanmamis bir BBS oturumu. Tasiyici sesi kaydin sonunda hala acik.',
+      summary: '1997\'den kalma, hiç kapatılmamış bir BBS oturumu. Kaydın sonunda modemin sesi hâlâ geliyor.',
       body: [
         'CONVIVIUM RELAY // NODE 04',
         '1997-11-03 02:14',
-        '> baglanti sayisi: 1',
-        '> son kullanici cikti ama tasiyici hala acik.',
-        '> mesaj: "gelecekte biri bu satiri bulursa, sistemi kapatma."',
+        '> bağlantı sayısı: 1',
+        '> son kullanıcı çıktı ama hat hâlâ açık.',
+        '> mesaj: "ileride biri bu satırı bulursa sistemi kapatmasın."',
         'NO CARRIER_'
       ].join('\n')
     },
     {
       id: 'todo-fragment.txt',
       object: 'todo',
-      title: 'Yarim TODO',
-      summary: '2004 tarihli bir gelistirme listesi. Bazi maddeler yirmi iki yil sonra kendiliginden tamamlanmis.',
+      title: 'Yarım Kalan Liste',
+      summary: '2004\'ten kalma bir yapılacaklar listesi. Bazı maddeler yirmi iki yıl sonra kendi kendine tamamlanmış.',
       body: [
-        'TODO // kurtarilan parca // 2004',
-        '[x] haritayi ciz',
+        'TODO // kurtarılan parça // 2004',
+        '[x] haritayı çiz',
         '[x] terminale ses ver',
-        '[ ] ziyaretcilerin birbirini hissetmesini sagla',
-        '[ ] arsivi tamamla',
-        'not: bitmis bir sistem, terk edilmis bir sistemdir.'
+        '[ ] ziyaretçiler birbirini fark etsin',
+        '[ ] arşivi tamamla',
+        'not: bitmiş bir sistem, terk edilmiş bir sistemdir.'
       ].join('\n')
     },
     {
       id: 'arcade-recovery.scr',
       object: 'ekran',
-      title: 'Kayip Baslangic Ekrani',
-      summary: 'Tarihsiz bir arcade ekran dokumu. Oyun baslamadan once oyuncunun adini unutmus.',
+      title: 'Kayıp Açılış Ekranı',
+      summary: 'Tarihi belli olmayan bir oyun ekranı. Oyun başlamadan oyuncunun adını unutmuş.',
       body: [
         'RECOVERED SCREEN 03',
         '+------------------------------+',
@@ -91,19 +91,19 @@
     // ederdi. Oda yalnizca buluntunun uydurulmadigini soyler ve `kaz`a
     // yonlendirir; hangi tabakanin cikacagini `kaz` kendi belirler.
     objects.buluntu = [
-      'Bugunun ortak buluntusu uydurulmadi, KAZILDI.',
-      'Deponun gercek git gecmisinden cikar; her gezgin bugun ayni tabakayi gorur.',
-      'Cikar: kaz'
+      'Bugünün buluntusu uydurma değil, KAZILDI.',
+      'Sitenin gerçek değişiklik geçmişinden çıkıyor, bugün herkes aynısını görüyor.',
+      'Çıkarmak için: kaz'
     ].join(' ');
 
     const roomExtension = deepFreeze({
       path: '/ruins',
-      title: 'Sinyal Arkeolojisi',
+      title: 'Kalıntılar',
       room: {
         look: [
-          'Sinyal Arkeolojisi. Uc KURMACA kalinti var: terminal, todo, ekran —',
-          'ucu de kurulus miti, rozetli duruyorlar.',
-          'Bugunun buluntusu ise uydurulmadi: deponun gercek gecmisinden kazilir.'
+          'Kalıntılar odası. Burada üç UYDURMA kayıt var: terminal, todo, ekran.',
+          'Üçünün üstünde de uydurma olduğu yazıyor.',
+          'Bugünün buluntusu ise gerçek, sitenin değişiklik geçmişinden kazılıyor.'
         ].join(' '),
         objects,
         navigation: [

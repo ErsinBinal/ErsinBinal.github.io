@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Okuma Odası | Convivium</title>
-  <meta name="description" content="Convivium okuma odası: gelir modelleri, teknoloji, pazarlama ve dijital dönüşüm üzerine makaleler, kitap ve film notları, karalamalar.">
+  <meta name="description" content="Gelir modelleri, teknoloji, pazarlama ve dijital dönüşüm üzerine yazılar, kitap ve film notları, karalamalar.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/pages/makaleler.html">
   <meta name="robots" content="index, follow">
@@ -23,14 +23,14 @@
 
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Okuma Odası | Convivium">
-  <meta property="og:description" content="Gelir modelleri, teknoloji ve dijital dönüşüm üzerine yazılar; terminal estetikli okuma odası.">
+  <meta property="og:description" content="Gelir modelleri, teknoloji ve dijital dönüşüm üzerine yazılar, kitap ve film notları.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/pages/makaleler.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Okuma Odası | Convivium">
-  <meta name="twitter:description" content="Teknoloji, pazarlama ve dijital dönüşüm üzerine makaleler.">
+  <meta name="twitter:description" content="Teknoloji, pazarlama ve dijital dönüşüm üzerine yazılar.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <meta name="theme-color" content="#00ff00">
@@ -49,22 +49,22 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="articles-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <div class="read-progress active" id="readProgress">
     <div class="read-progress-bar" id="readProgressBar"></div>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Görsel büyütme">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Büyütülmüş görsel">
     <button class="lightbox-close" id="lightboxClose" aria-label="Kapat">&times;</button>
     <img id="lightboxImg" src="" alt="">
   </div>
 
-  <button class="back-to-top" id="backToTop" aria-label="Başa dön">&#8593;</button>
+  <button class="back-to-top" id="backToTop" aria-label="Yukarı dön">&#8593;</button>
 
   <div class="site articles-site">
     <header class="articles-hero" role="banner">
-      <nav class="articles-nav" role="navigation" aria-label="Site navigasyonu">
+      <nav class="articles-nav" role="navigation" aria-label="Sayfalar">
         <a href="/" class="btn">&#8592; Ana Sayfa</a>
         <!-- Oturum varsa articles.js acar; yonetim yalniz admin icin. -->
         <a href="/account/dashboard.html" class="btn" data-oturum="uye" hidden>Dashboard</a>
@@ -75,10 +75,10 @@
         <div class="terminal-hero-copy">
           <p class="terminal-kicker">CONVIVIUM / READING ROOM</p>
           <h1>Okuma Odası</h1>
-          <p>Gelir modelleri, yapay zekâ, platform mantığı ve dijital dönüşüm üzerine okunabilir, görsel ve sakin bir araştırma arşivi.</p>
+          <p>Gelir modelleri, yapay zekâ, platformlar ve dijital dönüşüm üzerine yazdıklarım, okuduklarım ve izlediklerim.</p>
         </div>
-        <div class="terminal-panel" aria-label="Okuma odası özeti">
-          <div class="terminal-panel-row"><span>Durum</span><strong id="articleSource">Hazırlanıyor</strong></div>
+        <div class="terminal-panel" aria-label="Okuma odasında neler var?">
+          <div class="terminal-panel-row"><span>Durum</span><strong id="articleSource">Yükleniyor</strong></div>
           <div class="terminal-panel-row"><span>Kayıt</span><strong id="articleCount"><!-- ICERIK-SAYI -->13<!-- /ICERIK-SAYI --></strong></div>
           <div class="terminal-panel-row"><span>Okuma</span><strong id="readingState">hazır</strong></div>
         </div>
@@ -86,18 +86,18 @@
     </header>
 
     <main id="content" class="articles-workspace" role="main">
-      <section class="articles-console" aria-label="İçerik menüsü, arama ve filtreleme">
-        <nav class="kind-menu" id="kindMenu" aria-label="İçerik türü"></nav>
+      <section class="articles-console" aria-label="Yazılarda ara ve süz">
+        <nav class="kind-menu" id="kindMenu" aria-label="Ne okumak istersin?"></nav>
         <div class="console-command">
           <span>&gt;</span>
-          <input id="search" type="search" autocomplete="off" placeholder="Başlık, konu veya içerikte ara" aria-label="İçerikte ara">
+          <input id="search" type="search" autocomplete="off" placeholder="Ne arıyorsun?" aria-label="Yazılarda ara">
         </div>
-        <div class="console-filters" id="topicFilters" aria-label="Konu filtreleri"></div>
-        <p id="contentSourceStatus" class="content-source-status" aria-live="polite">Arşiv hazırlanıyor…</p>
-        <noscript><p class="content-source-status">Okuma odası JavaScript ile çalışır. Yazıların kalıcı adresleri aşağıdaki dizinde; onlar JavaScript olmadan da açılır.</p></noscript>
+        <div class="console-filters" id="topicFilters" aria-label="Konular"></div>
+        <p id="contentSourceStatus" class="content-source-status" aria-live="polite">Yazılar yükleniyor…</p>
+        <noscript><p class="content-source-status">Bu sayfa için JavaScript gerekiyor. Yine de aşağıdaki listeden istediğin yazıyı doğrudan açabilirsin.</p></noscript>
       </section>
 
-      <section class="reader-shell" aria-label="Makale okuyucu">
+      <section class="reader-shell" aria-label="Açık yazı">
         <aside class="article-stack-panel">
           <div class="stack-heading">
             <span id="stackHeading">YAZILAR</span>
@@ -109,7 +109,7 @@
         <article id="reader" class="reader-panel" tabindex="-1">
           <div class="reader-empty">
             <span class="reader-empty-mark">_</span>
-            <p>Bir yazı seçildiğinde okuma modu burada açılır.</p>
+            <p>Bir yazı seçince burada açılır.</p>
           </div>
         </article>
       </section>
@@ -117,7 +117,7 @@
       <!-- Tarayici ve JS'siz ziyaretci icin duz dizin. Okuma odasi kurulunca
            articles.js gizler (ayni baglantilar okuyucuda zaten var). -->
       <section class="icerik-dizin" id="icerikDizin" aria-labelledby="icerikDizinBaslik">
-        <h2 id="icerikDizinBaslik">Yazı dizini</h2>
+        <h2 id="icerikDizinBaslik">Bütün yazılar</h2>
         <!-- ICERIK-LISTE:BASLANGIC (uretilir — scripts/build-icerik.js) -->
         <ul class="icerik-dizin-liste">
           <li><a href="/y/neksus.html">Neksus</a> <span>· Kitap · 21 Eylül 2026</span></li>
@@ -125,17 +125,17 @@
           <li><a href="/y/fiyatin-otesinde-gelir-yonetiminin-gizli-dili-giris.html">Fiyatın Ötesinde: Gelir Yönetiminin Gizli Diliyle Stratejiyi Öğren, Hatırla ve Uygula (Giriş)</a> <span>· Makale · 11 Haziran 2026</span></li>
           <li><a href="/y/kullanim-kilavuzu-baslangic.html">Kullanım Kılavuzu 1 — Terminale başlangıç</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
           <li><a href="/y/kullanim-kilavuzu-kazi-ve-arsiv.html">Kullanım Kılavuzu 2 — Kazı ve arşiv</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
-          <li><a href="/y/kullanim-kilavuzu-mekanizma.html">Kullanım Kılavuzu 3 — Mekanizmayı görmek</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
-          <li><a href="/y/kullanim-kilavuzu-uyelik.html">Kullanım Kılavuzu 4 — Üyelikle açılanlar</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
-          <li><a href="/y/kullanim-kilavuzu-ileri.html">Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
+          <li><a href="/y/kullanim-kilavuzu-mekanizma.html">Kullanım Kılavuzu 3 — Terminal neye göre karar veriyor?</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
+          <li><a href="/y/kullanim-kilavuzu-uyelik.html">Kullanım Kılavuzu 4 — Üye olunca neler açılır?</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
+          <li><a href="/y/kullanim-kilavuzu-ileri.html">Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve terminal</a> <span>· Kılavuz · 29 Ağustos 2026</span></li>
           <li><a href="/y/convivium-terminal-rehberi-terminal-guide.html">Convivium Terminal Rehberi / Terminal Guide</a> <span>· Kılavuz · 9 Temmuz 2026</span></li>
           <li><a href="/y/oyunlar-how-to-play-games-guide.html">Oyunlar: How to Play / Games Guide</a> <span>· Kılavuz · 9 Temmuz 2026</span></li>
-          <li><a href="/y/uygulamalar-apps-guide.html">Uygulamalar: Apps Guide / Kullanım Rehberi</a> <span>· Kılavuz · 9 Temmuz 2026</span></li>
+          <li><a href="/y/uygulamalar-apps-guide.html">Araçlar: Apps Guide / Kullanım Kılavuzu</a> <span>· Kılavuz · 9 Temmuz 2026</span></li>
           <li><a href="/y/terminal-oyunlari-pipe-outrun-guide.html">Terminal Oyunları: Pipe-90i ve Out Run 86 / Shell Games</a> <span>· Kılavuz · 9 Temmuz 2026</span></li>
-          <li><a href="/y/skor-oturum-dashboard-guide.html">Skor, Oturum ve Dashboard / Score and Session Guide</a> <span>· Kılavuz · 9 Temmuz 2026</span></li>
+          <li><a href="/y/skor-oturum-dashboard-guide.html">Puanlar, Giriş ve Panelin / Score and Session Guide</a> <span>· Kılavuz · 9 Temmuz 2026</span></li>
         </ul>
         <!-- ICERIK-LISTE:BITIS -->
-        <p><a href="/y/feed.xml">RSS: yazı akışı</a></p>
+        <p><a href="/y/feed.xml">RSS: yeni yazıları takip et</a></p>
       </section>
     </main>
   </div>
@@ -157,17 +157,17 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/guide-kilavuz.js?v=3" defer></script>
-  <script src="/assets/js/articles.js?v=12" defer></script>
+  <script src="/assets/js/guide-kilavuz.js?v=4" defer></script>
+  <script src="/assets/js/articles.js?v=13" defer></script>
 
-  <script src="/assets/js/service-worker-register.js?v=4" defer></script>
+  <script src="/assets/js/service-worker-register.js?v=5" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "Convivium Okuma Odası",
-    "description": "Teknoloji, pazarlama, gelir modelleri ve dijital dönüşüm üzerine makaleler",
+    "description": "Teknoloji, pazarlama, gelir modelleri ve dijital dönüşüm üzerine yazılar",
     "url": "https://ersinbinal.github.io/pages/makaleler.html",
     "author": {
       "@type": "Person",
@@ -176,9 +176,9 @@
   }
   </script>
   <script src="/assets/js/sfx.js?v=22" defer></script>
-  <script src="/assets/js/bugy-v4.js?v=13" defer></script>
+  <script src="/assets/js/bugy-v4.js?v=14" defer></script>
   <script src="/assets/js/bugy-v4-cinema.js?v=5" defer></script>
-  <script src="/assets/js/bugy-pet.js?v=16" defer></script>
+  <script src="/assets/js/bugy-pet.js?v=17" defer></script>
 <i data-cvm aria-hidden="true">⁠​‌​​​‌​‌​‌​​​​‌​​‌‌‌‌‌​​​‌​​​​‌‌​‌​‌​‌‌​​‌​​‌‌​‌​​‌​‌‌​‌​​‌‌​​‌​​​‌‌‌​​​​​‌‌​​‌‌​​‌‌‌​​​​​‌‌​‌‌​​​‌‌‌​​‌​​‌‌‌​​‌​​‌‌​‌‌​​‌‌‌‌‌​​​‌‌​​‌​‌​‌‌‌​​‌​​‌‌‌​​‌‌​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​‌​​‌​‌‌​‌‌‌​​‌‌​​​​‌​‌‌​‌‌​​​​‌​‌‌‌​​‌‌​​‌‌‌​‌‌​‌​​‌​‌‌‌​‌​​​‌‌​‌​​​​‌‌‌​‌​‌​‌‌​​​‌​​​‌​‌‌‌​​‌‌​‌​​‌​‌‌​‌‌‌‌⁠</i>
 <script src="/assets/js/origin-beacon.js?v=1"></script>
 </body>

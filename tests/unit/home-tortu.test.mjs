@@ -90,8 +90,8 @@ test('build betigi e-posta kapisi ve redaksiyon iceriyor', () => {
 test('modul yuklenmeden once fail-closed davraniyor', () => {
   const tortu = fixture({ data: null });
   assert.equal(tortu.ready(), false);
-  assert.match(tortu.dig(''), /yuklenmedi/);
-  assert.match(tortu.bedrock(), /yuklenmedi/);
+  assert.match(tortu.dig(''), /yüklenmedi/);
+  assert.match(tortu.bedrock(), /yüklenmedi/);
 });
 
 test('gunun karotu deterministik: ayni gun ayni tabaka', () => {
@@ -116,29 +116,29 @@ test('karotlar eskiden yeniye siralanir — derinlik gercek anlam tasir', () => 
 
 test('ortak-yazar atfi ciktida GORUNUR (Madde 3)', () => {
   const out = fixture().dig('ccc');
-  assert.match(out, /ortak\s+Claude Opus 5/, 'ortak-yazar gizlenmemeli');
+  assert.match(out, /birlikte\s+Claude Opus 5/, 'ortak-yazar gizlenmemeli');
 });
 
 test('karot ciktisi uydurulmadigini soyluyor ve kaynagini veriyor', () => {
   const out = fixture().dig('aaa');
   assert.match(out, /aaa1111/);
-  assert.match(out, /uydurulmadi/);
+  assert.match(out, /uydurma değil/);
 });
 
 test('sha oneki ve derinlik ile hedefli kazi', () => {
   const tortu = fixture();
   assert.match(tortu.dig('bbb2222'), /assets\/js\/sfx\.js/);
   assert.match(tortu.dig('3'), /2026-08-27/);
-  assert.match(tortu.dig('999'), /1-3 arasinda/);
-  assert.match(tortu.dig('zzz'), /tabaka yok/);
+  assert.match(tortu.dig('999'), /1 ile 3 arasında/);
+  assert.match(tortu.dig('zzz'), /değişiklik yok/);
 });
 
-test('cekirdek dosyalar ayri gosterilir ve cluster sayilmaz', () => {
+test('çekirdek dosyalar ayri gosterilir ve cluster sayilmaz', () => {
   const out = fixture().bedrock();
   assert.match(out, /CORE FILES/);
   assert.match(out, /index\.html/);
   assert.match(out, /service-worker\.js/);
-  assert.match(out, /CLUSTER degildir/);
+  assert.match(out, /CLUSTER sayılmaz/);
 });
 
 test('cikti hicbir kosulda e-posta tasimiyor', () => {
@@ -150,7 +150,7 @@ test('cikti hicbir kosulda e-posta tasimiyor', () => {
   assert.ok(typeof out === 'string');
 });
 
-test('modul dondurulmus arayuz donduruyor', () => {
+test('modul dondurulmus arayüz donduruyor', () => {
   const tortu = fixture();
   assert.ok(Object.isFrozen(tortu));
   assert.ok(Object.isFrozen(tortu.navigation()));
@@ -243,9 +243,9 @@ test('era ekseni COMMIT INDEKSI, takvim gunu degil', () => {
 const withEras = {
   ...sampleData,
   eras: [
-    { no: 1, label: 'Atolye Katmani', from: '2025-02-13', to: '2026-01-18', commits: 101, mix: [{ key: 'arac', pct: 45 }] },
-    { no: 2, label: 'Oyun Katmani', from: '2026-01-18', to: '2026-06-01', commits: 105, mix: [{ key: 'oyun', pct: 24 }] },
-    { no: 3, label: 'Dokum Katmani', from: '2026-07-22', to: '2026-08-27', commits: 46, mix: [{ key: 'varlik', pct: 30 }] }
+    { no: 1, label: 'Atölye Katmanı', from: '2025-02-13', to: '2026-01-18', commits: 101, mix: [{ key: 'arac', pct: 45 }] },
+    { no: 2, label: 'Oyun Katmanı', from: '2026-01-18', to: '2026-06-01', commits: 105, mix: [{ key: 'oyun', pct: 24 }] },
+    { no: 3, label: 'Döküm Katmanı', from: '2026-07-22', to: '2026-08-27', commits: 46, mix: [{ key: 'varlik', pct: 30 }] }
   ]
 };
 
@@ -254,26 +254,26 @@ test('tabaka eralari Turkce adlariyla listeliyor', () => {
   const tortu = createTortu({ getData: () => withEras, getDayKey: () => '2026-08-27' });
   const out = tortu.layers();
   assert.match(out, /EPOCHS/);
-  assert.match(out, /Atolye Katmani/);
-  assert.match(out, /Oyun Katmani/);
-  assert.match(out, /neyle ugrastigi/, 'eksenin ne oldugu aciklanmali');
-  assert.match(out, /Nasil bulundu/, 'metin sonraki adimi gostermeli');
+  assert.match(out, /Atölye Katmanı/);
+  assert.match(out, /Oyun Katmanı/);
+  assert.match(out, /aynı tür işle uğraşıldığı/, 'eksenin ne oldugu aciklanmali');
+  assert.match(out, /Nasıl bulundu/, 'metin sonraki adimi gostermeli');
 });
 
 test('karot hangi eraya dustugunu soyluyor', () => {
   const createTortu = loadFactory();
   const tortu = createTortu({ getData: () => withEras, getDayKey: () => '2026-08-27' });
-  assert.match(tortu.dig('ccc'), /katman\s+3\. Dokum Katmani/);
-  assert.match(tortu.dig('aaa'), /katman\s+1\. Atolye Katmani/);
+  assert.match(tortu.dig('ccc'), /dönem\s+3\. Döküm Katmanı/);
+  assert.match(tortu.dig('aaa'), /dönem\s+1\. Atölye Katmanı/);
 });
 
 test('era verisi yoksa kaz yine calisir (fail-closed degil, fail-soft)', () => {
   const createTortu = loadFactory();
   const tortu = createTortu({ getData: () => sampleData, getDayKey: () => '2026-08-27' });
   const out = tortu.dig('aaa');
-  assert.match(out, /COMMIT/, 'epoch olmadan da commit cikmali');
-  assert.doesNotMatch(out, /katman\s+\d/, 'era yoksa katman satiri yazilmamali');
-  assert.match(tortu.layers(), /epoch hesaplanmamis/);
+  assert.match(out, /COMMIT/, 'epoch olmadan da değişiklik cikmali');
+  assert.doesNotMatch(out, /dönem\s+\d/, 'era yoksa dönem satiri yazilmamali');
+  assert.match(tortu.layers(), /henüz hesaplanmamış/);
 });
 
 test('uretilen gercek eralar sozlesmeye uyuyor', async () => {
@@ -288,7 +288,7 @@ test('uretilen gercek eralar sozlesmeye uyuyor', async () => {
   let previousTo = '';
   for (const era of data.eras) {
     assert.ok(era.label && era.label.length > 3, 'her eranin adi olmali');
-    assert.match(era.label, /Katmani/, 'ad Turkce jeoloji kalibinda olmali');
+    assert.match(era.label, /Katmanı/, 'ad Turkce jeoloji kalibinda olmali');
     assert.ok(!labels.has(era.label), `era adi benzersiz olmali: ${era.label}`);
     labels.add(era.label);
     assert.ok(era.from <= era.to, 'era araligi tutarli olmali');
@@ -379,7 +379,7 @@ test('uretilen damarlar sozlesmeye uyuyor', async () => {
   }
 });
 
-test('cluster ciktisi Q degerini ve cekirdek dosya ayrimini soyluyor', () => {
+test('cluster ciktisi Q degerini ve çekirdek dosya ayrimini soyluyor', () => {
   const createTortu = loadFactory();
   const withVeins = {
     ...sampleData,
@@ -392,14 +392,14 @@ test('cluster ciktisi Q degerini ve cekirdek dosya ayrimini soyluyor', () => {
   const out = tortu.veins();
   assert.match(out, /CLUSTERS/);
   assert.match(out, /0\.637/);
-  assert.match(out, /Cekirdek dosyalar bu grafa girmez/);
+  assert.match(out, /Ana dosyalar burada yok/);
   // Yeni sekil: once sonuc, sonra anlam, en sonda sonraki adim.
-  assert.match(out, /Nasil bulundu/, 'metin sonraki adimi gostermeli');
+  assert.match(out, /Nasıl bulundu/, 'metin sonraki adimi gostermeli');
 });
 
 // --- Z1.4: /ruins devri --------------------------------------------------
 
-test('uydurma kalintilar KURULUS MITI rozeti tasiyor', async () => {
+test('uydurma kalıntılar KURULUS MITI rozeti tasiyor', async () => {
   const ruinsSource = await readFile(
     new URL('../../assets/js/home/ruins.js', import.meta.url),
     'utf8'
@@ -412,13 +412,13 @@ test('uydurma kalintilar KURULUS MITI rozeti tasiyor', async () => {
   for (const key of ['terminal', 'todo', 'ekran']) {
     assert.match(
       ruins.roomExtension.room.objects[key],
-      /KURULUS MITI/,
+      /UYDURMA HİKÂYE/,
       `${key} rozet tasimali`
     );
   }
   // Belge govdeleri de okundugu anda uydurma oldugunu soylemeli.
   for (const body of Object.values(ruins.vfsMount.documents)) {
-    assert.match(body, /KURULUS MITI/);
+    assert.match(body, /UYDURMA HİKÂYE/);
   }
 });
 
@@ -452,6 +452,6 @@ test('oda tasviri kurmaca ile kazilmis olani AYIRIYOR', async () => {
   const ruins = context.window.ConviviumHome.createRuins({ getDayKey: () => '2026-08-28' });
 
   const look = ruins.roomExtension.room.look;
-  assert.match(look, /KURMACA/, 'kurmaca olanlar acikca kurmaca denmeli');
-  assert.match(look, /uydurulmadi/, 'kazilan acikca ayrilmali');
+  assert.match(look, /UYDURMA/, 'kurmaca olanlar acikca kurmaca denmeli');
+  assert.match(look, /buluntusu ise gerçek/, 'kazilan acikca ayrilmali');
 });

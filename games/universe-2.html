@@ -18,8 +18,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="universe-2" data-item-type="game" data-item-title="Universe-2"></script>
-  <meta name="description" content="Neon River sonrası başlayan dikey arcade shooter.">
+  <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="universe-2" data-item-type="game" data-item-title="Universe-2"></script>
+  <meta name="description" content="Neon River'ın devamı. Yukarı doğru uçup gelen filoyu vurduğun bir uzay oyunu.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/games/universe-2.html">
   <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Universe-2: Akıntı Filosu | Convivium">
-  <meta property="og:description" content="Neon River sonrası başlayan dikey arcade shooter.">
+  <meta property="og:description" content="Neon River'ın devamı. Yukarı doğru uçup gelen filoyu vurduğun bir uzay oyunu.">
   <meta property="og:type" content="game">
   <meta property="og:url" content="https://ersinbinal.github.io/games/universe-2.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -36,7 +36,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Universe-2: Akıntı Filosu | Convivium">
-  <meta name="twitter:description" content="Neon River sonrası başlayan dikey arcade shooter.">
+  <meta name="twitter:description" content="Neon River'ın devamı. Yukarı doğru uçup gelen filoyu vurduğun bir uzay oyunu.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -295,9 +295,9 @@
 </head>
 <body>
   <h1 class="sr-only">Universe-2: Akıntı Filosu</h1>
-  <noscript><p style="color:#eaffff;text-align:center;padding:24px">Bu oyun JavaScript gerektirir.</p></noscript>
+  <noscript><p style="color:#eaffff;text-align:center;padding:24px">Bu oyun için JavaScript gerekiyor.</p></noscript>
   <main id="stage" aria-label="Universe-2 oyun alanı">
-    <canvas id="game" width="640" height="840" aria-label="Universe-2 arcade shooter"></canvas>
+    <canvas id="game" width="640" height="840" aria-label="Universe-2 oyun ekranı"></canvas>
   </main>
   <a class="cvm-home" id="homeLink" href="/">&larr; Convivium</a>
   <div id="scanlines"></div>
@@ -313,14 +313,14 @@
   </div>
 
   <div id="message"></div>
-  <button id="ejectButton" type="button">FIRLATMA · F</button>
+  <button id="ejectButton" type="button">FIRLAT · F</button>
 
   <div id="intro">
     <div class="river-grid"></div>
     <div class="story">
       <div class="story-line line-1">EVREN-2: AKINTI FİLOSU</div>
-      <div class="story-line small line-2">NEON AKINTI ARTIK BİR SAVAŞ ROTASI.</div>
-      <div class="story-line line-3">DÜŞMAN HATLARINI YAR.</div>
+      <div class="story-line small line-2">NEON RIVER'IN ÖTESİNDE SAVAŞ VAR.</div>
+      <div class="story-line line-3">GELEN FİLONUN İÇİNDEN GEÇ.</div>
       <div class="story-line small line-4">WASD/OKLAR HAREKET, BOŞLUK ATEŞ, X BOMBA.</div>
     </div>
   </div>
@@ -328,11 +328,11 @@
   <div id="gameOver" class="hide">
     <div class="panel">
       <h2>UÇAK DÜŞTÜ</h2>
-      <p id="finalScore">Skor: 0</p>
+      <p id="finalScore">Puan: 0</p>
       <p id="finalWave">Dalga: 1</p>
-      <p id="finalHigh">En iyi skor: 0</p>
+      <p id="finalHigh">En iyi puanın: 0</p>
       <p id="saveNote" class="save-note" aria-live="polite" hidden></p>
-      <button id="nextUniverse" type="button" style="display:none;">DASHBOARD'A DÖN</button>
+      <button id="nextUniverse" type="button" style="display:none;">PANELİME DÖN</button>
       <button id="restart" type="button">YENİDEN BAŞLAT</button>
     </div>
   </div>
@@ -383,16 +383,16 @@
         if (document.body.classList.contains("auth-granted")) { ui.saveNote.hidden = true; return; }
         const link = document.createElement("a");
         link.href = "/account/auth.html?returnTo=" + encodeURIComponent(location.pathname + location.search);
-        link.textContent = "Skoru kaydetmek için giriş yap";
+        link.textContent = "Puanını kaydetmek için giriş yap";
         ui.saveNote.replaceChildren(link);
         ui.saveNote.hidden = false;
       }
 
       if (fromNeon) {
         ui.intro.classList.add("rift");
-        ui.intro.querySelector(".line-1").textContent = "NERESİ... BURASI?";
-        ui.intro.querySelector(".line-2").textContent = "NEON RIVER PİSTLERİ GÖKYÜZÜNE KIRILDI.";
-        ui.intro.querySelector(".line-3").textContent = "SKORUN AKINTIYLA TAŞINDI.";
+        ui.intro.querySelector(".line-1").textContent = "BURASI... NERESİ?";
+        ui.intro.querySelector(".line-2").textContent = "NEON RIVER'DAN GÖKYÜZÜNE ÇIKTIN.";
+        ui.intro.querySelector(".line-3").textContent = "PUANIN DA SENİNLE GELDİ.";
         ui.intro.querySelector(".line-4").textContent = "ŞİMDİ FİLOYU DURDUR.";
       }
 
@@ -492,7 +492,7 @@
           ui.intro.classList.add("hide");
           setTimeout(() => {
             state.mode = "play";
-            showMessage(fromNeon ? "NEON RIVER BAĞLAMI KORUNDU" : "DALGA 1 BAŞLIYOR", 1800);
+            showMessage(fromNeon ? "NEON RIVER'DAKİ PUANIN DURUYOR" : "DALGA 1 BAŞLIYOR", 1800);
             try { sessionStorage.removeItem("neonRiverDimensionShift"); } catch (e) {}
           }, 700);
         }, fromNeon ? 8300 : 7200);
@@ -714,10 +714,10 @@
         const roll = Math.random();
         if (roll < 0.28) {
           hazards.push({ type: "volcano", x: 70 + Math.random() * (W - 140), y: -36, vx: 0, vy: 54, r: 36, fire: 0.4, age: 0, life: 8 });
-          showMessage("VOLKAN BACASI AKTİF", 1100);
+          showMessage("VOLKAN PATLIYOR", 1100);
         } else if (roll < 0.52) {
           hazards.push({ type: "storm", x: 90 + Math.random() * (W - 180), y: -80, vx: 0, vy: 42, w: 150, r: 48, fire: 0.8, strikeTime: 0, age: 0, life: 8 });
-          showMessage("YILDIRIM YÜKLÜ BULUT", 1100);
+          showMessage("YILDIRIMLI BULUT", 1100);
         } else if (roll < 0.74) {
           hazards.push({ type: "tornado", x: 90 + Math.random() * (W - 180), y: -70, vx: 0, vy: 76, r: 34, age: 0, life: 7.5 });
         } else {
@@ -821,7 +821,7 @@
         if (state.wave % 3 === 0 && state.kills >= state.targetKills - 2) {
           spawnEnemy("boss", W / 2, -72, 0);
           bossSpawned = true;
-          showMessage("BOSS: YARIK AMİRALİ", 2200);
+          showMessage("BÜYÜK DÜŞMAN: YARIK AMİRALİ", 2200);
           return;
         }
 
@@ -1067,7 +1067,7 @@
         if (state.score >= carriedScore + 5000 && !state.nextDimension) {
           state.nextDimension = true;
           sessionStorage.setItem("universe2ArcadeScore", String(state.score));
-          showMessage("BOYUTSAL BASINÇ ARTIYOR", 2400);
+          showMessage("DÜŞMANLAR SERTLEŞİYOR", 2400);
         }
         if (e.type === "boss") nextWave();
       }
@@ -1083,7 +1083,7 @@
         sound("hit");
         if (state.energy <= 20 && state.lives > 0 && !state.ejectPrompted) {
           state.ejectPrompted = true;
-          showMessage("ENERJİ %20 - FIRLATMA HAZIR: F", 2800);
+          showMessage("ENERJİN %20'YE DÜŞTÜ - FIRLATMAK İÇİN: F", 2800);
         }
         updateEjectAvailability();
         if (state.lives <= 0) gameOver();
@@ -1112,7 +1112,7 @@
         powerups.length = 0;
         hazards.length = 0;
         ui.ejectButton.classList.remove("show");
-        showMessage("FIRLATMA PROTOKOLÜ", 1600);
+        showMessage("FIRLATILIYORSUN", 1600);
         sessionStorage.setItem("universe2ArcadeScore", String(state.score));
         sessionStorage.setItem("universe2Ejection", JSON.stringify({
           score: state.score,
@@ -1169,9 +1169,9 @@
           duration_seconds: window.ConviviumActivity.getElapsedSeconds(),
           best_streak: state.wave
         });
-        ui.finalScore.textContent = "Skor: " + state.score;
+        ui.finalScore.textContent = "Puan: " + state.score;
         ui.finalWave.textContent = "Dalga: " + state.wave;
-        ui.finalHigh.textContent = "En iyi skor: " + state.high;
+        ui.finalHigh.textContent = "En iyi puanın: " + state.high;
         showSaveNote();
         sessionStorage.setItem("universe2ArcadeScore", String(state.score));
         ui.nextUniverse.style.display = state.nextDimension ? "inline-block" : "none";
@@ -1294,12 +1294,12 @@
         ctx.strokeRect(24, 28, 336, 86);
         ctx.fillStyle = "#ffcf52";
         ctx.font = "700 19px Courier New";
-        ctx.fillText("FLASHBACK // FIRLATMA", 42, 58);
+        ctx.fillText("GERİYE DÖNÜŞ // FIRLATMA", 42, 58);
         ctx.fillStyle = t < 2.9 ? "#55ffff" : "#ff4e72";
         ctx.font = "700 14px Courier New";
-        ctx.fillText(t < 2.9 ? "PİLOT KAPSÜLÜ AYRILDI" : "ROKET TEMASI: GEMİ KAYBEDİLDİ", 42, 84);
+        ctx.fillText(t < 2.9 ? "PİLOT GEMİDEN AYRILDI" : "ROKET VURDU: GEMİ DÜŞTÜ", 42, 84);
         ctx.fillStyle = "#c8f7ff";
-        ctx.fillText("KÜL HATTI KOORDİNATI KİLİTLENDİ", 42, 104);
+        ctx.fillText("SIRADAKİ DURAK KÜL HATTI", 42, 104);
       }
 
       function drawEjectionShip(x, y, blastProgress) {

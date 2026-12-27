@@ -53,12 +53,12 @@
   });
 
   const CAPS = Object.freeze({
-    strata: 'kazi kesiti — katman kalinligi gercek commit yogunlugu',
-    epochs: 'PELT — donem sinirlari BULUNUYOR, yazilmiyor',
-    clusters: 'Louvain + Jaccard — birlikte degisen dosyalar kumeleniyor',
-    levin: 'Levin evrensel aramasi — arama uzayi kisadan uzuna taraniyor',
-    levenshtein: 'Levenshtein — dinamik programlama tablosu doluyor',
-    bishop: 'Drunken Bishop — muhur bir YURUYUSUN izi'
+    strata: 'kazıdan bir kesit: katman ne kadar kalınsa o dönemde o kadar çok değişiklik yapılmış',
+    epochs: 'PELT dönemlerin nerede başlayıp bittiğini BULUYOR, kimse elle yazmıyor',
+    clusters: 'Louvain + Jaccard birlikte değişen dosyaları bir araya getiriyor',
+    levin: 'Levin araması programları kısadan uzuna deniyor',
+    levenshtein: 'Levenshtein tablosu doluyor: iki kelime birbirine ne kadar uzak?',
+    bishop: 'Drunken Bishop: bu desen, bağlantının üstünde yapılan bir YÜRÜYÜŞÜN izi'
   });
 
   root.createViz = function createViz(deps = {}) {
@@ -218,8 +218,8 @@
         const small = W < 520;
         g.font = mono(11);
         // Iki baslik dar ekranda ust uste biniyordu; olcup karar ver.
-        const sag0 = `${Math.floor(p * total)} / ${total} tarandi`;
-        const sol0 = `${total} commit · sekiz kategoriye dagilim`;
+        const sag0 = `${Math.floor(p * total)} / ${total} bakıldı`;
+        const sol0 = `${total} commit · sekiz türe dağılımı`;
         if (g.measureText(sol0).width + g.measureText(sag0).width + 24 < W - PAD * 2) {
           g.fillStyle = C.dim; g.fillText(sol0, PAD, 22);
         }
@@ -269,8 +269,8 @@
         g.font = mono(11);
         g.fillStyle = p < 1 ? C.signal : C.phos;
         g.textAlign = 'right';
-        g.fillText(p < 1 ? `${Math.floor(p * total)} / ${total} tarandi`
-          : `${eras.length} donem bulundu — elle yazilmadi`, W - PAD, 22);
+        g.fillText(p < 1 ? `${Math.floor(p * total)} / ${total} bakıldı`
+          : `${eras.length} dönem bulundu, kimse elle yazmadı`, W - PAD, 22);
         g.textAlign = 'left';
       },
 
@@ -349,7 +349,7 @@
           g.beginPath(); g.arc(n.x, n.y, n.r, 0, 6.284); g.fill();
         });
         g.font = mono(11); g.fillStyle = C.dim;
-        g.fillText(`modulerlik Q = ${block.modularity} · ${(block.veins || []).length} kume`, 18, 22);
+        g.fillText(`kümeler ne kadar ayrık? Q = ${block.modularity} · ${(block.veins || []).length} küme`, 18, 22);
         g.font = mono(9.5);
         let lx = 18;
         list.forEach((cl, i) => {
@@ -389,7 +389,7 @@
         }
         g.globalAlpha = 1;
         g.font = mono(11); g.fillStyle = C.dim;
-        g.fillText('arama uzayi · uzunluk 1 → 9 · her talimatta 8 kat', PAD, 22);
+        g.fillText('denenecek programlar · uzunluk 1 → 9 · her talimatta 8 kat', PAD, 22);
         g.fillStyle = shown > HIT ? C.signal : C.phos;
         g.textAlign = 'right';
         g.fillText(shown > HIT ? 'BULUNDU' : `${Math.floor(shown / N * 182287).toLocaleString('tr-TR')} program`, W - PAD, 22);
@@ -398,7 +398,7 @@
 
       // Levenshtein: DP tablosu doluyor, sonra geri iz yaniyor.
       levenshtein(g, W, H, p, data, state) {
-        const A = state.a || 'tabka';
+        const A = state.a || 'tabaka';
         const B = state.b || 'tabaka';
         const R = A.length + 1, Cc = B.length + 1;
         if (!state.D) {
@@ -460,7 +460,7 @@
         g.textAlign = 'left'; g.textBaseline = 'alphabetic';
         g.font = mono(11);
         g.fillStyle = pathP > 0.9 ? C.signal : C.dim;
-        g.fillText(pathP > 0.9 ? `uzaklik ${D[R - 1][Cc - 1]}  →  ${B}` : `hucre ${fillN} / ${FILL}`, 18, H - 14);
+        g.fillText(pathP > 0.9 ? `uzaklık ${D[R - 1][Cc - 1]}  →  ${B}` : `kutu ${fillN} / ${FILL}`, 18, H - 14);
       },
 
       // Drunken Bishop: muhur bir yuruyusun izi.
@@ -489,7 +489,7 @@
         const CS = Math.min(24, Math.floor((W - 40) / GW));
         const OX = (W - GW * CS) / 2, OY = 52;
         g.font = mono(11); g.fillStyle = C.dim; g.textAlign = 'left';
-        g.fillText(`checksum ${state.seal || '23c697b'} · ayni adres → ayni yuruyus`, 18, 22);
+        g.fillText(`checksum ${state.seal || '23c697b'} · aynı bağlantı → aynı yürüyüş`, 18, 22);
         g.textAlign = 'center'; g.textBaseline = 'middle';
         g.font = mono(Math.max(11, CS * 0.62));
         for (let gy = 0; gy < GH; gy += 1) {
@@ -514,7 +514,7 @@
         g.textAlign = 'left'; g.textBaseline = 'alphabetic';
         g.font = mono(11);
         g.fillStyle = n >= moves.length ? C.signal : C.dim;
-        g.fillText(n >= moves.length ? 'muhur tamam' : `adim ${n} / ${moves.length}`, 18, H - 14);
+        g.fillText(n >= moves.length ? 'bağlantı sağlam' : `adım ${n} / ${moves.length}`, 18, H - 14);
       }
     };
 

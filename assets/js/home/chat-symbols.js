@@ -14,17 +14,17 @@
   });
 
   const categories = Object.freeze([
-    freezeCategory('temel', 'TEMEL SINYALLER', [
-      [':)', 'gulumseme'], [':(', 'uzulme'], [';)', 'goz kirpma'], [':D', 'kahkaha'],
-      [':P', 'dil cikarma'], [':O', 'sasirma'], [':/', 'kararsizlik'], [':|', 'ifadesiz']
+    freezeCategory('temel', 'TEMEL YÜZLER', [
+      [':)', 'gülümseme'], [':(', 'üzgün'], [';)', 'göz kırpma'], [':D', 'kahkaha'],
+      [':P', 'dil çıkarma'], [':O', 'şaşkın'], [':/', 'kararsız'], [':|', 'ifadesiz']
     ]),
-    freezeCategory('tavir', 'TAVIR VE TEPKI', [
-      ['^_^', 'mutlu'], ['-_-', 'bezgin'], ['o_O', 'suphe'], ['>_<', 'gerilim'],
-      ['XD', 'katila katila gulme'], [':S', 'kafasi karisik'], ['B-)', 'havali'], [':-X', 'sir']
+    freezeCategory('tavir', 'TAVIR VE TEPKİ', [
+      ['^_^', 'mutlu'], ['-_-', 'bezgin'], ['o_O', 'şüpheli'], ['>_<', 'gergin'],
+      ['XD', 'gülmekten kırılma'], [':S', 'kafası karışık'], ['B-)', 'havalı'], [':-X', 'sır saklama']
     ]),
     freezeCategory('jest', 'JESTLER', [
-      [":'(", 'gozu yasli'], [':-*', 'opucuk'], ['<3', 'kalp'], [':-)', 'klasik gulumseme'],
-      [':-(', 'klasik uzulme'], [';-)', 'klasik goz kirpma'], [':-P', 'klasik sakaci'], [':-O', 'klasik sasirma']
+      [":'(", 'gözü yaşlı'], [':-*', 'öpücük'], ['<3', 'kalp'], [':-)', 'eski usul gülümseme'],
+      [':-(', 'eski usul üzgün'], [';-)', 'eski usul göz kırpma'], [':-P', 'eski usul şakacı'], [':-O', 'eski usul şaşkın']
     ])
   ]);
 

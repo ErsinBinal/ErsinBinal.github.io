@@ -167,7 +167,7 @@
 
   function statusLabel(value) {
     if (value === 'published') return 'Yayında';
-    if (value === 'archived') return 'Arşiv';
+    if (value === 'archived') return 'Arşivde';
     return 'Taslak';
   }
 
@@ -193,7 +193,7 @@
     if (!state.filtered.length) {
       const empty = document.createElement('li');
       empty.className = 'studio-empty';
-      empty.textContent = 'Bu filtrede makale yok.';
+      empty.textContent = 'Bu seçime uyan yazı yok.';
       list.appendChild(empty);
       return;
     }
@@ -333,14 +333,14 @@
 
   function validateArticle(data) {
     const kisa = data.kind === 'not';
-    if (!kisa && !String(data.title || '').trim()) throw new Error('Başlık gerekli.');
-    if (!String(data.slug || '').trim()) throw new Error('Slug gerekli.');
-    if (!kisa && !String(data.summary || '').trim()) throw new Error('Özet gerekli.');
-    if (!stripHtml(data.content_html).trim()) throw new Error('İçerik boş olamaz.');
+    if (!kisa && !String(data.title || '').trim()) throw new Error('Başlık yazman gerekiyor.');
+    if (!String(data.slug || '').trim()) throw new Error('Slug yazman gerekiyor.');
+    if (!kisa && !String(data.summary || '').trim()) throw new Error('Özet yazman gerekiyor.');
+    if (!stripHtml(data.content_html).trim()) throw new Error('Yazının içi boş olamaz.');
   }
 
   async function loadArticles(selectId = state.activeId) {
-    setStatus('İçerikler yükleniyor...', 'info');
+    setStatus('Yazılar yükleniyor...', 'info');
     state.articles = await backend.fetchManagedArticles();
     state.filtered = [...state.articles];
     filterArticles();
@@ -350,7 +350,7 @@
     else if (!state.activeId && state.articles[0]) fillForm(state.articles[0]);
     else setDirty(false);
 
-    setStatus('İçerik listesi güncel.', 'success');
+    setStatus('Yazı listesi güncel.', 'success');
   }
 
   async function saveArticle(forceStatus) {
@@ -383,14 +383,14 @@
       const turDegisti = (onceki.kind || 'makale') !== data.kind;
       const eridi = eskiBoy > 1000 && yeniBoy < eskiBoy / 2;
       if ((turDegisti || eridi) && !window.confirm(
-        `"${onceki.title || 'Başlıksız'}" yazısının ÜZERİNE yazılacak (${eskiBoy} karakter yerine ${yeniBoy}). Eski metin geri gelmez. Yeni yazı için önce "Yeni" ile formu temizleyin. Devam edilsin mi?`
+        `"${onceki.title || 'Başlıksız'}" yazısının ÜZERİNE yazacaksın (${eskiBoy} karakter yerine ${yeniBoy}). Eski metin geri gelmez. Yeni bir yazı içinse önce "Yeni" düğmesine bas. Devam edilsin mi?`
       )) {
-        setStatus('Kaydedilmedi; yayındaki yazı aynen duruyor.', 'info');
+        setStatus('Kaydedilmedi. Yayındaki yazı olduğu gibi duruyor.', 'info');
         return;
       }
     }
 
-    setStatus(data.status === 'published' ? 'Makale yayına hazırlanıyor...' : 'Makale kaydediliyor...', 'info');
+    setStatus(data.status === 'published' ? 'Yazı yayına hazırlanıyor...' : 'Yazı kaydediliyor...', 'info');
     const saved = await backend.saveArticle({
       id: data.id,
       title: data.title,
@@ -406,7 +406,7 @@
 
     clearAutosave();
     await loadArticles(saved.id);
-    setStatus(data.status === 'published' ? 'Makale yayında.' : 'Makale kaydedildi.', 'success');
+    setStatus(data.status === 'published' ? 'Yazı yayında.' : 'Yazı kaydedildi.', 'success');
   }
 
   function insertHtml(html) {
@@ -439,17 +439,17 @@
 
   function handleInsert(type) {
     if (type === 'link') {
-      const href = window.prompt('Link URL');
+      const href = window.prompt('Bağlantı adresi');
       if (!href) return;
-      const label = window.getSelection().toString() || window.prompt('Link metni', 'Kaynak') || 'Kaynak';
+      const label = window.getSelection().toString() || window.prompt('Bağlantıda görünecek yazı', 'Kaynak') || 'Kaynak';
       insertHtml(`<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`);
       return;
     }
 
     if (type === 'image') {
-      const src = window.prompt('Görsel URL');
+      const src = window.prompt('Görselin adresi');
       if (!src) return;
-      const alt = window.prompt('Görsel açıklaması', 'Makale görseli') || 'Makale görseli';
+      const alt = window.prompt('Görselde ne var?', 'Makale görseli') || 'Makale görseli';
       const caption = window.prompt('Altyazı', '') || '';
       insertHtml(`<figure class="article-image">
   <img class="responsive" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
@@ -459,7 +459,7 @@
     }
 
     if (type === 'video') {
-      const src = toEmbedUrl(window.prompt('YouTube veya Vimeo URL'));
+      const src = toEmbedUrl(window.prompt('YouTube ya da Vimeo adresi'));
       if (!src) return;
       insertHtml(`<figure class="article-video">
   <iframe src="${escapeHtml(src)}" title="Makale videosu" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -468,14 +468,14 @@
   }
 
   async function importDocx(file) {
-    if (!window.mammoth) throw new Error('DOCX aktarım kütüphanesi yüklenemedi.');
+    if (!window.mammoth) throw new Error('DOCX dosyaları şu an aktarılamıyor.');
     const arrayBuffer = await file.arrayBuffer();
     const result = await window.mammoth.convertToHtml({ arrayBuffer });
     return result.value || '';
   }
 
   async function importPdf(file) {
-    if (!window.pdfjsLib) throw new Error('PDF aktarım kütüphanesi yüklenemedi.');
+    if (!window.pdfjsLib) throw new Error('PDF dosyaları şu an aktarılamıyor.');
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
     const data = new Uint8Array(await file.arrayBuffer());
     const pdf = await window.pdfjsLib.getDocument({ data }).promise;
@@ -508,12 +508,12 @@
   function applyImportedHtml(html, sourceName) {
     const clean = sanitizeHtml(html);
     if (!stripHtml(clean)) {
-      setImportStatus('Dosyadan aktarılacak metin bulunamadı.', 'error');
+      setImportStatus('Dosyada aktarılacak bir metin bulamadım.', 'error');
       return;
     }
 
     const hasContent = Boolean(stripHtml(visualEditor.innerHTML));
-    const shouldAppend = hasContent && window.confirm('Mevcut içeriğin sonuna eklensin mi? İptal derseniz editör içeriği değişir.');
+    const shouldAppend = hasContent && window.confirm('Yazının sonuna eklensin mi? İptal dersen yazıdaki metnin yerine geçer.');
     setEditorHtml(shouldAppend ? `${visualEditor.innerHTML}\n${clean}` : clean);
 
     if (!titleInput.value.trim() && sourceName) {
@@ -535,20 +535,20 @@
 
   async function boot() {
     if (!backend || !backend.isConfigured()) {
-      setGate('Supabase bağlantısı henüz yok. assets/js/supabase-config.js dosyasını doldurduktan sonra bu panel açılır.');
+      setGate('Supabase bağlantısı henüz yok. assets/js/supabase-config.js dosyasını doldurunca bu sayfa açılır.');
       return;
     }
 
     try {
       const session = await backend.getSession();
       if (!session) {
-        setGate('Admin paneli için önce üyelik sayfasından giriş yapın.');
+        setGate('Bu sayfa için önce giriş yap.');
         return;
       }
 
       const admin = await backend.isAdmin();
       if (!admin) {
-        setGate('Bu hesap admin rolüne sahip değil. İlk kurulumda Supabase SQL Editor ile profilinizi admin yapın.');
+        setGate('Bu hesap yönetici değil. İlk kurulumda Supabase SQL Editor\'den profilini admin yap.');
         return;
       }
 
@@ -602,10 +602,10 @@
   statusFilter.addEventListener('change', filterArticles);
 
   clearButton.addEventListener('click', () => {
-    if (state.dirty && !window.confirm('Kaydedilmemiş değişiklikler silinsin mi?')) return;
+    if (state.dirty && !window.confirm('Kaydetmediğin değişiklikler silinsin mi?')) return;
     fillForm(null);
     clearAutosave();
-    setStatus('Yeni makale hazır.', 'info');
+    setStatus('Yeni yazı hazır.', 'info');
   });
 
   form.querySelectorAll('input[name="kind"]').forEach((radio) => {
@@ -627,7 +627,7 @@
   });
 
   pasteAsMarkdown.addEventListener('click', async () => {
-    const text = window.prompt('Markdown metnini yapıştırın');
+    const text = window.prompt('Markdown metnini yapıştır');
     if (!text) return;
     applyImportedHtml(markdownToHtml(text), 'Markdown');
   });
@@ -648,15 +648,15 @@
 
   deleteButton.addEventListener('click', async () => {
     if (!state.activeId) return;
-    if (!window.confirm('Bu makale kalıcı olarak silinsin mi?')) return;
+    if (!window.confirm('Bu yazı kalıcı olarak silinsin mi?')) return;
 
     try {
-      setStatus('Makale siliniyor...', 'info');
+      setStatus('Yazı siliniyor...', 'info');
       await backend.deleteArticle(state.activeId);
       state.activeId = '';
       fillForm(null);
       await loadArticles('');
-      setStatus('Makale silindi.', 'success');
+      setStatus('Yazı silindi.', 'success');
     } catch (error) {
       setStatus(error.message, 'error');
     }

@@ -60,12 +60,12 @@
       }
       if (count === null || count < limit) return [];
       markClaimed(day);
-      onBonus(BONUS_SHARDS, 'frekans esigi');
+      onBonus(BONUS_SHARDS, 'günün hedefi');
       try { onStorm?.(count); } catch { /* firtina gorseli best-effort */ }
       return [
         '',
-        `>> FREKANS ESIGI ASILDI: bugun ${count} gezgin karti topladi.`,
-        `>> ortak rezonans bonusu: +${BONUS_SHARDS} shard.`
+        `>> GÜNÜN HEDEFİ TUTTU: bugün ${count} kişi kart topladı.`,
+        `>> herkese hediye: +${BONUS_SHARDS} shard.`
       ];
     };
 
@@ -77,25 +77,25 @@
         count = null;
       }
       const day = String(getDayKey() || '');
-      const lines = ['] FREKANS', ''];
+      const lines = ['] GÜNÜN HEDEFİ', ''];
       if (count === null) {
-        lines.push('  olcum cevrimdisi. (sayim RPC\'si henuz kurulmamis olabilir)');
+        lines.push('  sayıya şu an ulaşılamıyor.');
         lines.push(']');
         return lines.join('\n');
       }
       const bar = '█'.repeat(Math.min(count, limit)) + '░'.repeat(Math.max(0, limit - count));
-      lines.push(`  bugunku toplama: ${count} gezgin   esik: ${limit}`);
-      lines.push(`  [${bar}] ${count >= limit ? 'ESIK ASILDI' : 'birikiyor'}`);
+      lines.push(`  bugün kart toplayan: ${count} kişi   hedef: ${limit}`);
+      lines.push(`  [${bar}] ${count >= limit ? 'HEDEF TUTTU' : 'az kaldı'}`);
       if (count >= limit) {
         if (!ownsTodayCard()) {
-          lines.push('  bonus icin once bugunun kartini topla: collect');
+          lines.push('  hediyeni almak için önce bugünün kartını topla: collect');
         } else if (hasClaimed(day)) {
-          lines.push('  bugunku rezonans bonusun alindi.');
+          lines.push('  bugünkü hediyeni aldın.');
         } else {
-          lines.push('  bonusun hazir — bu komut onu simdi verdi mi bak: collect sonrasi otomatik.');
+          lines.push('  hediyen hazır, kartını toplayınca kendiliğinden gelecek: collect');
         }
       } else {
-        lines.push('  esik asilirsa o gun kart toplayan herkes +2 shard alir.');
+        lines.push('  hedef tutarsa o gün kart toplayan herkes +2 shard alır.');
       }
       lines.push(']');
       const claimLines = await maybeClaim();

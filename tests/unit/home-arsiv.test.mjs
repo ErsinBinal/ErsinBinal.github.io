@@ -158,15 +158,15 @@ test('bos ve anlamsiz sorgu cokmuyor', () => {
   assert.equal(arsiv.search('').hits.length, 0);
   assert.equal(arsiv.search('   ').hits.length, 0);
   assert.equal(arsiv.search('zzzqqqxxx').hits.length, 0);
-  assert.match(arsiv.render('zzzqqqxxx'), /bulunamadi/);
+  assert.match(arsiv.render('zzzqqqxxx'), /geçmiyor/);
 });
 
 test('indeks yoksa fail-closed', () => {
   const arsiv = loadArsiv(null);
   assert.equal(arsiv.ready(), false);
   assert.equal(arsiv.search('x'), null);
-  assert.match(arsiv.render('x'), /yuklenmedi/);
-  assert.match(arsiv.stats(), /yuklenmedi/);
+  assert.match(arsiv.render('x'), /yüklenmedi/);
+  assert.match(arsiv.stats(), /yüklenmedi/);
 });
 
 test('modul saf: DOM, ag ve rastgelelik yok', () => {

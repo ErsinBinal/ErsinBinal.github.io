@@ -88,7 +88,7 @@
     card.style.cssText = 'max-width:520px;border:1px solid #00ff00;padding:22px;background:#050505;box-shadow:0 0 18px rgba(0,255,0,.22)';
     const title = document.createElement('strong');
     title.style.cssText = 'display:block;color:#00ff00;font-size:1.1rem;margin-bottom:8px';
-    title.textContent = 'Üyelik gerekli';
+    title.textContent = 'Buraya girmek için üye olman gerekiyor';
     const text = document.createElement('p');
     text.style.cssText = 'margin:0 0 16px';
     text.textContent = message;
@@ -107,7 +107,7 @@
         sessionChecked = true;
         return null;
       }
-      setGateMessage('Bu alan Supabase oturumu ile açılır. Önce Supabase ayarlarını tamamlayın.');
+      setGateMessage('Üyelik sistemi henüz ayarlanmamış, bu yüzden bu bölüm açılamıyor.');
       return null;
     }
 
@@ -139,7 +139,7 @@
         sessionChecked = true;
         return null;
       }
-      setGateMessage(error.message || 'Oturum kontrolü yapılamadı.');
+      setGateMessage(error.message || 'Giriş yapıp yapmadığına bakamadık. Sayfayı yenileyip tekrar dene.');
       return null;
     }
   }

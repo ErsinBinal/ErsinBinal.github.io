@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bartender | Convivium</title>
-    <meta name="description" content="İnteraktif kokteyl önerici — ruh haline göre içecek önerileri.">
+    <meta name="description" content="Nasıl hissettiğini söyle, sana bir kokteyl önersin.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/tools/bartender.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="Bartender | Convivium">
-    <meta property="og:description" content="İnteraktif kokteyl önerici.">
+    <meta property="og:description" content="Nasıl hissettiğini söyle, sana bir kokteyl önersin.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ersinbinal.github.io/tools/bartender.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bartender | Convivium">
-    <meta name="twitter:description" content="İnteraktif kokteyl önerici.">
+    <meta name="twitter:description" content="Nasıl hissettiğini söyle, sana bir kokteyl önersin.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
@@ -44,7 +44,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
     <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-    <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="bartender" data-item-type="app" data-item-title="Bartender"></script>
+    <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="bartender" data-item-type="app" data-item-title="Bartender"></script>
 
     <style>
         /* ============================
@@ -203,7 +203,7 @@
 
     <main class="container">
         <h1 class="sr-only">Bartender</h1>
-        <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+        <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
         <p class="sr-only" id="sr-status" aria-live="polite"></p>
         <div class="stage-area">
             <div class="wall-texture"></div>
@@ -232,14 +232,14 @@
                 <p id="drink-desc" style="color:#bbb; font-style:italic; margin-bottom:15px; font-size:1rem;"></p>
                 <p id="drink-prep" style="color:#999; font-size:0.9rem; margin-bottom:20px; line-height:1.5; border-left:2px solid var(--primary); padding-left:12px;"></p>
                 
-                <div class="section-title">> İÇERİK & ÖLÇEKLER:</div>
+                <div class="section-title">> MALZEMELER VE ÖLÇÜLER:</div>
                 <ul id="drink-recipe" class="recipe-list"></ul>
 
                 <div class="section-title">> VIBE PLAYLIST:</div>
                 <div id="playlist-container" class="playlist-box"></div>
                 
-                <a id="price-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-full highlight">Fiyat Araştırması</a>
-                <button type="button" id="restart-btn" class="btn-full">Yeniden Başlat</button>
+                <a id="price-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-full highlight">Fiyatlarına Bak</a>
+                <button type="button" id="restart-btn" class="btn-full">Baştan Başla</button>
                 <p class="save-hint" id="save-hint" hidden>Kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fbartender.html">giriş yap</a>.</p>
             </div>
         </div>
@@ -259,54 +259,54 @@
         // --- PDF MATRİS VE REÇETE VERİTABANI ---
         const drinksDB = {
             // SAKİN
-            "APEROL SPRITZ": { type: "wine", color: "#e67e22", desc: "Hafif, köpüklü ve turuncu. İtalyan klasiği.", prep: "Büyük şarap bardağını buzla doldurun. Malzemeleri ekleyip hafifçe karıştırın.", recipe: ["Prosecco|9cl", "Aperol|6cl", "Soda|3cl"], playlist: ["La Dolce Vita - Nino Rota", "Sunny - Boney M", "Volare - Gipsy Kings", "Sway - Dean Martin", "It's Now or Never - Elvis"], query: "aperol fiyat" },
-            "WHISKEY SOUR": { type: "rocks", color: "#f1c40f", desc: "Viskinin en ipeksi hali.", prep: "Malzemeleri buzsuz çalkalayın (dry shake), sonra buzla çalkalayıp süzün.", recipe: ["Burbon|6cl", "Limon Suyu|3cl", "Şeker Şurubu|2cl", "Yumurta Akı|Opsiyonel"], playlist: ["Take Five - Dave Brubeck", "Feeling Good - Nina Simone", "Summertime - Ella Fitzgerald", "Unchain My Heart - Ray Charles", "What a Wonderful World - Louis Armstrong"], query: "viski fiyat" },
-            "AMERICANO": { type: "highball", color: "#c0392b", desc: "Campari ve Vermutun hafif buluşması.", prep: "Buz dolu bardağa dökün, sodayla tamamlayın.", recipe: ["Campari|3cl", "Kırmızı Vermut|3cl", "Soda|Fulleyin"], playlist: ["Mambo Italiano - Dean Martin", "Tu Vuo Fa L'Americano - Renato Carosone", "Via Con Me - Paolo Conte", "Tintarella di Luna - Mina", "Parole Parole - Mina"], query: "campari vermut" },
+            "APEROL SPRITZ": { type: "wine", color: "#e67e22", desc: "Hafif, köpüklü, turuncu. Tam bir İtalyan klasiği.", prep: "Büyük bir şarap bardağını buzla doldur. Malzemeleri ekle, hafifçe karıştır.", recipe: ["Prosecco|9cl", "Aperol|6cl", "Soda|3cl"], playlist: ["La Dolce Vita - Nino Rota", "Sunny - Boney M", "Volare - Gipsy Kings", "Sway - Dean Martin", "It's Now or Never - Elvis"], query: "aperol fiyat" },
+            "WHISKEY SOUR": { type: "rocks", color: "#f1c40f", desc: "Viskinin en ipeksi hâli.", prep: "Malzemeleri önce buzsuz çalkala (dry shake), sonra buzla çalkalayıp süz.", recipe: ["Burbon|6cl", "Limon Suyu|3cl", "Şeker Şurubu|2cl", "Yumurta Akı|İstersen"], playlist: ["Take Five - Dave Brubeck", "Feeling Good - Nina Simone", "Summertime - Ella Fitzgerald", "Unchain My Heart - Ray Charles", "What a Wonderful World - Louis Armstrong"], query: "viski fiyat" },
+            "AMERICANO": { type: "highball", color: "#c0392b", desc: "Campari ile vermutun hafif hâli.", prep: "Buz dolu bardağa dök, üstünü sodayla tamamla.", recipe: ["Campari|3cl", "Kırmızı Vermut|3cl", "Soda|Fulleyin"], playlist: ["Mambo Italiano - Dean Martin", "Tu Vuo Fa L'Americano - Renato Carosone", "Via Con Me - Paolo Conte", "Tintarella di Luna - Mina", "Parole Parole - Mina"], query: "campari vermut" },
 
             // EĞLENCELİ
-            "PINA COLADA": { type: "highball", color: "#f1c40f", desc: "Tropikal bir tatil kaçamağı.", prep: "Tüm malzemeleri buzla blenderdan geçirin veya çok iyi çalkalayın.", recipe: ["Beyaz Rom|5cl", "Hindistan Cevizi Kreması|3cl", "Ananas Suyu|10cl"], playlist: ["Escape (Piña Colada Song) - Rupert Holmes", "Copacabana - Barry Manilow", "Club Tropicana - Wham!", "Kokomo - Beach Boys", "Is This Love - Bob Marley"], query: "rom malibu" },
-            "MOJITO": { type: "highball", color: "#2ecc71", desc: "Küba'nın ferahlatıcı nane rüzgarı.", prep: "Nane, şeker ve limonu ezin. Rom ve kırık buz ekleyip sodayla tamamlayın.", recipe: ["Beyaz Rom|5cl", "Taze Nane|10 Yaprak", "Limon|Yarım", "Şeker|2 Kaşık", "Soda|Fulleyin"], playlist: ["Havana - Camila Cabello", "Despacito - Luis Fonsi", "Bailando - Enrique Iglesias", "Suavemente - Elvis Crespo", "Danza Kuduro - Don Omar"], query: "rom fiyat" },
-            "DAIQUIRI": { type: "martini", color: "#ecf0f1", desc: "Rom, limon ve şekerin mükemmel dengesi.", prep: "Tüm malzemeleri buzla çalkalayıp soğutulmuş bardağa süzün.", recipe: ["Beyaz Rom|6cl", "Limon Suyu|3cl", "Şeker Şurubu|2cl"], playlist: ["Smooth Operator - Sade", "Mas Que Nada - Sergio Mendes", "The Girl from Ipanema - Stan Getz", "Sway - Michael Buble", "Save the Last Dance - Drifters"], query: "beyaz rom" },
+            "PINA COLADA": { type: "highball", color: "#f1c40f", desc: "Tatildeymişsin gibi, tropikal.", prep: "Hepsini buzla blenderdan geçir ya da çok iyi çalkala.", recipe: ["Beyaz Rom|5cl", "Hindistan Cevizi Kreması|3cl", "Ananas Suyu|10cl"], playlist: ["Escape (Piña Colada Song) - Rupert Holmes", "Copacabana - Barry Manilow", "Club Tropicana - Wham!", "Kokomo - Beach Boys", "Is This Love - Bob Marley"], query: "rom malibu" },
+            "MOJITO": { type: "highball", color: "#2ecc71", desc: "Küba'dan esen nane serinliği.", prep: "Nane, şeker ve limonu ez. Romu ve kırık buzu ekle, sodayla tamamla.", recipe: ["Beyaz Rom|5cl", "Taze Nane|10 Yaprak", "Limon|Yarım", "Şeker|2 Kaşık", "Soda|Fulleyin"], playlist: ["Havana - Camila Cabello", "Despacito - Luis Fonsi", "Bailando - Enrique Iglesias", "Suavemente - Elvis Crespo", "Danza Kuduro - Don Omar"], query: "rom fiyat" },
+            "DAIQUIRI": { type: "martini", color: "#ecf0f1", desc: "Rom, limon ve şeker tam kararında.", prep: "Hepsini buzla çalkala, soğutulmuş bardağa süz.", recipe: ["Beyaz Rom|6cl", "Limon Suyu|3cl", "Şeker Şurubu|2cl"], playlist: ["Smooth Operator - Sade", "Mas Que Nada - Sergio Mendes", "The Girl from Ipanema - Stan Getz", "Sway - Michael Buble", "Save the Last Dance - Drifters"], query: "beyaz rom" },
 
             // SEXY
-            "NEGRONI": { type: "rocks", color: "#e74c3c", desc: "Kırmızı, acı ve kışkırtıcı.", prep: "Buzlu bardağa dökün ve karıştırın. Portakal dilimi şart.", recipe: ["Cin|3cl", "Campari|3cl", "Kırmızı Vermut|3cl"], playlist: ["Wicked Game - Chris Isaak", "Glory Box - Portishead", "Do I Wanna Know? - Arctic Monkeys", "Back to Black - Amy Winehouse", "Red Right Hand - Nick Cave"], query: "cin campari" },
-            "ESPRESSO MARTINI": { type: "martini", color: "#3e2723", desc: "Geceyi uzatmak isteyenlere.", prep: "Sıcak espresso ve alkolleri buzla çok sert çalkalayın.", recipe: ["Votka|5cl", "Kahve Likörü|3cl", "Espresso|1 Shot"], playlist: ["Midnight City - M83", "Starboy - The Weeknd", "Get Lucky - Daft Punk", "Goosebumps - Travis Scott", "Latch - Disclosure"], query: "votka kahlua" },
-            "BOULEVARDIER": { type: "rocks", color: "#d35400", desc: "Negroni'nin viskili, karanlık kuzeni.", prep: "Tüm malzemeleri buzla karıştırıp süzün.", recipe: ["Burbon|4.5cl", "Campari|3cl", "Kırmızı Vermut|3cl"], playlist: ["Personal Jesus - Depeche Mode", "Seven Nation Army - The White Stripes", "No Diggity - Blackstreet", "Human - Rag'n'Bone Man", "Way Down We Go - Kaleo"], query: "viski campari" },
+            "NEGRONI": { type: "rocks", color: "#e74c3c", desc: "Kırmızı, acı ve iddialı.", prep: "Buzlu bardağa dök, karıştır. Portakal dilimini unutma.", recipe: ["Cin|3cl", "Campari|3cl", "Kırmızı Vermut|3cl"], playlist: ["Wicked Game - Chris Isaak", "Glory Box - Portishead", "Do I Wanna Know? - Arctic Monkeys", "Back to Black - Amy Winehouse", "Red Right Hand - Nick Cave"], query: "cin campari" },
+            "ESPRESSO MARTINI": { type: "martini", color: "#3e2723", desc: "Geceyi uzatmak isteyenlere.", prep: "Sıcak espressoyu ve alkolleri buzla çok sert çalkala.", recipe: ["Votka|5cl", "Kahve Likörü|3cl", "Espresso|1 Shot"], playlist: ["Midnight City - M83", "Starboy - The Weeknd", "Get Lucky - Daft Punk", "Goosebumps - Travis Scott", "Latch - Disclosure"], query: "votka kahlua" },
+            "BOULEVARDIER": { type: "rocks", color: "#d35400", desc: "Negroni'nin viskili, daha karanlık kuzeni.", prep: "Hepsini buzla karıştır, süz.", recipe: ["Burbon|4.5cl", "Campari|3cl", "Kırmızı Vermut|3cl"], playlist: ["Personal Jesus - Depeche Mode", "Seven Nation Army - The White Stripes", "No Diggity - Blackstreet", "Human - Rag'n'Bone Man", "Way Down We Go - Kaleo"], query: "viski campari" },
 
             // YORGUN
-            "WHITE RUSSIAN": { type: "rocks", color: "#ecf0f1", desc: "Tatlı, kremsi ve rahatlatıcı.", prep: "Votka ve kahve likörünü buzla karıştırın, üzerine kremayı yüzdürün.", recipe: ["Votka|5cl", "Kahve Likörü|2cl", "Krema|3cl"], playlist: ["The Man in Me - Bob Dylan", "Hotel California - Eagles", "Just Dropped In - Kenny Rogers", "Dreams - Fleetwood Mac", "Rocket Man - Elton John"], query: "votka kahlua" },
-            "PALOMA": { type: "highball", color: "#ecf0f1", desc: "Meksika'nın ferahlatıcı favorisi.", prep: "Tekila ve limonu buzlu bardağa dökün, greyfurt gazozu ekleyin.", recipe: ["Tekila|5cl", "Limon Suyu|1cl", "Greyfurt Gazozu|Fulleyin"], playlist: ["Californication - RHCP", "Island in the Sun - Weezer", "Santeria - Sublime", "Scar Tissue - RHCP", "Amber - 311"], query: "tekila fiyat" },
-            "AMARETTO SOUR": { type: "rocks", color: "#f39c12", desc: "Badem ezmesi tadında yumuşak içim.", prep: "Malzemeleri buzla çalkalayıp süzün.", recipe: ["Amaretto|5cl", "Limon Suyu|3cl", "Şeker Şurubu|1cl"], playlist: ["Easy - Commodores", "Lovely Day - Bill Withers", "Just the Two of Us - Grover Washington Jr.", "Let's Stay Together - Al Green", "Sitting on the Dock of the Bay - Otis Redding"], query: "amaretto fiyat" },
+            "WHITE RUSSIAN": { type: "rocks", color: "#ecf0f1", desc: "Tatlı, kremalı, rahatlatıcı.", prep: "Votka ve kahve likörünü buzla karıştır, kremayı üstünde yüzdür.", recipe: ["Votka|5cl", "Kahve Likörü|2cl", "Krema|3cl"], playlist: ["The Man in Me - Bob Dylan", "Hotel California - Eagles", "Just Dropped In - Kenny Rogers", "Dreams - Fleetwood Mac", "Rocket Man - Elton John"], query: "votka kahlua" },
+            "PALOMA": { type: "highball", color: "#ecf0f1", desc: "Meksikalıların serinlemek için içtiği.", prep: "Tekila ve limonu buzlu bardağa dök, greyfurt gazozunu ekle.", recipe: ["Tekila|5cl", "Limon Suyu|1cl", "Greyfurt Gazozu|Bardağı doldur"], playlist: ["Californication - RHCP", "Island in the Sun - Weezer", "Santeria - Sublime", "Scar Tissue - RHCP", "Amber - 311"], query: "tekila fiyat" },
+            "AMARETTO SOUR": { type: "rocks", color: "#f39c12", desc: "Badem ezmesi tadında, yumuşak.", prep: "Malzemeleri buzla çalkala, süz.", recipe: ["Amaretto|5cl", "Limon Suyu|3cl", "Şeker Şurubu|1cl"], playlist: ["Easy - Commodores", "Lovely Day - Bill Withers", "Just the Two of Us - Grover Washington Jr.", "Let's Stay Together - Al Green", "Sitting on the Dock of the Bay - Otis Redding"], query: "amaretto fiyat" },
 
             // MACERACI
-            "BLOODY MARY": { type: "highball", color: "#c0392b", desc: "Tuzlu, acı ve besleyici.", prep: "Tüm malzemeleri buzla " + "roll" + " yapın (bir bardaktan diğerine dökün).", recipe: ["Votka|5cl", "Domates Suyu|10cl", "Limon Suyu|1cl", "Baharatlar|Tuz, Biber, Tabasco"], playlist: ["Psycho Killer - Talking Heads", "Sympathy for the Devil - Rolling Stones", "Born to be Wild - Steppenwolf", "Paint It Black - Rolling Stones", "Fortunate Son - CCR"], query: "votka domates suyu" },
-            "JUNGLE BIRD": { type: "highball", color: "#e74c3c", desc: "Campari'nin tropikal yorumu.", prep: "Tüm malzemeleri buzla çalkalayıp buzlu bardağa süzün.", recipe: ["Koyu Rom|4.5cl", "Campari|2cl", "Ananas Suyu|4.5cl", "Limon & Şeker|1.5cl"], playlist: ["Welcome to the Jungle - Guns N' Roses", "Africa - Toto", "Down Under - Men at Work", "Safety Dance - Men Without Hats", "Hungry Like the Wolf - Duran Duran"], query: "rom campari" },
-            "LAST WORD": { type: "martini", color: "#2ecc71", desc: "Eşit ölçülerin mükemmel dengesi.", prep: "Tüm malzemeleri buzla çalkalayıp süzün.", recipe: ["Cin|2cl", "Yeşil Chartreuse|2cl", "Maraschino|2cl", "Limon Suyu|2cl"], playlist: ["The Final Countdown - Europe", "Don't Stop Believin' - Journey", "Eye of the Tiger - Survivor", "Livin' on a Prayer - Bon Jovi", "Bohemian Rhapsody - Queen"], query: "chartreuse maraschino" },
+            "BLOODY MARY": { type: "highball", color: "#c0392b", desc: "Tuzlu, acı ve doyurucu.", prep: "Hepsini buzla " + "roll" + " yap (bir bardaktan ötekine dök).", recipe: ["Votka|5cl", "Domates Suyu|10cl", "Limon Suyu|1cl", "Baharatlar|Tuz, Biber, Tabasco"], playlist: ["Psycho Killer - Talking Heads", "Sympathy for the Devil - Rolling Stones", "Born to be Wild - Steppenwolf", "Paint It Black - Rolling Stones", "Fortunate Son - CCR"], query: "votka domates suyu" },
+            "JUNGLE BIRD": { type: "highball", color: "#e74c3c", desc: "Campari'nin tropikal hâli.", prep: "Hepsini buzla çalkala, buzlu bardağa süz.", recipe: ["Koyu Rom|4.5cl", "Campari|2cl", "Ananas Suyu|4.5cl", "Limon & Şeker|1.5cl"], playlist: ["Welcome to the Jungle - Guns N' Roses", "Africa - Toto", "Down Under - Men at Work", "Safety Dance - Men Without Hats", "Hungry Like the Wolf - Duran Duran"], query: "rom campari" },
+            "LAST WORD": { type: "martini", color: "#2ecc71", desc: "Dört malzeme, hepsi eşit ölçüde.", prep: "Hepsini buzla çalkala, süz.", recipe: ["Cin|2cl", "Yeşil Chartreuse|2cl", "Maraschino|2cl", "Limon Suyu|2cl"], playlist: ["The Final Countdown - Europe", "Don't Stop Believin' - Journey", "Eye of the Tiger - Survivor", "Livin' on a Prayer - Bon Jovi", "Bohemian Rhapsody - Queen"], query: "chartreuse maraschino" },
 
             // MELANKOLİK
-            "NEGRONI SBAGLIATO": { type: "rocks", color: "#e74c3c", desc: "Yanlışlıkla yapılan efsane (Cin yerine Prosecco).", prep: "Buzlu bardağa malzemeleri ekleyip karıştırın.", recipe: ["Prosecco|3cl", "Campari|3cl", "Kırmızı Vermut|3cl"], playlist: ["Someone Like You - Adele", "Fix You - Coldplay", "Yesterday - Beatles", "Tears in Heaven - Eric Clapton", "Hallelujah - Jeff Buckley"], query: "campari prosecco" },
-            "PORTO FLIP": { type: "martini", color: "#8e44ad", desc: "Zengin, yoğun ve tatlı.", prep: "Tüm malzemeleri (yumurta sarısı dahil) buzla iyice çalkalayın.", recipe: ["Porto Şarabı|4.5cl", "Konyak|1.5cl", "Yumurta Sarısı|1 Adet"], playlist: ["My Way - Frank Sinatra", "Sound of Silence - Simon & Garfunkel", "Yesterday - Beatles", "Unchained Melody - Righteous Brothers", "Bridge Over Troubled Water - Simon & Garfunkel"], query: "porto şarabı konyak" },
-            "MANHATTAN": { type: "martini", color: "#c0392b", desc: "New York'un melankolik yüzü.", prep: "Viski ve vermutu buzla karıştırın (çalkalamayın), süzün.", recipe: ["Çavdar Viski|5cl", "Kırmızı Vermut|2cl", "Angostura|2 Damla"], playlist: ["New York, New York - Frank Sinatra", "Empire State of Mind - Jay-Z", "Piano Man - Billy Joel", "Englishman in New York - Sting", "Streets of Philadelphia - Bruce Springsteen"], query: "viski vermut" },
+            "NEGRONI SBAGLIATO": { type: "rocks", color: "#e74c3c", desc: "Yanlışlıkla ortaya çıkmış bir efsane (cin yerine Prosecco).", prep: "Malzemeleri buzlu bardağa ekle, karıştır.", recipe: ["Prosecco|3cl", "Campari|3cl", "Kırmızı Vermut|3cl"], playlist: ["Someone Like You - Adele", "Fix You - Coldplay", "Yesterday - Beatles", "Tears in Heaven - Eric Clapton", "Hallelujah - Jeff Buckley"], query: "campari prosecco" },
+            "PORTO FLIP": { type: "martini", color: "#8e44ad", desc: "Yoğun ve tatlı.", prep: "Hepsini (yumurta sarısı dahil) buzla iyice çalkala.", recipe: ["Porto Şarabı|4.5cl", "Konyak|1.5cl", "Yumurta Sarısı|1 Adet"], playlist: ["My Way - Frank Sinatra", "Sound of Silence - Simon & Garfunkel", "Yesterday - Beatles", "Unchained Melody - Righteous Brothers", "Bridge Over Troubled Water - Simon & Garfunkel"], query: "porto şarabı konyak" },
+            "MANHATTAN": { type: "martini", color: "#c0392b", desc: "New York'un hüzünlü yüzü.", prep: "Viski ve vermutu buzla karıştır (çalkalama), süz.", recipe: ["Çavdar Viski|5cl", "Kırmızı Vermut|2cl", "Angostura|2 Damla"], playlist: ["New York, New York - Frank Sinatra", "Empire State of Mind - Jay-Z", "Piano Man - Billy Joel", "Englishman in New York - Sting", "Streets of Philadelphia - Bruce Springsteen"], query: "viski vermut" },
 
             // SOSYAL
-            "HUGO SPRITZ": { type: "wine", color: "#2ecc71", desc: "Mürver çiçeği ferahlığı.", prep: "Buzlu kadehe likör ve sodayı ekleyin, Prosecco ile tamamlayın.", recipe: ["Prosecco|6cl", "Mürver Çiçeği Likörü|3cl", "Soda|3cl", "Nane|Taze"], playlist: ["Happy - Pharrell Williams", "Can't Stop the Feeling - Justin Timberlake", "Uptown Funk - Bruno Mars", "I Gotta Feeling - Black Eyed Peas", "Dynamite - BTS"], query: "mürver çiçeği likörü" },
-            "TOM COLLINS": { type: "highball", color: "#ecf0f1", desc: "Yetişkin limonatası.", prep: "Cin, limon ve şekeri bardağa dökün, buz ve soda ekleyin.", recipe: ["Cin|5cl", "Limon Suyu|3cl", "Şeker Şurubu|2cl", "Soda|Fulleyin"], playlist: ["Mr. Brightside - The Killers", "Chelsea Dagger - The Fratellis", "Last Nite - The Strokes", "Sex on Fire - Kings of Leon", "Pumped Up Kicks - Foster the People"], query: "cin fiyat" },
-            "FRENCH 75": { type: "wine", color: "#f1c40f", desc: "Kutlama modu.", prep: "Cin, limon ve şekeri çalkalayın, kadehe döküp şampanya ekleyin.", recipe: ["Cin|3cl", "Limon Suyu|1.5cl", "Şeker|1cl", "Şampanya|Fulleyin"], playlist: ["Raise Your Glass - P!nk", "Firework - Katy Perry", "Roar - Katy Perry", "Shake It Off - Taylor Swift", "Single Ladies - Beyonce"], query: "cin şampanya" },
+            "HUGO SPRITZ": { type: "wine", color: "#2ecc71", desc: "Mürver çiçekli, ferah.", prep: "Buzlu kadehe likörü ve sodayı ekle, Prosecco ile tamamla.", recipe: ["Prosecco|6cl", "Mürver Çiçeği Likörü|3cl", "Soda|3cl", "Nane|Taze"], playlist: ["Happy - Pharrell Williams", "Can't Stop the Feeling - Justin Timberlake", "Uptown Funk - Bruno Mars", "I Gotta Feeling - Black Eyed Peas", "Dynamite - BTS"], query: "mürver çiçeği likörü" },
+            "TOM COLLINS": { type: "highball", color: "#ecf0f1", desc: "Yetişkinlere limonata.", prep: "Cin, limon ve şekeri bardağa dök, buz ve soda ekle.", recipe: ["Cin|5cl", "Limon Suyu|3cl", "Şeker Şurubu|2cl", "Soda|Fulleyin"], playlist: ["Mr. Brightside - The Killers", "Chelsea Dagger - The Fratellis", "Last Nite - The Strokes", "Sex on Fire - Kings of Leon", "Pumped Up Kicks - Foster the People"], query: "cin fiyat" },
+            "FRENCH 75": { type: "wine", color: "#f1c40f", desc: "Kutlanacak bir şey varsa.", prep: "Cin, limon ve şekeri çalkala, kadehe dök, şampanya ekle.", recipe: ["Cin|3cl", "Limon Suyu|1.5cl", "Şeker|1cl", "Şampanya|Bardağı doldur"], playlist: ["Raise Your Glass - P!nk", "Firework - Katy Perry", "Roar - Katy Perry", "Shake It Off - Taylor Swift", "Single Ladies - Beyonce"], query: "cin şampanya" },
 
             // ODAKLI
-            "CAMPARI & SODA": { type: "highball", color: "#e74c3c", desc: "Basit, net, şekersiz.", prep: "Campari'yi buzlu bardağa dökün, soda ile tamamlayın.", recipe: ["Campari|6cl", "Soda|Fulleyin"], playlist: ["Take Five - Dave Brubeck", "So What - Miles Davis", "Blue in Green - Miles Davis", "My Favorite Things - John Coltrane", "Autumn Leaves - Cannonball Adderley"], query: "campari fiyat" },
-            "DRY MARTINI": { type: "martini", color: "#bdc3c7", desc: "Saf konsantrasyon.", prep: "Cin ve vermutu buzla karıştırıp süzün. Zeytin ekleyin.", recipe: ["Cin|6cl", "Kuru Vermut|1cl", "Zeytin|1 Adet"], playlist: ["007 Theme", "Goldfinger - Shirley Bassey", "Skyfall - Adele", "Live and Let Die - Paul McCartney", "Nobody Does It Better - Carly Simon"], query: "cin vermut" },
-            "GIBSON": { type: "martini", color: "#bdc3c7", desc: "Martini'nin soğanlı kuzeni.", prep: "Dry Martini gibi yapın, zeytin yerine arpacık soğanı turşusu koyun.", recipe: ["Cin|6cl", "Kuru Vermut|1cl", "Arpacık Soğanı|1 Adet"], playlist: ["The Mentalist Theme", "Sherlock Theme", "X-Files Theme", "Twin Peaks Theme", "Stranger Things Theme"], query: "cin vermut" },
+            "CAMPARI & SODA": { type: "highball", color: "#e74c3c", desc: "Sade, net, şekersiz.", prep: "Campari'yi buzlu bardağa dök, sodayla tamamla.", recipe: ["Campari|6cl", "Soda|Fulleyin"], playlist: ["Take Five - Dave Brubeck", "So What - Miles Davis", "Blue in Green - Miles Davis", "My Favorite Things - John Coltrane", "Autumn Leaves - Cannonball Adderley"], query: "campari fiyat" },
+            "DRY MARTINI": { type: "martini", color: "#bdc3c7", desc: "Duru ve keskin.", prep: "Cin ve vermutu buzla karıştır, süz. Zeytin ekle.", recipe: ["Cin|6cl", "Kuru Vermut|1cl", "Zeytin|1 Adet"], playlist: ["007 Theme", "Goldfinger - Shirley Bassey", "Skyfall - Adele", "Live and Let Die - Paul McCartney", "Nobody Does It Better - Carly Simon"], query: "cin vermut" },
+            "GIBSON": { type: "martini", color: "#bdc3c7", desc: "Martini'nin soğanlı kuzeni.", prep: "Dry Martini gibi yap, zeytin yerine arpacık soğanı turşusu koy.", recipe: ["Cin|6cl", "Kuru Vermut|1cl", "Arpacık Soğanı|1 Adet"], playlist: ["The Mentalist Theme", "Sherlock Theme", "X-Files Theme", "Twin Peaks Theme", "Stranger Things Theme"], query: "cin vermut" },
 
             // ASİ
-            "FERNET & COLA": { type: "highball", color: "#2c3e50", desc: "Arjantin usulü sert karışım.", prep: "Bol buzlu bardağa Fernet dökün, yavaşça kola ekleyin.", recipe: ["Fernet Branca|5cl", "Kola|Fulleyin"], playlist: ["Smells Like Teen Spirit - Nirvana", "Killing in the Name - RATM", "Chop Suey! - SOAD", "Du Hast - Rammstein", "Enter Sandman - Metallica"], query: "fernet branca" },
-            "PENICILLIN": { type: "rocks", color: "#f1c40f", desc: "İsli viski ve zencefilin şifası.", prep: "Malzemeleri çalkalayın, buzlu bardağa süzün. Üste isli viski gezdirin.", recipe: ["Harman Viski|6cl", "Limon|2cl", "Bal-Zencefil Şurubu|2cl", "İsli Viski|Üste dök"], playlist: ["Paint It Black - Rolling Stones", "Sympathy for the Devil - Rolling Stones", "Gimme Shelter - Rolling Stones", "Start Me Up - Rolling Stones", "(I Can't Get No) Satisfaction - Rolling Stones"], query: "viski zencefil" },
-            "DARK 'N STORMY": { type: "highball", color: "#d35400", desc: "Koyu rom ve zencefil gazozu.", prep: "Bardağı buzla doldurun, zencefil gazozu ekleyin, üste koyu romu yüzdürün.", recipe: ["Koyu Rom|6cl", "Zencefil Gazozu|Fulleyin", "Limon|1 Dilim"], playlist: ["Back in Black - AC/DC", "Thunderstruck - AC/DC", "Highway to Hell - AC/DC", "T.N.T. - AC/DC", "You Shook Me All Night Long - AC/DC"], query: "koyu rom ginger beer" },
+            "FERNET & COLA": { type: "highball", color: "#2c3e50", desc: "Arjantin usulü, sert.", prep: "Bol buzlu bardağa Fernet dök, kolayı yavaşça ekle.", recipe: ["Fernet Branca|5cl", "Kola|Fulleyin"], playlist: ["Smells Like Teen Spirit - Nirvana", "Killing in the Name - RATM", "Chop Suey! - SOAD", "Du Hast - Rammstein", "Enter Sandman - Metallica"], query: "fernet branca" },
+            "PENICILLIN": { type: "rocks", color: "#f1c40f", desc: "İsli viski ve zencefil, iyi gelir.", prep: "Malzemeleri çalkala, buzlu bardağa süz. Üstüne isli viski gezdir.", recipe: ["Harman Viski|6cl", "Limon|2cl", "Bal-Zencefil Şurubu|2cl", "İsli Viski|Üstüne gezdir"], playlist: ["Paint It Black - Rolling Stones", "Sympathy for the Devil - Rolling Stones", "Gimme Shelter - Rolling Stones", "Start Me Up - Rolling Stones", "(I Can't Get No) Satisfaction - Rolling Stones"], query: "viski zencefil" },
+            "DARK 'N STORMY": { type: "highball", color: "#d35400", desc: "Koyu rom ve zencefil gazozu.", prep: "Bardağı buzla doldur, zencefil gazozunu ekle, koyu romu üstünde yüzdür.", recipe: ["Koyu Rom|6cl", "Zencefil Gazozu|Bardağı doldur", "Limon|1 Dilim"], playlist: ["Back in Black - AC/DC", "Thunderstruck - AC/DC", "Highway to Hell - AC/DC", "T.N.T. - AC/DC", "You Shook Me All Night Long - AC/DC"], query: "koyu rom ginger beer" },
 
             // ROMANTİK
-            "BELLINI": { type: "wine", color: "#ffcccc", desc: "Venedik şeftali rüyası.", prep: "Şeftali püresini kadehe koyun, üzerine Prosecco ekleyip karıştırın.", recipe: ["Şeftali Püresi|5cl", "Prosecco|10cl"], playlist: ["That's Amore - Dean Martin", "Volare - Dean Martin", "Sway - Dean Martin", "Mambo Italiano - Dean Martin", "On An Evening In Roma - Dean Martin"], query: "prosecco şeftali" },
-            "KIR ROYALE": { type: "wine", color: "#8e44ad", desc: "Zarif frenk üzümü dokunuşu.", prep: "Likörü kadehe dökün, üzerine şampanya ekleyin.", recipe: ["Creme de Cassis|1.5cl", "Şampanya|Fulleyin"], playlist: ["La Vie En Rose - Edith Piaf", "Non, Je Ne Regrette Rien - Edith Piaf", "Milord - Edith Piaf", "Padam Padam - Edith Piaf", "Hymne A L'Amour - Edith Piaf"], query: "creme de cassis" },
-            "ROSE SPRITZ": { type: "wine", color: "#ff9ff3", desc: "Pembe ve çiçeksi.", prep: "Buzlu kadehe roze şarap ve soda ekleyin.", recipe: ["Roze Şarap|9cl", "Soda|3cl", "Gül Şurubu|1cl"], playlist: ["La Vie En Rose - Grace Jones", "I Feel Love - Donna Summer", "Love to Love You Baby - Donna Summer", "Hot Stuff - Donna Summer", "Bad Girls - Donna Summer"], query: "roze şarap" }
+            "BELLINI": { type: "wine", color: "#ffcccc", desc: "Venedik'ten şeftalili bir içki.", prep: "Şeftali püresini kadehe koy, üstüne Prosecco ekle, karıştır.", recipe: ["Şeftali Püresi|5cl", "Prosecco|10cl"], playlist: ["That's Amore - Dean Martin", "Volare - Dean Martin", "Sway - Dean Martin", "Mambo Italiano - Dean Martin", "On An Evening In Roma - Dean Martin"], query: "prosecco şeftali" },
+            "KIR ROYALE": { type: "wine", color: "#8e44ad", desc: "Frenk üzümlü, zarif.", prep: "Likörü kadehe dök, üstüne şampanya ekle.", recipe: ["Creme de Cassis|1.5cl", "Şampanya|Bardağı doldur"], playlist: ["La Vie En Rose - Edith Piaf", "Non, Je Ne Regrette Rien - Edith Piaf", "Milord - Edith Piaf", "Padam Padam - Edith Piaf", "Hymne A L'Amour - Edith Piaf"], query: "creme de cassis" },
+            "ROSE SPRITZ": { type: "wine", color: "#ff9ff3", desc: "Pembe ve çiçek kokulu.", prep: "Buzlu kadehe roze şarap ve soda ekle.", recipe: ["Roze Şarap|9cl", "Soda|3cl", "Gül Şurubu|1cl"], playlist: ["La Vie En Rose - Grace Jones", "I Feel Love - Donna Summer", "Love to Love You Baby - Donna Summer", "Hot Stuff - Donna Summer", "Bad Girls - Donna Summer"], query: "roze şarap" }
         };
 
         // --- MATRİS MANTIĞI (PDF'e GÖRE KARAR AĞACI) ---
@@ -416,7 +416,7 @@
             
             // ADIM 0: MOOD SEÇİMİ
             if (currentStep === 0) {
-                type("Hoş geldin. Bugün ruh halin nasıl?", () => {
+                type("Hoş geldin. Bugün nasılsın?", () => {
                     const moods = Object.keys(matrix);
                     moods.forEach(m => createBtn(m, () => { userChoices.mood = m; currentStep++; renderStep(); }));
                     optArea.style.animation = "fadeIn 0.5s forwards";
@@ -425,7 +425,7 @@
             // ADIM 1: TAT SEÇİMİ (Mood'a göre filtrelenmiş)
             else if (currentStep === 1) {
                 const tastes = Object.keys(matrix[userChoices.mood]);
-                type(`${userChoices.mood} hissediyorsun... Peki damağında ne arıyorsun?`, () => {
+                type(`${userChoices.mood} , anladım. Peki canın nasıl bir tat çekiyor?`, () => {
                     tastes.forEach(t => createBtn(t, () => { userChoices.taste = t; currentStep++; renderStep(); }));
                     optArea.style.animation = "fadeIn 0.5s forwards";
                 });
@@ -433,7 +433,7 @@
             // ADIM 2: SERTLİK SEÇİMİ (Mood ve Tat'a göre filtrelenmiş)
             else if (currentStep === 2) {
                 const intensities = Object.keys(matrix[userChoices.mood][userChoices.taste]);
-                type("Son olarak, sertlik derecesi?", () => {
+                type("Son bir soru: Ne kadar sert olsun?", () => {
                     intensities.forEach(i => createBtn(i, () => { userChoices.intensity = i; calculate(); }));
                     optArea.style.animation = "fadeIn 0.5s forwards";
                 });
@@ -449,7 +449,7 @@
         }
 
         function calculate() {
-            type("Seçimler analiz ediliyor... Karışım hazırlanıyor...", () => {
+            type("Tamam, hazırlıyorum...", () => {
                 optArea.style.display = "none"; setScene('shaker');
                 
                 // Matristen sonucu bul
@@ -525,8 +525,8 @@
             }
 
             document.getElementById('price-btn').href = `https://www.google.com/search?q=${encodeURIComponent(drink.query + " 2026")}`;
-            dialogue.textContent = "Servis edildi. Afiyet olsun.";
-            if (srStatus) srStatus.textContent = `Servis edildi: ${drink._name}. ${drink.desc}`;
+            dialogue.textContent = "Hazır. Afiyet olsun.";
+            if (srStatus) srStatus.textContent = `Hazır: ${drink._name}. ${drink.desc}`;
             saveOrHint({
                 recommendation_title: drink._name,
                 recommendation_summary: drink.desc,
@@ -544,7 +544,7 @@
         // Yukarıdaki calculate fonksiyonunu eziyorum:
         const originalCalculate = calculate;
         calculate = function() {
-             type("Veriler işleniyor... Karışım hazırlanıyor...", () => {
+             type("Tamam, hazırlıyorum...", () => {
                 optArea.style.display = "none"; setScene('shaker');
                 
                 const resultName = matrix[userChoices.mood][userChoices.taste][userChoices.intensity];

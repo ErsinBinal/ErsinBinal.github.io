@@ -144,7 +144,7 @@ test('veri varken sahne CIZILIYOR', () => {
   const scene = viz.show('kaz');
   assert.equal(scene, 'strata');
   assert.equal(figure.hidden, false);
-  assert.match(caption.textContent, /kazi kesiti/);
+  assert.match(caption.textContent, /kazıdan bir kesit/);
   assert.ok(canvas.calls.some(([m]) => m === 'fillRect'), 'canvas a cizilmeli');
   assert.ok(canvas.calls.some(([m]) => m === 'fillText'), 'etiket yazilmali');
 });

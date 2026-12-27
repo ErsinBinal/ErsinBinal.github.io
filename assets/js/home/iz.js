@@ -22,6 +22,21 @@
 
   const IZ_VERSION = 1;
 
+  // Yalniz ekrana basilan karsiliklar. `etken` ve `deger` hash'e girdigi icin
+  // kayitlarda ASCII kalir, yoksa eski #iz= baglantilari dogrulanmaz.
+  const IZ_METNI = Object.freeze({
+    'uzunluk farki': 'uzunluk farkı', esik: 'sınır', sonuc: 'sonuç', degistir: 'değiştir',
+    'tam eslesme': 'birebir aynı', 'komut oneki': 'komut böyle başlıyor', 'kelime oneki': 'bir kelimesi böyle başlıyor',
+    'alias tam eslesme': 'öbür adıyla birebir aynı', 'alias oneki': 'öbür adı böyle başlıyor', 'alias icerir': 'öbür adında geçiyor',
+    'yazim mesafesi': 'yazım farkı', 'bulundugun baglam': 'bulunduğun yer', 'bulundugun oda': 'bulunduğun oda', 'cekirdek komut': 'temel komut',
+    hazir: 'hazır', baglam: 'bu odada', esanlamli: 'öbür adı', duzelt: 'yazım düzeltme'
+  });
+  const izMetni = (value) => {
+    const text = String(value);
+    return IZ_METNI[text] || text.replace(/^hic hesaplanmadi/, 'hiç hesaplanmadı').replace(/^sira (?=\d)/, 'sıra ');
+  };
+  root.izMetni = izMetni;
+
   // navigator.js'teki canli erken cikis. Sergi bunu TAKLIT ETMEK zorunda:
   // aksi halde makinenin ne yaptigi hakkinda yalan soyler.
   const LENGTH_GUARD = 2;
@@ -163,7 +178,7 @@
         matris: null,
         yol: [],
         meta: {
-          algo: 'oneri siralamasi (onek + alias + baglam + cekirdek + yazim mesafesi)',
+          algo: 'öneri sıralaması (başlangıç + öbür adlar + bulunduğun yer + temel komutlar + yazım farkı)',
           kaynak: 'assets/js/home/navigator.js suggest'
         }
       });
@@ -190,9 +205,9 @@
     };
 
     const render = (iz) => {
-      if (!iz) return 'step: iz uretilemedi.';
+      if (!iz) return 'step: gösterecek bir şey çıkmadı.';
       const lines = [
-        `] IZ · ${iz.tur}`,
+        `] ADIM ADIM · ${iz.tur}`,
         `  algo    ${iz.meta.algo}`,
         `  kaynak  ${iz.meta.kaynak}`,
         `  girdi   ${iz.tohum}`,
@@ -201,36 +216,36 @@
 
       if (iz.tur === 'lev-typo') {
         if (iz.budandi) {
-          lines.push('  BUDANDI — makine bu cifti hic hesaplamadi.');
-          iz.kareler[0].why.forEach((part) => lines.push(`    ${part.etken}: ${part.deger}`));
-          lines.push('', `  sonuc: ${iz.sonuc} (hesaplanmadi, esik disi)`);
+          lines.push('  ATLANDI: terminal bu ikisini hiç karşılaştırmadı.');
+          iz.kareler[0].why.forEach((part) => lines.push(`    ${izMetni(part.etken)}: ${izMetni(part.deger)}`));
+          lines.push('', `  sonuç: ${iz.sonuc} (hesaplanmadı, fazla uzak)`);
           return lines.join('\n');
         }
-        lines.push(`  ${iz.kareler.length} hucre hesaplandi. [koseli parantez] geri izleme yolu.`);
+        lines.push(`  ${iz.kareler.length} kutu hesaplandı. [köşeli parantez] doğru yolu gösteriyor.`);
         lines.push('');
         renderMatrix(iz).forEach((line) => lines.push(line));
         lines.push('', '  --- yol ---');
         iz.yol.forEach((node) => {
-          const label = { esit: 'esit (bedava)', degistir: 'degistir', sil: 'sil', ekle: 'ekle' }[node.op] || node.op;
+          const label = { esit: 'aynı (bedava)', degistir: 'değiştir', sil: 'sil', ekle: 'ekle' }[node.op] || node.op;
           lines.push(`    (${node.i},${node.j})  ${label.padEnd(16)} -> ${node.deger}`);
         });
-        lines.push('', `  sonuc: mesafe = ${iz.sonuc}`);
+        lines.push('', `  sonuç: uzaklık = ${iz.sonuc}`);
         return lines.join('\n');
       }
 
       if (iz.tur === 'nav-why') {
         if (!iz.kareler.length) {
-          lines.push('  Bu girdi icin aday uretilmedi.');
+          lines.push('  Bunun için bir öneri çıkmadı.');
           return lines.join('\n');
         }
         iz.kareler.forEach((frame) => {
           lines.push(`  ${frame.i}. ${frame.secilen}   toplam ${frame.delta.deger}`);
           frame.why.forEach((part) => {
             const sign = part.katki >= 0 ? '+' : '';
-            lines.push(`       ${part.etken}: ${part.deger} -> ${sign}${part.katki}`);
+            lines.push(`       ${izMetni(part.etken)}: ${izMetni(part.deger)} -> ${sign}${part.katki}`);
           });
         });
-        lines.push('', `  secilen: ${iz.sonuc}`);
+        lines.push('', `  seçilen: ${iz.sonuc}`);
         return lines.join('\n');
       }
 

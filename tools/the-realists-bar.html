@@ -14,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Realists Bar | Convivium</title>
-    <meta name="description" content="The Realists Bar — pragmatik içecek önerileri.">
+    <meta name="description" content="The Realists Bar: neye ihtiyacın varsa ona göre, alkolsüz ve gerekçeli içecek tarifleri.">
     <meta name="author" content="Ersin Binal">
     <link rel="canonical" href="https://ersinbinal.github.io/tools/the-realists-bar.html">
     <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
     <!-- OpenGraph -->
     <meta property="og:site_name" content="Convivium">
     <meta property="og:title" content="The Realists Bar | Convivium">
-    <meta property="og:description" content="Pragmatik içecek önerileri.">
+    <meta property="og:description" content="Neye ihtiyacın varsa ona göre içecek tarifleri.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ersinbinal.github.io/tools/the-realists-bar.html">
     <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Realists Bar | Convivium">
-    <meta name="twitter:description" content="Pragmatik içecek önerileri.">
+    <meta name="twitter:description" content="Neye ihtiyacın varsa ona göre içecek tarifleri.">
     <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
     <!-- PWA -->
@@ -44,7 +44,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
     <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-    <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="realists-bar" data-item-type="app" data-item-title="The Realists Bar"></script>
+    <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="realists-bar" data-item-type="app" data-item-title="The Realists Bar"></script>
     <style>
         /* --- MİMARİ NOT: CSS DEĞİŞKENLERİ --- */
         /* Renkleri buradan tek hamlede değiştirebilirsin */
@@ -164,20 +164,20 @@
     <header>
         <a class="home-link" href="/">← Convivium</a>
         <h1>THE REALIST'S BAR</h1>
-        <p class="subtitle">Pratik. Lezzetli. Bilimsel. Saçmalık yok.</p>
+        <p class="subtitle">Kolay, lezzetli, neden işe yaradığı belli. Gerisi laf.</p>
     </header>
 
     <div class="filters" id="filterContainer">
         <button type="button" class="active" data-filter="all">Tümü</button>
         <button type="button" data-filter="ekşi">Ekşi & Ferah</button>
         <button type="button" data-filter="baharat">Baharatlı & Keskin</button>
-        <button type="button" data-filter="gövdeli">Buru & Gövdeli</button>
+        <button type="button" data-filter="gövdeli">Buruk & Gövdeli</button>
     </div>
     <p class="sr-only" id="sr-status" aria-live="polite"></p>
     <p class="save-hint" id="save-hint" hidden>Seçimini kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fthe-realists-bar.html">giriş yap</a>.</p>
 
     <main class="menu-grid" id="menuContainer">
-        <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+        <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
         </main>
 
     <script>
@@ -195,7 +195,7 @@
                     { item: "Bal", amount: "1 tk" },
                     { item: "Maden Suyu", amount: "200 ml" }
                 ],
-                why: "Zencefildeki gingerol maddesi beyin fonksiyonlarını uyarır ve kafeinsiz bir uyanıklık sağlar."
+                why: "Zencefildeki gingerol zihni uyarır, kafein almadan uyanık kalmana yardım eder."
             },
             {
                 id: 2,
@@ -208,7 +208,7 @@
                     { item: "Elma Sirkesi", amount: "1 çk" },
                     { item: "Tuz & Karabiber", amount: "Bir tutam" }
                 ],
-                why: "Pancarın toprakımsı tadı, şaraptaki tanen hissini taklit eder. Yemek eşlikçisidir."
+                why: "Pancarın topraksı tadı, şarabın ağızda bıraktığı burukluğu andırır. Yemeğin yanına yakışır."
             },
             {
                 id: 3,
@@ -220,7 +220,7 @@
                     { item: "Tonik", amount: "100 ml" },
                     { item: "Greyfurt Kabuğu", amount: "1 dilim" }
                 ],
-                why: "Kahvenin asiditesi ile toniğin kinin acılığı birbirini dengeler. Kompleks bir tat profilidir."
+                why: "Kahvenin ekşiliği ile toniğin acılığı birbirini dengeler. Ortaya katman katman bir tat çıkar."
             },
              {
                 id: 4,
@@ -233,7 +233,7 @@
                     { item: "Fesleğen", amount: "3 yaprak" },
                     { item: "Tuz", amount: "Çok az" }
                 ],
-                why: "Salatalık ve tuz elektrolit dengesini sağlar, spor sonrası için idealdir."
+                why: "Salatalık ve tuz, terleyince kaybettiğin tuz ve suyu yerine koyar. Spordan sonra iyi gelir."
             }
         ];
 
@@ -266,8 +266,8 @@
                 : recipes.filter(r => r.category === filterType);
 
             if (filteredData.length === 0) {
-                container.innerHTML = '<p style="color:var(--text-muted)">Bu kategoride henüz reçete yok.</p>';
-                if (srStatus) srStatus.textContent = 'Bu kategoride henüz reçete yok.';
+                container.innerHTML = '<p style="color:var(--text-muted)">Burada henüz tarif yok.</p>';
+                if (srStatus) srStatus.textContent = 'Burada henüz tarif yok.';
                 return;
             }
 
@@ -286,12 +286,12 @@
                         ${ingredientsHTML}
                     </ul>
                     <div class="why-it-works">
-                        💡 <strong>Neden Çalışır?</strong><br> ${recipe.why}
+                        💡 <strong>Neden işe yarıyor?</strong><br> ${recipe.why}
                     </div>
                 `;
                 container.appendChild(card);
             });
-            if (srStatus) srStatus.textContent = `${filteredData.length} reçete gösteriliyor.`;
+            if (srStatus) srStatus.textContent = `${filteredData.length} tarif gösteriliyor.`;
         }
 
         // --- EVENT LISTENERS ---

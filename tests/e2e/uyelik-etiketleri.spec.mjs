@@ -5,7 +5,7 @@ test('ana sayfa: uyelik isteyen ogeler etiketli, ilk Oyna girissiz acilir', asyn
   await expect(page.locator('a[href="/account/dashboard.html"] .uyelik-notu')).toContainText('üyelik gerekir');
   await expect(page.locator('.project-row[href="/games/crude-buster.html"] .uyelik-notu')).toContainText('online: üyelik gerekir');
   const ilk = page.locator('.route-link', { hasText: 'Oyna' }).first();
-  await expect(ilk).toContainText('girişsiz');
+  await expect(ilk).toContainText('üyelik gerekmez');
   await page.goto(await ilk.getAttribute('href'));
   await page.waitForLoadState('networkidle');
   expect(page.url()).not.toContain('/account/auth');

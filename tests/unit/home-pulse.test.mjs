@@ -212,9 +212,9 @@ test('yakindaki SEFFAF ciziliyor — HUD satirinda kutu gibi durmasin', () => {
 test('ZIYARET NABZI tek sayi degil SEKIL gosteriyor', () => {
   const k = kod(pulseSource);
   assert.match(k, /enYuksek/, 'gunluk dizi olceklenmeli');
-  assert.match(k, /acikGun/, 'kac gun hareketli oldugu sayilmali');
+  assert.match(k, /acikGun/, 'kac günde ziyaretçi vardı oldugu sayilmali');
   // Etiket "ziyaretci" degil: olculen sey tekil insan degil, olay.
-  assert.match(k, /sayfa açılışı/);
+  assert.match(k, /sayfa açıldı/);
   assert.doesNotMatch(k, /ziyaretçi sayısı|tekil ziyaretçi/);
 });
 

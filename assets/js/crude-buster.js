@@ -51,7 +51,7 @@ window.CrudeBuster = (function () {
   };
   var BOSS_DEF = {
     'brute-boss':  { pal: 'bruteBoss',  name: 'DEV KABADAYI',   hp: 300, speed: 0.55, dmg: 16, scale: 1.7, knockRes: 0.94 },
-    'cyborg-boss': { pal: 'cyborgBoss', name: 'BÜYÜK VADİ SİBORG', hp: 380, speed: 0.7, dmg: 18, scale: 1.7, knockRes: 0.96 }
+    'cyborg-boss': { pal: 'cyborgBoss', name: 'BIG VALLEY SİBORGU', hp: 380, speed: 0.7, dmg: 18, scale: 1.7, knockRes: 0.96 }
   };
 
   var OBJECT_DEF = {
@@ -67,7 +67,7 @@ window.CrudeBuster = (function () {
   // Sahne betikleri (veri-güdümlü). cam = segmentin kilitlendiği camX.
   var STAGES = [
     {
-      key: 'ruined-streets', name: 'BÖLÜM 1 — HARABE SOKAKLAR', bg: 'ruins',
+      key: 'ruined-streets', name: 'BÖLÜM 1 — YIKIK SOKAKLAR', bg: 'ruins',
       segments: [
         { cam: 0,    spawns: [{ kind: 'punk', n: 2 }], props: [{ t: 'barrel', x: 300 }, { t: 'rock', x: 210 }] },
         { cam: 360,  spawns: [{ kind: 'punk', n: 2 }, { kind: 'knife', n: 1 }], props: [{ t: 'sign', x: 620 }, { t: 'tire', x: 700 }] },
@@ -77,7 +77,7 @@ window.CrudeBuster = (function () {
       end: 1080
     },
     {
-      key: 'subway', name: 'BÖLÜM 2 — METRO KANALLARI', bg: 'subway',
+      key: 'subway', name: 'BÖLÜM 2 — METRO TÜNELLERİ', bg: 'subway',
       segments: [
         { cam: 0,    spawns: [{ kind: 'knife', n: 2 }], props: [{ t: 'barrel', x: 260 }] },
         { cam: 360,  spawns: [{ kind: 'punk', n: 1 }, { kind: 'brute', n: 1 }], props: [{ t: 'rock', x: 560 }, { t: 'rock', x: 640 }] },
@@ -1639,7 +1639,7 @@ window.CrudeBuster = (function () {
     if (p2 && d.hp2) { d.hp2.style.width = clamp(p2.hp / p2.hpMax * 100, 0, 100) + '%'; d.hud2.style.visibility = 'visible'; }
     else if (d.hud2) d.hud2.style.visibility = 'hidden';
     if (d.lives2) d.lives2.textContent = p2 ? ('♥×' + Math.max(0, p2.lives)) : '';
-    if (d.score) d.score.textContent = 'SKOR ' + (world.score[0] + world.score[1]);
+    if (d.score) d.score.textContent = 'PUAN ' + (world.score[0] + world.score[1]);
     if (d.stagelabel) d.stagelabel.textContent = world.stageLabel || '';
     if (world.boss && world.boss.state !== 'dead') {
       d.bossHud.classList.remove('hidden');
@@ -1652,7 +1652,7 @@ window.CrudeBuster = (function () {
       var msg = '';
       for (var i = 0; i < world.players.length; i++) {
         var p = world.players[i];
-        if (p && p.outOfPlay && p.continueT > 0) msg += p.name + ': DEVAM için SALDIR (' + Math.ceil(p.continueT) + ') ';
+        if (p && p.outOfPlay && p.continueT > 0) msg += p.name + ': DEVAM ETMEK İÇİN VUR (' + Math.ceil(p.continueT) + ') ';
       }
       d.continueMsg.textContent = msg;
     }
@@ -1838,7 +1838,7 @@ window.CrudeBuster = (function () {
     saveRun(total, stageReached);
     var d = G.dom;
     if (d.overTitle) d.overTitle.textContent = win ? 'BIG VALLEY DÜŞTÜ!' : 'OYUN BİTTİ';
-    if (d.overCopy) d.overCopy.textContent = (win ? 'Big Apple temizlendi. ' : '') + 'Toplam skor ' + total + ' · Bölüm ' + stageReached;
+    if (d.overCopy) d.overCopy.textContent = (win ? 'Şehir temizlendi. ' : '') + 'Toplam puan ' + total + ' · Bölüm ' + stageReached;
     showOverlay('over');
     renderLeaderboard();
   }
@@ -1858,7 +1858,7 @@ window.CrudeBuster = (function () {
     var myScore = world.score[0] + world.score[1];
     function draw(rows) {
       box.textContent = '';
-      if (!rows || !rows.length) { var e = document.createElement('div'); e.textContent = 'Henüz skor yok.'; box.appendChild(e); return; }
+      if (!rows || !rows.length) { var e = document.createElement('div'); e.textContent = 'Henüz puan yok.'; box.appendChild(e); return; }
       rows.forEach(function (r, i) {
         var row = document.createElement('div');
         var who = document.createElement('span'); who.textContent = (i + 1) + '. ' + String(r.initials || '???').toUpperCase().slice(0, 6);
@@ -1930,7 +1930,7 @@ window.CrudeBuster = (function () {
       if (t === 'start') { if (!G.running) { G.running = true; G.over = false; hideOverlays(); startLoop(); } }
       else if (t === 'pause') { G.paused = true; showOverlay('pause'); }
       else if (t === 'resume') { G.paused = false; showOverlay('none'); }
-      else if (t === 'gameover' || t === 'win') { G.running = false; G.over = true; var d = G.dom; if (d.overTitle) d.overTitle.textContent = t === 'win' ? 'BIG VALLEY DÜŞTÜ!' : 'OYUN BİTTİ'; if (d.overCopy) d.overCopy.textContent = 'Skor ' + (world.score[0] + world.score[1]); saveRun(world.score[0] + world.score[1], world.stageIndex + 1); showOverlay('over'); renderLeaderboard(); }
+      else if (t === 'gameover' || t === 'win') { G.running = false; G.over = true; var d = G.dom; if (d.overTitle) d.overTitle.textContent = t === 'win' ? 'BIG VALLEY DÜŞTÜ!' : 'OYUN BİTTİ'; if (d.overCopy) d.overCopy.textContent = 'Puan ' + (world.score[0] + world.score[1]); saveRun(world.score[0] + world.score[1], world.stageIndex + 1); showOverlay('over'); renderLeaderboard(); }
       else if (t === 'stageclear') { showOverlay('stageclear'); }
     }
     if (t === 'sync-request' && G.mode === 'host' && G.net && G.running && world && world.players.length) {
@@ -1943,11 +1943,11 @@ window.CrudeBuster = (function () {
   function onNetState(st) {
     var d = G.dom;
     if (!st) return;
-    if (st.status === 'waiting') { setNetStatus('Oda kuruldu. Partner bekleniyor…', ''); }
-    else if (st.status === 'joined') { setNetStatus('Odaya katıldın. Ev sahibi başlatınca oyun açılır…', 'ok'); }
-    else if (st.status === 'ready') { setNetStatus('Partner hazır ✓', 'ok'); if (d.hostStartBtn && G.net && G.net.isHost()) d.hostStartBtn.disabled = false; if (d.netDot) d.netDot.classList.add('on'); }
-    else if (st.status === 'opponent-left') { setNetStatus('Partner ayrıldı. Bekleniyor…', 'err'); if (d.netDot) d.netDot.classList.remove('on'); if (G.running && !G.over) togglePause(true); }
-    else if (st.status === 'error') { setNetStatus(st.message || 'Bağlantı hatası.', 'err'); }
+    if (st.status === 'waiting') { setNetStatus('Oda kuruldu. Arkadaşını bekliyoruz…', ''); }
+    else if (st.status === 'joined') { setNetStatus('Odaya girdin. Odayı kuran başlatınca oyun açılacak…', 'ok'); }
+    else if (st.status === 'ready') { setNetStatus('Arkadaşın hazır ✓', 'ok'); if (d.hostStartBtn && G.net && G.net.isHost()) d.hostStartBtn.disabled = false; if (d.netDot) d.netDot.classList.add('on'); }
+    else if (st.status === 'opponent-left') { setNetStatus('Arkadaşın ayrıldı. Yeniden gelmesini bekliyoruz…', 'err'); if (d.netDot) d.netDot.classList.remove('on'); if (G.running && !G.over) togglePause(true); }
+    else if (st.status === 'error') { setNetStatus(st.message || 'Bağlanılamadı.', 'err'); }
     else if (st.status === 'closed') { setNetStatus('Bağlantı kapandı.', ''); }
   }
   function onNetPresence(info) {
@@ -1990,17 +1990,17 @@ window.CrudeBuster = (function () {
     if (d.modeOnline) d.modeOnline.addEventListener('click', function () { audio.init(); if (d.onlineBox) d.onlineBox.classList.remove('hidden'); });
 
     if (d.hostBtn) d.hostBtn.addEventListener('click', function () {
-      if (!window.ConviviumBackend || !window.ConviviumBackend.isConfigured()) { setNetStatus('Supabase yapılandırılmadı.', 'err'); return; }
-      G.net = makeNet(); if (!G.net) { setNetStatus('Realtime kullanılamıyor.', 'err'); return; }
+      if (!window.ConviviumBackend || !window.ConviviumBackend.isConfigured()) { setNetStatus('İnternetten oyun şu an açılamıyor.', 'err'); return; }
+      G.net = makeNet(); if (!G.net) { setNetStatus('İnternetten oyun şu an açılamıyor.', 'err'); return; }
       var code = G.net.host(G.selfName, G.presetHostCode || null);
       G.presetHostCode = null;
-      if (code) { if (d.codeShow) d.codeShow.textContent = code; G.mode = 'host'; setNetStatus('Oda kuruldu. Kodu partnerine ilet.', ''); }
+      if (code) { if (d.codeShow) d.codeShow.textContent = code; G.mode = 'host'; setNetStatus('Oda kuruldu. Kodu arkadaşına gönder.', ''); }
     });
     if (d.joinBtn) d.joinBtn.addEventListener('click', function () {
       var code = (d.codeInput ? d.codeInput.value : '').trim().toUpperCase();
-      if (code.length < 4) { setNetStatus('Geçerli bir kod gir.', 'err'); return; }
-      if (!window.ConviviumBackend || !window.ConviviumBackend.isConfigured()) { setNetStatus('Supabase yapılandırılmadı.', 'err'); return; }
-      G.net = makeNet(); if (!G.net) { setNetStatus('Realtime kullanılamıyor.', 'err'); return; }
+      if (code.length < 4) { setNetStatus('Bu kod geçerli değil, bir daha bak.', 'err'); return; }
+      if (!window.ConviviumBackend || !window.ConviviumBackend.isConfigured()) { setNetStatus('İnternetten oyun şu an açılamıyor.', 'err'); return; }
+      G.net = makeNet(); if (!G.net) { setNetStatus('İnternetten oyun şu an açılamıyor.', 'err'); return; }
       G.net.join(code, G.selfName);
       G.mode = 'guest';
       // guest world hazırla, snap bekle

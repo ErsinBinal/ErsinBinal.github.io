@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Crude Buster | Convivium</title>
-  <meta name="description" content="Harabe Big Apple'da iki kaslı kahraman E.Binal ve De.Binal: her şeyi kaldır, fırlat, co-op temizle. İki giriş yapmış kullanıcıyla online co-op beat 'em up.">
+  <meta name="description" content="Yıkık bir New York'ta iki kaslı kahraman. Eline geçen her şeyi kaldır, fırlat. Tek başına ya da iki kişi oynanır.">
   <meta name="author" content="Ersin Binal">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ersinbinal.github.io/games/crude-buster.html">
@@ -25,7 +25,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Crude Buster | Convivium">
-  <meta property="og:description" content="İki kaslı kahraman, harabe Big Apple'ı co-op temizler. Online 2 kişilik beat 'em up.">
+  <meta property="og:description" content="Yıkık bir New York'ta iki kaslı kahraman. Tek başına, aynı klavyede ya da internetten iki kişi oynanır.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/games/crude-buster.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Crude Buster | Convivium">
-  <meta name="twitter:description" content="İki kaslı kahraman, harabe Big Apple'ı co-op temizler. Online 2 kişilik beat 'em up.">
+  <meta name="twitter:description" content="Yıkık bir New York'ta iki kaslı kahraman. Tek başına, aynı klavyede ya da internetten iki kişi oynanır.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <!-- PWA -->
@@ -45,7 +45,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="crude-buster" data-item-type="game" data-item-title="Crude Buster"></script>
+  <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="crude-buster" data-item-type="game" data-item-title="Crude Buster"></script>
   <link rel="stylesheet" href="/assets/css/crude-buster.css?v=2">
   <style>
     .cb-card a { color: var(--cb-gold); }
@@ -57,7 +57,7 @@
   </style>
 </head>
 <body>
-  <noscript><p style="padding:24px;text-align:center;color:#ffce4a">Bu oyun JavaScript gerektirir.</p></noscript>
+  <noscript><p style="padding:24px;text-align:center;color:#ffce4a">Bu oyun için JavaScript gerekiyor.</p></noscript>
   <main id="cb-shell" aria-label="Crude Buster oyun alanı">
     <canvas id="cb-canvas" width="480" height="270" aria-label="Crude Buster oyun alanı" role="img"></canvas>
 
@@ -69,7 +69,7 @@
         <div class="cb-lives" id="cb-lives1">♥×3</div>
       </div>
       <div class="cb-center-hud">
-        <div class="cb-score" id="cb-score">SKOR 0</div>
+        <div class="cb-score" id="cb-score">PUAN 0</div>
         <div class="cb-stagelabel" id="cb-stagelabel"></div>
       </div>
       <div class="cb-player-hud right" id="cb-hud2" style="visibility:hidden">
@@ -98,7 +98,7 @@
       <div class="cb-abtns">
         <button class="cb-abtn" data-btn="attack" type="button">YUM</button>
         <button class="cb-abtn" data-btn="jump" type="button">ZIP</button>
-        <button class="cb-abtn" data-btn="action" type="button">KAP/AT</button>
+        <button class="cb-abtn" data-btn="action" type="button">TUT/AT</button>
         <button class="cb-abtn" data-btn="special" type="button">ÖZEL</button>
         <button class="cb-abtn" data-btn="team" type="button">TAKIM</button>
       </div>
@@ -108,19 +108,19 @@
     <div id="cb-ov-lobby" class="cb-overlay">
       <div class="cb-card">
         <h1>Crude Buster<span class="sub">BIG APPLE 2010</span></h1>
-        <p>Nükleer sonrası harabe New York. <span class="cb-tag">E.Binal</span> ve
-        <span class="cb-tag blue">De.Binal</span>, <strong>Big Valley</strong> çetesini temizler.
-        Düşmanları, arabaları, direkleri — <strong>her şeyi kaldır ve fırlat</strong>. Hatta partnerini.</p>
+        <p>Nükleer savaştan sonra, yıkık New York. <span class="cb-tag">E.Binal</span> ve
+        <span class="cb-tag blue">De.Binal</span>, <strong>Big Valley</strong> çetesini sokaklardan temizliyor.
+        Düşman, araba, direk: <strong>eline ne geçerse kaldır, fırlat</strong>. Arkadaşını bile.</p>
 
         <div class="cb-modes">
           <button class="cb-mode" id="cb-mode-solo" type="button">
-            <span class="ico">👤</span><span><b>SOLO</b><span>Tek başına, E.Binal</span></span>
+            <span class="ico">👤</span><span><b>TEK KİŞİ</b><span>E.Binal'le tek başına</span></span>
           </button>
           <button class="cb-mode" id="cb-mode-local" type="button">
-            <span class="ico">🎮</span><span><b>YEREL CO-OP</b><span>Aynı klavyede 2 oyuncu</span></span>
+            <span class="ico">🎮</span><span><b>AYNI KLAVYEDE İKİ KİŞİ</b><span>Biriniz WASD, biriniz oklar</span></span>
           </button>
           <button class="cb-mode" id="cb-mode-online" type="button">
-            <span class="ico">🌐</span><span><b>ONLINE CO-OP</b><span>İki giriş yapmış kullanıcı</span></span>
+            <span class="ico">🌐</span><span><b>İNTERNETTEN İKİ KİŞİ</b><span>İkinizin de giriş yapması gerekir</span></span>
           </button>
         </div>
 
@@ -131,7 +131,7 @@
             <span class="cb-code" id="cb-code-show">-----</span>
             <button class="cb-btn small" id="cb-host-start" type="button" disabled>BAŞLAT</button>
           </div>
-          <p class="cb-hint">Kodu partnerine ilet; o "KATIL"a girsin. Partner bağlanınca BAŞLAT açılır.</p>
+          <p class="cb-hint">Kodu arkadaşına gönder, "KATIL" yazan yere girsin. O bağlanınca BAŞLAT açılır.</p>
           <div class="cb-btnrow">
             <input class="cb-code-input" id="cb-code-input" maxlength="5" placeholder="KOD" aria-label="Oda kodu" autocomplete="off" spellcheck="false">
             <button class="cb-btn small" id="cb-join-btn" type="button">KATIL</button>
@@ -142,11 +142,11 @@
         <p class="cb-hint">
           <b>E.Binal (P1):</b> <span class="cb-keys">WASD</span> hareket ·
           <span class="cb-keys">J</span> yumruk · <span class="cb-keys">K</span> zıpla ·
-          <span class="cb-keys">L</span> kap/at · <span class="cb-keys">U</span> özel ·
+          <span class="cb-keys">L</span> tut/at · <span class="cb-keys">U</span> özel ·
           <span class="cb-keys">I</span> takım atışı<br>
-          <b>De.Binal (yerel P2):</b> <span class="cb-keys">Oklar</span> ·
+          <b>De.Binal (aynı klavyede ikinci oyuncu):</b> <span class="cb-keys">Oklar</span> ·
           <span class="cb-keys">Num1</span> yumruk · <span class="cb-keys">Num2</span> zıpla ·
-          <span class="cb-keys">Num3</span> kap/at · <span class="cb-keys">Num0</span> özel ·
+          <span class="cb-keys">Num3</span> tut/at · <span class="cb-keys">Num0</span> özel ·
           <span class="cb-keys">Num.</span> takım<br>
           Duraklat: <span class="cb-keys">P</span>
         </p>
@@ -160,7 +160,7 @@
         <p>Sokaklar bekliyor.</p>
         <div class="cb-btnrow">
           <button class="cb-btn" id="cb-resume" type="button">Devam</button>
-          <button class="cb-btn ghost" id="cb-pause-lobby" type="button">Lobi</button>
+          <button class="cb-btn ghost" id="cb-pause-lobby" type="button">Menüye Dön</button>
         </div>
       </div>
     </div>
@@ -168,8 +168,8 @@
     <!-- BÖLÜM TEMİZLENDİ -->
     <div id="cb-ov-stage" class="cb-overlay hidden">
       <div class="cb-card">
-        <h2>Bölüm Temizlendi</h2>
-        <p>Big Valley geriliyor. Sıradaki bölge seni bekliyor.</p>
+        <h2>Bölüm Bitti</h2>
+        <p>Big Valley geri çekiliyor. Sıradaki bölge seni bekliyor.</p>
         <div class="cb-btnrow"><button class="cb-btn" id="cb-stage-next" type="button">Devam Et</button></div>
       </div>
     </div>
@@ -181,16 +181,16 @@
         <p id="cb-over-copy"></p>
         <div class="cb-lb" id="cb-lb"></div>
         <div class="cb-btnrow">
-          <button class="cb-btn" id="cb-again" type="button">Tekrar</button>
-          <button class="cb-btn ghost" id="cb-over-lobby" type="button">Lobi</button>
+          <button class="cb-btn" id="cb-again" type="button">Yeniden Oyna</button>
+          <button class="cb-btn ghost" id="cb-over-lobby" type="button">Menüye Dön</button>
         </div>
-        <p class="cb-hint" id="cb-save-hint" aria-live="polite">Skor Convivium tablosuna kaydedildi (giriş yapan her oyuncu kendi kaydını tutar).</p>
+        <p class="cb-hint" id="cb-save-hint" aria-live="polite">Puan Convivium'a kaydedildi. Giriş yapan her oyuncunun puanı kendi hesabına yazılır.</p>
       </div>
     </div>
   </main>
 
-  <script src="/assets/js/crude-buster-net.js?v=2"></script>
-  <script src="/assets/js/crude-buster.js?v=12"></script>
+  <script src="/assets/js/crude-buster-net.js?v=3"></script>
+  <script src="/assets/js/crude-buster.js?v=13"></script>
   <script>
     (function () {
       'use strict';
@@ -203,11 +203,11 @@
       }
       function markGuest() {
         var hint = document.getElementById('cb-save-hint');
-        if (hint) hint.replaceChildren(loginLink('Skoru kaydetmek için giriş yap'));
+        if (hint) hint.replaceChildren(loginLink('Puanını kaydetmek için giriş yap'));
         // Online co-op iki giris yapmis kullaniciyla calisir.
         var note = document.getElementById('cb-online-login');
         if (note) {
-          note.replaceChildren(loginLink('Online co-op için giriş yap'));
+          note.replaceChildren(loginLink('İnternetten oynamak için giriş yap'));
           note.hidden = false;
         }
         ['cb-host-btn', 'cb-join-btn', 'cb-host-start', 'cb-code-input'].forEach(function (id) {

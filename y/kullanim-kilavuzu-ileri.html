@@ -13,23 +13,23 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk | Convivium</title>
-  <meta name="description" content="Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.">
+  <title>Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve terminal | Convivium</title>
+  <meta name="description" content="Terminaldeki odalar, /home&#39;daki dosyaların, /net ağ bulmacası ve terminalin diğer özellikleri.">
   <link rel="canonical" href="https://ersinbinal.github.io/y/kullanim-kilavuzu-ileri.html">
   <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
 
   <meta property="og:site_name" content="Convivium">
-  <meta property="og:title" content="Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk">
-  <meta property="og:description" content="Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.">
+  <meta property="og:title" content="Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve terminal">
+  <meta property="og:description" content="Terminaldeki odalar, /home&#39;daki dosyaların, /net ağ bulmacası ve terminalin diğer özellikleri.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ersinbinal.github.io/y/kullanim-kilavuzu-ileri.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk">
-  <meta name="twitter:description" content="Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.">
+  <meta name="twitter:title" content="Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve terminal">
+  <meta name="twitter:description" content="Terminaldeki odalar, /home&#39;daki dosyaların, /net ağ bulmacası ve terminalin diğer özellikleri.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <meta name="theme-color" content="#00ff00">
@@ -40,10 +40,10 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="yazi-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <div class="site yazi-site">
-    <nav class="yazi-nav" aria-label="Site navigasyonu">
+    <nav class="yazi-nav" aria-label="Sayfalar">
       <a href="/" class="btn">&#8592; Ana Sayfa</a>
       <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
     </nav>
@@ -52,91 +52,91 @@
       <article class="yazi" data-tur="kilavuz">
         <header class="yazi-baslik">
           <p class="yazi-ust">KILAVUZ &middot; 29 Ağustos 2026 &middot; 2 dk okuma</p>
-          <h1>Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk</h1>
+          <h1>Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve terminal</h1>
         </header>
         
         <div class="yazi-govde">
 <!-- GOVDE:BASLANGIC -->
-<h2>Sanal dünya</h2>
-        <p><code>cd</code> ile gezdiğin şey sayfa değil, terminalin kendi dünyası. Kökte
-        <code>ls</code> yapınca görünenler:</p>
+<h2>Terminalin odaları</h2>
+        <p><code>cd</code> yazınca sayfalar arasında değil, terminalin kendi odaları arasında gezersin. En başta
+        <code>ls</code> yazınca şunları görürsün:</p>
         <pre><code>/routes    home · map · archive · notes · open dossier
 /lab       run logic · run signal · run ash · pipe · outrun
 /notes     quote · note · ritual · manifest · clues
 /system    whoami · uptime · version · memory · ps
-/vault     mühürlü — açman gerekiyor
+/vault     kilitli, açman gerekiyor
 /home      SENİN dosyaların</code></pre>
-        <p>Kök listede görünmeyen odalar da var: <code>/core</code> ve <code>/atlas</code>
-        mühürlü, <code>/ruins</code> ve <code>/net</code> ise çalışma anında bağlanır.
-        <code>cd ruins</code> ve <code>cd net</code> çalışır.</p>
-        <p>Odalarda şu döngü işler: <code>look</code> &rarr; <code>examine &lt;nesne&gt;</code>
+        <p>Bu listede görünmeyen odalar da var. <code>/core</code> ve <code>/atlas</code>
+        kilitli. <code>/ruins</code> ve <code>/net</code> listede yazmaz ama
+        <code>cd ruins</code> ve <code>cd net</code> yazınca açılır.</p>
+        <p>Odalarda sırayla şunları yaparsın: <code>look</code> &rarr; <code>examine &lt;nesne&gt;</code>
         &rarr; <code>take &lt;nesne&gt;</code> &rarr; <code>inventory</code> &rarr;
-        <code>use &lt;nesne&gt; on &lt;hedef&gt;</code> &rarr; <code>unlock &lt;esik&gt;</code>.</p>
+        <code>use &lt;nesne&gt; on &lt;hedef&gt;</code> &rarr; <code>unlock &lt;oda&gt;</code>.</p>
 
-        <h2><code>/home</code> — gerçek bir dosya sistemi</h2>
-        <p>En fazla 24 dosya, dosya adı 32 karakter, içerik 4000 karakter. Hepsi tarayıcında
-        saklanır.</p>
+        <h2><code>/home</code>: kendi dosyaların</h2>
+        <p>En fazla 24 dosya açabilirsin. Dosya adı 32, içindeki yazı 4000 karakteri geçemez. Hepsi
+        tarayıcında saklanır.</p>
         <pre><code>touch notlar.txt
 echo "bir şey" &gt; notlar.txt
 echo "ekleme" &gt;&gt; notlar.txt
 cat notlar.txt
 rm notlar.txt</code></pre>
 
-        <h2><code>/net</code> — ağ keşif bulmacası</h2>
-        <p><code>cd net</code> ile girilir. Çevredeki cihazları tarar, şifreli olanları
-        ipuçlarıyla açar, uykudakileri uyandırırsın.</p>
+        <h2><code>/net</code>: ağ bulmacası</h2>
+        <p><code>cd net</code> yazıp girersin. Çevredeki cihazları tarar, şifreli olanların şifresini
+        ipuçlarından bulur, uykudakileri uyandırırsın.</p>
         <table class="command-table">
           <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>nmap</code></td><td>Çevredeki cihazları tarar</td></tr>
+            <tr><td><code>nmap</code></td><td>Çevredeki cihazları gösterir</td></tr>
             <tr><td><code>connect &lt;ip&gt;</code></td><td>Cihaza bağlanır</td></tr>
-            <tr><td><code>pass &lt;deneme&gt;</code></td><td>Şifre dener</td></tr>
-            <tr><td><code>hint</code></td><td>O düğümün ipucu</td></tr>
-            <tr><td><code>wake &lt;mac&gt;</code></td><td>Kapalı cihazı uyandırır</td></tr>
+            <tr><td><code>pass &lt;şifre&gt;</code></td><td>Bulduğun şifreyi dener</td></tr>
+            <tr><td><code>hint</code></td><td>Cihazın ipucunu verir</td></tr>
+            <tr><td><code>wake &lt;mac&gt;</code></td><td>Uykudaki cihazı uyandırır</td></tr>
             <tr><td><code>download &lt;dosya&gt;</code></td><td>Kasadaki ödülü indirir</td></tr>
-            <tr><td><code>disconnect</code></td><td>Cihazdan çıkar</td></tr>
+            <tr><td><code>disconnect</code></td><td>Cihazdan çıkarır</td></tr>
           </tbody>
         </table>
-        <p>Bağlıyken <code>ls</code>, <code>cd</code> ve <code>cat</code> <strong>cihazın</strong>
-        dosyalarını gösterir, senin <code>/home</code>'unu değil.</p>
-        <p>Cihazların açık olması rastgele değil: zaman penceresine göre hesaplanır. Yani her
-        tarama farklı görünür ama adildir; kasa her zaman kapalı başlar ve yalnız
+        <p>Bir cihaza bağlıyken <code>ls</code>, <code>cd</code> ve <code>cat</code> <strong>o cihazın</strong>
+        dosyalarını gösterir, senin <code>/home</code>'undakileri değil.</p>
+        <p>Hangi cihazların açık olduğu rastgele değil, saate göre hesaplanıyor. O yüzden her
+        taramada farklı bir liste görebilirsin. Kasa ise hep kapalı başlar, yalnızca
         <code>wake</code> ile açılır.</p>
 
-        <h2>Kabuk özellikleri</h2>
-        <p>Bu gerçek bir kabuk. <code>shell</code> kılavuzu verir.</p>
-        <pre><code>help | grep oyun          boru hattı
+        <h2>Terminalin diğer özellikleri</h2>
+        <p>Komutları birbirine bağlayabilir, çıktıyı dosyaya yazabilirsin. Hepsini görmek için <code>shell</code> yaz.</p>
+        <pre><code>help | grep oyun          bir komutun çıktısını diğerine ver
 fortune | cowsay
 
-echo "not" &gt; dosya.txt    yönlendirme
-echo "ek" &gt;&gt; dosya.txt
+echo "not" &gt; dosya.txt    çıktıyı dosyaya yaz
+echo "ek" &gt;&gt; dosya.txt    dosyanın sonuna ekle
 
-export AD=deger           değişken
+export AD=değer           bir değeri adıyla sakla
 echo $AD
 env
 unset AD
 
-history                   numaralı geçmiş
-!42                       42 numaralı komutu tekrar çalıştır
+history                   yazdığın komutlar, numaralı
+!42                       42 numaralı komutu yeniden çalıştır
 
-alias ll look             kişisel kısayol
+alias ll look             kendi kısayolun
 unalias ll</code></pre>
-        <p>Tanımladığın kişisel alias, sitenin kendi takma adlarıyla çakışsa bile
-        <code>Enter</code>'da <strong>seninki</strong> önce çalışır.</p>
+        <p>Kendi kısayolun sitenin takma adlarından biriyle aynı olursa <code>Enter</code>'a
+        basınca <strong>seninki</strong> çalışır.</p>
 
         <h2>Klavye kısayolları</h2>
-        <pre><code>?  veya Ctrl+K   komut kabuğunu aç
+        <pre><code>?  ya da Ctrl+K  terminali aç
 Esc              kapat
-Tab              aktif öneriyi tamamla
-↑ / ↓            komut geçmişi (öneri açıkken: öneri seç)
+Tab              seçili öneriyi yaz
+↑ / ↓            önceki komutların (öneri açıkken: öneri seç)
 
 Terminal kapalıyken sayfa kısayolları:
 D dossier · L logic · T signal · B ash · F flow · M map · N notes · A access</code></pre>
 
-        <h2>Terminal içi oyunlar</h2>
-        <p><code>pipe</code> reaktör soğutma, <code>outrun</code> sürüş oyunu,
-        <code>screen saver</code> ortak ekran koruyucu. Bu üçü açıkken öneri listesi devre
-        dışı kalır ki oyun kontrolleriyle karışmasın.</p>
+        <h2>Terminaldeki oyunlar</h2>
+        <p><code>pipe</code> reaktörü soğuttuğun bir boru oyunu, <code>outrun</code> bir araba oyunu,
+        <code>screen saver</code> da herkesin aynı anda gördüğü ekran koruyucu. Üçü de açıkken öneriler
+        çıkmaz ki oyun tuşlarıyla karışmasın.</p>
 <!-- GOVDE:BITIS -->
         </div>
         
@@ -155,8 +155,8 @@ D dossier · L logic · T signal · B ash · F flow · M map · N notes · A acc
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk",
-  "description": "Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.",
+  "headline": "Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve terminal",
+  "description": "Terminaldeki odalar, /home'daki dosyaların, /net ağ bulmacası ve terminalin diğer özellikleri.",
   "url": "https://ersinbinal.github.io/y/kullanim-kilavuzu-ileri.html",
   "datePublished": "2026-08-29",
   "author": {

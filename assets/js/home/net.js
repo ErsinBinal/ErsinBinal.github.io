@@ -35,16 +35,16 @@
       kind: 'altyapi', alwaysOn: true, onlineChance: 100,
       tree: {
         'README.txt': [
-          'CONVIVIUM RELAY // dugum 00 -- agin omurgasi.',
-          'Ag: 10.13.0.0/16. nmap ile tara, connect <ip> ile bagla.',
-          'Kilitli dugumler var; sifreler baska dugumlerin notlarinda saklı.',
-          'Zincirin ucu: kamera dugumu (CAM-BALKON, 10.13.0.7).',
-          'Yanit vermeyen bir kasa da var: 10.13.13.66 (odul icerde, kilitli).'
+          'CONVIVIUM RELAY // bütün ağ buradan geçiyor.',
+          'Ağ: 10.13.0.0/16. nmap yazıp tara, connect <ip> yazıp bağlan.',
+          'Bazı cihazlar kilitli. Şifreleri başka cihazlardaki notlarda yazıyor.',
+          'Zincirin ilk halkası kamera (CAM-BALKON, 10.13.0.7).',
+          'Hiç cevap vermeyen bir kasa da var: 10.13.13.66 (ödül içinde, kilitli).'
         ].join('\n'),
         'relay.log': [
-          '[00:00] role acildi, tasiyici stabil',
-          '[--:--] not: GSM-TEL dugumu uykuda; biri onu uyandirmaya calisiyor',
-          '[--:--] uyari: bu satiri okuyan biri fazla merakli.'
+          '[00:00] bağlantı kuruldu, hat sağlam',
+          '[--:--] not: GSM-TEL uykuda, biri onu uyandırmaya çalışıyor',
+          '[--:--] uyarı: bunu okuyan biri fazla meraklı.'
         ].join('\n')
       }
     },
@@ -54,15 +54,15 @@
       tree: {
         notlar: {
           'gunluk.txt': [
-            'gunluk // aura',
-            'kamera dugumunun (CAM-BALKON) sifresini unuttum ama ipucu birak(t)im:',
-            '  "Log: altin deger" -- matematikteki o meshur oran. ~1.6, noktasiz yaz.',
-            'her gece ayni ruyayi goruyoruz galiba: dream. kapisi acik olan: /ruins.'
+            'günlük // aura',
+            'kameranın (CAM-BALKON) şifresini unuttum ama kendime bir ipucu bıraktım:',
+            '  "altın değer" -- matematikteki o meşhur oran. ~1,6, noktasız yaz.',
+            'galiba her gece aynı rüyayı görüyoruz: dream. kapısı açık olan: /ruins.'
           ].join('\n'),
-          'aklima-gelenler.txt': 'sinyal susunca da devam ediyor.\nsessizlik de bir frekans.'
+          'aklima-gelenler.txt': 'ses kesilince de devam ediyor.\nsessizlik de duyuluyor.'
         },
         bos: {},
-        'imza.txt': 'AURA-NODE burada. gecerken selam birak: chat.'
+        'imza.txt': 'AURA-NODE burada. geçerken bir selam ver: chat.'
       }
     },
     {
@@ -70,17 +70,17 @@
       kind: 'kiosk', alwaysOn: false, onlineChance: 62,
       tree: {
         'foto.jpg': [
-          '[ foto: eski bir crt terminal, karanlik oda ]',
+          '[ fotoğraf: karanlık bir odada eski bir terminal ]',
           '   .----------------.',
           '   |  > _           |',
           '   |________________|',
-          'altyazi: "ilk giris: 03.07" -- bir dogum gunu? kim, bilinmiyor.',
-          '(not: bazi dugumlerin PIN\'i bir dogum tarihidir -> 0307)'
+          'altında yazıyor: "ilk giriş: 03.07" -- bir doğum günü mü? kimin, bilinmiyor.',
+          '(not: bazı cihazların şifresi bir doğum günüdür -> 0307)'
         ].join('\n'),
         'ziyaretci-defteri.txt': [
-          'ZIYARETCI DEFTERI (herkese acik kiosk)',
-          '- buradan gecen herkes bir iz birakir; sifre yok, gizli de yok',
-          '- daha derini icin dugumleri taramaya ve kirmaya devam et'
+          'ZİYARETÇİ DEFTERİ (herkes yazabilir)',
+          '- buradan geçen herkes bir iz bırakıyor. şifre yok, gizli bir şey de yok',
+          '- devamını merak ediyorsan ağı taramayı sürdür'
         ].join('\n')
       }
     },
@@ -90,19 +90,19 @@
       kind: 'kamera', alwaysOn: true, onlineChance: 100,
       auth: {
         password: '1618',
-        hint: 'Log: "altin deger". Matematikte altin oran ~1.618 -> noktasiz: 1618.',
-        hint2: 'Altin oran ilk dort hane, nokta yok. (1-6-1-8)'
+        hint: '"Altın değer" altın orandır: ~1.618. Noktasız yaz: 1618.',
+        hint2: 'Altın oranın ilk dört rakamı, nokta yok. (1-6-1-8)'
       },
       tree: {
         'goruntu.jpg': [
-          '[ kamera: bos balkon, gece; sag altta 03:07 saati ]',
-          '(hareket yok. sadece bir kayit donuyor.)'
+          '[ kamera: boş balkon, gece. sağ altta saat 03:07 ]',
+          '(kıpırdayan yok, aynı kayıt dönüp duruyor.)'
         ].join('\n'),
         'gsm.txt': [
-          'ag notu // kamera',
-          'NAS-EV (10.13.0.11) sifresi: rakamlar 3-ten 7-ye ardisik.',
-          '  yani: 3,4,5,6,7 -> tek dizi.',
-          'ayrica: uykuda bir telefon dugumu var (GSM-TEL). onu NAS uyandiriyor.'
+          'ağ notu // kamera',
+          'NAS-EV (10.13.0.11) şifresi: 3\'ten 7\'ye kadar olan rakamlar, sırayla.',
+          '  yani: 3,4,5,6,7 -> bitişik.',
+          'bir de uykuda bir telefon var (GSM-TEL). nasıl uyanacağı NAS\'ta yazıyor.'
         ].join('\n')
       }
     },
@@ -111,26 +111,26 @@
       kind: 'depolama', alwaysOn: true, onlineChance: 100,
       auth: {
         password: '34567',
-        hint: 'CAM-BALKON notu: "3-ten 7-ye ardisik rakamlar".',
-        hint2: 'Ardisik: 3,4,5,6,7 -> bosluksuz yaz: 34567.'
+        hint: 'CAM-BALKON\'daki not: "3\'ten 7\'ye kadar olan rakamlar, sırayla".',
+        hint2: 'Sırayla 3,4,5,6,7. Boşluk bırakmadan yaz: 34567.'
       },
       tree: {
         'hesaplar.xlsx': [
           '+-----------------------------------------------+',
-          '| HESAPLAR.xlsx (salt-okunur gorunum)           |',
+          '| HESAPLAR.xlsx (yalnızca okunur)               |',
           '+----------------+---------------+--------------+',
-          '| dugum          | erisim        | not          |',
+          '| cihaz          | durum         | not          |',
           '+----------------+---------------+--------------+',
-          '| CAM-BALKON     | acildi        | 1618         |',
-          '| NAS-EV         | buradasin     | 34567        |',
-          '| GSM-TEL        | UYKUDA        | once uyandir |',
-          '| ???-KASA       | kilitli       | Faz 3        |',
+          '| CAM-BALKON     | açıldı        | 1618         |',
+          '| NAS-EV         | buradasın     | 34567        |',
+          '| GSM-TEL        | UYKUDA        | önce uyandır |',
+          '| ???-KASA       | kilitli       | en sona      |',
           '+----------------+---------------+--------------+'
         ].join('\n'),
         'oku-beni.txt': [
-          'GSM-TEL dugumu uykuda (offline).',
-          'Uyandirmak icin Wake-on-LAN: wake 5A:0F:13:07:07',
-          'Uyaninca sifresi bir DOGUM tarihi PIN\'i (kioskta gordun: 03.07 -> 0307).'
+          'GSM-TEL uykuda (offline).',
+          'Uyandırmak için: wake 5A:0F:13:07:07',
+          'Uyanınca şifresi bir DOĞUM günü (kioskta gördün: 03.07 -> 0307).'
         ].join('\n')
       }
     },
@@ -139,19 +139,19 @@
       kind: 'telefon', alwaysOn: false, onlineChance: 0, wakeable: true,
       auth: {
         password: '0307',
-        hint: 'Bir DOGUM tarihi PIN. Kiosk fotosundaki tarih: 03.07 -> 0307.',
-        hint2: '03 Temmuz -> gun+ay: 0307.'
+        hint: 'Şifre bir DOĞUM günü. Kiosktaki fotoğrafta yazan tarih: 03.07 -> 0307.',
+        hint2: '3 Temmuz -> önce gün, sonra ay: 0307.'
       },
       tree: {
         'mesajlar.txt': [
-          'GSM-TEL // acildi',
-          'Zincirin sonu yaklasti: 1618 -> 34567 -> uyandir -> 0307.',
+          'GSM-TEL // açıldı',
+          'Sona yaklaştın: 1618 -> 34567 -> uyandır -> 0307.',
           '',
-          'SON DUGUM: gizli kasa 10.13.13.66. O da uykuda.',
-          '  uyandir -> wake C0:FF:EE:13:66',
-          '  son sifre -> ilk iki anahtarin TOPLAMI: 1618 + 0307 = ?',
+          'SON CİHAZ: gizli kasa 10.13.13.66. O da uykuda.',
+          '  uyandır -> wake C0:FF:EE:13:66',
+          '  son şifre -> bulduğun iki şifrenin TOPLAMI: 1618 + 0307 = ?',
           '',
-          'Kasadaki odul: indirilebilir hologram ekran koruyucular.'
+          'Kasadaki ödül: indirebileceğin hologram ekran koruyucular.'
         ].join('\n')
       }
     },
@@ -161,7 +161,7 @@
       kind: 'kasa', alwaysOn: false, onlineChance: 0, wakeable: true, hidden: true,
       auth: {
         password: '1925',
-        hint: 'Ilk iki anahtarin toplami: 1618 + 0307.',
+        hint: 'Bulduğun iki şifreyi topla: 1618 + 0307.',
         hint2: '1618 + 0307 = 1925.'
       },
       downloads: {
@@ -171,29 +171,29 @@
       },
       tree: {
         'TEBRIKLER.txt': [
-          '>>> HOLO-KASA ACILDI <<<',
-          'Zinciri bastan sona cozdun. Iyi is, gezgin.',
-          'Odul: /paylasim/ekran-koruyucu/ altinda indirilebilir hologramlar.',
-          'Her biri tam-ekran donen bir yesil hologram; Windows ve Mac\'te calisir.'
+          '>>> HOLO-KASA AÇILDI <<<',
+          'Zinciri baştan sona çözdün. Eline sağlık, gezgin.',
+          'Ödülün: /paylasim/ekran-koruyucu/ içindeki hologramları indirebilirsin.',
+          'Her biri tam ekranda dönen yeşil bir hologram. Windows\'ta da Mac\'te de çalışıyor.'
         ].join('\n'),
         paylasim: {
           'ekran-koruyucu': {
             'README.txt': [
-              'HOLOGRAM EKRAN KORUYUCULAR (bagimsiz HTML, offline calisir)',
+              'HOLOGRAM EKRAN KORUYUCULAR (HTML dosyası, internetsiz de çalışır)',
               '',
-              'Indir:  download <dosya>',
-              '  ornek: download holo-saver-terminal.html',
+              'İndir:  download <dosya>',
+              '  örnek: download holo-saver-terminal.html',
               '',
-              'Kullan: indirilen .html dosyasina cift tikla -> tikla (tam ekran).',
-              '  Windows: F11 de tam ekran yapar. Mac: yesil dugme / Ctrl+Cmd+F.',
-              '  Cikis: Esc.',
+              'Kullan: indirdiğin .html dosyasına çift tıkla, sonra ekrana tıkla (tam ekran olur).',
+              '  Windows: F11 de tam ekran yapar. Mac: yeşil düğme ya da Ctrl+Cmd+F.',
+              '  Çıkış: Esc.',
               '',
-              'Not: gercek .scr/.saver yerine bu HTML kullanilir -- her yerde acilir,',
-              'guvenlidir ve internet gerektirmez.'
+              'Not: bunlar gerçek .scr/.saver dosyası değil, HTML. Her yerde açılır,',
+              'güvenlidir, internet istemez.'
             ].join('\n'),
-            'holo-saver-terminal.html': 'Kapanmayan Terminal hologrami (donen). Indir: download holo-saver-terminal.html',
-            'holo-saver-gameboy.html': 'Avuc konsolu hologrami (donen). Indir: download holo-saver-gameboy.html',
-            'holo-saver-drone.html': 'Atil drone hologrami (donen). Indir: download holo-saver-drone.html'
+            'holo-saver-terminal.html': 'Kapanmayan Terminal hologramı, döner. İndir: download holo-saver-terminal.html',
+            'holo-saver-gameboy.html': 'El konsolu hologramı, döner. İndir: download holo-saver-gameboy.html',
+            'holo-saver-drone.html': 'Sahipsiz drone hologramı, döner. İndir: download holo-saver-drone.html'
           }
         }
       }
@@ -239,12 +239,12 @@
       for (let i = 1; i <= 288; i += 1) {
         if (isOnline(dev, b - i)) {
           const dk = i * 10;
-          if (dk < 60) return dk + ' dk once';
+          if (dk < 60) return dk + ' dk önce';
           const sa = Math.floor(dk / 60);
-          return sa < 24 ? sa + ' sa once' : Math.floor(sa / 24) + ' gun once';
+          return sa < 24 ? sa + ' sa önce' : Math.floor(sa / 24) + ' gün önce';
         }
       }
-      return 'bir sure once';
+      return 'bir süre önce';
     };
 
     const decoys = () => {
@@ -274,7 +274,7 @@
     const nodeAt = (path) => path.reduce((n, seg) => (n && typeof n[seg] === 'object' ? n[seg] : null), connected ? connected.tree : null);
     const promptPath = () => '/' + cwd.join('/');
 
-    const enter = (d) => { connected = d; pending = null; attempts = 0; cwd = []; return [`▸ baglanildi: ${d.host} (${d.ip})`, `] net:${d.host}$ ls`, ls('')].join('\n'); };
+    const enter = (d) => { connected = d; pending = null; attempts = 0; cwd = []; return [`▸ bağlandın: ${d.host} (${d.ip})`, `] net:${d.host}$ ls`, ls('')].join('\n'); };
 
     const scan = () => {
       const b = bucket();
@@ -284,39 +284,39 @@
         const durum = on ? '● ONLINE ' : '○ OFFLINE';
         const son = on ? '—' : lastSeen(d);
         const lock = (d.auth && !hiddenUncracked) ? (progress.cracked.has(d.id) ? ' [+]' : ' [!]') : '';
-        const tag = d.decoy ? '(gezgin)' : hiddenUncracked ? '(???)' : '(dugum)';
+        const tag = d.decoy ? '(gezgin)' : hiddenUncracked ? '(???)' : '(cihaz)';
         const wake = (!on && !d.decoy) ? '  [wake]' : '';
         return `  ${d.ip.padEnd(12)} ${(shownHost(d) + lock).padEnd(16)} ${durum}  ${son.padEnd(11)} ${tag}${wake}`;
       });
       const online = allDevices().filter((d) => isOnline(d, b)).length;
       return [
-        `  convivium agi taraniyor 10.13.0.0/16 ........ ${allDevices().length} dugum (${online} online)`,
-        '', '  IP           HOST             DURUM     SON GORULME', ...rows, '',
-        '  [!] sifreli · [+] kirildi · baglan: connect <ip> · uyandir: wake <mac> · sifre: pass <deneme>'
+        `  convivium ağı taranıyor 10.13.0.0/16 ........ ${allDevices().length} cihaz (${online} online)`,
+        '', '  IP           HOST             DURUM     SON GÖRÜLME', ...rows, '',
+        '  [!] şifreli · [+] çözdün · bağlan: connect <ip> · uyandır: wake <mac> · şifre: pass <şifre>'
       ].join('\n');
     };
 
     const connect = (ipRaw) => {
       const ip = String(ipRaw || '').trim();
-      if (!ip) return 'connect: kullanim: connect <ip>   (once nmap)';
+      if (!ip) return 'connect: şöyle yaz: connect <ip>   (önce nmap)';
       const d = findByIp(ip);
-      if (!d) return `connect: ${ip} agda gorunmuyor. once: nmap`;
+      if (!d) return `connect: ${ip} ağda görünmüyor. önce nmap yaz`;
       const host = shownHost(d);
       if (!isOnline(d)) {
-        if (d.wakeable) return `connect: ${host} (${ip}) OFFLINE -- uykuda.${d.hidden ? ' MAC\'ini bir dugumun notunda bulman gerek.' : ` uyandir: wake ${d.mac}`}`;
-        return `connect: ${host} (${ip}) OFFLINE -- son gorulme ${lastSeen(d)}.`;
+        if (d.wakeable) return `connect: ${host} (${ip}) OFFLINE -- uykuda.${d.hidden ? ' MAC adresini cihazlardaki notlardan birinde bulacaksın.' : ` uyandır: wake ${d.mac}`}`;
+        return `connect: ${host} (${ip}) OFFLINE -- son görülme ${lastSeen(d)}.`;
       }
-      if (d.decoy) return `connect: ${host} (${ip}) -- baglanti reddedildi, acik port yok. (canli gezgin)`;
+      if (d.decoy) return `connect: ${host} (${ip}) -- bağlanamadın, açık kapısı yok. (şu an sitede olan bir gezgin)`;
       if (!d.auth || progress.cracked.has(d.id)) return enter(d);
       // kilitli, henuz kirilmamis -> kimlik bekle
       pending = d; attempts = 0;
-      return [`connect: ${host} (${ip}) -- KIMLIK DOGRULAMA GEREKLI`, `  ipucu: ${d.auth.hint}`, '  dene: pass <deneme>   ·   ipucu: hint'].join('\n');
+      return [`connect: ${host} (${ip}) -- ŞİFRE İSTİYOR`, `  ipucu: ${d.auth.hint}`, '  dene: pass <şifre>   ·   ipucu: hint'].join('\n');
     };
 
     const pass = (attemptRaw) => {
-      if (!pending) return 'pass: once kilitli bir dugume connect ol.';
+      if (!pending) return 'pass: önce kilitli bir cihaza bağlan (connect).';
       const attempt = String(attemptRaw || '').trim();
-      if (!attempt) return `pass: kullanim: pass <deneme>   (${pending.host})`;
+      if (!attempt) return `pass: şöyle yaz: pass <şifre>   (${pending.host})`;
       if (normPass(attempt) === normPass(pending.auth.password)) {
         progress.cracked.add(pending.id); saveProgress();
         const d = pending;
@@ -324,95 +324,95 @@
       }
       attempts += 1;
       const extra = attempts >= 2 ? `\n  ipucu (2): ${pending.auth.hint2 || pending.auth.hint}` : '';
-      return `  X ACCESS DENIED (${pending.host}). yanlis deneme: ${attempts}.${extra}\n  tekrar: pass <deneme>  ·  ipucu: hint`;
+      return `  X ACCESS DENIED (${pending.host}). yanlış deneme: ${attempts}.${extra}\n  tekrar: pass <şifre>  ·  ipucu: hint`;
     };
 
     const wake = (macRaw) => {
       const mac = String(macRaw || '').trim();
-      if (!mac) return 'wake: kullanim: wake <mac>   (offline dugumu Wake-on-LAN ile uyandir)';
+      if (!mac) return 'wake: şöyle yaz: wake <mac>   (uykudaki cihazı uyandırır)';
       const d = findByMac(mac);
-      if (!d) return `wake: ${mac} agda bir dugume karsilik gelmiyor. (MAC\'i bir dugumun notunda ara)`;
-      if (d.vaultLocked || d.decoy) return `wake: ${d.host} bu sekilde uyandirilamaz.`;
-      if (isOnline(d)) return `wake: ${d.host} zaten online.`;
-      if (!d.wakeable) return `wake: ${d.host} WoL\'a yanit vermiyor.`;
+      if (!d) return `wake: ${mac} bu ağda yok. (MAC adresini cihazlardaki notlarda ara)`;
+      if (d.vaultLocked || d.decoy) return `wake: ${d.host} bu yolla uyandırılamıyor.`;
+      if (isOnline(d)) return `wake: ${d.host} zaten açık.`;
+      if (!d.wakeable) return `wake: ${d.host} cevap vermiyor.`;
       progress.woken.add(d.id); saveProgress();
-      return `  ▸ WoL paketi gonderildi -> ${d.host} (${d.ip}) UYANDI. artik online. (connect ${d.ip})`;
+      return `  ▸ uyandırma sinyali gönderildi -> ${d.host} (${d.ip}) UYANDI. artık açık. (connect ${d.ip})`;
     };
 
     const hint = () => {
       if (!pending) return null;   // net baglami yok -> normal ipucu komutu calissin
       const h = attempts >= 2 && pending.auth.hint2 ? pending.auth.hint2 : pending.auth.hint;
-      return `ipucu (${pending.host}): ${h}\n  dene: pass <deneme>`;
+      return `ipucu (${pending.host}): ${h}\n  dene: pass <şifre>`;
     };
 
     const disconnect = () => {
-      if (!connected && !pending) return 'disconnect: zaten bagli degilsin. (net odasindasin)';
+      if (!connected && !pending) return 'disconnect: zaten bir cihaza bağlı değilsin. (net odasındasın)';
       const h = (connected || pending).host; connected = null; pending = null; attempts = 0; cwd = [];
-      return `▸ ${h} baglantisi kapatildi. net odasina donuldu. (nmap)`;
+      return `▸ ${h} bağlantısı kapandı, net odasına döndün. (nmap)`;
     };
 
     const isConnected = () => connected !== null;
     const pendingAuth = () => pending !== null;
 
     const ls = () => {
-      if (!connected) return 'ls: bir cihaza bagli degilsin. (nmap / connect <ip>)';
-      const dir = nodeAt(cwd); if (!dir) return 'ls: dizin yok.';
+      if (!connected) return 'ls: bir cihaza bağlı değilsin. (nmap / connect <ip>)';
+      const dir = nodeAt(cwd); if (!dir) return 'ls: böyle bir klasör yok.';
       const keys = Object.keys(dir);
-      if (!keys.length) return `] net:${connected.host}:${promptPath()}$  (bos klasor · geri: cd /)`;
+      if (!keys.length) return `] net:${connected.host}:${promptPath()}$  (boş klasör · geri: cd /)`;
       const listed = keys.map((k) => (typeof dir[k] === 'object' ? k + '/' : k)).join('   ');
       const hint = [
         keys.some((k) => typeof dir[k] === 'string') ? 'oku: cat <dosya>' : '',
-        keys.some((k) => typeof dir[k] === 'object') ? 'gir: cd <klasor>' : ''
+        keys.some((k) => typeof dir[k] === 'object') ? 'gir: cd <klasör>' : ''
       ].filter(Boolean).join(' · ');
       return `] net:${connected.host}:${promptPath()}$\n  ${listed}${hint ? `\n  (${hint})` : ''}`;
     };
     const cd = (targetRaw) => {
-      if (!connected) return 'cd: bir cihaza bagli degilsin.';
+      if (!connected) return 'cd: bir cihaza bağlı değilsin.';
       const target = String(targetRaw || '').trim();
-      if (target === '' || target === '/' || target === '~' || target === '..' || norm(target) === '') { cwd = []; return `] net:${connected.host}:/$  (kok)`; }
+      if (target === '' || target === '/' || target === '~' || target === '..' || norm(target) === '') { cwd = []; return `] net:${connected.host}:/$  (en üst)`; }
       const dir = nodeAt(cwd); const key = findKey(dir, target);
       if (key && typeof dir[key] === 'object') { cwd = [...cwd, key]; return `] net:${connected.host}:${promptPath()}$`; }
-      if (key && typeof dir[key] === 'string') return `cd: ${key} bir dosya, klasor degil. (cat ${key})`;
+      if (key && typeof dir[key] === 'string') return `cd: ${key} bir dosya, klasör değil. (cat ${key})`;
       return `cd: ${target} yok. (ls ile bak)`;
     };
     const cat = (targetRaw) => {
-      if (!connected) return 'cat: bir cihaza bagli degilsin.';
+      if (!connected) return 'cat: bir cihaza bağlı değilsin.';
       const target = String(targetRaw || '').trim();
-      if (!target) return 'cat: kullanim: cat <dosya>';
+      if (!target) return 'cat: şöyle yaz: cat <dosya>';
       const dir = nodeAt(cwd); const key = findKey(dir, target); const v = key ? dir[key] : undefined;
       if (typeof v === 'string') return v;
-      if (typeof v === 'object') return `cat: ${key} bir klasor. (cd ${key})`;
-      return `cat: ${target} bulunamadi. (ls ile bak)`;
+      if (typeof v === 'object') return `cat: ${key} bir klasör. (cd ${key})`;
+      return `cat: ${target} bulunamadı. (ls ile bak)`;
     };
 
     const download = (fileRaw) => {
-      if (!connected) return 'download: bir cihaza bagli degilsin.';
-      if (!connected.downloads) return 'download: bu cihazda indirilecek bir sey yok.';
+      if (!connected) return 'download: bir cihaza bağlı değilsin.';
+      if (!connected.downloads) return 'download: bu cihazda indirilecek bir şey yok.';
       const file = String(fileRaw || '').trim();
-      if (!file) return `download: kullanim: download <dosya>   (ls: /paylasim/ekran-koruyucu)`;
+      if (!file) return `download: şöyle yaz: download <dosya>   (ls: /paylasim/ekran-koruyucu)`;
       const key = Object.keys(connected.downloads).find((k) => norm(k) === norm(file));
       if (!key) return `download: ${file} yok. (ls ile bak)`;
       dl(connected.downloads[key], key);
-      return `  ▸ indiriliyor: ${key}\n  Ac: cift tikla -> ekranda tikla (tam ekran). Cikis: Esc. (Windows + Mac)`;
+      return `  ▸ indiriliyor: ${key}\n  Açmak için çift tıkla, sonra ekrana tıkla (tam ekran). Çıkış: Esc. (Windows + Mac)`;
     };
 
     const status = () => (connected
-      ? `net: ${connected.host} (${connected.ip}) bagli, konum ${promptPath()}`
-      : pending ? `net: ${pending.host} kimlik bekliyor (pass <deneme>)` : 'net: bagli degil. nmap ile dugumleri gor.');
+      ? `net: ${connected.host} (${connected.ip}) bağlısın, bulunduğun yer ${promptPath()}`
+      : pending ? `net: ${pending.host} şifre bekliyor (pass <şifre>)` : 'net: bir cihaza bağlı değilsin. nmap yazıp cihazlara bak.');
 
     const roomExtension = Object.freeze({
-      path: '/net', title: 'Sinyal Agi',
+      path: '/net', title: 'Sinyal Ağı',
       room: {
         look: [
-          'Sinyal Agi. Convivium dugum agi 10.13.0.0/16 -- gezginler ve altyapi.',
-          'Tara: nmap. Baglan: connect <ip>. Kilitli dugum: pass <deneme> (ipucu: hint).',
-          'Uyuyan dugum: wake <mac>. Bir kasa gizli (odul Faz 3\'te).'
+          'Convivium\'un ağındasın (10.13.0.0/16). Burada gezginler ve sitenin cihazları var.',
+          'Tara: nmap. Bağlan: connect <ip>. Kilitliyse: pass <şifre> (ipucu: hint).',
+          'Uyuyanı uyandır: wake <mac>. Bir yerde gizli bir kasa var.'
         ].join(' '),
         objects: {
-          tarama: 'Cevredeki cihazlari listeler (online/offline/kilit). Yaz: nmap',
-          dugum: 'Online dugume baglan: connect <ip>. Sifreliyse: pass <deneme>',
-          kilit: 'Sifreler baska dugumlerin notlarinda. Ilk halka: CAM-BALKON (Log: altin deger).',
-          kasa: 'Gizli kasa 10.13.13.66. Zinciri coz, uyandir ve ac -> odul: indirilebilir hologram ekran koruyucular (download).'
+          tarama: 'Çevredeki cihazları gösterir (açık, kapalı, kilitli). Yaz: nmap',
+          dugum: 'Açık bir cihaza bağlan: connect <ip>. Şifreliyse: pass <şifre>',
+          kilit: 'Şifreler başka cihazlardaki notlarda. İlk halka: CAM-BALKON (ipucu: altın değer).',
+          kasa: 'Gizli kasa: 10.13.13.66. Zinciri çöz, uyandır, aç. Ödülü indirebileceğin hologram ekran koruyucular (download).'
         },
         navigation: ['nmap', 'connect <ip>', 'pass <deneme>', 'wake <mac>', 'cd /']
       }
@@ -421,13 +421,13 @@
       path: '/net', files: ['README'],
       documents: {
         README: [
-          'SINYAL AGI // /net -- Convivium dugum agi 10.13.0.0/16', '',
-          '  nmap          cevredeki cihazlari tara',
-          '  connect <ip>  bir dugume baglan',
-          '  pass <deneme> kilitli dugumun sifresini dene (ipucu: hint)',
-          '  wake <mac>    uyuyan dugumu Wake-on-LAN ile uyandir',
-          '  ls / cat / cd bagli cihazin dosyalarinda gez  ·  disconnect: cik', '',
-          'Ilk halka: CAM-BALKON (10.13.0.7). Ipucu bir notta: "Log: altin deger".'
+          'SİNYAL AĞI // /net -- Convivium ağı 10.13.0.0/16', '',
+          '  nmap          çevredeki cihazları tara',
+          '  connect <ip>  bir cihaza bağlan',
+          '  pass <şifre>  kilitli cihazın şifresini dene (ipucu: hint)',
+          '  wake <mac>    uyuyan cihazı uyandır',
+          '  ls / cat / cd bağlandığın cihazın dosyalarında gez  ·  disconnect: çık', '',
+          'İlk halka: CAM-BALKON (10.13.0.7). İpucu bir notta: "altın değer".'
         ].join('\n')
       }
     });

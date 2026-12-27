@@ -1,7 +1,7 @@
 {
   "name": "Convivium - Ersin Binal",
   "short_name": "Convivium",
-  "description": "Ersin Binal'in kişisel sitesi - araştırmalar, makaleler, oyunlar ve deneysel projeler.",
+  "description": "Ersin Binal'in kişisel sitesi: yazılar, oyunlar, araçlar ve denemeler.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

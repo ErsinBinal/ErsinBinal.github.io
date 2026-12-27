@@ -41,7 +41,7 @@
     chip.id = 'sw-update-chip';
     chip.setAttribute('role', 'status');
     chip.innerHTML =
-      '<span>yeni sürüm hazır</span>' +
+      '<span>sitenin yeni sürümü hazır</span>' +
       '<button type="button" class="sw-chip-go">yenile</button>' +
       '<button type="button" class="sw-chip-x" aria-label="kapat">×</button>';
     chip.querySelector('.sw-chip-go').addEventListener('click', () => {

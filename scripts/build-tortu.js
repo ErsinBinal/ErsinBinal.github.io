@@ -45,8 +45,8 @@ const CATEGORIES = Object.freeze(['kabuk', 'oyun', 'arac', 'govde', 'altyapi', '
 
 // Kategori -> jeolojik ad. Era adi bu tablodan deterministik uretilir.
 const CATEGORY_LABEL = Object.freeze({
-  kabuk: 'Kabuk', oyun: 'Oyun', arac: 'Atolye', govde: 'Govde',
-  altyapi: 'Zemin', varlik: 'Dokum', belge: 'Kayit', test: 'Kapi'
+  kabuk: 'Kabuk', oyun: 'Oyun', arac: 'Atölye', govde: 'Gövde',
+  altyapi: 'Zemin', varlik: 'Döküm', belge: 'Kayıt', test: 'Kapı'
 });
 
 function classifyPath(file) {
@@ -267,10 +267,10 @@ function nameEras(segments, globalShare) {
     })).sort((left, right) => right.lift - left.lift);
 
     const top = lift[0];
-    let label = `${CATEGORY_LABEL[top.key]} Katmani`;
+    let label = `${CATEGORY_LABEL[top.key]} Katmanı`;
     const seen = (used.get(label) || 0) + 1;
     used.set(label, seen);
-    if (seen > 1) label = `${CATEGORY_LABEL[top.key]} Katmani ${'I'.repeat(seen)}`;
+    if (seen > 1) label = `${CATEGORY_LABEL[top.key]} Katmanı ${'I'.repeat(seen)}`;
 
     return {
       ...segment,
@@ -396,7 +396,7 @@ function louvain(nodeCount, edges) {
 function nameVein(files) {
   const dirs = files.map((file) => {
     const parts = file.split('/');
-    return parts.length > 1 ? parts.slice(0, -1).join('/') : 'kok dizin';
+    return parts.length > 1 ? parts.slice(0, -1).join('/') : 'kök dizin';
   });
   const counts = new Map();
   dirs.forEach((dir) => counts.set(dir, (counts.get(dir) || 0) + 1));
@@ -413,7 +413,7 @@ function nameVein(files) {
   const topCat = [...catCounts.entries()].sort(
     (left, right) => right[1] - left[1] || left[0].localeCompare(right[0])
   )[0][0];
-  return `${CATEGORY_LABEL[topCat]} damari`;
+  return `${CATEGORY_LABEL[topCat]} damarı`;
 }
 
 function computeVeins(commits, bedrock) {

@@ -47,7 +47,7 @@ test('guide registry preserves command order, labels and aliases', () => {
     Array.from(home.guideCommandRegistry, (entry) => entry.command),
     expectedCommands
   );
-  assert.equal(digest, 'd1190a9825c3de23e5c07bd9929059d7aa18a5b5d23433c11cff9b1218055701');
+  assert.equal(digest, '861b53669144b955565582d7ea01f63538c222cddcf6168695ada96fa5a7da69');
 });
 
 test('guide factory preserves help callbacks, brief kinds and article routes', () => {

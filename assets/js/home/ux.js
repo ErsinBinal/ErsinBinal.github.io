@@ -19,7 +19,7 @@
       const unlocked = gate.classList.contains('is-unlocked');
       const open = gate.classList.contains('is-open');
       const sealed = gate.dataset.access === 'ritual' && !unlocked;
-      button.textContent = sealed ? 'Mührü dene' : open ? 'Yan rotaları kapat' : 'Yan rotaları aç';
+      button.textContent = sealed ? 'Kapıyı dene' : open ? 'Diğer bağlantıları kapat' : 'Diğer bağlantıları aç';
       button.setAttribute('aria-expanded', String(open));
       if (unlocked) {
         gate.querySelectorAll('.sealed-content').forEach((content) => {
@@ -65,7 +65,7 @@
       commandLaunch?.setAttribute('aria-expanded', String(open));
       mobileCommandButton?.setAttribute('aria-expanded', String(open));
       if (commandStatus) commandStatus.textContent = open
-        ? 'Terminal açık ve komut almaya hazır.'
+        ? 'Terminal açık, komutunu yazabilirsin.'
         : 'Terminal kapalı.';
     };
 

@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kullanım Kılavuzu 1 — Terminale başlangıç | Convivium</title>
-  <meta name="description" content="Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.">
+  <meta name="description" content="Terminal nasıl açılır, başlarken hangi beş komut yeter, öneriler nasıl çıkar.">
   <link rel="canonical" href="https://ersinbinal.github.io/y/kullanim-kilavuzu-baslangic.html">
   <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
   <meta name="robots" content="index, follow">
@@ -22,14 +22,14 @@
 
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Kullanım Kılavuzu 1 — Terminale başlangıç">
-  <meta property="og:description" content="Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.">
+  <meta property="og:description" content="Terminal nasıl açılır, başlarken hangi beş komut yeter, öneriler nasıl çıkar.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ersinbinal.github.io/y/kullanim-kilavuzu-baslangic.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kullanım Kılavuzu 1 — Terminale başlangıç">
-  <meta name="twitter:description" content="Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.">
+  <meta name="twitter:description" content="Terminal nasıl açılır, başlarken hangi beş komut yeter, öneriler nasıl çıkar.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <meta name="theme-color" content="#00ff00">
@@ -40,10 +40,10 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="yazi-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <div class="site yazi-site">
-    <nav class="yazi-nav" aria-label="Site navigasyonu">
+    <nav class="yazi-nav" aria-label="Sayfalar">
       <a href="/" class="btn">&#8592; Ana Sayfa</a>
       <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
     </nav>
@@ -57,54 +57,54 @@
         
         <div class="yazi-govde">
 <!-- GOVDE:BASLANGIC -->
-<p>Convivium'un ana yüzeyi bir menü değil, bir <strong>komut satırı</strong>. Bu kılavuz onu
-        sıfırdan anlatır. Hiçbir şey ezberlemen gerekmiyor; ilk beş komut yeterli.</p>
+<p>Convivium'da menülere hiç dokunmadan, <strong>terminale komut yazarak</strong> da gezebilirsin. Bu kılavuz
+        baştan başlıyor. Ezberlemen gereken bir şey yok, ilk beş komut yeter.</p>
 
-        <h2>Terminali açmak</h2>
-        <p>Ana sayfadaki yeşil <code>CMD Terminal</code> düğmesi. Alternatifler: sağ alttaki
-        <code>CMD</code> düğmesi, ya da klavyeden <code>?</code> veya <code>Ctrl+K</code>.</p>
-        <p><strong>Sık düşülen tuzak:</strong> açılınca önce bir açılış dizisi akar. Komutlar
-        <code>OK: terminal ready</code> satırı görünene kadar işlenmez. Kapatmak için
-        <code>Esc</code> ya da <code>exit</code>.</p>
+        <h2>Terminali aç</h2>
+        <p>Ana sayfadaki yeşil <code>CMD Terminal</code> düğmesine bas. Sağ alttaki <code>CMD</code>
+        düğmesi de olur. Klavyeden <code>?</code> ya da <code>Ctrl+K</code> ile de açılır.</p>
+        <p><strong>Dikkat:</strong> Terminal açılırken ekrandan birkaç satır geçer.
+        <code>OK: terminal ready</code> yazısını görmeden yazdığın komutlar çalışmaz. Kapatmak için
+        <code>Esc</code>'e bas ya da <code>exit</code> yaz.</p>
 
-        <h2>Kaybolduğunda: bu beş komut yeter</h2>
+        <h2>Kaybolursan bu beş komut yeter</h2>
         <table class="command-table">
           <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>help</code></td><td>Kısa pusula: niyet grupları, nerede olduğun, sıradaki hedef</td></tr>
-            <tr><td><code>help all</code></td><td>Bütün komutların tam listesi, canlı kayıttan üretilir</td></tr>
-            <tr><td><code>man &lt;komut&gt;</code></td><td>Tek bir komutun kılavuzu</td></tr>
-            <tr><td><code>look</code></td><td>Bulunduğun odayı tasvir eder</td></tr>
-            <tr><td><code>journal</code></td><td>Görev kütüğü: ilerleme ve sıradaki hedef</td></tr>
+            <tr><td><code>help</code></td><td>Neler yapabileceğini, nerede olduğunu ve sıradaki hedefini kısaca gösterir</td></tr>
+            <tr><td><code>help all</code></td><td>Bütün komutları listeler</td></tr>
+            <tr><td><code>man &lt;komut&gt;</code></td><td>Tek bir komutun nasıl kullanıldığını anlatır</td></tr>
+            <tr><td><code>look</code></td><td>Bulunduğun odayı anlatır</td></tr>
+            <tr><td><code>journal</code></td><td>Ne yaptığını ve sırada ne olduğunu gösterir</td></tr>
           </tbody>
         </table>
-        <p><code>find &lt;kelime&gt;</code> komut ve rota arasında arar.</p>
+        <p><code>find &lt;kelime&gt;</code> komutlarda ve sayfalarda arar.</p>
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-help.webp"
                alt="Terminalde help komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption><code>help</code> altı niyet grubunu, bulunduğun odayı ve sıradaki hedefi tek ekranda verir.</figcaption>
+          <figcaption><code>help</code> yazınca yapabileceklerin, bulunduğun oda ve sıradaki hedefin tek ekranda çıkar.</figcaption>
         </figure>
 
-        <h2>Terminal nasıl düşünür</h2>
-        <p>Bunu bilmek yüzlerce komutu ezberlemekten daha çok işe yarar.</p>
-        <h3>Kanonik komut ve alias</h3>
-        <p>Her komutun bir asıl adı, bazen de düzinelerce takma adı var. <code>harita</code>
-        yazarsan çalışır, ama öneride sana <code>map</code> gösterilir — kanonik olan odur.
-        Böylece zamanla asıl adları öğrenirsin.</p>
+        <h2>Terminal ne yazdığını nasıl anlıyor?</h2>
+        <p>Bunu bilmek, yüzlerce komutu ezberlemekten daha çok işine yarar.</p>
+        <h3>Bir komutun birden çok adı olabilir</h3>
+        <p>Her komutun bir asıl adı var, bazılarının yanında bir sürü takma adı da olur. <code>harita</code>
+        yazarsan çalışır ama öneride <code>map</code> çıkar, çünkü asıl adı o.
+        Böylece asıl adları zamanla öğrenirsin.</p>
         <h3>Öneriler</h3>
-        <p>Yazarken en fazla üç öneri çıkar ve şu kurallara uyar:</p>
+        <p>Yazarken en fazla üç öneri çıkar. Kuralları şunlar:</p>
         <ul>
-          <li>Yazarken yazdığın şey <strong>kendiliğinden değişmez</strong>.</li>
-          <li><code>Tab</code> aktif öneriyi satıra alır.</li>
-          <li>Fare veya dokunmatik seçim yalnızca doldurur; çalıştırmaz.</li>
-          <li>Ok tuşlarıyla <strong>açıkça</strong> seçtiğin öneri <code>Enter</code> ile çalışır.</li>
-          <li>Yazım hatasında ilk <code>Enter</code> yalnızca düzeltir, ikinci <code>Enter</code> çalıştırır.</li>
+          <li>Sen yazarken yazdığın şey <strong>kendiliğinden değişmez</strong>.</li>
+          <li><code>Tab</code>'a basınca seçili öneri satıra geçer.</li>
+          <li>Öneriye tıklarsan ya da dokunursan yalnızca satıra yazılır, çalışmaz.</li>
+          <li>Ok tuşlarıyla <strong>kendin seçtiğin</strong> öneri <code>Enter</code>'a basınca çalışır.</li>
+          <li>Yanlış yazdıysan ilk <code>Enter</code> düzeltir, ikincisi çalıştırır.</li>
         </ul>
-        <p>Bu kurallar kazayla yanlış komut çalıştırmanı engellemek için var.</p>
+        <p>Bunların hepsi, yanlışlıkla başka bir komut çalıştırmayasın diye.</p>
 
-        <h2>Sonraki adım</h2>
-        <p>Kılavuzun ikinci bölümü sitenin kendi geçmişini kazmayı ve arşivde aramayı anlatır.
+        <h2>Sırada ne var?</h2>
+        <p>Kılavuzun ikinci bölümünde sitenin geçmişini kazmayı ve yazılarda aramayı anlatıyorum.
         Terminalde <code>open dossier</code> yazıp <em>Kullanım Kılavuzu</em> klasörüne bakabilirsin.</p>
 <!-- GOVDE:BITIS -->
         </div>
@@ -125,7 +125,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Kullanım Kılavuzu 1 — Terminale başlangıç",
-  "description": "Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.",
+  "description": "Terminal nasıl açılır, başlarken hangi beş komut yeter, öneriler nasıl çıkar.",
   "url": "https://ersinbinal.github.io/y/kullanim-kilavuzu-baslangic.html",
   "datePublished": "2026-08-29",
   "author": {

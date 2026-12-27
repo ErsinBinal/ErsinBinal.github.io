@@ -22,7 +22,7 @@
     'cyberpunk-logic': 'Cyberpunk Logic',
     'neon-river': 'Neon River',
     'universe-2': 'Universe-2',
-    'ash-runner': 'Kul Hatti'
+    'ash-runner': 'Kül Hattı'
   };
 
   function setStatus(message, type = 'info') {
@@ -33,18 +33,18 @@
   function friendlyError(error) {
     const message = error?.message || String(error || '');
     if (/dart_leaderboard/i.test(message)) {
-      return "Siralama fonksiyonu eksik. docs/database/2026-06-18-dart-leaderboard.sql dosyasini SQL Editor'de calistirin.";
+      return "Dart sıralaması henüz açılmadı. Kurulum için docs/database/2026-06-18-dart-leaderboard.sql dosyasının SQL Editor'de çalıştırılması gerekiyor.";
     }
     if (/column .*mode.* does not exist|dart_matches\.mode/i.test(message)) {
-      return "Dart mod kolonu eksik. docs/database/2026-06-18-dart-modes.sql dosyasini SQL Editor'de calistirin.";
+      return "Dart modları henüz açılmadı. Kurulum için docs/database/2026-06-18-dart-modes.sql dosyasının SQL Editor'de çalıştırılması gerekiyor.";
     }
     if (/dart_matches|dart_throws/i.test(message)) {
-      return "Dart tablolari henuz Supabase tarafinda yok. docs/database/2026-06-01-dart-skorbord.sql dosyasini SQL Editor'de calistirin.";
+      return "Dart kayıtları henüz açılmadı. Kurulum için docs/database/2026-06-01-dart-skorbord.sql dosyasının SQL Editor'de çalıştırılması gerekiyor.";
     }
     if (/user_app_sessions|app_recommendations|relation .* does not exist/i.test(message)) {
-      return "Dashboard tablolari henuz Supabase tarafinda yok. docs/database/2026-05-18-dashboard-activity.sql dosyasini SQL Editor'de calistirin.";
+      return "Panel kayıtları henüz açılmadı. Kurulum için docs/database/2026-05-18-dashboard-activity.sql dosyasının SQL Editor'de çalıştırılması gerekiyor.";
     }
-    return message || 'Dashboard yuklenemedi.';
+    return message || 'Panelin yüklenemedi.';
   }
 
   function formatDate(value) {
@@ -127,7 +127,7 @@
       const name = gameNames[key] || key;
       const min = Math.min(...vals).toLocaleString('tr-TR');
       const max = Math.max(...vals).toLocaleString('tr-TR');
-      return sparkline(vals, `${name} · skor`, `${min} – ${max}`);
+      return sparkline(vals, `${name} · puan`, `${min} – ${max}`);
     }).join('');
   }
 
@@ -138,11 +138,11 @@
     if (vals.filter((v) => v > 0).length < 2) return '';
     const min = formatDuration(Math.min(...vals));
     const max = formatDuration(Math.max(...vals));
-    return sparkline(vals, 'Oturum süresi / zaman', `${min} – ${max}`);
+    return sparkline(vals, 'Zaman içinde ne kadar kaldın?', `${min} – ${max}`);
   }
 
   function renderProfile(session, profile) {
-    const displayName = escapeHtml(profile?.display_name || `${profile?.first_name || ''} ${profile?.last_name || ''}`.trim() || session.user.email || 'Convivium kullanicisi');
+    const displayName = escapeHtml(profile?.display_name || `${profile?.first_name || ''} ${profile?.last_name || ''}`.trim() || session.user.email || 'Convivium kullanıcısı');
     const lines = [
       `<strong>${displayName}</strong>`,
       `<span>${escapeHtml(session.user.email || session.user.id)}</span>`,
@@ -166,12 +166,12 @@
     const profileMissing = fullName && !(profile?.profession || profile?.education || profile?.department);
     if (profileMissing && profile?.ai_consent) {
       // Acik riza var: dogrudan otomatik tamamlama butonu.
-      lines.push('<button id="dashboardProfilePredict" class="btn btn-small" type="button">Profilimi otomatik tamamla</button>');
+      lines.push('<button id="dashboardProfilePredict" class="btn btn-small" type="button">Profilimi internetten tamamla</button>');
       lines.push('<div id="dashboardPredictResult"></div>');
     } else if (profileMissing) {
       // Acik riza yok: once riza iste (KVKK).
-      lines.push('<p class="muted" style="font-size:.85rem">Profilini internet aramasiyla otomatik doldurmak istersen, KVKK kapsaminda acik riza gerekir.</p>');
-      lines.push('<button id="dashboardAiConsent" class="btn btn-small" type="button">Acik riza ver ve profilimi tamamla</button>');
+      lines.push('<p class="muted" style="font-size:.85rem">İstersen adını internette arayıp profilini doldurabilirim. KVKK gereği bunun için açık rıza vermen gerekiyor.</p>');
+      lines.push('<button id="dashboardAiConsent" class="btn btn-small" type="button">Açık rıza ver ve profilimi tamamla</button>');
       lines.push('<div id="dashboardPredictResult"></div>');
     }
 
@@ -205,14 +205,14 @@
   async function runProfilePrediction(session, profile, button) {
     const resultEl = document.getElementById('dashboardPredictResult');
     button.disabled = true;
-    setStatus('Profilin araştırılıyor...', 'info');
+    setStatus('Hakkında internette ne var, bakıyorum...', 'info');
     try {
       const guess = await backend.predictProfileFromName(profile.first_name, profile.last_name);
 
       // Arama hic calistirilamadi (kota/gecici yogunluk): uydurma gosterme, tekrar dene.
       if (!guess.available) {
-        if (resultEl) resultEl.innerHTML = `<p class="muted">${escapeHtml(guess.note || 'Araştırma şu an yapılamadı, biraz sonra tekrar dene.')}</p>`;
-        setStatus('Araştırma şu an yapılamadı, biraz sonra tekrar dene.', 'info');
+        if (resultEl) resultEl.innerHTML = `<p class="muted">${escapeHtml(guess.note || 'Şu an arayamadım, biraz sonra tekrar dene.')}</p>`;
+        setStatus('Şu an arayamadım, biraz sonra tekrar dene.', 'info');
         button.disabled = false;
         return;
       }
@@ -225,8 +225,8 @@
 
       // Arama calisti ama kisi hakkinda guvenilir bilgi bulunamadi.
       if (!rows.length) {
-        if (resultEl) resultEl.innerHTML = '<p class="muted">İnternette senin hakkında güvenilir bilgi bulunamadı.</p>';
-        setStatus('Sonuç çıkmadı.', 'info');
+        if (resultEl) resultEl.innerHTML = '<p class="muted">İnternette seninle ilgili güvenilir bir bilgi bulamadım.</p>';
+        setStatus('Bir şey çıkmadı.', 'info');
         button.disabled = false;
         return;
       }
@@ -235,17 +235,17 @@
       if (resultEl) {
         resultEl.innerHTML = [
           '<div class="predict-card">',
-          '<p class="muted"><em>Bunlar internette senin adınla bulunan bilgiler. <strong>Sana ait olduklarını doğrula</strong> — aynı isimli başka biri olabilir.</em></p>',
+          '<p class="muted"><em>İnternette senin adınla bunları buldum. <strong>Sana ait olduklarından emin ol</strong>, aynı adı taşıyan başka biri olabilir.</em></p>',
           `<ul>${list}</ul>`,
           '<button id="dashboardPredictConfirm" class="btn btn-small" type="button">Bunlar doğru, profilime ekle</button>',
           '<button id="dashboardPredictDismiss" class="btn btn-small btn-ghost" type="button">Boşver</button>',
           '</div>'
         ].join('');
       }
-      setStatus('Bugy seni buldu. Doğruysa profiline ekleyebilirsin.', 'success');
+      setStatus('Seni buldum. Bilgiler doğruysa profiline ekleyebilirsin.', 'success');
 
       document.getElementById('dashboardPredictConfirm')?.addEventListener('click', async () => {
-        setStatus('Profiline kaydediliyor...', 'info');
+        setStatus('Profiline ekleniyor...', 'info');
         try {
           const updated = await backend.upsertProfile({
             first_name: profile.first_name,
@@ -255,7 +255,7 @@
             department: guess.department
           });
           renderProfile(session, updated);
-          setStatus('Profil bilgilerin kaydedildi.', 'success');
+          setStatus('Profiline eklendi.', 'success');
         } catch (error) {
           setStatus(error.message, 'error');
         }
@@ -271,13 +271,13 @@
   }
 
   // --- Bugy / Ped inceleme (salt okunur; bakim companion uzerinden yapilir) ---
-  const BUGY_NEEDS = [['hunger', 'Açlık'], ['energy', 'Enerji'], ['hygiene', 'Hijyen'], ['bond', 'Bağ']];
+  const BUGY_NEEDS = [['hunger', 'Açlık'], ['energy', 'Enerji'], ['hygiene', 'Temizlik'], ['bond', 'Bağ']];
   const BUGY_DECAY = { hunger: 4, energy: 3, hygiene: 2.5, bond: 1.5 };
   const BUGY_STAGE = { egg: 'yumurta', hatchling: 'yavru', juvenile: 'genç', adult: 'yetişkin' };
   const BUGY_MOOD = { happy: 'mutlu', neutral: 'sakin', grumpy: 'huysuz', feral: 'canavar' };
   const BUGY_SPECIES = {
     spark: 'Bitik', volt: 'Voltik', aqua: 'Glupi', ember: 'Korcuk',
-    leaf: 'Filizo', frost: 'Buzcuk', luna: 'Pufmis'
+    leaf: 'Filizo', frost: 'Buzcuk', luna: 'Pufmış'
   };
   // Eski Office skinlerini yeni yaratiklara esle (gocurme).
   const BUGY_LEGACY = {
@@ -325,9 +325,9 @@
   // cozmeyen kullanici bu iki secenegi GOREMEZ ve secemez; yalnizca
   // Classic / Arcade / Native herkese aciktir.
   const FREE_OPTIONS = [
-    { key: 'v1', label: 'Bugy Classic', note: 'neon kuzu · taban katman' },
-    { key: 'v2', label: 'Bugy Arcade', note: 'retro paletli maskot' },
-    { key: 'v3', label: 'Bugy Native', note: 'canvas çekirdek, gelişmiş efektler' }
+    { key: 'v1', label: 'Bugy Classic', note: 'neon bir kuzu, sitenin ilk Bugy\'si' },
+    { key: 'v2', label: 'Bugy Arcade', note: 'eski atari oyunlarının renklerinde bir maskot' },
+    { key: 'v3', label: 'Bugy Native', note: 'en gelişmiş efektler bunda' }
   ];
   const LOCKED_PREFS = ['v4', 'pet'];
   const ENGINE_LS_KEY = 'convivium.bugy.engine';
@@ -387,25 +387,25 @@
       rows.push(`
       <label class="bugy-pick bugy-pick-pet ${active === 'v4' ? 'is-active' : ''}">
         <input type="radio" name="companionPref" value="v4" ${active === 'v4' ? 'checked' : ''}>
-        <strong>👾 Bugy Yaratıklar</strong><span>synthwave yaratıklar · serbest dolaşır</span>
+        <strong>👾 Bugy Yaratıkları</strong><span>retro yaratıklar · sayfada kendi hâlinde dolaşır</span>
       </label>`);
       rows.push(`
       <label class="bugy-pick bugy-pick-pet ${active === 'pet' ? 'is-active' : ''}">
         <input type="radio" name="companionPref" value="pet" ${active === 'pet' ? 'checked' : ''}>
-        <strong>🥚 Sürpriz Bugy</strong><span>${pet && pet.hatched ? 'bakım isteyen yaratığın (Tamagotchi)' : 'yumurtan bir içerik sayfasında bekliyor'}</span>
+        <strong>🥚 Sürpriz Bugy</strong><span>${pet && pet.hatched ? 'bakım isteyen yaratığın, sanal bebek gibi' : 'yumurtan yazılardan birinde seni bekliyor'}</span>
       </label>`);
     } else {
       // Kilitli: canavarlar tek bir gizemli satirla temsil edilir.
       rows.push(`
-      <div class="bugy-pick bugy-pick-locked" title="Gizli görev tamamlanınca açılır">
-        <strong>🔒 ???</strong><span>gizli bir ödül — sinyali kaybedince açılan node'u çöz</span>
+      <div class="bugy-pick bugy-pick-locked" title="Gizli bulmacayı çözünce açılır">
+        <strong>🔒 ???</strong><span>gizli bir ödül. İnternetin kesilince açılan sayfadaki bulmacayı çöz</span>
       </div>`);
     }
     return `
       <fieldset class="bugy-picker">
-        <legend>Bugy Seçimi</legend>
+        <legend>Yanında hangi Bugy olsun?</legend>
         ${rows.join('')}
-        <p class="bugy-picker-note" id="bugyPickerNote">Seçimin hesabına kaydedilir; değiştirmedikçe tüm sayfalarda aynı bugy sana eşlik eder.</p>
+        <p class="bugy-picker-note" id="bugyPickerNote">Seçimin hesabına kaydedilir. Sen değiştirene kadar bütün sayfalarda yanında o Bugy olur.</p>
       </fieldset>`;
   }
 
@@ -421,9 +421,9 @@
         try {
           await applyCompanionPref(pref);
           if (profile) profile.companion_pref = pref;
-          if (note) note.textContent = 'Kaydedildi. Seçimin tüm sayfalarda geçerli.';
+          if (note) note.textContent = 'Kaydedildi. Bütün sayfalarda bu Bugy yanında olacak.';
         } catch {
-          if (note) note.textContent = 'Kaydedilemedi; bağlantıyı kontrol edip tekrar dene.';
+          if (note) note.textContent = 'Kaydedilemedi. Bağlantına bakıp tekrar dene.';
         }
       });
     });
@@ -433,7 +433,7 @@
     if (!bugyEl) return;
     const picker = renderCompanionPicker(profile, pet);
     if (!pet) {
-      bugyEl.innerHTML = picker + '<p class="dashboard-empty">Henuz bir Bugy yaratigin yok. Yaratik buyutme hakki gizli bir oduldur — kazananlara bir icerik sayfasinda yumurta belirir. Ipucu: sinyali kaybedince acilan node.</p>';
+      bugyEl.innerHTML = picker + '<p class="dashboard-empty">Henüz büyüttüğün bir Bugy yok. Yaratık büyütmek gizli bir ödül, kazanınca yazılardan birinde bir yumurta beliriyor. İpucu: internetin kesilince açılan sayfaya bak.</p>';
       bindCompanionPicker(profile, pet);
       return;
     }
@@ -460,14 +460,14 @@
           <span>Bakım puanı: ${Number(pet.care_points) || 0}</span>
           <span>Doğum: ${formatDay(pet.born_at)}</span>
         </div>
-        ${mood === 'feral' ? '<p class="bugy-dash-warn">⚠ Canavarlaştı — bir içerik sayfasında bakım yaparak sakinleştir.</p>' : ''}
+        ${mood === 'feral' ? '<p class="bugy-dash-warn">⚠ Canavarlaştı. Yazılardan birine gir, ona bak ve sakinleştir.</p>' : ''}
       </article>`;
     bindCompanionPicker(profile, pet);
   }
 
   function renderGames(scores) {
     if (!scores.length) {
-      empty(gamesEl, 'Henuz kaydedilmis oyun skoru yok.');
+      empty(gamesEl, 'Henüz kaydedilmiş bir oyun puanın yok.');
       return;
     }
 
@@ -487,7 +487,7 @@
 
   function renderRecommendations(recommendations) {
     if (!recommendations.length) {
-      empty(recommendationsEl, 'Henuz uygulama onerisi kaydedilmedi.');
+      empty(recommendationsEl, 'Henüz kaydedilmiş bir önerin yok.');
       return;
     }
 
@@ -497,14 +497,14 @@
           <strong>${escapeHtml(item.recommendation_title)}</strong>
           <span>${escapeHtml(item.app_title)} / ${formatDate(item.created_at)}</span>
         </div>
-        <p>${escapeHtml(item.recommendation_summary || 'Oneri ayrintisi yok.')}</p>
+        <p>${escapeHtml(item.recommendation_summary || 'Ayrıntı yok.')}</p>
       </article>
     `).join('');
   }
 
   function renderSessions(sessions) {
     if (!sessions.length) {
-      empty(sessionsEl, 'Henuz oyun veya uygulama oturumu yok.');
+      empty(sessionsEl, 'Henüz bir oyun oynamadın ya da bir araç kullanmadın.');
       return;
     }
 
@@ -512,7 +512,7 @@
       <article class="dashboard-row">
         <div>
           <strong>${escapeHtml(session.item_title)}</strong>
-          <span>${session.item_type === 'game' ? 'Oyun' : 'Uygulama'} / ${formatDate(session.created_at)}</span>
+          <span>${session.item_type === 'game' ? 'Oyun' : 'Araç'} / ${formatDate(session.created_at)}</span>
         </div>
         <div class="dashboard-metrics">
           <span>${formatDuration(session.duration_seconds)}</span>
@@ -564,8 +564,8 @@
 
     const cards = [
       { label: 'Maç', value: total },
-      { label: 'Galibiyet %', value: winPct + '%', delta: wpDelta },
-      { label: 'Galibiyet Serisi', value: dartWinStreak(list) }
+      { label: 'Kazanma %', value: winPct + '%', delta: wpDelta },
+      { label: 'Üst Üste Galibiyet', value: dartWinStreak(list) }
     ];
 
     const mode = dartState.mode;
@@ -574,7 +574,7 @@
       if (x01.length) {
         const h = Math.floor(x01.length / 2);
         const avgDelta = h ? (avgOf(x01.slice(0, h), (m) => m.own.average) - avgOf(x01.slice(h), (m) => m.own.average)) : 0;
-        cards.push({ label: '3-Dart Ort. (501)', value: avgOf(x01, (m) => m.own.average).toFixed(1), delta: Number(avgDelta.toFixed(1)) });
+        cards.push({ label: '3 Ok Ort. (501)', value: avgOf(x01, (m) => m.own.average).toFixed(1), delta: Number(avgDelta.toFixed(1)) });
         cards.push({ label: 'En Yüksek Tur', value: Math.max(0, ...x01.map((m) => m.own.highestTurn || 0)) });
         cards.push({ label: '180', value: x01.reduce((a, m) => a + (m.own.oneEighties || 0), 0) });
       }
@@ -616,7 +616,7 @@
     }).join(' ');
     return `
       <div class="dart-trend">
-        <div class="dart-trend-head"><span>3-Dart Ort. / Maç (501)</span><span>${min.toFixed(1)} – ${max.toFixed(1)}</span></div>
+        <div class="dart-trend-head"><span>Maç başına 3 ok ort. (501)</span><span>${min.toFixed(1)} – ${max.toFixed(1)}</span></div>
         <svg viewBox="0 0 ${W} ${H}" class="dart-spark" preserveAspectRatio="none"><polyline points="${pts}"></polyline></svg>
         <div class="dart-trend-foot"><span>ESKİ</span><span>YENİ</span></div>
       </div>`;
@@ -649,8 +649,8 @@
     if (!data.hasData) {
       return `
         <div class="dart-heat">
-          <div class="dart-heat-head"><span>Isabet Isı Haritası</span></div>
-          <p class="dashboard-empty">Segment verisi henüz yok. Tahta/keypad ile oynanan yeni maçlar kaydedildikçe dolar.</p>
+          <div class="dart-heat-head"><span>En Çok Nereyi Vurdun?</span></div>
+          <p class="dashboard-empty">Henüz atış kaydın yok. Tahtayla ya da tuşlarla oynadığın yeni maçlar kaydedildikçe burası dolar.</p>
         </div>`;
     }
     const top = Object.keys(data.counts)
@@ -661,7 +661,7 @@
       .join('');
     return `
       <div class="dart-heat">
-        <div class="dart-heat-head"><span>Isabet Isı Haritası</span><span class="dart-heat-hint">Segmente gelince adet · ${data.totalDarts} ok</span></div>
+        <div class="dart-heat-head"><span>En Çok Nereyi Vurdun?</span><span class="dart-heat-hint">Bir bölgenin üstüne gelince sayısı görünür · ${data.totalDarts} ok</span></div>
         <svg class="dart-heat-svg" data-heat="1" xmlns="http://www.w3.org/2000/svg"></svg>
         <div class="dart-heat-legend"><span>AZ</span><i class="dart-heat-bar"></i><span>ÇOK</span>${data.miss ? ` · <span class="dart-heat-miss">Iska: ${data.miss}</span>` : ''}</div>
         <div class="dart-heat-top">${top}</div>
@@ -670,10 +670,10 @@
 
   function dartMatchBadges(m) {
     if (m.mode === 'atc') {
-      return [`${m.own.darts} ok`, m.own.completed ? 'Bitirdi' : `${m.own.targetsLeft} hedef kaldi`];
+      return [`${m.own.darts} ok`, m.own.completed ? 'Bitirdi' : `${m.own.targetsLeft} hedef kaldı`];
     }
     if (m.mode === 'cricket') {
-      return [`${m.own.points} puan`, `${m.own.closed}/7 kapali`];
+      return [`${m.own.points} puan`, `${m.own.closed}/7 kapalı`];
     }
     const badges = [`Ort. ${Number(m.own.average || 0).toFixed(1)}`, `Max ${m.own.highestTurn || 0}`];
     if (m.own.oneEighties) badges.push(`180 ×${m.own.oneEighties}`);
@@ -685,7 +685,7 @@
     if (!dartStatsEl) return;
 
     if (!stats) {
-      empty(dartStatsEl, 'Dart istatistikleri henuz kullanilabilir degil.');
+      empty(dartStatsEl, 'Dart sayıların şu an gösterilemiyor.');
       return;
     }
 
@@ -695,7 +695,7 @@
     }
 
     if (!stats.totalMatches) {
-      empty(dartStatsEl, 'Henuz kaydedilmis dart maci yok. 501, Around the Clock veya Cricket oynayip iki hesapla (ya da bir hesap + CPU) giris yapin.');
+      empty(dartStatsEl, 'Henüz kaydedilmiş bir dart maçın yok. 501, Around the Clock ya da Cricket oynarken giriş yap (iki oyuncu ya da sen ve CPU), maç burada görünsün.');
       return;
     }
 
@@ -726,7 +726,7 @@
     const recent = list.slice(0, 12).map((match) => {
       const oppTag = match.opponentType === 'cpu' ? 'CPU' : match.opponentType === 'guest' ? 'Misafir' : null;
       const oppLabel = (oppTag ? `${oppTag} · ` : '') + escapeHtml(match.opponent.label);
-      const result = match.draw ? '■ Berabere' : match.won ? '▲ Galibiyet' : '▼ Maglubiyet';
+      const result = match.draw ? '■ Berabere' : match.won ? '▲ Galibiyet' : '▼ Mağlubiyet';
       const badges = dartMatchBadges(match);
       return `
         <article class="dashboard-row dart-match-row dart-result-${match.draw ? 'draw' : match.won ? 'win' : 'loss'}">
@@ -740,7 +740,7 @@
         </article>`;
     }).join('');
 
-    const emptyNote = list.length ? '' : '<p class="dashboard-empty">Bu filtrede mac bulunamadi.</p>';
+    const emptyNote = list.length ? '' : '<p class="dashboard-empty">Bu seçime uyan maç yok.</p>';
     dartStatsEl.innerHTML = controls + kpiGrid + dartSparkline(list) + dartHeatmapSection(list) + (recent || emptyNote);
 
     const heatSvg = dartStatsEl.querySelector('.dart-heat-svg[data-heat]');
@@ -782,20 +782,20 @@
       </div>`;
 
     if (dartLb.loading) {
-      leaderboardEl.innerHTML = controls + '<p class="dashboard-empty">Yukleniyor...</p>';
+      leaderboardEl.innerHTML = controls + '<p class="dashboard-empty">Yükleniyor...</p>';
       wireLbFilter();
       return;
     }
 
     const rows = dartLb.rows || [];
     if (!rows.length) {
-      leaderboardEl.innerHTML = controls + '<p class="dashboard-empty">Bu modda siralama icin yeterli kayit yok.</p>';
+      leaderboardEl.innerHTML = controls + '<p class="dashboard-empty">Bu modda sıralama yapacak kadar maç yok.</p>';
       wireLbFilter();
       return;
     }
 
     const myIndex = rows.findIndex((r) => r.user_id === dartLb.userId);
-    const myRank = myIndex >= 0 ? `<p class="dart-lb-myrank">Senin siran: <strong>#${myIndex + 1}</strong> / ${rows.length}</p>` : '';
+    const myRank = myIndex >= 0 ? `<p class="dart-lb-myrank">Sıran: <strong>#${myIndex + 1}</strong> / ${rows.length}</p>` : '';
 
     const table = `
       <div class="dart-lb">
@@ -899,7 +899,7 @@
     y += 42;
     ctx.fillStyle = green;
     ctx.font = mono(38, 'bold');
-    ctx.fillText('IZ RAPORU', 44, y);
+    ctx.fillText('İZLERİN', 44, y);
     y += 30;
     ctx.fillStyle = cyan;
     ctx.font = mono(15);
@@ -923,14 +923,14 @@
       y += 66;
     };
 
-    statLine('kaydedilen oyun skoru', stats.totalGames);
+    statLine('kaydedilen oyun puanı', stats.totalGames);
     if (stats.bestScore) {
-      statLine('en iyi skor', `${Number(stats.bestScore.score || 0).toLocaleString('tr-TR')} (${gameNames[stats.bestScore.game_key] || stats.bestScore.game_key})`);
+      statLine('en iyi puan', `${Number(stats.bestScore.score || 0).toLocaleString('tr-TR')} (${gameNames[stats.bestScore.game_key] || stats.bestScore.game_key})`);
     }
-    statLine('protokollerde gecen sure', `${stats.totalMinutes} dk`);
-    if (stats.topApp) statLine('en cok donulen protokol', `${stats.topApp[0]} (${stats.topApp[1]}x)`);
-    if (stats.dartMatches) statLine('dart maci / galibiyet', `${stats.dartMatches} / ${stats.dartWins}`);
-    if (stats.oracleReadings) statLine('oracle okumasi', `${stats.oracleReadings}${stats.oracleAxis ? ` (baskin eksen: ${stats.oracleAxis})` : ''}`);
+    statLine('oyunlarda ve araçlarda geçen süre', `${stats.totalMinutes} dk`);
+    if (stats.topApp) statLine('en çok döndüğün yer', `${stats.topApp[0]} (${stats.topApp[1]}x)`);
+    if (stats.dartMatches) statLine('dart maçı / galibiyet', `${stats.dartMatches} / ${stats.dartWins}`);
+    if (stats.oracleReadings) statLine('oracle\'a kaç kez sordun', `${stats.oracleReadings}${stats.oracleAxis ? ` (en çok çıkan yön: ${stats.oracleAxis})` : ''}`);
 
     ctx.fillStyle = 'rgba(0, 234, 255, 0.7)';
     ctx.font = mono(13);
@@ -989,10 +989,10 @@
     const tiles = [
       { cls: '', k: 'shards', v: String(shards), meter: Math.min(100, Math.round((shards / 60) * 100)) },
       { cls: 'is-cyan', k: 'kartlar', v: `${cards} <small>/ 30</small>`, meter: Math.min(100, Math.round((cards / 30) * 100)) },
-      { cls: '', k: 'acilan oda', v: `${unlocked} <small>/ 8</small>`, meter: Math.min(100, Math.round((unlocked / 8) * 100)) },
+      { cls: '', k: 'açtığın oda', v: `${unlocked} <small>/ 8</small>`, meter: Math.min(100, Math.round((unlocked / 8) * 100)) },
       { cls: 'is-cyan', k: 'oyun', v: String((scores || []).length) },
       { cls: '', k: 'dart G / M', v: `${dartWins}<small> / ${dartLosses}</small>` },
-      { cls: 'is-mag', k: 'protokol suresi', v: durationValue }
+      { cls: 'is-mag', k: 'geçirdiğin süre', v: durationValue }
     ];
 
     statStripEl.innerHTML = tiles.map((t) => `
@@ -1009,7 +1009,7 @@
     if (!socialEl) return;
     const handle = profile?.handle || snapshot?.profile?.handle;
     if (!handle) {
-      socialEl.innerHTML = `<p class="deck-social-empty">Henuz bir gezgin adin (@handle) yok. Ana terminalde sohbet guverte'sini acinca kimligin olusur; sonra buradan arkadaslarini ve finger gorunurlugunu yonetirsin.</p>`;
+      socialEl.innerHTML = `<p class="deck-social-empty">Henüz bir kullanıcı adın (@ad) yok. Ana sayfada sohbeti açınca bir adın olur. Sonra arkadaşlarını ve kartını kimin göreceğini buradan ayarlarsın.</p>`;
       return;
     }
     const friends = Array.isArray(snapshot?.friends) ? snapshot.friends.length : 0;
@@ -1027,17 +1027,17 @@
         <div class="deck-avatar" aria-hidden="true">&#9670;</div>
         <div class="who">
           <b>@${escapeHtml(handle)}</b>
-          <span>${escapeHtml(displayName)} &middot; ${role}${days !== null ? ` &middot; ${days} gun` : ''}</span>
+          <span>${escapeHtml(displayName)} &middot; ${role}${days !== null ? ` &middot; ${days} gün` : ''}</span>
         </div>
       </div>
       <div class="deck-social-stats">
-        <div><div class="n">${friends}</div><div class="l">arkadas</div></div>
+        <div><div class="n">${friends}</div><div class="l">arkadaş</div></div>
         <div><div class="n">${incoming}</div><div class="l">bekleyen davet</div></div>
-        <div><div class="n">${outgoing}</div><div class="l">giden davet</div></div>
+        <div><div class="n">${outgoing}</div><div class="l">gönderdiğin davet</div></div>
       </div>
       <div class="deck-toggle-row">
-        <span class="t">gezgin kartin <b>${isPublic ? 'herkese acik' : 'gizli'}</b>${isPublic ? ` &middot; finger @${escapeHtml(handle)}` : ''}</span>
-        <button class="deck-switch ${isPublic ? '' : 'is-off'}" id="dashboardFingerToggle" type="button" aria-pressed="${isPublic}">${isPublic ? 'ACIK' : 'KAPALI'}</button>
+        <span class="t">gezgin kartın <b>${isPublic ? 'herkese açık' : 'gizli'}</b>${isPublic ? ` &middot; finger @${escapeHtml(handle)}` : ''}</span>
+        <button class="deck-switch ${isPublic ? '' : 'is-off'}" id="dashboardFingerToggle" type="button" aria-pressed="${isPublic}">${isPublic ? 'AÇIK' : 'KAPALI'}</button>
       </div>
     `;
 
@@ -1052,7 +1052,7 @@
           renderSocial(session, profile, snapshot);
         } catch (error) {
           toggle.disabled = false;
-          toggle.textContent = 'HATA';
+          toggle.textContent = 'OLMADI';
         }
       });
     }
@@ -1060,12 +1060,12 @@
 
   async function init() {
     if (!backend || !backend.isConfigured()) {
-      setStatus('Supabase baglantisi yapilandirilmadi.', 'error');
+      setStatus('Hesap bağlantısı kurulamadı.', 'error');
       return;
     }
 
     try {
-      setStatus('Dashboard yukleniyor...');
+      setStatus('Panelin yükleniyor...');
       const session = await backend.getSession();
       if (!session) {
         location.replace(`/account/auth.html?returnTo=${encodeURIComponent('/account/dashboard.html')}`);
@@ -1104,7 +1104,7 @@
       renderDartStats(dartStats);
       renderSessions(sessions);
       renderWrapped(session, profile, scores, sessions, dartStats, oracleProfile);
-      setStatus('Hazir.', 'success');
+      setStatus('Hazır.', 'success');
 
       dartLb.userId = session.user.id;
       loadDartLeaderboard();
@@ -1115,7 +1115,7 @@
 
   signOutButton?.addEventListener('click', async () => {
     try {
-      setStatus('Oturum kapatiliyor...');
+      setStatus('Çıkış yapılıyor...');
       await backend.signOut();
       location.href = '/account/auth.html';
     } catch (error) {

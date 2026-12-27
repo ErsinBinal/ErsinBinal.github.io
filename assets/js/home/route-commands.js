@@ -11,132 +11,132 @@
   const routeCommandRegistry = Object.freeze([
     {
       command: 'home',
-      description: 'anasayfa baslangicina doner',
+      description: 'sayfanın en başına döner',
       aliases: ['origin', 'start', 'baslangic', 'başlangıç'],
       kind: 'origin'
     },
     {
       command: 'open dossier',
-      description: 'makaleler ve notlar',
+      description: 'yazılar ve notlar',
       aliases: ['dossier', 'makaleler', 'makale', 'articles'],
       routeKey: 'dossier',
       fallback: '/pages/makaleler.html'
     },
     {
       command: 'run logic',
-      description: 'Cyberpunk Logic oyununu acar',
+      description: 'Cyberpunk Logic oyununu açar',
       aliases: ['logic', 'cyberpunk logic', 'logic game', 'mantik', 'mantık'],
       routeKey: 'logic',
       fallback: '/games/cyberpunk-logic-game.html'
     },
     {
       command: 'run signal',
-      description: 'Uc Gunes Sinyali oyununu acar',
+      description: 'Üç Güneş Sinyali oyununu açar',
       aliases: ['signal game', 'three body', 'three body signal', 'uc gunes', 'üç güneş', 'uc cisim', 'üç cisim', 'relay'],
       routeKey: 'signal',
       fallback: '/games/three-body-signal.html'
     },
     {
       command: 'run ash',
-      description: 'Ash Runner oyununu acar',
+      description: 'Kül Hattı oyununu açar',
       aliases: ['ash', 'ash runner', 'scrap', 'brawler'],
       routeKey: 'ash',
       fallback: '/games/ash-runner.html'
     },
     {
       command: 'run ash2',
-      description: 'Kul Hatti II: Yorunge oyununu acar',
+      description: 'Kül Hattı II: Yörünge oyununu açar',
       aliases: ['ash2', 'ash runner 2', 'kul hatti 2', 'kül hattı 2', 'yorunge', 'yörünge'],
       routeKey: 'ash2',
       fallback: '/games/ash-runner-2.html'
     },
     {
       command: 'run flow',
-      description: 'Neon River deneyimini acar',
+      description: 'Neon River oyununu açar',
       aliases: ['flow', 'neon river', 'river'],
       routeKey: 'flow',
       fallback: '/games/neon-river.html'
     },
     {
       command: 'run serpent',
-      description: 'Neon Serpent (yilan) oyununu acar',
+      description: 'Neon Serpent (yılan) oyununu açar',
       aliases: ['serpent', 'snake', 'yilan', 'yılan', 'neon serpent'],
       routeKey: 'serpent',
       fallback: '/games/neon-serpent.html'
     },
     {
       command: 'run crude',
-      description: 'Crude Buster (online co-op beat em up) oyununu acar',
+      description: 'Crude Buster oyununu açar (iki kişi de oynanır)',
       aliases: ['crude', 'crude buster', 'buster', 'coop', 'co-op', 'beat em up'],
       routeKey: 'crude',
       fallback: '/games/crude-buster.html'
     },
     {
       command: 'dart',
-      description: 'dart skorboard ekranini acar',
+      description: 'dart skor tablosunu açar',
       aliases: ['skorbord', 'scoreboard', 'dart skorbord', 'dart skor', 'scores'],
       routeKey: 'dart',
       fallback: '/tools/dart-skorbord.html'
     },
     {
       command: 'bartender',
-      description: 'kokteyl asistani',
+      description: 'canının çektiği kokteyli bulur',
       aliases: ['bar', 'cocktail', 'kokteyl'],
       routeKey: 'bartender',
       fallback: '/tools/bartender.html'
     },
     {
       command: 'barista',
-      description: 'kahve asistani',
+      description: 'canının çektiği kahveyi bulur',
       aliases: ['coffee', 'kahve'],
       routeKey: 'barista',
       fallback: '/tools/barista.html'
     },
     {
       command: 'realists bar',
-      description: 'The Realists Bar sayfasi',
+      description: 'The Realists Bar\'ı açar',
       aliases: ['the realists bar', 'realists'],
       routeKey: 'realistsBar',
       fallback: '/tools/the-realists-bar.html'
     },
     {
       command: 'open oracle',
-      description: 'The Oracle deneyimini acar',
+      description: 'Oracle\'ı açar',
       aliases: ['the oracle', 'oracle page'],
       routeKey: 'oracle',
       fallback: '/oracle/'
     },
     {
       command: 'paradox',
-      description: 'Paradox Terminal sayfasi',
+      description: 'Paradox Terminal\'i açar',
       aliases: ['paradox terminal', 'terminal'],
       routeKey: 'paradox',
       fallback: '/tools/paradox-terminal.html'
     },
     {
       command: 'ekol',
-      description: 'Ekol Aynasi - dusunce ekolu testi',
+      description: 'Ekol Aynası: hangi düşünceye yakınsın?',
       aliases: ['ayna', 'ekol aynasi', 'ekol aynası', 'mirror', 'schools'],
       routeKey: 'ekolAynasi',
       fallback: '/tools/ekol-aynasi.html'
     },
     {
       command: 'moto',
-      description: 'Demir At Terazisi - motosiklet kiyas terminali',
+      description: 'Demir At Terazisi: motosikletleri karşılaştırır',
       aliases: ['kiyas', 'kıyas', 'terazi', 'motor', 'motosiklet', 'demir at', 'moto kiyas'],
       routeKey: 'demirAt',
       fallback: '/tools/demir-at.html'
     },
     {
       command: 'bugy studio',
-      description: 'Bugy Studio deney aracini acar',
+      description: 'Bugy Studio\'yu açar',
       aliases: ['bugy lab', 'studio bugy', 'pet studio'],
       routeKey: 'bugyStudio',
       fallback: '/tools/bugy-studio.html'
     },
     {
       command: 'about',
-      description: 'site sahibinin ozgecmisi',
+      description: 'siteyi yapan kim, özgeçmişi',
       aliases: [
         'ozgecmis',
         'özgeçmiş',
@@ -161,48 +161,48 @@
     },
     {
       command: 'access',
-      description: 'giris ekranini acar',
+      description: 'giriş sayfasını açar',
       aliases: ['login', 'auth', 'giris', 'giriş'],
       routeKey: 'auth',
       fallback: '/account/auth.html'
     },
     {
       command: 'dashboard',
-      description: 'dashboard ekranini acar',
+      description: 'panelini açar',
       aliases: ['dash', 'panel'],
       routeKey: 'dashboard',
       fallback: '/account/dashboard.html'
     },
     {
       command: 'admin',
-      description: 'admin ekranini acar',
+      description: 'yönetim sayfasını açar',
       aliases: ['manage', 'yonetim', 'yönetim'],
       routeKey: 'admin',
       fallback: '/admin/'
     },
     {
       command: 'universe',
-      description: 'Universe-2 deneyimini acar',
+      description: 'Universe-2 oyununu açar',
       aliases: ['universe 2', 'u2', 'evren'],
       routeKey: 'universe',
       fallback: '/games/universe-2.html'
     },
     {
       command: 'open manifest',
-      description: 'site manifest dosyasini acar',
+      description: 'sitenin manifest dosyasını açar',
       aliases: ['manifest file'],
       href: 'manifest.json'
     },
     {
       command: 'hologram',
-      description: 'kurtarilmis 3D kalintilarin hologram kasasini acar',
+      description: '3D kalıntıların olduğu Hologram Kasası\'nı açar',
       aliases: ['holo', 'holo scan', 'hologram kasasi', 'kasada tara'],
       routeKey: 'holo',
       fallback: '/holo/'
     },
     {
       command: 'esyalar',
-      description: 'kurtarilmis esyalarin piksel envanterini acar',
+      description: 'Kurtarılmış Eşyalar sayfasını açar',
       aliases: ['envanter', 'buluntular', 'sinyal envanteri', 'kurtarilmis esyalar'],
       routeKey: 'arsiv',
       fallback: '/arsiv/'

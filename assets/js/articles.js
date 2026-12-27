@@ -21,7 +21,7 @@
     { key: 'oyun', label: 'Oyun', pattern: /oyun|game|play|arcade|runner|serpent|river|pipe|outrun|logic|signal/i },
     { key: 'uygulama', label: 'Uygulama', pattern: /uygulama|app|oracle|barista|bartender|paradox|ekol|tool/i },
     { key: 'gelir', label: 'Gelir', pattern: /gelir|fiyat|abonelik|pricing|saas|model/i },
-    { key: 'yapay-zeka', label: 'Yapay Zeka', pattern: /yapay zeka|ai|yz|otomasyon|veri analizi/i },
+    { key: 'yapay-zeka', label: 'Yapay Zekâ', pattern: /yapay zeka|ai|yz|otomasyon|veri analizi/i },
     { key: 'platform', label: 'Platform', pattern: /platform|pazaryeri|ekosistem|e-ticaret/i },
     { key: 'donusum', label: 'Dönüşüm', pattern: /donusum|strateji|operasyon|musteri/i }
   ];
@@ -243,7 +243,7 @@
   }
 
   function topicLabel(key) {
-    if (key === 'all') return 'Tüm Kayıtlar';
+    if (key === 'all') return 'Hepsi';
     const rule = topicRules.find((item) => item.key === key);
     return rule ? rule.label : 'Notlar';
   }
@@ -297,7 +297,7 @@
   //   Durum  = arsiv kaynagi + son yayin tarihi
   //   Yazi   = gorunen / toplam (filtre degisince guncellenir)
   //   Okuma  = acik makalenin okuma ilerlemesi
-  const panel = { source: 'Hazırlanıyor', latest: '' };
+  const panel = { source: 'Yükleniyor', latest: '' };
 
   function renderPanel() {
     setText('articleSource', panel.latest ? `${panel.source} · ${panel.latest}` : panel.source);
@@ -355,7 +355,7 @@
       return `<li class="${heading.tagName === 'H3' ? 'toc-child' : ''}"><a href="#${id}">${escapeHtml(heading.textContent)}</a></li>`;
     }).join('');
 
-    return `<nav class="toc" aria-label="Yazının içindekileri"><h4 class="toc-title">İçindekiler</h4><ul>${links}</ul></nav>${box.innerHTML}`;
+    return `<nav class="toc" aria-label="Bu yazıda neler var"><h4 class="toc-title">Bu yazıda</h4><ul>${links}</ul></nav>${box.innerHTML}`;
   }
 
   function removeCoverMedia(html, media) {
@@ -465,7 +465,7 @@
     if (!state.filtered.length) {
       const empty = document.createElement('p');
       empty.className = 'article-empty-state';
-      empty.textContent = 'Aramanızla eşleşen yazı yok.';
+      empty.textContent = 'Aradığını hiçbir yazıda bulamadım.';
       container.appendChild(empty);
       return;
     }
@@ -556,10 +556,10 @@
     const bag = document.createElement('a');
     bag.className = 'not-bag';
     bag.href = article.yol || article.capa;
-    bag.textContent = 'bağ';
+    bag.textContent = 'bağlantı';
     bag.setAttribute('aria-label', article.yol
-      ? 'Bu karalamanın kalıcı adresi'
-      : 'Bu karalamanın okuma odasındaki adresi');
+      ? 'Bu karalamanın kendi bağlantısı'
+      : 'Bu karalamanın okuma odasındaki yeri');
     alt.appendChild(bag);
 
     kart.appendChild(govde);
@@ -577,7 +577,7 @@
       reader.innerHTML = `
         <div class="reader-empty">
           <span class="reader-empty-mark">_</span>
-          <p>Bu filtrede okunacak yazı bulunamadı.</p>
+          <p>Burada henüz yazı yok.</p>
         </div>`;
       renderList();
       return;
@@ -615,7 +615,7 @@
         <div class="reader-actions">
           <button class="btn" type="button" data-reader-jump="prev" ${previous ? '' : 'disabled'}>Önceki</button>
           <button class="btn btn-primary" type="button" data-reader-jump="next" ${next ? '' : 'disabled'}>Sonraki</button>
-          ${article.yol ? `<a class="btn" href="${escapeHtml(article.yol)}">Kalıcı adres</a>` : ''}
+          ${article.yol ? `<a class="btn" href="${escapeHtml(article.yol)}">Yazının bağlantısı</a>` : ''}
           <button class="btn" type="button" data-reader-copy>Link</button>
         </div>
       </header>
@@ -637,7 +637,7 @@
           button.textContent = 'Link';
         }, 1200);
       } catch (error) {
-        window.prompt('Makale linki', url);
+        window.prompt('Yazının bağlantısı', url);
       }
     });
     reader.querySelectorAll('[data-related-slug]').forEach((baglanti) => {
@@ -662,7 +662,7 @@
   // SEO (PO-9): acilan makale icin sayfa basligi + JSON-LD Article schema.
   // JSON, </script> kacisiyla (<) yazilir; icerik enjeksiyonuna kapali.
   function updateArticleSeo(article) {
-    document.title = `${article.title} | Convivium Makaleler`;
+    document.title = `${article.title} | Convivium Okuma Odası`;
     const url = `https://ersinbinal.github.io${article.yol || article.capa}`;
     const data = {
       '@context': 'https://schema.org',
@@ -725,7 +725,7 @@
     const links = related
       .map((item) => `<a href="${escapeHtml(item.yol || item.capa)}" data-related-slug="${escapeHtml(item.slug)}">${escapeHtml(item.title)}</a>`)
       .join('');
-    return `<section class="related-strip"><h3>Devam rotaları</h3><div class="related-links">${links}</div></section>`;
+    return `<section class="related-strip"><h3>Bunları da okuyabilirsin</h3><div class="related-links">${links}</div></section>`;
   }
 
   async function bootReader() {
@@ -748,26 +748,26 @@
     oturumBaglantilari(backend);
 
     if (backend?.isConfigured?.()) {
-      panel.source = 'Hazırlanıyor'; renderPanel();
-      setStatus('Yayın arşivi güncelleniyor…');
+      panel.source = 'Yükleniyor'; renderPanel();
+      setStatus('Yeni yazılara bakılıyor…');
       try {
         remoteArticles = await withTimeout(
           backend.fetchPublishedArticles(),
           3500,
-          'Veritabanı yanıtı zaman aşımına uğradı.'
+          'Yazılar zamanında gelmedi.'
         );
-        panel.source = remoteArticles.length ? 'Canlı arşiv' : 'Yerel arşiv';
+        panel.source = remoteArticles.length ? 'Güncel' : 'Kayıtlı';
         setStatus(remoteArticles.length
-          ? `${remoteArticles.length} yayın okuma odasına alındı.`
-          : 'Henüz yayımlanmış yazı yok; kılavuzlar gösteriliyor.');
+          ? `${remoteArticles.length} yazı geldi.`
+          : 'Henüz yayında yazı yok, şimdilik kılavuzları okuyabilirsin.');
       } catch (error) {
         console.warn('[Convivium] Remote article load failed:', error);
-        panel.source = 'Yerel arşiv';
-        setStatus('Canlı arşive ulaşılamadı; kayıtlı arşiv gösteriliyor.');
+        panel.source = 'Kayıtlı';
+        setStatus('Yeni yazılara ulaşılamadı, kayıtlı olanları gösteriyorum.');
       }
     } else {
-      panel.source = 'Yerel arşiv';
-      setStatus('Kayıtlı arşiv gösteriliyor.');
+      panel.source = 'Kayıtlı';
+      setStatus('Kayıtlı yazıları gösteriyorum.');
     }
     await adresler;
 

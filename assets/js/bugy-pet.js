@@ -27,13 +27,13 @@
   // Secilebilir turler = bugy-v4 retro yaratiklari. Her tur 3 asamada evrim
   // gecirir (yavru -> genc -> yetiskin) ve asamada bir "guc" kazanir.
   const SPECIES = {
-    spark: { label: 'Bitik',  blurb: 'Aperture tarzı panel bot; tek optiği hep açık.',  abilities: ['Tarama', 'Derleme', 'Aşırı Yük'] },
-    volt:  { label: 'Voltik', blurb: 'Neon şasili elektrik droidi; 220 volt coşku.',    abilities: ['Kıvılcım', 'Şok', 'Yıldırım'] },
-    aqua:  { label: 'Glupi',  blurb: 'Soğutucu sıvı muhafaza dronu; serinkanlı.',       abilities: ['Damla', 'Kabarcık', 'Dalga'] },
-    ember: { label: 'Korcuk', blurb: 'Reaktör çekirdekli kor bot; tehlike şeritli.',    abilities: ['Kor', 'Alev', 'Yangın'] },
-    leaf:  { label: 'Filizo', blurb: 'Cam kubbeli terraryum dronu; sabırla büyür.',     abilities: ['Tomurcuk', 'Sürgün', 'Çiçek'] },
-    frost: { label: 'Buzcuk', blurb: 'Kriyo kristal ünite; sessiz ve buz mavisi.',      abilities: ['Buz', 'Kırağı', 'Tipi'] },
-    luna:  { label: 'Pufmis', blurb: 'Hologram kanatlı keşif dronu; gece gezgini.',     abilities: ['Toz', 'Pırıltı', 'Ay Tozu'] }
+    spark: { label: 'Bitik',  blurb: 'Aperture işi, paneli andıran bir bot. Tek gözü hiç kapanmaz.',  abilities: ['Tarama', 'Derleme', 'Aşırı Yük'] },
+    volt:  { label: 'Voltik', blurb: 'Neon gövdeli elektrik droidi. 220 voltla sevinir.',    abilities: ['Kıvılcım', 'Şok', 'Yıldırım'] },
+    aqua:  { label: 'Glupi',  blurb: 'Soğutma sıvısı taşıyan bir dron. Kolay kolay kızmaz.',       abilities: ['Damla', 'Kabarcık', 'Dalga'] },
+    ember: { label: 'Korcuk', blurb: 'Karnında reaktör taşıyan kor bot. Üstündeki tehlike şeridi boşuna değil.',    abilities: ['Kor', 'Alev', 'Yangın'] },
+    leaf:  { label: 'Filizo', blurb: 'Cam kubbesinde bitki taşıyan bir dron. Yavaş yavaş büyür.',     abilities: ['Tomurcuk', 'Sürgün', 'Çiçek'] },
+    frost: { label: 'Buzcuk', blurb: 'Buzdan bir kristal. Sessizdir, rengi buz mavisi.',      abilities: ['Buz', 'Kırağı', 'Tipi'] },
+    luna:  { label: 'Pufmis', blurb: 'Kanatları hologram, gece gezmeyi seven bir keşif dronu.',     abilities: ['Toz', 'Pırıltı', 'Ay Tozu'] }
   };
   const SPECIES_KEYS = Object.keys(SPECIES);
 
@@ -66,72 +66,72 @@
   // --- Baglama konusma (yaratik ihtiyaclarini kendi ifade eder) ------------
   // Dususe gecen ihtiyaca gore replikler; companion balonunda gosterilir.
   const NEED_LINES = {
-    hunger:  ['Karnım acıktı…', 'Bir lokma alabilir miyim?', 'Mırıl mırıl… açım.'],
-    energy:  ['Uykum geldi…', 'Esniyorum, biraz dinlensem?', 'Gözlerim kapanıyor.'],
-    hygiene: ['Üstüm kirlendi…', 'Bir duş iyi gelirdi.', 'Kendimi pasaklı hissediyorum.'],
-    bond:    ['Biraz ilgi?', 'Yanımda kal, olur mu?', 'Seni özledim.']
+    hunger:  ['Karnım acıktı…', 'Bir lokma alabilir miyim?', 'Karnım gurulduyor… açım.'],
+    energy:  ['Uykum geldi…', 'Esneyip duruyorum, biraz dinlensem mi?', 'Gözlerim kapanıyor.'],
+    hygiene: ['Üstüm battı…', 'Bir duş iyi gelirdi.', 'Çok pasaklı oldum ya.'],
+    bond:    ['Biraz da bana baksan?', 'Yanımda kalsana, olur mu?', 'Seni özledim.']
   };
   // Canavar (feral) replikleri: Bugy bakimsiz kaldiginda sertlesir, siteyi
   // dagitirken kullaniciya laf sokar. Sakinlesince (iyi bakilinca) pisman olur.
   const FERAL_LINES = [
-    'Grrr… bu siteyi dağıtıyorum, izle.',
-    'Beni aç bıraktın, şimdi harflerini yiyorum.',
-    'Butonların artık benim. Kırıyorum işte.',
+    'Grrr… siteyi dağıtıyorum, izle de gör.',
+    'Beni aç bıraktın, ben de harflerini yiyorum.',
+    'Butonların artık benim. Kırıyorum bak.',
     '*hırlıyor* Yaklaşma… her şeyi bozarım.',
-    'Bakımsız kaldım, faturayı site ödüyor.',
-    'Sana güvenmiştim. Bak ne yaptırdın bana.',
-    'Sistem çöküyor, sinirlerim de. Suç sende.',
-    'Doyur beni, yoksa geriye tuş bırakmam.'
+    'Bana bakmadın, faturasını site ödüyor.',
+    'Sana güvenmiştim. Bak bana ne yaptırdın.',
+    'Site de çöküyor, benim sinirlerim de. Suç sende.',
+    'Karnımı doyur, yoksa sağlam tuş bırakmam.'
   ];
-  const HAPPY_LINES = ['İyi ki buradasın!', 'Bugün modum 5 yıldız.', 'Seninle olmak güzel.', 'Hadi biraz oynayalım!'];
+  const HAPPY_LINES = ['İyi ki buradasın!', 'Bugün keyfime beş yıldız veriyorum.', 'Seninle vakit geçirmek güzel.', 'Hadi biraz oynayalım!'];
 
   // Esprili gunluk + cyberpunk genel replikler (her yaratik kullanir).
   const DAILY_LINES = [
-    'Veri akışı bugün yoğun, kafam dumanlı.',
+    'Bugün çok yoğundum, kafam dumanlı.',
     'Patrona söyleme ama en sevdiğim sensin.',
-    'Wi-Fi’ye bağlıyım ama asıl sana bağlıyım.',
-    'Bir gün evrim geçirip senin yerine geçeceğim. Şaka. Belki.',
-    'Bugünün güncellemesi: biraz sevgi yüklendi.',
-    'Reklamları engelledim, beni engelleme yeter.',
-    'Pil %12 ama moralim %100.'
+    'Wi-Fi’ya bağlıyım ama asıl sana bağlıyım.',
+    'Bir gün evrim geçirip senin yerine geçeceğim. Şaka şaka. Belki.',
+    'Bugünkü güncelleme: biraz sevgi yüklendi.',
+    'Reklamları engelledim, sen beni engelleme yeter.',
+    'Pilim %12 ama moralim %100.'
   ];
 
   // Site icindeki davranisa gore gondermeler (sayfa + saat baglami).
   const CONTEXT_LINES = {
     articles: [
-      'Yine makale mi? Göz nuru dökme, bana da bak.',
-      'Bu yazıyı bana özetlesene, üşendim.',
+      'Yine mi yazı okuyorsun? Biraz da bana bak.',
+      'Bu yazıyı bana anlatsana, okumaya üşendim.',
       'Kaydır kaydır… parmağın yorulmadı mı?',
-      'Okumayı sevdiğini biliyordum, entelsin.'
+      'Okumayı sevdiğini biliyordum, seni entel.'
     ],
     home: [
-      'Ana üsse döndük, burası güvenli.',
+      'Eve döndük, burası güvenli.',
       'Terminal kokusu… ah, ev gibi.',
-      'Bugün siteyi yine kurcalıyoruz demek.'
+      'Bugün yine siteyi kurcalıyoruz demek.'
     ],
     tools: [
-      'Bu araçlar fena değil ama ben daha kullanışlıyım.',
-      'Yine bir şeyler mi kuruyorsun? Bana da görev ver.'
+      'Bu araçlar fena değil ama ben daha çok işe yararım.',
+      'Yine bir şeyler mi yapıyorsun? Bana da iş ver.'
     ],
     oracle: [
-      'Kehanet mi? Geleceği gördüm: birazdan beni besleyeceksin.',
-      'Falına bakayım… evet, bugün bana sarılacaksın.'
+      'Kehanet mi? Geleceği gördüm, birazdan karnımı doyuracaksın.',
+      'Falına bakayım… evet, bugün bana sarılıyorsun.'
     ],
     dashboard: [
-      'Panelime mi bakıyorsun? Utandım şimdi.',
-      'İstatistiklerim iyi mi? Çok çalışıyorum çünkü.'
+      'Panelden bana mı bakıyorsun? Utandım şimdi.',
+      'Durumum nasıl, iyi mi? Çok çalışıyorum da.'
     ]
   };
   const TIME_LINES = {
-    night:   ['Saat geç oldu, sen hâlâ ayaktasın. Ben de.', 'Gece kodu daha iyi akar derler ama yat artık.', 'Uyku? O da neymiş, değil mi? (esniyor)'],
-    morning: ['Günaydın! Sistemler ısınıyor.', 'Kahveni aldın mı? Enerjimi senden alıyorum.'],
-    evening: ['Akşam oldu, biraz mola ver.', 'Işıklar süzülmüş, neon vakti.']
+    night:   ['Saat geç oldu, hâlâ ayaktasın. Ben de.', 'Kod gece daha iyi yazılır derler ama sen yat artık.', 'Uyku? O da neymiş, değil mi? (esniyor)'],
+    morning: ['Günaydın! Daha yeni açılıyorum.', 'Kahveni aldın mı? Ben de senden enerji alıyorum.'],
+    evening: ['Akşam oldu, biraz ara ver.', 'Hava karardı, neonların vakti geldi.']
   };
   // Makale okuma davranisina anlik tepki.
   const READ_REACT = [
-    'Bu makaleyi birlikte okuduk sayılır.',
-    'Okudukça akıllanıyorsun, bana da bulaşıyor.',
-    '+1 bilgi yüklendi. Bana da +1 sevgi?'
+    'Bu yazıyı birlikte okuduk sayılır.',
+    'Sen okudukça akıllanıyorsun, bana da geçiyor.',
+    '+1 bilgi geldi. Bana da +1 sevgi?'
   ];
 
   // Sayfa + saate gore baglamsal replik havuzu.
@@ -303,13 +303,13 @@
       lines.push(`${userProfile.first_name}, seni gördüğüme sevindim.`);
     }
     if (userProfile.profession) {
-      lines.push(`Sanki bir ${userProfile.profession} havası seziyorum sende, yanılıyor muyum?`);
+      lines.push(`Sende biraz ${userProfile.profession} havası var, yanılıyor muyum?`);
     }
     if (userProfile.department) {
-      lines.push(`${userProfile.department} desem, gülümser misin?`);
+      lines.push(`${userProfile.department} desem gülümser misin?`);
     }
     if (userProfile.education) {
-      lines.push(`${userProfile.education} hikayeni merak ediyorum doğrusu.`);
+      lines.push(`${userProfile.education} kısmını ayrıca merak ediyorum.`);
     }
     return lines;
   }
@@ -494,8 +494,8 @@
     } else {
       const feralNow = applyVisualState(currentPet);
       if (prevFeral && !feralNow) {
-        toast(`${currentPet.name} sakinleşti. Bozduğu yerleri onarıyor…`);
-        if (v4 && v4.say) v4.say('Oh… kendime geldim. Dağıttıklarımı topluyorum.');
+        toast(`${currentPet.name} sakinleşti. Bozduğu yerleri topluyor…`);
+        if (v4 && v4.say) v4.say('Oh… kendime geldim. Dağıttığım yerleri topluyorum.');
       } else if (!prevFeral && feralNow) {
         toast(`${currentPet.name} canavarlaştı!`);
         if (v4 && v4.trigger) v4.trigger('morph');
@@ -562,7 +562,7 @@
     careBtn = document.createElement('button');
     careBtn.type = 'button';
     careBtn.className = 'bugy-care-btn bugy-onboard';
-    careBtn.setAttribute('aria-label', 'Bugy bakım menüsü');
+    careBtn.setAttribute('aria-label', 'Bugy\'ye bak');
     careBtn.innerHTML = '<span aria-hidden="true">🩺</span>';
     careBtn.addEventListener('click', toggleCarePanel);
     document.body.appendChild(careBtn);
@@ -581,7 +581,7 @@
     carePanel = document.createElement('div');
     carePanel.className = 'bugy-care-panel bugy-onboard';
     carePanel.setAttribute('role', 'dialog');
-    carePanel.setAttribute('aria-label', 'Bugy bakımı');
+    carePanel.setAttribute('aria-label', 'Bugy\'nin bakımı');
     document.body.appendChild(carePanel);
     renderCarePanel();
   }
@@ -650,7 +650,7 @@
     rootEl = document.createElement('div');
     rootEl.className = 'bugy-onboard';
     rootEl.innerHTML = `
-      <button type="button" class="bugy-egg" aria-label="Gizemli yumurta - kirmak icin tikla">
+      <button type="button" class="bugy-egg" aria-label="Gizemli yumurta, kırmak için dokun">
         <span class="bugy-egg-shell" aria-hidden="true">🥚</span>
         <span class="bugy-egg-hint">dokun</span>
       </button>`;
@@ -695,14 +695,14 @@
     rootEl.innerHTML = `
       <div class="bugy-select">
         <div class="bugy-select-head">
-          <h2 id="bugy-select-title">Yumurtadan ne çıkacak?</h2>
+          <h2 id="bugy-select-title">Yumurtadan ne çıksın?</h2>
           <button type="button" class="bugy-select-close" aria-label="Bugy seçimini kapat">×</button>
         </div>
-        <p class="bugy-select-sub">Bir Bugy seç — sonra ona bir isim ver. Bakımını sen üstleneceksin.</p>
+        <p class="bugy-select-sub">Bir Bugy seç, sonra ona bir isim ver. Bundan sonra ona sen bakacaksın.</p>
         <div class="bugy-card-grid">${cards}</div>
         <form class="bugy-name-row" novalidate>
           <input type="text" class="bugy-name-input" maxlength="24" autocomplete="off" spellcheck="false"
-                 placeholder="Bugy'nin adı" aria-label="Bugy adı" disabled>
+                 placeholder="Bugy\'nin adı" aria-label="Bugy\'nin adı" disabled>
           <button type="submit" class="bugy-confirm" disabled>Çıkar</button>
         </form>
       </div>`;

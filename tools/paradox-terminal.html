@@ -14,7 +14,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paradoks Terminal | Convivium</title>
-  <meta name="description" content="Paradokslar ve felsefi kısa notların bulunduğu retro terminal tarzı sayfa.">
+  <meta name="description" content="Kafa karıştıran paradokslar, eski bir terminal ekranında.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/tools/paradox-terminal.html">
   <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Paradoks Terminal | Convivium">
-  <meta property="og:description" content="Paradokslar ve felsefi kısa notlar.">
+  <meta property="og:description" content="Kafa karıştıran paradokslar, eski bir terminal ekranında.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/tools/paradox-terminal.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
@@ -34,7 +34,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Paradoks Terminal | Convivium">
-  <meta name="twitter:description" content="Paradokslar ve felsefi kısa notlar.">
+  <meta name="twitter:description" content="Kafa karıştıran paradokslar, eski bir terminal ekranında.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <!-- PWA -->
@@ -44,7 +44,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="paradox-terminal" data-item-type="app" data-item-title="Paradoks Terminal"></script>
+  <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="paradox-terminal" data-item-type="app" data-item-title="Paradoks Terminal"></script>
 
   <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,12 +197,12 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content" style="position:absolute;left:-999px;top:auto;overflow:hidden;">İçeriğe atla</a>
+  <a class="skip-link" href="#main-content" style="position:absolute;left:-999px;top:auto;overflow:hidden;">İçeriğe geç</a>
   <script type="application/ld+json">{ "@context":"https://schema.org","@type":"WebSite","name":"Convivium - Ersin Binal","url":"https://ersinbinal.github.io/" }</script>
   <a class="home-link" href="/">← Convivium</a>
   <main class="container" id="main-content">
     <h1 class="sr-only">Paradoks Terminal</h1>
-    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+    <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
     <div class="matrix">
       <canvas id="matrix-rain" class="matrix-rain"></canvas>
       <div class="paradox-loader" id="paradox-loader"></div>
@@ -212,7 +212,7 @@
     <div class="cycle-metaphors" id="cycle-metaphors"></div>
     <div class="paradox-desc" id="paradox-desc" aria-live="polite"></div>
     <button class="btn-next" id="btn-next" type="button">Sonraki Paradoks</button>
-    <p class="save-hint" id="save-hint" hidden>Geçmişe kaydetmek için <a href="/account/auth.html?returnTo=%2Ftools%2Fparadox-terminal.html">giriş yap</a>.</p>
+    <p class="save-hint" id="save-hint" hidden>Okuduklarının kaydedilmesi için <a href="/account/auth.html?returnTo=%2Ftools%2Fparadox-terminal.html">giriş yap</a>.</p>
   </main>
   <script>
     // Matrix Yağmur Efekti
@@ -272,63 +272,63 @@
     // Paradox veri tabanı
     const paradoxes = [
       {
-        title: 'Zeno’nun İkilik Paradoksu',
-        meta: 'Her adımda mesafenin yarısı kadar yaklaşır, hedefe varamaz mıyız?',
+        title: 'Zenon\'un İkilik Paradoksu',
+        meta: 'Her adımda kalan yolun yarısını gidersen hiç varamaz mısın?',
         loader: [
-          'Paradox protokolü yükleniyor...',
-          'Adımlar hesaplanıyor...',
-          'Limit fonksiyonu çağrılıyor...',
-          'Sonsuz adım simüle ediliyor...'
+          'Paradoks açılıyor...',
+          'Adımlar sayılıyor...',
+          'Limit hesaplanıyor...',
+          'Sonsuz adım deneniyor...'
         ],
-        desc: 'Bir adam, her adımında kalan mesafenin yarısını kat ederek hedefe yaklaşır. Mantıken hiçbir zaman tam hedefe ulaşamaması gerekir. Fakat matematikte, bu sonsuz küçük adımların toplamı sonlu bir mesafeye ulaşır. Sonsuzluk ile gerçeklik arasındaki ince çizgi...'
-        ,metaphors: ['Her zaman bir adım daha yakın...', 'Yarısına geldin, yolun bitmiyor.', 'Sonsuz küçük adımların toplamı: Sınırda yaşamak.', 'Matematikte limit, hayatta sabır!']
+        desc: 'Bir adam her adımda kalan yolun yarısını gidiyor. Mantıken hedefe hiç varamaması lazım, çünkü geriye hep bir yarım kalıyor. Ama matematik başka söylüyor: Bu sonsuz küçük adımları toplayınca belli bir uzunluk çıkıyor. Yani adam varıyor. Sonsuzluk ile gerçek arasındaki çizgi işte bu kadar ince.'
+        ,metaphors: ['Hep bir adım kaldı...', 'Yarısına geldin ama yol bitmiyor.', 'Sonsuz küçük adım, hepsi bir araya gelince bir yol ediyor.', 'Matematikte adı limit, hayatta sabır!']
       },
       {
         title: 'Aşil ve Kaplumbağa',
-        meta: 'En hızlı koşucu bile yavaş bir kaplumbağaya nasıl yetişemez?',
+        meta: 'En hızlı koşucu, yavaş bir kaplumbağaya nasıl yetişemez?',
         loader: [
-          'Aşil başlatılıyor...',
-          'Kaplumbağa mesafesi belirleniyor...',
-          'İlerleme analiz ediliyor...',
-          'Çarpık mantık devreye alınıyor...'
+          'Aşil yola çıkıyor...',
+          'Kaplumbağa öne konuyor...',
+          'Aradaki mesafe ölçülüyor...',
+          'Mantık biraz bükülüyor...'
         ],
-        desc: 'Aşil kaplumbağadan çok daha hızlı olsa da, kaplumbağa her seferinde biraz daha öne geçer. Sonsuz küçük farklar birikince, Aşil asla yetişemez gibi görünür. Oysa ki toplam mesafe yine sonludur, gerçek dünyada Aşil yetişir. Felsefe: 1, Zeno: 0',
-        metaphors: ['Hızlıysan da yetmez!', 'Öne geçen hep az farkla ileride.', 'Kaplumbağa için küçük adımlar, Aşil için sonsuz döngü.', 'Hayat, sonsuz kovalamaca!']
+        desc: 'Aşil kaplumbağadan çok daha hızlı. Ama o, kaplumbağanın olduğu yere varana kadar kaplumbağa biraz daha ilerliyor. Aşil oraya da varıyor, kaplumbağa yine biraz ileride. Böyle bakınca Aşil hiç yetişemeyecek gibi duruyor. Oysa bu küçücük mesafelerin toplamı sınırlı, gerçek hayatta Aşil yetişiyor. Gerçek: 1, Zenon: 0',
+        metaphors: ['Hızlı olmak yetmiyor!', 'Öndeki hep azıcık önde.', 'Kaplumbağaya küçük bir adım, Aşil\'e bitmeyen bir koşu.', 'Hayat, bitmeyen bir kovalamaca!']
       },
       {
         title: 'Ok Paradoksu',
-        meta: 'Havada duran ok gerçekten hareket ediyor mu?',
+        meta: 'Havadaki ok gerçekten hareket ediyor mu?',
         loader: [
-          'Ok havaya fırlatılıyor...',
+          'Ok fırlatılıyor...',
           'Zaman parçalara ayrılıyor...',
-          'Her anda ok duruyor...',
-          'Hareket ilüzyonu analiz ediliyor...'
+          'Ok her anda duruyor...',
+          'Hareket bir yanılsama mı, bakılıyor...'
         ],
-        desc: 'Bir ok havadayken, her anda belli bir yerde duruyorsa nasıl hareket eder? Zeno’ya göre, zaman sonsuz küçük anlara bölündüğünde hareket imkansızdır. Modern fizik ve kalkülüs ise hareketi “anlık hız” kavramıyla açıklar. Göründüğü kadar durgun değil!',
-        metaphors: ['Hareket bir ilüzyon mu?', 'Duran ok, geçen zaman.', 'Her an, yeni bir başlangıç.', 'Okun rotası: Zamanın içinde donmak.']
+        desc: 'Havadaki bir ok her anda belli bir yerde duruyorsa nasıl hareket ediyor? Zenon\'a göre zamanı sonsuz küçük anlara bölersen hareket diye bir şey kalmıyor. Bugünkü fizik ise bunu "anlık hız" ile açıklıyor: Ok bir anın içinde bile hızını koruyor. Yani göründüğü kadar durmuyor!',
+        metaphors: ['Hareket bir yanılsama mı?', 'Ok duruyor, zaman geçiyor.', 'Her an yeni bir başlangıç.', 'Okun yolu, donmuş anlardan oluşuyor.']
       },
       {
-        title: 'Epimenides’in Yalancısı',
-        meta: '“Bu cümle yalandır.” Doğruysa yanlış, yanlışsa doğru?',
+        title: 'Yalancı Epimenides',
+        meta: '"Bu cümle yalan." Doğruysa yanlış, yanlışsa doğru mu?',
         loader: [
-          'Mantık döngüsü başlatılıyor...',
-          'Çelişkiler analiz ediliyor...',
-          'Kendi kuyruğunu yiyen yılan modeli kuruluyor...',
-          'Paradoks alarmı aktif!'
+          'Mantık dönmeye başladı...',
+          'Çelişkiler aranıyor...',
+          'Kendi kuyruğunu yiyen yılan çağrılıyor...',
+          'Paradoks bulundu!'
         ],
-        desc: 'Giritli Epimenides’in iddiası: “Tüm Giritliler yalancıdır.” Peki ya bu doğruysa, kendisi de yalancıysa? Klasik kendine referans veren paradokslar, mantık ve yapay zekâ araştırmalarının başını ağrıtan tatlı bir baş belası!',
-        metaphors: ['Kendi kendini çürüten cümle.', 'Döngüsel doğrular, paradoksal sonuçlar.', 'Her şey yalan, peki ya bu da mı?', 'Zihin: “Hata veriyorum!”']
+        desc: 'Giritli Epimenides şöyle diyor: "Bütün Giritliler yalancıdır." Peki bu doğruysa kendisi de yalancı olmuyor mu? Kendinden söz eden cümleler böyle tuhaf sonuçlar doğuruyor. Mantıkçıların da yapay zekâ araştırmacılarının da başını hâlâ ağrıtıyor!',
+        metaphors: ['Kendi kendini çürüten bir cümle.', 'Doğruysa yanlış, yanlışsa doğru.', 'Her şey yalan. Peki ya bu cümle?', 'Zihin: "Hata veriyorum!"']
       },
         {
         title: 'Mantıklı Nedensizlik',
-        meta: 'Mantıklı olmayan nedenlerin, aslında daha derin veya dolaylı bir mantık olabilir.',
+        meta: 'Mantıksız görünen bir davranışın arkasında başka bir mantık olabilir.',
         loader: [
-          'İnsan davranışlarının karmaşıklığını anlamamıza yardımcı olur.',
-          'Karar alma süreçlerindeki duygusal, sosyal ve kültürel etkileri ortaya koyar.',
-          'Geleneksel "rasyonel insan" modelinin sınırlarını sorgular ve daha insancıl bir bakış açısı sunar.'
+          'İnsanların neden böyle davrandığını anlamaya yardım eder.',
+          'Karar verirken duyguların, çevrenin ve kültürün payını gösterir.',
+          '"İnsan hep mantıklı davranır" fikrini sorgular, insana daha anlayışla bakar.'
         ],
-        desc: 'Mantıklı nedensizlik, ilk bakışta çelişkili gibi görünse de, aslında insan davranışlarını ve kararlarını anlamaya yönelik bir kavramdır. Genellikle, bir olayın veya eylemin arkasındaki görünürde mantıklı olmayan nedenlerin, aslında daha derin veya dolaylı bir mantık barındırabileceğini ifade eder. Bu terim, özellikle psikoloji, sosyoloji ve ekonomi gibi alanlarda bireylerin karar alma süreçlerini açıklamada kullanılır. <p> İnsan Davranışlarında:Bir kişi, çok pahalı bir ürün satın alır ve bunun gerekçesini "daha kaliteli olduğu için" şeklinde açıklar. Ancak, derinlemesine incelendiğinde, bu kararın altında statü göstergesi olma veya kendine değer verme isteği gibi psikolojik nedenler bulunabilir. Birinin sağlıksız bir alışkanlık edinmesi (örneğin, sigara içmek) mantıksız görünse de, bu alışkanlığın kişinin stresle baş etme mekanizması olduğu anlaşılabilir.',
-        metaphors: ['Bir kişi, çok pahalı bir ürün satın alır ve bunun gerekçesini "daha kaliteli olduğu için" şeklinde açıklar. Ancak, derinlemesine incelendiğinde, bu kararın altında statü göstergesi olma veya kendine değer verme isteği gibi psikolojik nedenler bulunabilir.']
+        desc: 'Dışarıdan bakınca saçma görünen bir davranışın arkasında çoğu zaman başka bir mantık vardır, yalnızca ilk bakışta fark edilmez. Mantıklı nedensizlik bunu anlatıyor. Psikolojide, sosyolojide ve ekonomide insanların nasıl karar verdiğini açıklarken işe yarıyor. <p> Örneğin biri çok pahalı bir şey alıyor ve "daha kaliteli olduğu için" diyor. Biraz kurcalayınca altından başka bir şey çıkabiliyor: göze girmek ya da kendini değerli hissetmek. Ya da biri sigara içiyor. Dışarıdan mantıksız görünüyor ama belki de stresle başa çıkmak için bulduğu yol bu.',
+        metaphors: ['Biri çok pahalı bir şey alıyor ve "daha kaliteli olduğu için" diyor. Biraz kurcalayınca altından başka bir şey çıkabiliyor: göze girmek ya da kendini değerli hissetmek.']
       },
     ];
     let paradoxIndex = 0;

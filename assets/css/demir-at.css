@@ -341,7 +341,7 @@
 }
 
 .verdict::before {
-  content: '> BILANCO';
+  content: '> BİLANÇO';
   display: block;
   font-size: 0.66rem;
   letter-spacing: 0.2em;

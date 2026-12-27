@@ -27,51 +27,51 @@
       slug: 'kullanim-kilavuzu-baslangic',
       title: 'Kullanım Kılavuzu 1 — Terminale başlangıç',
       date: '2026-08-29',
-      summary: 'Terminal nasıl açılır, ilk dakikada hangi beş komut yeter ve öneri motoru nasıl düşünür.',
+      summary: 'Terminal nasıl açılır, başlarken hangi beş komut yeter, öneriler nasıl çıkar.',
       content: `
-        <p>Convivium'un ana yüzeyi bir menü değil, bir <strong>komut satırı</strong>. Bu kılavuz onu
-        sıfırdan anlatır. Hiçbir şey ezberlemen gerekmiyor; ilk beş komut yeterli.</p>
+        <p>Convivium'da menülere hiç dokunmadan, <strong>terminale komut yazarak</strong> da gezebilirsin. Bu kılavuz
+        baştan başlıyor. Ezberlemen gereken bir şey yok, ilk beş komut yeter.</p>
 
-        <h2>Terminali açmak</h2>
-        <p>Ana sayfadaki yeşil <code>CMD Terminal</code> düğmesi. Alternatifler: sağ alttaki
-        <code>CMD</code> düğmesi, ya da klavyeden <code>?</code> veya <code>Ctrl+K</code>.</p>
-        <p><strong>Sık düşülen tuzak:</strong> açılınca önce bir açılış dizisi akar. Komutlar
-        <code>OK: terminal ready</code> satırı görünene kadar işlenmez. Kapatmak için
-        <code>Esc</code> ya da <code>exit</code>.</p>
+        <h2>Terminali aç</h2>
+        <p>Ana sayfadaki yeşil <code>CMD Terminal</code> düğmesine bas. Sağ alttaki <code>CMD</code>
+        düğmesi de olur. Klavyeden <code>?</code> ya da <code>Ctrl+K</code> ile de açılır.</p>
+        <p><strong>Dikkat:</strong> Terminal açılırken ekrandan birkaç satır geçer.
+        <code>OK: terminal ready</code> yazısını görmeden yazdığın komutlar çalışmaz. Kapatmak için
+        <code>Esc</code>'e bas ya da <code>exit</code> yaz.</p>
 
-        <h2>Kaybolduğunda: bu beş komut yeter</h2>
+        <h2>Kaybolursan bu beş komut yeter</h2>
         <table class="command-table">
           <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>help</code></td><td>Kısa pusula: niyet grupları, nerede olduğun, sıradaki hedef</td></tr>
-            <tr><td><code>help all</code></td><td>Bütün komutların tam listesi, canlı kayıttan üretilir</td></tr>
-            <tr><td><code>man &lt;komut&gt;</code></td><td>Tek bir komutun kılavuzu</td></tr>
-            <tr><td><code>look</code></td><td>Bulunduğun odayı tasvir eder</td></tr>
-            <tr><td><code>journal</code></td><td>Görev kütüğü: ilerleme ve sıradaki hedef</td></tr>
+            <tr><td><code>help</code></td><td>Neler yapabileceğini, nerede olduğunu ve sıradaki hedefini kısaca gösterir</td></tr>
+            <tr><td><code>help all</code></td><td>Bütün komutları listeler</td></tr>
+            <tr><td><code>man &lt;komut&gt;</code></td><td>Tek bir komutun nasıl kullanıldığını anlatır</td></tr>
+            <tr><td><code>look</code></td><td>Bulunduğun odayı anlatır</td></tr>
+            <tr><td><code>journal</code></td><td>Ne yaptığını ve sırada ne olduğunu gösterir</td></tr>
           </tbody>
         </table>
-        <p><code>find &lt;kelime&gt;</code> komut ve rota arasında arar.</p>
-        ${shot('terminal-help', 'Terminalde help komutunun çıktısı', '<code>help</code> altı niyet grubunu, bulunduğun odayı ve sıradaki hedefi tek ekranda verir.')}
+        <p><code>find &lt;kelime&gt;</code> komutlarda ve sayfalarda arar.</p>
+        ${shot('terminal-help', 'Terminalde help komutunun çıktısı', '<code>help</code> yazınca yapabileceklerin, bulunduğun oda ve sıradaki hedefin tek ekranda çıkar.')}
 
-        <h2>Terminal nasıl düşünür</h2>
-        <p>Bunu bilmek yüzlerce komutu ezberlemekten daha çok işe yarar.</p>
-        <h3>Kanonik komut ve alias</h3>
-        <p>Her komutun bir asıl adı, bazen de düzinelerce takma adı var. <code>harita</code>
-        yazarsan çalışır, ama öneride sana <code>map</code> gösterilir — kanonik olan odur.
-        Böylece zamanla asıl adları öğrenirsin.</p>
+        <h2>Terminal ne yazdığını nasıl anlıyor?</h2>
+        <p>Bunu bilmek, yüzlerce komutu ezberlemekten daha çok işine yarar.</p>
+        <h3>Bir komutun birden çok adı olabilir</h3>
+        <p>Her komutun bir asıl adı var, bazılarının yanında bir sürü takma adı da olur. <code>harita</code>
+        yazarsan çalışır ama öneride <code>map</code> çıkar, çünkü asıl adı o.
+        Böylece asıl adları zamanla öğrenirsin.</p>
         <h3>Öneriler</h3>
-        <p>Yazarken en fazla üç öneri çıkar ve şu kurallara uyar:</p>
+        <p>Yazarken en fazla üç öneri çıkar. Kuralları şunlar:</p>
         <ul>
-          <li>Yazarken yazdığın şey <strong>kendiliğinden değişmez</strong>.</li>
-          <li><code>Tab</code> aktif öneriyi satıra alır.</li>
-          <li>Fare veya dokunmatik seçim yalnızca doldurur; çalıştırmaz.</li>
-          <li>Ok tuşlarıyla <strong>açıkça</strong> seçtiğin öneri <code>Enter</code> ile çalışır.</li>
-          <li>Yazım hatasında ilk <code>Enter</code> yalnızca düzeltir, ikinci <code>Enter</code> çalıştırır.</li>
+          <li>Sen yazarken yazdığın şey <strong>kendiliğinden değişmez</strong>.</li>
+          <li><code>Tab</code>'a basınca seçili öneri satıra geçer.</li>
+          <li>Öneriye tıklarsan ya da dokunursan yalnızca satıra yazılır, çalışmaz.</li>
+          <li>Ok tuşlarıyla <strong>kendin seçtiğin</strong> öneri <code>Enter</code>'a basınca çalışır.</li>
+          <li>Yanlış yazdıysan ilk <code>Enter</code> düzeltir, ikincisi çalıştırır.</li>
         </ul>
-        <p>Bu kurallar kazayla yanlış komut çalıştırmanı engellemek için var.</p>
+        <p>Bunların hepsi, yanlışlıkla başka bir komut çalıştırmayasın diye.</p>
 
-        <h2>Sonraki adım</h2>
-        <p>Kılavuzun ikinci bölümü sitenin kendi geçmişini kazmayı ve arşivde aramayı anlatır.
+        <h2>Sırada ne var?</h2>
+        <p>Kılavuzun ikinci bölümünde sitenin geçmişini kazmayı ve yazılarda aramayı anlatıyorum.
         Terminalde <code>open dossier</code> yazıp <em>Kullanım Kılavuzu</em> klasörüne bakabilirsin.</p>
       `
     },
@@ -82,51 +82,51 @@
       slug: 'kullanim-kilavuzu-kazi-ve-arsiv',
       title: 'Kullanım Kılavuzu 2 — Kazı ve arşiv',
       date: '2026-08-29',
-      summary: 'kaz, tabaka, damar, taban ve ara: sitenin kendi geçmişini kazmak ve arşivi çevrimdışı taramak.',
+      summary: 'Sitenin geçmişini kazmak için kaz, tabaka, damar ve taban. Yazılarda internetsiz aramak için ara.',
       content: `
-        <p>Convivium eskiden uydurma kalıntılar taşıyordu. Artık gerçek bir katman var:
-        deponun kendi geçmişi. Bu bölüm onu kazan komutları anlatır.</p>
+        <p>Convivium'da eskiden uydurma kalıntılar vardı. Artık gerçek bir şey kazıyorsun:
+        sitenin kendi geçmişini. Bu bölümde o komutlar var.</p>
 
-        <h2><code>kaz</code> — bir tabaka çıkar</h2>
-        <p>Sitenin git geçmişinden gerçek bir parça çıkarır: tarih, commit, dosya ve o gün
-        değişen kod. Uydurma değildir; her karotun altında hangi commit'ten geldiği yazar.</p>
+        <h2><code>kaz</code>: geçmişten bir parça çıkar</h2>
+        <p>Sitenin git geçmişinden gerçek bir parça getirir: tarihi, commit'i, dosyası ve o gün
+        değişen kod. Uydurma değil, altında hangi commit'ten geldiği yazıyor.</p>
         <table class="command-table">
-          <thead><tr><th>Kullanım</th><th>Ne yapar</th></tr></thead>
+          <thead><tr><th>Nasıl yazılır</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>kaz</code></td><td>Günün karotu — herkes aynı gün aynı tabakayı kazar</td></tr>
-            <tr><td><code>kaz 42</code></td><td>42. derinlik (1 = en eski)</td></tr>
-            <tr><td><code>kaz cdbbc3f</code></td><td>Belirli bir commit</td></tr>
+            <tr><td><code>kaz</code></td><td>Günün parçası. O gün herkes aynı parçayı görür</td></tr>
+            <tr><td><code>kaz 42</code></td><td>42. derinlikteki parça (1 en eskisi)</td></tr>
+            <tr><td><code>kaz cdbbc3f</code></td><td>Belli bir commit</td></tr>
           </tbody>
         </table>
-        ${shot('terminal-kaz', 'kaz komutunun çıktısı', 'Kazılan her tabaka kaynağını söyler: <em>bu tabaka uydurulmadı</em>.')}
+        ${shot('terminal-kaz', 'kaz komutunun çıktısı', 'Çıkan her parçanın nereden geldiği altında yazıyor: <em>bu uydurma değil</em>.')}
 
-        <h2><code>tabaka</code> — eralar</h2>
-        <p>Deponun geçmişi sekiz eraya ayrılır. Ayrım tarihe göre değil, <strong>neyle
-        uğraşıldığına</strong> göre yapılır: her commit'in dosyaları sekiz kategoriye dağılır ve
-        bu dağılımın değiştiği noktalar işaretlenir.</p>
-        <p>Eraların Türkçe adları var — Atölye Katmanı, Oyun Katmanı, Zemin Katmanı gibi.
-        Ad, o dönemin ortalamadan en çok sapan kategorisinden üretilir.</p>
-        ${shot('terminal-tabaka', 'tabaka komutunun çıktısı', 'Eralar zaman ekseninde değil, uğraş ekseninde bulunur.')}
+        <h2><code>tabaka</code>: sitenin dönemleri</h2>
+        <p>Sitenin geçmişi sekiz döneme ayrılıyor. Dönemleri tarihler değil, <strong>o sırada neyle
+        uğraşıldığı</strong> belirliyor. Her commit'in dosyaları sekiz türe ayrılıyor, bu türlerin
+        ağırlığı değişince yeni bir dönem başlıyor.</p>
+        <p>Dönemlerin adı da var: Atölye Katmanı, Oyun Katmanı, Zemin Katmanı gibi.
+        Ad, o dönemde her zamankinden en çok ne yapıldıysa oradan geliyor.</p>
+        ${shot('terminal-tabaka', 'tabaka komutunun çıktısı', 'Dönemlerin sınırını tarih değil, uğraşılan iş belirliyor.')}
 
-        <h2><code>damar</code> — birlikte değişen dosyalar</h2>
-        <p>İki dosya aynı commit'te sık değişiyorsa aralarında bir damar vardır. Bu komut o
-        kümeleri gösterir. Ortaya çıkanlar bazen sitenin unuttuğu şeylerdir: <code>/tools/</code>
-        klasörüne taşınmadan önceki kök seviye dönem, terk edilmiş prototipler, silinmiş
+        <h2><code>damar</code>: birlikte değişen dosyalar</h2>
+        <p>İki dosya sık sık aynı commit'te değişiyorsa aralarında bir bağ var demektir. Bu komut
+        böyle dosya gruplarını gösterir. Bazen sitenin unuttuğu şeyler de çıkar: <code>/tools/</code>
+        klasörüne taşınmadan önceki sayfalar, yarım kalmış prototipler, silinmiş
         denemeler.</p>
 
-        <h2><code>taban</code> — zemin</h2>
-        <p>Neredeyse her commit'te değişen dosyalar bir damar değildir; sitenin üzerinde durduğu
-        zemindir. <code>taban</code> onları ayrı gösterir — çünkü damar listesine karışırlarsa
-        her şeyi birbirine bağlar ve yapıyı görünmez kılarlar.</p>
+        <h2><code>taban</code>: sitenin zemini</h2>
+        <p>Neredeyse her commit'te değişen dosyalar bir damar sayılmaz, site zaten onların üstünde
+        duruyor. <code>taban</code> bu dosyaları ayrı gösterir. Damarlara karışsalardı her şey
+        birbirine bağlanır, ortada grup kalmazdı.</p>
 
-        <h2><code>ara</code> — arşivi tara</h2>
-        <p>Arşiv araması tamamen tarayıcında çalışır: sunucu yok, ağ isteği yok, uçak modunda
-        bile çalışır. Ama asıl önemli olan bulunan sonuç değil, <strong>neden</strong> bulunduğu.
-        Her sonucun altında hangi kelimenin ne kadar katkı verdiği yazar.</p>
-        ${shot('terminal-ara', 'ara komutunun çıktısı', 'Her sonucun altındaki <code>neden:</code> satırı skorun nereden geldiğini söyler.')}
-        <p><code>arsiv indeks</code> ile indeksin neyi kapsadığına bakabilirsin.</p>
-        <p class="article-note"><strong>Not:</strong> <code>/net</code> bulmacası arama
-        indeksine bilerek dahil edilmemiştir. Bir bulmacanın cevabı arama sonucunda çıkmamalı.</p>
+        <h2><code>ara</code>: yazılarda ara</h2>
+        <p>Arama senin tarayıcında yapılıyor, internet gerekmiyor, uçak modunda bile çalışıyor.
+        Asıl güzel yanı, bir sonucun <strong>neden</strong> çıktığını da söylemesi.
+        Her sonucun altında hangi kelimenin ne kadar etkili olduğu yazıyor.</p>
+        ${shot('terminal-ara', 'ara komutunun çıktısı', 'Her sonucun altında, o sonucun neden çıktığını görebilirsin.')}
+        <p>Hangi yazıların arandığına <code>arsiv indeks</code> yazıp bakabilirsin.</p>
+        <p class="article-note"><strong>Not:</strong> <code>/net</code> bulmacasını aramaya bilerek katmadım.
+        Bir bulmacanın cevabı arama sonucunda çıkmasın.</p>
       `
     },
 
@@ -134,44 +134,44 @@
     {
       id: 'kilavuz-mekanizma',
       slug: 'kullanim-kilavuzu-mekanizma',
-      title: 'Kullanım Kılavuzu 3 — Mekanizmayı görmek',
+      title: 'Kullanım Kılavuzu 3 — Terminal neye göre karar veriyor?',
       date: '2026-08-29',
-      summary: 'neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.',
+      summary: 'Bir önerinin neden çıktığını gör, komutu çalıştırmadan incele, bulduğunu paylaş: neden, step ve iz.',
       content: `
-        <p>Bu sitenin imzası tek cümle: <strong>hiçbir çıktı, kendisini nasıl ürettiğini
-        gösteremiyorsa yayınlanmaz.</strong> Bu bölümdeki üç komut o cümlenin karşılığı.</p>
+        <p>Bu sitenin tek bir kuralı var: <strong>Bir sonuç nasıl çıktığını gösteremiyorsa
+        burada yeri yok.</strong> Bu bölümdeki üç komut bunun için.</p>
 
-        <h2><code>neden</code> — öneri motorunun gerekçesi</h2>
-        <p>Terminal sana bir komut önerdiğinde, <strong>neden</strong> önerdiğini sorabilirsin.
-        Cevap süslenmiş bir açıklama değil; motorun skoru hangi etkenlerden topladığının
-        dökümüdür.</p>
+        <h2><code>neden</code>: bu öneri niye çıktı?</h2>
+        <p>Terminal sana bir komut önerdiğinde <strong>neden</strong> önerdiğini sorabilirsin.
+        Süslü bir açıklama gelmez, puanı nereden topladığını kalem kalem
+        gösterir.</p>
         <pre><code>neden hepl</code></pre>
-        ${shot('terminal-neden', 'neden komutunun çıktısı', 'Alttaki katkıların toplamı üstteki skora eşittir; eşit değilse bu bir hatadır.')}
-        <p>Buradaki kural önemli: alt satırlardaki katkıların toplamı, üstteki toplam skora
-        <strong>eşit olmak zorunda</strong>. Yani gösterilen gerekçe, gerçekten uygulanan karardır.</p>
+        ${shot('terminal-neden', 'neden komutunun çıktısı', 'Alttaki puanları toplayınca üstteki puan çıkar. Çıkmıyorsa bir hata var demektir.')}
+        <p>Alttaki puanların toplamı üstteki puana <strong>eşit olmak zorunda</strong>.
+        Yani gördüğün gerekçe sonradan uydurulmuş değil, karar gerçekten böyle verildi.</p>
 
-        <h2><code>step</code> — komutu çalıştırmadan incele</h2>
-        <p><code>step</code> bir komutu <strong>çalıştırmaz</strong>; kararın nasıl verildiğini
-        gösterir. Örneğin yazım hatası düzeltmesinin arkasındaki dinamik programlama matrisini
-        çizer ve hangi yolun izlendiğini işaretler.</p>
+        <h2><code>step</code>: komutu çalıştırmadan incele</h2>
+        <p><code>step</code> komutu <strong>çalıştırmaz</strong>, kararın nasıl verildiğini
+        gösterir. Örneğin bir yazım hatasını düzeltirken hangi harfleri karşılaştırdığını bir
+        tabloda gösterir, seçtiği yolu da işaretler.</p>
         <pre><code>step cd hepl
 step suggest hepl</code></pre>
-        <p>Makinenin <em>yapmadığı</em> şey de görünür: uzunluk farkı çok büyükse hiç hesaplamaz
-        ve bunu <code>BUDANDI</code> diye söyler. Kısayolu gizlemek yerine göstermek daha
-        öğretici.</p>
-        <p><code>step</code> hiçbir şey değiştirmez: çalıştırdıktan sonra sitede tek bir durum
-        bile değişmemiş olur.</p>
+        <p>Terminalin <em>yapmadığı</em> şeyi de görürsün. İki kelimenin uzunluğu çok farklıysa hiç
+        karşılaştırmaz ve <code>ATLANDI</code> yazar. Bu kısayolu gizlemek yerine göstermek
+        daha öğretici.</p>
+        <p><code>step</code> hiçbir şeyi değiştirmez. Çalıştırdıktan sonra site
+        nasılsa öyle kalır.</p>
 
-        <h2><code>iz</code> — çıktıyı paylaş</h2>
-        <p>Kazdığın bir tabakayı ya da bir arama sonucunu başkasına gönderebilirsin. Adres
-        çubuğunda <code>#iz=</code> ile başlayan kısa bir adres oluşur.</p>
-        ${shot('terminal-iz', 'iz komutunun çıktısı', 'Adres, altı haneli mühür ve görsel parmak izi.')}
-        <p>Bu adresin ilginç yanı: <strong>içerik taşımaz.</strong> Yalnızca "hangi tür, hangi
-        girdi" bilgisini taşır ve çıktı karşı tarafın cihazında yeniden hesaplanır. Sunucuda
-        hiçbir şey saklanmaz, link 10-20 karakterdir.</p>
-        <p>Her adres bir <strong>mühür</strong> taşır. Link eksik kopyalanmış ya da bozulmuşsa
-        sessizce yanlış bir şey açmak yerine açıkça reddedilir.</p>
-        <p>Ayrıca tarayıcının <strong>geri tuşu</strong> artık terminalde de çalışır.</p>
+        <h2><code>iz</code>: bulduğunu paylaş</h2>
+        <p>Kazdığın bir parçayı ya da bir arama sonucunu başkasına gönderebilirsin. Adres
+        çubuğunda <code>#iz=</code> ile başlayan kısa bir bağlantı oluşur.</p>
+        ${shot('terminal-iz', 'iz komutunun çıktısı', 'Bağlantı, altı haneli kontrol kodu ve küçük resmi.')}
+        <p>Bu bağlantının güzel yanı, <strong>içinde sonucun kendisi yok.</strong> Yalnızca neye
+        bakıldığını taşıyor, sonuç karşı tarafın cihazında yeniden hesaplanıyor. Sunucuda
+        hiçbir şey saklanmıyor, bağlantı da 10-20 karakter.</p>
+        <p>Her bağlantıda bir <strong>kontrol kodu</strong> var. Bağlantı eksik kopyalandıysa ya da
+        bozulduysa sana yanlış bir şey göstermez, bozuk olduğunu söyler.</p>
+        <p>Tarayıcının <strong>geri tuşu</strong> da artık terminalde çalışıyor.</p>
       `
     },
 
@@ -179,58 +179,58 @@ step suggest hepl</code></pre>
     {
       id: 'kilavuz-uyelik',
       slug: 'kullanim-kilavuzu-uyelik',
-      title: 'Kullanım Kılavuzu 4 — Üyelikle açılanlar',
+      title: 'Kullanım Kılavuzu 4 — Üye olunca neler açılır?',
       date: '2026-08-29',
-      summary: 'Giriş yapınca ne değişir: şişe mesajı, kolektif ritüel, ortak rüya, gezgin kartı, kart hediyesi ve kalıcı sohbet.',
+      summary: 'Giriş yapınca neler değişir: şişe mesajı, günün kartı, ortak rüya, gezgin kartı, kart hediyesi ve silinmeyen sohbet.',
       content: `
-        <p>Convivium'da <strong>düşünmeyi gösteren hiçbir şey giriş istemez.</strong> Kazı,
-        arşiv araması, gerekçe dökümü, sergiler — hepsi girişsiz çalışır.</p>
-        <p>Giriş yalnızca iki şey açar: <strong>kalıcılığı</strong> (ilerlemen cihazlar arasında
-        taşınsın) ve <strong>sosyal katmanı</strong> (başka gezginlerle etkileşim).</p>
+        <p>Convivium'da <strong>nasıl çalıştığını gösteren hiçbir şey için giriş yapman gerekmez.</strong>
+        Kazı, yazılarda arama, önerilerin nedeni, sergiler, hepsi üye olmadan da açık.</p>
+        <p>Giriş yapınca iki şey değişir: <strong>yaptıkların kaydedilir</strong> (telefonda bıraktığın
+        yerden bilgisayarda devam edersin) ve <strong>başka gezginlerle konuşabilirsin</strong>.</p>
 
         <h2>Şişe mesajı</h2>
-        <p>Geleceğe ya da bilinmeyen bir gezgine mesaj bırakma yolu.</p>
+        <p>Gelecekteki birine ya da hiç tanımadığın bir gezgine mesaj bırakmanın yolu.</p>
         <table class="command-table">
           <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>bottle throw &lt;mesaj&gt;</code></td><td>Şişe atar (24 saatte en fazla 3)</td></tr>
-            <tr><td><code>bottle catch</code></td><td>Başkasının attığı rastgele bir şişeyi yakalar</td></tr>
-            <tr><td><code>bottle list</code></td><td>Kendi attığın ve yakaladığın şişeler</td></tr>
+            <tr><td><code>bottle throw &lt;mesaj&gt;</code></td><td>Denize bir şişe bırakır (24 saatte en fazla 3)</td></tr>
+            <tr><td><code>bottle catch</code></td><td>Başkasının bıraktığı rastgele bir şişeyi alır</td></tr>
+            <tr><td><code>bottle list</code></td><td>Bıraktığın ve bulduğun şişeleri gösterir</td></tr>
           </tbody>
         </table>
-        <p>Yalnızca kendi gönderdiğin ve yakaladığın şişeleri okuyabilirsin.</p>
+        <p>Yalnızca kendi bıraktığın ve bulduğun şişeleri okuyabilirsin.</p>
 
-        <h2>Kolektif ritüel ve ortak rüya</h2>
-        <p><code>card</code> günün sinyal kartını gösterir, <code>collect</code> onu koleksiyona
-        ekler (günde bir). <code>frekans</code> o gün site genelinde kaç kişinin kart topladığını
-        söyler — eşik aşılırsa herkese ortak bir bonus düşer.</p>
-        <p><code>dream</code> sitenin "dün gece gördüğü" ortak rüyayı okur. Rüya, önceki günün
-        kimliksiz toplam sayılarından deterministik olarak dökülür: kimin ne yaptığı değil,
-        yalnızca kaç kez olduğu.</p>
+        <h2>Günün kartı ve ortak rüya</h2>
+        <p><code>card</code> günün kartını gösterir, <code>collect</code> onu koleksiyonuna
+        ekler (günde bir kez). <code>frekans</code> o gün kaç kişinin kart topladığını
+        söyler. Sayı yeterince artarsa herkes ek bir ödül kazanır.</p>
+        <p><code>dream</code> sitenin "dün gece gördüğü" rüyayı okur. Rüya, bir önceki gün sitede
+        nelerin kaç kez yapıldığından çıkar. Kimin yaptığı yazmaz,
+        yalnızca sayılara bakılır.</p>
 
-        <h2>Gezgin kartı ve hediye</h2>
+        <h2>Gezgin kartı ve kart hediyesi</h2>
         <table class="command-table">
           <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>finger on</code></td><td>Kendi kartını görünür yapar (varsayılan KAPALI)</td></tr>
-            <tr><td><code>finger @handle</code></td><td>Başka bir gezginin kamusal kartı</td></tr>
-            <tr><td><code>gift card:YYYY-MM-DD @handle</code></td><td>Arkadaşına kart hediye eder</td></tr>
+            <tr><td><code>finger on</code></td><td>Kartını herkese gösterir (sen açana kadar KAPALI)</td></tr>
+            <tr><td><code>finger @handle</code></td><td>Başka bir gezginin kartını gösterir</td></tr>
+            <tr><td><code>gift card:YYYY-MM-DD @handle</code></td><td>Arkadaşına bir kartını hediye eder</td></tr>
           </tbody>
         </table>
-        <p>Görünürlük <strong>opt-in</strong>: açmayan kimse listede çıkmaz. Kart hediyesi
-        yalnızca karşılıklı arkadaşlar arasında çalışır ve kart gönderenden silinir.</p>
+        <p>Kartını sen açmadıkça <strong>kimse göremez</strong>, listede de çıkmazsın. Kart hediyesi
+        yalnızca birbirini ekleyen arkadaşlar arasında yapılır. Verdiğin kart sende kalmaz.</p>
 
         <h2>Sohbet ve arkadaşlık</h2>
-        <p><code>chat</code> güverteyi açar: canlı ortak akış, kalıcı özel mesaj, arkadaşlık ve
-        gruplar. <code>say &lt;mesaj&gt;</code> açık kanala yazar. <code>who</code> o an sitede
-        gezen anonim sinyalleri listeler.</p>
-        <p>Özel mesaj yalnızca engellenmemiş arkadaşlar arasında açılır; engelleme arkadaşlığı
-        ve ortak konuşmayı birlikte kaldırır.</p>
+        <p><code>chat</code> sohbeti açar: herkesin yazdığı canlı sohbet, silinmeyen özel mesajlar, arkadaşların ve
+        gruplar. <code>say &lt;mesaj&gt;</code> herkese açık sohbete yazar. <code>who</code> o an sitede
+        kaç gezgin olduğunu gösterir, kim oldukları yazmaz.</p>
+        <p>Özel mesaj yalnızca birbirini engellememiş arkadaşlar arasında açılır. Birini engellersen
+        arkadaşlığınız da konuşmanız da biter.</p>
 
-        <h2>İlerleme ve rapor</h2>
-        <p><code>shards</code> bakiyeni gösterir; giriş yapınca bakiye cihazlar arasında taşınır.
-        <code>shop</code> kozmetikleri, <code>cards</code> koleksiyonu, <code>wrapped</code> ise
-        kişisel iz raporunu verir.</p>
+        <h2>Biriktirdiklerin</h2>
+        <p><code>shards</code> kaç shard'ın olduğunu gösterir, giriş yaptıysan her cihazda aynı kalır.
+        <code>shop</code> görünüm satın alabildiğin yer, <code>cards</code> kart koleksiyonun,
+        <code>wrapped</code> da sitede neler yaptığının özeti.</p>
       `
     },
 
@@ -238,90 +238,90 @@ step suggest hepl</code></pre>
     {
       id: 'kilavuz-ileri',
       slug: 'kullanim-kilavuzu-ileri',
-      title: 'Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve kabuk',
+      title: 'Kullanım Kılavuzu 5 — Odalar, ağ bulmacası ve terminal',
       date: '2026-08-29',
-      summary: 'Sanal odalar, /home dosya sistemi, /net ağ keşif bulmacası ve gerçek kabuk özellikleri.',
+      summary: 'Terminaldeki odalar, /home\'daki dosyaların, /net ağ bulmacası ve terminalin diğer özellikleri.',
       content: `
-        <h2>Sanal dünya</h2>
-        <p><code>cd</code> ile gezdiğin şey sayfa değil, terminalin kendi dünyası. Kökte
-        <code>ls</code> yapınca görünenler:</p>
+        <h2>Terminalin odaları</h2>
+        <p><code>cd</code> yazınca sayfalar arasında değil, terminalin kendi odaları arasında gezersin. En başta
+        <code>ls</code> yazınca şunları görürsün:</p>
         <pre><code>/routes    home · map · archive · notes · open dossier
 /lab       run logic · run signal · run ash · pipe · outrun
 /notes     quote · note · ritual · manifest · clues
 /system    whoami · uptime · version · memory · ps
-/vault     mühürlü — açman gerekiyor
+/vault     kilitli, açman gerekiyor
 /home      SENİN dosyaların</code></pre>
-        <p>Kök listede görünmeyen odalar da var: <code>/core</code> ve <code>/atlas</code>
-        mühürlü, <code>/ruins</code> ve <code>/net</code> ise çalışma anında bağlanır.
-        <code>cd ruins</code> ve <code>cd net</code> çalışır.</p>
-        <p>Odalarda şu döngü işler: <code>look</code> &rarr; <code>examine &lt;nesne&gt;</code>
+        <p>Bu listede görünmeyen odalar da var. <code>/core</code> ve <code>/atlas</code>
+        kilitli. <code>/ruins</code> ve <code>/net</code> listede yazmaz ama
+        <code>cd ruins</code> ve <code>cd net</code> yazınca açılır.</p>
+        <p>Odalarda sırayla şunları yaparsın: <code>look</code> &rarr; <code>examine &lt;nesne&gt;</code>
         &rarr; <code>take &lt;nesne&gt;</code> &rarr; <code>inventory</code> &rarr;
-        <code>use &lt;nesne&gt; on &lt;hedef&gt;</code> &rarr; <code>unlock &lt;esik&gt;</code>.</p>
+        <code>use &lt;nesne&gt; on &lt;hedef&gt;</code> &rarr; <code>unlock &lt;oda&gt;</code>.</p>
 
-        <h2><code>/home</code> — gerçek bir dosya sistemi</h2>
-        <p>En fazla 24 dosya, dosya adı 32 karakter, içerik 4000 karakter. Hepsi tarayıcında
-        saklanır.</p>
+        <h2><code>/home</code>: kendi dosyaların</h2>
+        <p>En fazla 24 dosya açabilirsin. Dosya adı 32, içindeki yazı 4000 karakteri geçemez. Hepsi
+        tarayıcında saklanır.</p>
         <pre><code>touch notlar.txt
 echo "bir şey" &gt; notlar.txt
 echo "ekleme" &gt;&gt; notlar.txt
 cat notlar.txt
 rm notlar.txt</code></pre>
 
-        <h2><code>/net</code> — ağ keşif bulmacası</h2>
-        <p><code>cd net</code> ile girilir. Çevredeki cihazları tarar, şifreli olanları
-        ipuçlarıyla açar, uykudakileri uyandırırsın.</p>
+        <h2><code>/net</code>: ağ bulmacası</h2>
+        <p><code>cd net</code> yazıp girersin. Çevredeki cihazları tarar, şifreli olanların şifresini
+        ipuçlarından bulur, uykudakileri uyandırırsın.</p>
         <table class="command-table">
           <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
           <tbody>
-            <tr><td><code>nmap</code></td><td>Çevredeki cihazları tarar</td></tr>
+            <tr><td><code>nmap</code></td><td>Çevredeki cihazları gösterir</td></tr>
             <tr><td><code>connect &lt;ip&gt;</code></td><td>Cihaza bağlanır</td></tr>
-            <tr><td><code>pass &lt;deneme&gt;</code></td><td>Şifre dener</td></tr>
-            <tr><td><code>hint</code></td><td>O düğümün ipucu</td></tr>
-            <tr><td><code>wake &lt;mac&gt;</code></td><td>Kapalı cihazı uyandırır</td></tr>
+            <tr><td><code>pass &lt;şifre&gt;</code></td><td>Bulduğun şifreyi dener</td></tr>
+            <tr><td><code>hint</code></td><td>Cihazın ipucunu verir</td></tr>
+            <tr><td><code>wake &lt;mac&gt;</code></td><td>Uykudaki cihazı uyandırır</td></tr>
             <tr><td><code>download &lt;dosya&gt;</code></td><td>Kasadaki ödülü indirir</td></tr>
-            <tr><td><code>disconnect</code></td><td>Cihazdan çıkar</td></tr>
+            <tr><td><code>disconnect</code></td><td>Cihazdan çıkarır</td></tr>
           </tbody>
         </table>
-        <p>Bağlıyken <code>ls</code>, <code>cd</code> ve <code>cat</code> <strong>cihazın</strong>
-        dosyalarını gösterir, senin <code>/home</code>'unu değil.</p>
-        <p>Cihazların açık olması rastgele değil: zaman penceresine göre hesaplanır. Yani her
-        tarama farklı görünür ama adildir; kasa her zaman kapalı başlar ve yalnız
+        <p>Bir cihaza bağlıyken <code>ls</code>, <code>cd</code> ve <code>cat</code> <strong>o cihazın</strong>
+        dosyalarını gösterir, senin <code>/home</code>'undakileri değil.</p>
+        <p>Hangi cihazların açık olduğu rastgele değil, saate göre hesaplanıyor. O yüzden her
+        taramada farklı bir liste görebilirsin. Kasa ise hep kapalı başlar, yalnızca
         <code>wake</code> ile açılır.</p>
 
-        <h2>Kabuk özellikleri</h2>
-        <p>Bu gerçek bir kabuk. <code>shell</code> kılavuzu verir.</p>
-        <pre><code>help | grep oyun          boru hattı
+        <h2>Terminalin diğer özellikleri</h2>
+        <p>Komutları birbirine bağlayabilir, çıktıyı dosyaya yazabilirsin. Hepsini görmek için <code>shell</code> yaz.</p>
+        <pre><code>help | grep oyun          bir komutun çıktısını diğerine ver
 fortune | cowsay
 
-echo "not" &gt; dosya.txt    yönlendirme
-echo "ek" &gt;&gt; dosya.txt
+echo "not" &gt; dosya.txt    çıktıyı dosyaya yaz
+echo "ek" &gt;&gt; dosya.txt    dosyanın sonuna ekle
 
-export AD=deger           değişken
+export AD=değer           bir değeri adıyla sakla
 echo $AD
 env
 unset AD
 
-history                   numaralı geçmiş
-!42                       42 numaralı komutu tekrar çalıştır
+history                   yazdığın komutlar, numaralı
+!42                       42 numaralı komutu yeniden çalıştır
 
-alias ll look             kişisel kısayol
+alias ll look             kendi kısayolun
 unalias ll</code></pre>
-        <p>Tanımladığın kişisel alias, sitenin kendi takma adlarıyla çakışsa bile
-        <code>Enter</code>'da <strong>seninki</strong> önce çalışır.</p>
+        <p>Kendi kısayolun sitenin takma adlarından biriyle aynı olursa <code>Enter</code>'a
+        basınca <strong>seninki</strong> çalışır.</p>
 
         <h2>Klavye kısayolları</h2>
-        <pre><code>?  veya Ctrl+K   komut kabuğunu aç
+        <pre><code>?  ya da Ctrl+K  terminali aç
 Esc              kapat
-Tab              aktif öneriyi tamamla
-↑ / ↓            komut geçmişi (öneri açıkken: öneri seç)
+Tab              seçili öneriyi yaz
+↑ / ↓            önceki komutların (öneri açıkken: öneri seç)
 
 Terminal kapalıyken sayfa kısayolları:
 D dossier · L logic · T signal · B ash · F flow · M map · N notes · A access</code></pre>
 
-        <h2>Terminal içi oyunlar</h2>
-        <p><code>pipe</code> reaktör soğutma, <code>outrun</code> sürüş oyunu,
-        <code>screen saver</code> ortak ekran koruyucu. Bu üçü açıkken öneri listesi devre
-        dışı kalır ki oyun kontrolleriyle karışmasın.</p>
+        <h2>Terminaldeki oyunlar</h2>
+        <p><code>pipe</code> reaktörü soğuttuğun bir boru oyunu, <code>outrun</code> bir araba oyunu,
+        <code>screen saver</code> da herkesin aynı anda gördüğü ekran koruyucu. Üçü de açıkken öneriler
+        çıkmaz ki oyun tuşlarıyla karışmasın.</p>
       `
     },
 
@@ -331,18 +331,18 @@ D dossier · L logic · T signal · B ash · F flow · M map · N notes · A acc
       slug: 'convivium-terminal-rehberi-terminal-guide',
       title: 'Convivium Terminal Rehberi / Terminal Guide',
       date: '2026-07-09',
-      summary: 'Terminalden ulaşılan oyunlar, uygulamalar ve rehber komutları için iki dilli başlangıç haritası.',
+      summary: 'Terminalden açabileceğin oyunlar, araçlar ve kılavuzlar. Türkçe ve İngilizce.',
       content: `
         <figure class="article-image">
-          <img class="responsive" src="/assets/img/guides/terminal-guide.svg" alt="Convivium terminal rehberi" width="1200" height="630" loading="lazy" decoding="async">
-          <figcaption>Terminal, Convivium içinde menüden daha hızlı bir rota katmanı gibi çalışır.</figcaption>
+          <img class="responsive" src="/assets/img/guides/terminal-guide.svg" alt="Convivium terminal kılavuzu" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Terminale komut yazarak sitede menüden daha hızlı gezersin.</figcaption>
         </figure>
-        <h2>Türkçe: Terminali nasıl okumalı?</h2>
-        <p>Convivium ana sayfasındaki komut satırı yalnızca arama kutusu değildir. Oyunları açar, uygulamalara geçiş verir, gizli terminal oyuncaklarını başlatır ve okuma odasındaki rehberleri doğrudan çağırır. Kısa komutlar, sayfanın genel haritasını ezberlemeden ilerlemek içindir.</p>
-        <p>Başlamak için <code>help</code> tüm komutları listeler, <code>guide</code> terminal içinde kısa rehber verir, <code>how to play</code> oyunlar için hızlı oynanış özetini açar. Uzun okuma için <code>read guide</code> veya <code>read game guide</code> kullanılır. Daha doğrudan gitmek istersen <code>run logic</code>, <code>open oracle</code>, <code>dart</code>, <code>barista</code> gibi rota komutları sayfayı değiştirir.</p>
+        <h2>Türkçe: Terminal ne işe yarar?</h2>
+        <p>Ana sayfadaki terminal yalnızca bir arama kutusu değil. Oyunları ve araçları açar, içinde gizli oyunlar var, kılavuzları da oradan okuyabilirsin. Kısa komutlar sayesinde sitede neyin nerede olduğunu ezberlemen gerekmez.</p>
+        <p><code>help</code> yazınca neler yapabileceğini görürsün, <code>guide</code> kısa bir kılavuz verir, <code>how to play</code> oyunların nasıl oynandığını özetler. Uzun hâllerini okumak için <code>read guide</code> ya da <code>read game guide</code> yaz. Nereye gideceğini biliyorsan <code>run logic</code>, <code>open oracle</code>, <code>dart</code>, <code>barista</code> gibi komutlar seni doğrudan o sayfaya götürür.</p>
         <div class="guide-grid">
           <section class="guide-card">
-            <h3>Okuma ve keşif</h3>
+            <h3>Oku ve gez</h3>
             <p><code>open dossier</code>, <code>notes</code>, <code>archive</code>, <code>map</code></p>
           </section>
           <section class="guide-card">
@@ -350,7 +350,7 @@ D dossier · L logic · T signal · B ash · F flow · M map · N notes · A acc
             <p><code>run logic</code>, <code>run signal</code>, <code>run ash</code>, <code>run serpent</code>, <code>pipe</code>, <code>outrun</code></p>
           </section>
           <section class="guide-card">
-            <h3>Uygulamalar</h3>
+            <h3>Araçlar</h3>
             <p><code>open oracle</code>, <code>bartender</code>, <code>barista</code>, <code>realists bar</code>, <code>ekol</code>, <code>paradox</code></p>
           </section>
         </div>
@@ -374,32 +374,32 @@ D dossier · L logic · T signal · B ash · F flow · M map · N notes · A acc
       slug: 'oyunlar-how-to-play-games-guide',
       title: 'Oyunlar: How to Play / Games Guide',
       date: '2026-07-09',
-      summary: 'Convivium oyunlarının amacı, kontrolleri, terminal komutları ve ilk deneme taktiği.',
+      summary: 'Convivium\'daki oyunlarda ne yapıyorsun, hangi tuşlara basıyorsun, nereden başlamalı?',
       content: `
         <figure class="article-image">
-          <img class="responsive" src="/assets/img/guides/games-guide.svg" alt="Convivium oyun rehberi görseli" width="1200" height="630" loading="lazy" decoding="async">
-          <figcaption>Oyun rehberi; mantık, aksiyon, yılan ritmi ve terminal operasyonlarını aynı haritada toplar.</figcaption>
+          <img class="responsive" src="/assets/img/guides/games-guide.svg" alt="Convivium oyunları" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Mantık soruları, aksiyon, yılan ve terminal görevleri tek sayfada.</figcaption>
         </figure>
-        <h2>Türkçe: Oyun rotaları</h2>
-        <p>Convivium oyunları kısa oturumlar için tasarlandı: önce mekaniği anla, sonra ritmi hızlandır, sonra skorunu kaydet. Terminalden <code>how to play</code>, <code>game guide</code> veya doğrudan oyun adını yazarak başlayabilirsin.</p>
+        <h2>Türkçe: Oyunlar</h2>
+        <p>Convivium'daki oyunlar kısa. Önce nasıl oynandığına bak, sonra hızlan, sonra puanını kaydet. Terminalde <code>how to play</code>, <code>game guide</code> ya da doğrudan oyunun komutunu yazarak başlayabilirsin.</p>
         <table class="command-table">
-          <thead><tr><th>Oyun</th><th>Komut</th><th>Amaç</th><th>Kontrol</th></tr></thead>
+          <thead><tr><th>Oyun</th><th>Komut</th><th>Ne yapıyorsun?</th><th>Tuşlar</th></tr></thead>
           <tbody>
-            <tr><td>Cyberpunk Logic</td><td><code>run logic</code></td><td>Kısa mantık sorularında doğru seçimi bul.</td><td>Seçeneklere tıkla; hız ve doğruluk puanı belirler.</td></tr>
-            <tr><td>Üç Güneş Sinyali</td><td><code>run signal</code></td><td>Terminal temalı süreli operasyonu yönet.</td><td>Ekrandaki komut ve seçenekleri takip et.</td></tr>
-            <tr><td>Kül Hattı</td><td><code>run ash</code></td><td>Yandan akan aksiyonda hayatta kal, hurda topla, düşmanları temizle.</td><td>WASD/Ok hareket, J saldırı, K/E kaldır-fırlat, L şarj.</td></tr>
-            <tr><td>Kül Hattı II</td><td><code>ash2</code> veya <code>run ash</code> sonrasında rota</td><td>Yaya aksiyon ve gemi düellosunu aynı koşuda yönet.</td><td>WASD/Ok hareket, J ateş/yumruk, K bomba/etkileşim, Boşluk dash.</td></tr>
-            <tr><td>Neon River</td><td><code>run flow</code></td><td>Neon akıntıda yakıt, ritim ve kaçış hattını dengede tut.</td><td>Klavye veya dokunmatik kontrol; yakıt ve engelleri izle.</td></tr>
-            <tr><td>Neon Serpent</td><td><code>run serpent</code></td><td>Yılan ritmini büyüt, çarpışmadan skor al.</td><td>Ok/WASD yön değiştirme; acele dönüşlerden kaçın.</td></tr>
-            <tr><td>Universe-2</td><td><code>universe</code></td><td>Kurgu/deneyim hattında sahne sahne ilerle.</td><td>Sayfa içindeki seçimleri ve geçişleri takip et.</td></tr>
+            <tr><td>Cyberpunk Logic</td><td><code>run logic</code></td><td>Kısa mantık sorularını süre dolmadan çözüyorsun.</td><td>Cevabın üstüne tıkla. Hızlı ve doğru cevap daha çok puan getirir.</td></tr>
+            <tr><td>Üç Güneş Sinyali</td><td><code>run signal</code></td><td>Uzaydan gelen bir sinyali terminal komutlarıyla çözüyorsun.</td><td>Ekranda yazan komutları izle.</td></tr>
+            <tr><td>Kül Hattı</td><td><code>run ash</code></td><td>Yıkık bir yolda ilerliyor, hurda topluyor, düşmanları indiriyorsun.</td><td>WASD/Ok hareket, J saldır, K/E kaldır ve fırlat, L silahı şarj et.</td></tr>
+            <tr><td>Kül Hattı II</td><td><code>ash2</code></td><td>Önce uzay istasyonunda yürüyorsun, sonra gemine binip savaşıyorsun.</td><td>WASD/Ok hareket, J ateş ya da yumruk, K bomba ya da kaldırıp fırlat, Boşluk atıl.</td></tr>
+            <tr><td>Neon River</td><td><code>run flow</code></td><td>Neon bir nehirde uçuyor, yakıtını bitirmeden engellerden kaçıyorsun.</td><td>Klavye ya da dokunmatik. Yakıtına ve önüne çıkanlara dikkat et.</td></tr>
+            <tr><td>Neon Serpent</td><td><code>run serpent</code></td><td>Yılanı büyütüyor, duvara ve kuyruğuna çarpmamaya çalışıyorsun.</td><td>Ok/WASD ile yön değiştir. Acele dönme.</td></tr>
+            <tr><td>Universe-2</td><td><code>universe</code></td><td>Neon River'dan sonra gelen filoyu vuruyorsun.</td><td>WASD/Ok hareket, Boşluk ateş, X bomba, F fırlatma.</td></tr>
           </tbody>
         </table>
-        <h3>İlk deneme planı</h3>
+        <h3>Nereden başlasam?</h3>
         <ol>
-          <li><code>game guide</code> ile hangi oyunu seçeceğine karar ver.</li>
-          <li>Refleks oyunu istiyorsan <code>run ash</code> veya <code>run serpent</code> yaz.</li>
-          <li>Düşünme oyunu istiyorsan <code>run logic</code> veya <code>run signal</code> yaz.</li>
-          <li>Skor kaydı gerekiyorsa oyun sonunda dashboard veya skor paneli yönlendirmesini kullan.</li>
+          <li>Hangi oyunu seçeceğine karar vermek için <code>game guide</code> yaz.</li>
+          <li>Elin hızlıysa <code>run ash</code> ya da <code>run serpent</code>.</li>
+          <li>Kafanı çalıştırmak istiyorsan <code>run logic</code> ya da <code>run signal</code>.</li>
+          <li>Puanını kaydetmek istersen oyun bitince çıkan giriş bağlantısına dokun.</li>
         </ol>
         <h2>English: Game routes</h2>
         <p>Convivium games are built for short, readable sessions. Learn the core rule first, then chase a cleaner run. From the terminal, use <code>how to play</code>, <code>game guide</code>, or a direct route command.</p>
@@ -417,30 +417,30 @@ D dossier · L logic · T signal · B ash · F flow · M map · N notes · A acc
     {
       id: 'guide-apps',
       slug: 'uygulamalar-apps-guide',
-      title: 'Uygulamalar: Apps Guide / Kullanım Rehberi',
+      title: 'Araçlar: Apps Guide / Kullanım Kılavuzu',
       date: '2026-07-09',
-      summary: 'Oracle, Barista, Bartender, Realists Bar, Paradox Terminal ve Ekol Aynası için iki dilli kullanım notları.',
+      summary: 'Oracle, Barista, Bartender, Realists Bar, Paradox Terminal ve Ekol Aynası ne işe yarar? Türkçe ve İngilizce.',
       content: `
         <figure class="article-image">
-          <img class="responsive" src="/assets/img/guides/apps-guide.svg" alt="Convivium uygulama rehberi görseli" width="1200" height="630" loading="lazy" decoding="async">
-          <figcaption>Oracle, kahve, kokteyl ve düşünce aynası aynı ritüel araç ailesinde durur.</figcaption>
+          <img class="responsive" src="/assets/img/guides/apps-guide.svg" alt="Convivium araçları" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Oracle, kahve, kokteyl ve Ekol Aynası bir arada.</figcaption>
         </figure>
-        <h2>Türkçe: Uygulamalar ne işe yarar?</h2>
-        <p>Bu bölümdeki uygulamalar klasik fayda aracı ile ritüel arayüz arasında durur. Kimi karar dilini sadeleştirir, kimi içecek seçimini ruh haline bağlar, kimi düşünce tarzını aynalar. Terminalden isimlerini yazarak açabilirsin.</p>
+        <h2>Türkçe: Bu araçlar ne işe yarar?</h2>
+        <p>Biri kararsız kaldığında ne istediğini görmene yardım eder, biri ruh haline göre içecek seçer, biri hangi düşünceye yakın olduğunu gösterir. Terminale adını yazman yeter.</p>
         <table class="command-table">
-          <thead><tr><th>Uygulama</th><th>Komut</th><th>Kullanım</th></tr></thead>
+          <thead><tr><th>Araç</th><th>Komut</th><th>Ne yapıyor?</th></tr></thead>
           <tbody>
-            <tr><td>The Oracle</td><td><code>open oracle</code></td><td>Konu seç, kısa sorulara cevap ver, çıkan yorumu karar notu gibi oku.</td></tr>
-            <tr><td>Cyber Barista</td><td><code>barista</code></td><td>Ruh hali ve ihtiyaca göre kahve önerisi al.</td></tr>
-            <tr><td>Bartender</td><td><code>bartender</code></td><td>Kokteyl veya ritüel içecek fikri seç.</td></tr>
-            <tr><td>The Realists Bar</td><td><code>realists bar</code></td><td>Daha pragmatik, filtrelenebilir içecek önerileri gör.</td></tr>
-            <tr><td>Paradox Terminal</td><td><code>paradox</code></td><td>Kısa paradokslar arasında gezin, düşünce egzersizi yap.</td></tr>
-            <tr><td>Ekol Aynası</td><td><code>ekol</code></td><td>Senaryolara verdiğin cevaplardan düşünce ekolü yakınlığını oku.</td></tr>
-            <tr><td>Bugy Studio</td><td><code>bugy studio</code></td><td>Bugy katmanı ve görsel oyuncaklarla deney yap.</td></tr>
+            <tr><td>The Oracle</td><td><code>open oracle</code></td><td>Konu seçip kısa sorulara cevap veriyorsun, o da kararınla ilgili ne düşündüğünü söylüyor.</td></tr>
+            <tr><td>Cyber Barista</td><td><code>barista</code></td><td>Ruh haline ve ihtiyacına göre kahve öneriyor.</td></tr>
+            <tr><td>Bartender</td><td><code>bartender</code></td><td>Canının çektiğine göre kokteyl öneriyor.</td></tr>
+            <tr><td>The Realists Bar</td><td><code>realists bar</code></td><td>Senin seçtiğin özelliklere göre içki öneriyor, lafı uzatmıyor.</td></tr>
+            <tr><td>Paradox Terminal</td><td><code>paradox</code></td><td>Kısa paradokslar okuyorsun, biraz kafa yoruyorsun.</td></tr>
+            <tr><td>Ekol Aynası</td><td><code>ekol</code></td><td>Gündelik sahnelere verdiğin cevaplara bakıp hangi düşünce ekolüne yakın olduğunu söylüyor.</td></tr>
+            <tr><td>Bugy Studio</td><td><code>bugy studio</code></td><td>Sitede dolaşan Bugy'leri deneyip değiştirebildiğin atölye.</td></tr>
           </tbody>
         </table>
-        <h3>Daha iyi sonuç için</h3>
-        <p>Oracle ve Ekol Aynası gibi araçlarda uzun cevap aramak yerine net bir karar bağlamı düşün. Barista ve Bartender tarafında ise seçimi bir tariften çok bir ruh hali protokolü gibi kullan.</p>
+        <h3>Daha iyi sonuç almak için</h3>
+        <p>Oracle'a ya da Ekol Aynası'na girmeden önce aklında belli bir karar ya da soru olsun, cevaplar daha çok işine yarar. Barista ile Bartender'da ise tarif arama, o an nasıl hissettiğini söyle.</p>
         <h2>English: What the apps are for</h2>
         <p>The apps are small ritual tools. Some help you frame a decision, some recommend a drink, and some turn reflection into a structured interaction. Use direct terminal commands when you already know where you want to go.</p>
         <ul>
@@ -458,28 +458,28 @@ D dossier · L logic · T signal · B ash · F flow · M map · N notes · A acc
       slug: 'terminal-oyunlari-pipe-outrun-guide',
       title: 'Terminal Oyunları: Pipe-90i ve Out Run 86 / Shell Games',
       date: '2026-07-09',
-      summary: 'Ana terminalin içinde çalışan gizli mini oyunlar için komut, amaç ve hızlı taktik rehberi.',
+      summary: 'Terminalin içinde gizli iki oyun var. Nasıl açılır, nasıl oynanır?',
       content: `
         <figure class="article-image">
-          <img class="responsive" src="/assets/img/guides/terminal-games-guide.svg" alt="Pipe ve Out Run terminal oyunları görseli" width="1200" height="630" loading="lazy" decoding="async">
-          <figcaption>Terminal oyunları yeni sayfa açmadan komut çıktısını oyun alanına çevirir.</figcaption>
+          <img class="responsive" src="/assets/img/guides/terminal-games-guide.svg" alt="Pipe ve Out Run terminal oyunları" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Bu oyunlar yeni sayfa açmaz, terminalin içinde oynanır.</figcaption>
         </figure>
         <h2>Türkçe: Terminal içindeki oyunlar</h2>
-        <p>Bazı oyunlar yeni sayfa açmaz; terminal çıktı alanını oyun ekranına çevirir. Bu oyunlar public kabuk içinde kalır, yerel dosya sistemine veya geliştirici araçlarına erişim vermez.</p>
+        <p>Bazı oyunlar yeni sayfa açmaz, terminalin içinde oynanır. Bilgisayarındaki dosyalara ulaşamazlar.</p>
         <div class="guide-grid">
           <section class="guide-card">
             <h3>Pipe-90i</h3>
-            <p><code>pipe</code> veya <code>pipe new</code> ile başlar. Amaç, soğutma hattını reaktör çekirdeğine ulaşacak şekilde boru parçası yerleştirmektir.</p>
-            <p><code>pipe rotate</code>, <code>pipe place</code>, <code>pipe flow</code>, <code>pipe quit</code> komutlarını kullan.</p>
+            <p><code>pipe</code> ya da <code>pipe new</code> ile başlar. Boruları yerleştirip soğutma suyunu reaktörün çekirdeğine ulaştırman gerekiyor.</p>
+            <p>Komutları: <code>pipe rotate</code>, <code>pipe place</code>, <code>pipe flow</code>, <code>pipe quit</code>.</p>
           </section>
           <section class="guide-card">
             <h3>Out Run 86</h3>
-            <p><code>outrun</code> ile başlar. Terminalde sahte-3B yol ritmini takip eder, şeridi korur ve hızını kontrol edersin.</p>
-            <p><code>outrun help</code> oyun aktifken kontrol özetini verir; <code>outrun quit</code> çıkar.</p>
+            <p><code>outrun</code> ile başlar. Harflerle çizilmiş bir yolda araba sürüyorsun, yoldan çıkmadan hızını ayarlaman gerekiyor.</p>
+            <p>Tuşları görmek için <code>outrun help</code>, çıkmak için <code>outrun quit</code> yaz.</p>
           </section>
         </div>
-        <h3>Oynama taktiği</h3>
-        <p>Pipe-90i'de önce çıkış ve hedef yönünü oku; parçayı rastgele yerleştirme. Out Run 86'da metin ekranını skor tablosu gibi değil, ritim çizgisi gibi oku: hız iyi ama geç tepki pahalı.</p>
+        <h3>Nasıl oynasam?</h3>
+        <p>Pipe-90i'de önce suyun nereden çıkıp nereye varacağına bak, boruyu rastgele koyma. Out Run 86'da gözün yolda olsun. Hız iyidir ama geç kalırsan pahalıya patlar.</p>
         <h2>English: Games inside the shell</h2>
         <p>Some games do not open a new page. They take over the command output area and run inside the public terminal UI. They are playful shell simulations, not access to a real developer environment.</p>
         <ul>
@@ -492,31 +492,31 @@ D dossier · L logic · T signal · B ash · F flow · M map · N notes · A acc
     {
       id: 'guide-score',
       slug: 'skor-oturum-dashboard-guide',
-      title: 'Skor, Oturum ve Dashboard / Score and Session Guide',
+      title: 'Puanlar, Giriş ve Panelin / Score and Session Guide',
       date: '2026-07-09',
-      summary: 'Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.',
+      summary: 'Dart skor tablosu, oyun puanları, giriş ve panelin. Türkçe ve İngilizce.',
       content: `
         <figure class="article-image">
-          <img class="responsive" src="/assets/img/guides/score-guide.svg" alt="Skor ve dashboard rehberi görseli" width="1200" height="630" loading="lazy" decoding="async">
-          <figcaption>Skor katmanı oyun, dart ve dashboard izlerini aynı oturum hafızasında okur.</figcaption>
+          <img class="responsive" src="/assets/img/guides/score-guide.svg" alt="Puanlar ve panel" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Oyun puanların, dart maçların ve ziyaretlerin panelinde bir arada durur.</figcaption>
         </figure>
-        <h2>Türkçe: Skorlar nerede yaşar?</h2>
-        <p>Convivium'da skor ve oturum katmanı iki amaca hizmet eder: oyunlardan kalan ilerlemeyi görünür yapmak ve Dart Skorbord gibi araçlarda maç akışını düzenlemek. Giriş yapmadan da gezebilirsin; ancak bazı kayıt ve cihazlar arası taşıma davranışları hesap gerektirebilir.</p>
+        <h2>Türkçe: Puanların nerede duruyor?</h2>
+        <p>Giriş yaparsan oyun puanların ve dart maçların hesabına kaydedilir, başka cihazda da görürsün. Giriş yapmadan da siteyi gezebilir, oyun oynayabilirsin ama bazı şeyler kaydedilmez.</p>
         <table class="command-table">
-          <thead><tr><th>Bölüm</th><th>Komut</th><th>Not</th></tr></thead>
+          <thead><tr><th>Bölüm</th><th>Komut</th><th>Ne var?</th></tr></thead>
           <tbody>
-            <tr><td>Dart Skorbord</td><td><code>dart</code></td><td>501, ATC ve Cricket modları; manuel giriş, butonlar, CPU ve oda akışı.</td></tr>
-            <tr><td>Dashboard</td><td><code>dashboard</code></td><td>Kayıtlı skorlar, oturum izleri ve kullanıcı yüzeyi.</td></tr>
-            <tr><td>Giriş</td><td><code>access</code></td><td>Hesap gerektiren kayıtlar için auth ekranını açar.</td></tr>
-            <tr><td>Komut geçmişi</td><td><code>history</code></td><td>Terminalde son komutlarını listeler; site hesabı değildir.</td></tr>
+            <tr><td>Dart Skorbord</td><td><code>dart</code></td><td>501, Around the Clock ve Cricket. Skoru elle, tuşlarla ya da tahtadan girersin. Bilgisayara karşı ya da internetten biriyle de oynarsın.</td></tr>
+            <tr><td>Panelin</td><td><code>dashboard</code></td><td>Kaydedilen puanların, ziyaretlerin ve kullanıcı bilgilerin.</td></tr>
+            <tr><td>Giriş</td><td><code>access</code></td><td>Kaydetmek için gereken giriş sayfasını açar.</td></tr>
+            <tr><td>Komut geçmişi</td><td><code>history</code></td><td>Terminale son yazdığın komutları gösterir. Hesabınla ilgisi yok.</td></tr>
           </tbody>
         </table>
-        <h3>Dart Skorbord hızlı kullanım</h3>
+        <h3>Dart skor tablosu nasıl kullanılır?</h3>
         <ol>
-          <li>Modu seç: 501, Around the Clock veya Cricket.</li>
-          <li>Oyuncu/karşılaşma ayarlarını yap; istersen CPU seç.</li>
-          <li>Ok skorunu sayısal alandan veya segment butonlarından gir.</li>
-          <li>Yanlış girişte <strong>Geri Al</strong> ile son hamleyi düzelt.</li>
+          <li>Modunu seç: 501, Around the Clock ya da Cricket.</li>
+          <li>Kiminle oynayacağını seç. İstersen bilgisayara karşı oyna.</li>
+          <li>Vurduğun yeri tahtadan seç ya da skoru tuşlarla gir.</li>
+          <li>Yanlış girdiysen <strong>Geri Al</strong>'a bas.</li>
         </ol>
         <h2>English: Scores and sessions</h2>
         <p>The score layer keeps runs, matches and session traces visible. You can browse without signing in, while some persistence and cross-device behavior may require an account.</p>

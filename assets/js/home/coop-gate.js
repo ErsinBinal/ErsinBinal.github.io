@@ -74,7 +74,7 @@
       const code = normalizeCode(rawCode);
       if (!code) return 'resonate: usage resonate <kelime>';
       ensureChannel();
-      if (!channel) return 'resonate: kanal kapali. sinyal agi cevrimdisi.';
+      if (!channel) return 'resonate: şu an kapalı, bağlantı yok.';
       const tag = typeof getTag === 'function' ? getTag() : 'wanderer-????';
       prune(remoteAttempts);
       ownAttempts.set(code, { tag, ts: Date.now() });
@@ -88,11 +88,11 @@
       } else {
         // Kanal daha baglaniyor; deneme pencere icinde tutulur, yayin ilk
         // firsatta bir sonraki attempt'te gider.
-        return `resonate: "${code}" kaydedildi; kanal isiniyor, tekrar dene.`;
+        return `resonate: "${code}" kaydedildi ama bağlantı hâlâ kuruluyor, tekrar dene.`;
       }
       return [
-        `resonate: "${code}" frekansa birakildi.`,
-        '8 saniye icinde bir baska gezgin ayni kelimeyi soylerse... hissedersin.'
+        `resonate: "${code}" kelimesini bıraktın.`,
+        '8 saniye içinde bir başkası da aynı kelimeyi yazarsa anlarsın.'
       ].join('\n');
     };
 

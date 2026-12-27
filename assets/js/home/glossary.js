@@ -26,180 +26,181 @@
   const TERMS = {
     // --- git / surum kontrolu ---
     commit: {
-      tr: 'depoya kaydedilmis tek bir degisiklik',
+      tr: 'projeye kaydedilmiş tek bir değişiklik',
       kaynak: 'git',
-      uzun: 'Bir anlik goruntu: kim, ne zaman, hangi dosyalarda ne degistirdi.',
+      uzun: 'Bir anın fotoğrafı gibi: kim, ne zaman, hangi dosyada neyi değiştirmiş.',
       bkz: ['log', 'diff', 'root commit']
     },
     'root commit': {
-      tr: 'deponun ilk commit i — uzerinde durdugu zemin',
+      tr: 'bir projenin ilk commit\'i, her şeyin başladığı yer',
       kaynak: 'git',
-      uzun: 'Gecmise dogru gidebilecegin en son nokta. Onceden "taban kaya" derdik.',
+      uzun: 'Geçmişte gidebileceğin en eski nokta. Eskiden buna "taban kaya" diyorduk.',
       bkz: ['commit', 'log']
     },
     diff: {
-      tr: 'iki hal arasindaki fark',
+      tr: 'iki hâl arasındaki fark',
       kaynak: 'git / unix',
-      uzun: 'Neyin eklendigi, neyin silindigi. Sitede uretilen hicbir sey diff ten gecmeden yayina girmez.',
+      uzun: 'Ne eklendi, ne silindi? Sitede üretilen hiçbir şey diff\'ine bakılmadan yayına girmez.',
       bkz: ['commit', 'gate']
     },
     blame: {
-      tr: 'bir satirin hangi commit ten geldigini gosterir',
+      tr: 'bir satırın hangi commit\'ten geldiğini gösterir',
       kaynak: 'git',
-      uzun: 'Suclamak icin degil, izini surmek icin.',
+      uzun: 'Kimseyi suçlamak için değil, bir satırın nereden geldiğini bulmak için.',
       bkz: ['log', 'commit']
     },
 
     // --- veri / arama ---
     index: {
-      tr: 'aranabilir hale getirilmis icerik listesi',
-      kaynak: 'bilgi erisimi (information retrieval)',
-      uzun: 'Sitenin butun yazilari onceden taranip bir indekse konur; arama internetsiz calisir.',
+      tr: 'içinde arama yapılabilen içerik listesi',
+      kaynak: 'bilgi erişimi (information retrieval)',
+      uzun: 'Sitenin bütün yazıları önceden taranıp buraya konuyor, arama bu yüzden internetsiz de çalışıyor.',
       bkz: ['search', 'BM25']
     },
     BM25: {
-      tr: 'arama sonuclarini siralayan standart formul',
-      kaynak: 'bilgi erisimi, 1994',
-      uzun: 'Nadir kelimelere daha cok, uzun metinlere daha az puan verir. Sitede gercekten bu kullaniliyor.',
+      tr: 'arama sonuçlarını sıralayan, çok kullanılan bir formül',
+      kaynak: 'bilgi erişimi, 1994',
+      uzun: 'Az geçen kelimelere daha çok, uzun metinlere daha az puan verir. Sitedeki arama gerçekten bunu kullanıyor.',
       bkz: ['index', 'search']
     },
     cluster: {
-      tr: 'birlikte degisen dosya kumesi',
+      tr: 'hep birlikte değişen dosyalar',
       kaynak: 'graf teorisi (community detection)',
-      uzun: 'Louvain algoritmasiyla bulunur. Onceden "damar" derdik.',
+      uzun: 'Louvain algoritmasıyla bulunuyor. Eskiden buna "damar" diyorduk.',
       bkz: ['log', 'commit']
     },
     epoch: {
-      tr: 'deponun karakterinin degistigi donem',
-      kaynak: 'degisim noktasi analizi (changepoint detection)',
-      uzun: 'PELT algoritmasiyla BULUNUR, elle yazilmaz. Onceden "devir" derdik.',
+      tr: 'projenin uğraştığı işin değiştiği dönem',
+      kaynak: 'değişim noktası analizi (changepoint detection)',
+      uzun: 'PELT algoritmasıyla BULUNUYOR, kimse elle yazmıyor. Eskiden buna "devir" diyorduk.',
       bkz: ['log', 'commit']
     },
 
     // --- hash / dogrulama ---
     checksum: {
-      tr: 'bir seyin bozulup bozulmadigini anlatan kisa sayi',
+      tr: 'bir şey bozulmuş mu, onu söyleyen kısa bir sayı',
       kaynak: 'bilgisayar bilimi',
-      uzun: 'Sitede FNV-1a kullanilir. Kriptografik degil ve oyle sunulmuyor: amaci dogrulamak, gizlemek degil. Onceden "muhur" derdik.',
+      uzun: 'Sitede FNV-1a kullanılıyor. Şifreleme değil, amacı bir şeyi gizlemek değil doğrulamak. Eskiden buna "mühür" diyorduk.',
       bkz: ['digest', 'trace']
     },
     digest: {
-      tr: 'bir icerigi temsil eden kisa, sabit uzunlukta ozet',
+      tr: 'bir içeriği temsil eden, hep aynı uzunlukta kısa bir özet',
       kaynak: 'hashing',
-      uzun: 'Paylasilabilir adreslerin (#iz=...) icinde bu var.',
+      uzun: 'Paylaşabileceğin bağlantıların (#iz=...) içinde bundan var.',
       bkz: ['checksum', 'trace']
     },
     trace: {
-      tr: 'bir kararin yeniden oynatilabilir kaydi',
-      kaynak: 'yazilim / hata ayiklama',
-      uzun: 'Sitenin temel nesnesi. Sonucu degil, sonuca NASIL varildigini tasir.',
+      tr: 'bir kararın baştan oynatılabilen kaydı',
+      kaynak: 'yazılım / hata ayıklama',
+      uzun: 'Yalnızca sonucu değil, o sonuca NASIL varıldığını da saklar.',
       bkz: ['digest', 'step']
     },
 
     // --- uretim / CI ---
     generator: {
-      tr: 'aday ureten parca',
-      kaynak: 'yazilim',
-      uzun: 'Sitenin atolyesinde butun kisa programlari tarayan kisim. Onceden "uretec" derdik.',
+      tr: 'aday üreten parça',
+      kaynak: 'yazılım',
+      uzun: 'Sitenin atölyesinde bütün kısa programları deneyen kısım. Eskiden buna "üreteç" diyorduk.',
       bkz: ['filter', 'gate', 'fuzz']
     },
     filter: {
-      tr: 'adaylari mekanik olarak eleyen parca',
-      kaynak: 'yazilim',
-      uzun: 'Reddedebilmek zorundadir. Hicbir seyi elemeyen filtre bozuktur. Onceden "elek" derdik.',
+      tr: 'adayları eleyen parça',
+      kaynak: 'yazılım',
+      uzun: 'Gerektiğinde hayır diyebilmeli. Hiçbir şeyi elemeyen bir filtre bozuktur. Eskiden buna "elek" diyorduk.',
       bkz: ['generator', 'gate']
     },
     gate: {
-      tr: 'gecise izin veren ya da vermeyen kontrol noktasi',
-      kaynak: 'CI/CD (surekli entegrasyon)',
-      uzun: 'Uretilen sey siteye ancak buradan gecerek girer. Onceden "zar" derdik.',
+      tr: 'geçsin mi geçmesin mi, buna karar veren kontrol noktası',
+      kaynak: 'CI/CD (sürekli entegrasyon)',
+      uzun: 'Üretilen her şey siteye ancak buradan geçerek girer. Eskiden buna "zar" diyorduk.',
       bkz: ['filter', 'diff', 'CI']
     },
     CI: {
-      tr: 'her degisiklikte otomatik calisan kontrol hatti',
+      tr: 'her değişiklikte kendiliğinden çalışan kontroller',
       kaynak: 'continuous integration',
-      uzun: 'GitHub Actions. Gece uretimi de burada kosar.',
+      uzun: 'Sitede GitHub Actions kullanılıyor. Gece üretimi de orada çalışıyor.',
       bkz: ['gate', 'diff']
     },
     fuzz: {
-      tr: 'otomatik aday uretip eleyerek yeni sey bulma',
-      kaynak: 'yazilim guvenligi / test',
-      uzun: 'Normalde hata aramak icin kullanilir; burada bulmaca uretmek icin.',
+      tr: 'bir sürü aday üretip eleyerek yeni bir şey bulma',
+      kaynak: 'yazılım güvenliği / test',
+      uzun: 'Normalde hata aramak için kullanılır, burada bulmaca üretmek için kullanılıyor.',
       bkz: ['generator', 'filter', 'gate']
     },
     artifact: {
-      tr: 'bir uretimin ciktisi olan dosya',
+      tr: 'bir üretimden çıkan dosya',
       kaynak: 'build sistemleri',
-      uzun: 'Onceden "kalinti" derdik — ama o kelime arkeoloji anlatisindan geliyordu, teknik karsiligi bu.',
+      uzun: 'Eskiden buna "kalıntı" diyorduk ama o kelime arkeoloji hikâyesinden geliyordu, teknik karşılığı bu.',
       bkz: ['gate', 'CI']
     },
 
     // --- algoritma ---
     MDL: {
-      tr: 'en kisa aciklama ilkesi — kural, veriden ucuzsa gercek kuraldir',
+      tr: 'en kısa açıklama kuralı: bir kuralı yazmak veriyi yazmaktan kısaysa o kural gerçektir',
       kaynak: 'Rissanen, 1978 (minimum description length)',
-      uzun: 'Olcu bit cinsindendir. OKKAM bunu kullanir.',
+      uzun: 'Bit ile ölçülür. OKKAM bunu kullanıyor.',
       bkz: ['Levin', 'Kolmogorov']
     },
     Levin: {
-      tr: 'butun programlari kisadan uzuna, adil butceyle deneyen arama',
+      tr: 'bütün programları kısadan uzuna, hepsine adil süre vererek deneyen arama',
       kaynak: 'Leonid Levin, 1973',
-      uzun: 'Kisa programlara daha cok adim verir. Sitede gercekten kosuyor.',
+      uzun: 'Kısa programlara daha çok adım tanır. Sitede gerçekten çalışıyor.',
       bkz: ['MDL', 'Kolmogorov']
     },
     Kolmogorov: {
-      tr: 'bir seyin karmasikligi = onu ureten en kisa program',
+      tr: 'bir şey ne kadar karmaşık? onu üreten en kısa program kadar',
       kaynak: 'Kolmogorov, 1963',
-      uzun: 'Hesaplanamaz — bu yuzden makine bir yerde durur ve bunu soyler.',
+      uzun: 'Hesaplanamaz. Makine bu yüzden bir yerde durur ve durduğunu söyler.',
       bkz: ['MDL', 'Levin']
     },
     PELT: {
-      tr: 'bir dizinin nerede karakter degistirdigini bulan algoritma',
+      tr: 'bir dizinin nerede değiştiğini bulan algoritma',
       kaynak: 'Killick ve ark., 2012',
-      uzun: 'Deponun donemlerini (epoch) BULUR; kimse elle yazmaz.',
+      uzun: 'Projenin dönemlerini (epoch) BULUYOR, kimse elle yazmıyor.',
       bkz: ['epoch', 'log']
     },
     Louvain: {
-      tr: 'grafta birlikte hareket eden kumeleri bulan algoritma',
+      tr: 'bir ağın içinde birlikte duran kümeleri bulan algoritma',
       kaynak: 'Blondel ve ark., 2008',
-      uzun: 'Birlikte degisen dosyalari (cluster) bulur.',
+      uzun: 'Birlikte değişen dosyaları (cluster) bulmak için kullanılıyor.',
       bkz: ['cluster', 'log']
     },
 
     // --- sergiler (ozel ad — ama ne oldugu burada yazili) ---
     TORTU: {
-      tr: 'deponun kendi gecmisini kazan sergi',
-      kaynak: 'bu siteye ozel ad',
-      uzun: 'Ingilizce karsiligi: repository archaeology. Komut: kaz / dig / blame.',
+      tr: 'sitenin kendi geçmişini kazdığı bölüm',
+      kaynak: 'bu siteye özel bir ad',
+      uzun: 'İngilizcesi: repository archaeology. Komut: kaz / dig / blame.',
       bkz: ['log', 'commit', 'epoch', 'cluster']
     },
     OKKAM: {
-      tr: 'bir diziyi ureten en kisa programi arayan sergi',
-      kaynak: 'bu siteye ozel ad (Ockham in usturasi)',
-      uzun: 'Ingilizce karsiligi: program synthesis by universal search.',
+      tr: 'bir diziyi üreten en kısa programı arayan bölüm',
+      kaynak: 'bu siteye özel bir ad (Ockham\'ın usturasından)',
+      uzun: 'İngilizcesi: program synthesis by universal search.',
       bkz: ['MDL', 'Levin', 'Kolmogorov']
     },
     FILIZ: {
-      tr: 'sitenin kendi bulmacalarini urettigi atolye',
-      kaynak: 'bu siteye ozel ad',
-      uzun: 'Ingilizce karsiligi: fuzzing + filter + CI gate. Komut: filiz / fuzz.',
+      tr: 'sitenin kendi bulmacalarını ürettiği atölye',
+      kaynak: 'bu siteye özel bir ad',
+      uzun: 'İngilizcesi: fuzzing + filter + CI gate. Komut: filiz / fuzz.',
       bkz: ['generator', 'filter', 'gate', 'fuzz']
     },
     SIGIL: {
-      tr: 'bir izi 40 bayta sikistiran paylasilabilir adres',
-      kaynak: 'bu siteye ozel ad',
-      uzun: 'Ingilizce karsiligi: permalink + digest.',
+      tr: 'bir sonucu 40 bayta sığdıran, paylaşabileceğin bağlantı',
+      kaynak: 'bu siteye özel bir ad',
+      uzun: 'İngilizcesi: permalink + digest.',
       bkz: ['digest', 'checksum', 'trace']
     },
     ARSIV: {
-      tr: 'internetsiz calisan site arama motoru',
-      kaynak: 'bu siteye ozel ad',
-      uzun: 'Ingilizce karsiligi: offline full-text search. Komut: ara / bul / search.',
+      tr: 'sitenin internetsiz çalışan arama motoru',
+      kaynak: 'bu siteye özel bir ad',
+      uzun: 'İngilizcesi: offline full-text search. Komut: ara / bul / search.',
       bkz: ['index', 'BM25']
     }
   };
 
-  const norm = (value) => String(value || '').trim().toLowerCase();
+  const norm = (value) => String(value || '').trim().toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c');
 
   root.createGlossary = function createGlossary() {
     const keys = Object.keys(TERMS);
@@ -216,17 +217,17 @@
       const q = norm(raw);
       if (!q) {
         return [
-          '] whatis — terim sozlugu',
-          '  Kullanim: whatis <terim>      ornek: whatis checksum',
-          '  Kelimeye gore ara: apropos <kelime>',
+          '] whatis: terim sözlüğü',
+          '  Nasıl kullanılır: whatis <terim>      örnek: whatis checksum',
+          '  Kelimeyle ara:    apropos <kelime>',
           '',
-          `  ${keys.length} terim kayitli:`,
+          `  ${keys.length} terim var:`,
           ...chunk(keys, 6).map((row) => `    ${row.join(' · ')}`)
         ].join('\n');
       }
       const key = find(q);
       if (!key) {
-        return `whatis: "${raw}" sozlukte yok. Kelimeye gore aramak icin: apropos ${raw}`;
+        return `whatis: "${raw}" sözlükte yok. Açıklamalarda aramak için: apropos ${raw}`;
       }
       const entry = TERMS[key];
       const lines = [
@@ -236,14 +237,14 @@
         `  kaynak  ${entry.kaynak}`
       ];
       if (entry.uzun) lines.push(`  ${entry.uzun}`);
-      if (entry.bkz && entry.bkz.length) lines.push('', `  bkz: ${entry.bkz.join(' · ')}`);
+      if (entry.bkz && entry.bkz.length) lines.push('', `  bak: ${entry.bkz.join(' · ')}`);
       return lines.join('\n');
     };
 
     // apropos <kelime> — gercek unix komutu: aciklamalarda arar.
     const apropos = (raw) => {
       const q = norm(raw);
-      if (!q) return 'apropos: bir kelime ver. Ornek: apropos hash';
+      if (!q) return 'apropos: bir kelime yaz. Örnek: apropos hash';
       const hits = keys.filter((k) => {
         const e = TERMS[k];
         return norm(k).includes(q)
@@ -251,8 +252,8 @@
           || norm(e.uzun || '').includes(q)
           || norm(e.kaynak).includes(q);
       });
-      if (!hits.length) return `apropos: "${raw}" ile eslesen terim yok.`;
-      return [`] apropos ${raw} — ${hits.length} sonuc`, '']
+      if (!hits.length) return `apropos: "${raw}" geçen bir terim yok.`;
+      return [`] apropos ${raw} — ${hits.length} sonuç`, '']
         .concat(hits.map((k) => `  ${k.padEnd(14)} ${TERMS[k].tr}`))
         .join('\n');
     };

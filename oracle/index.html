@@ -14,21 +14,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Oracle | Convivium</title>
-  <meta name="description" content="The Oracle - kapalı işaretler ve kehanet motoru.">
+  <meta name="description" content="The Oracle: konunu seç, üç soruya cevap ver, sana kısa bir yorum yapsın.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/oracle/">
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' data: blob:; connect-src 'self' https://convivium-oracle.convivium.workers.dev https://*.supabase.co wss://*.supabase.co;">
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="The Oracle | Convivium">
-  <meta property="og:description" content="Kapalı işaretler ve yalın kehanet motoru.">
+  <meta property="og:description" content="Konunu seç, üç soruya cevap ver, sana kısa bir yorum yapsın.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/oracle/">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Oracle | Convivium">
-  <meta name="twitter:description" content="Kapalı işaretler ve yalın kehanet motoru.">
+  <meta name="twitter:description" content="Konunu seç, üç soruya cevap ver, sana kısa bir yorum yapsın.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="theme-color" content="#050505">
   <meta name="convivium-oracle-endpoint" content="https://convivium-oracle.convivium.workers.dev">
@@ -37,7 +37,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.7/dist/umd/supabase.js" integrity="sha384-hazsLVND17GNLVdtV19te6qbFT2YuLgl8SamcF+QR5eIOC+W4dGKrUNMxU1jH1zD" crossorigin="anonymous" defer></script>
   <script src="/assets/js/supabase-config.js" defer></script>
   <script src="/assets/js/supabase-client.js?v=46" defer></script>
-  <script src="/assets/js/auth-gate.js?v=24" defer data-auth-mode="open" data-item-key="oracle" data-item-type="app" data-item-title="The Oracle"></script>
+  <script src="/assets/js/auth-gate.js?v=25" defer data-auth-mode="open" data-item-key="oracle" data-item-type="app" data-item-title="The Oracle"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -872,19 +872,19 @@
   <canvas class="noise-canvas" id="noise-canvas" aria-hidden="true"></canvas>
 
   <main class="oracle-shell">
-    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+    <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
     <header class="topbar">
       <a class="back-link" href="/" aria-label="Convivium ana sayfasına dön">[ &lt; ] Convivium</a>
-      <div class="system-stamp" id="system-stamp">hat kapalı</div>
+      <div class="system-stamp" id="system-stamp">henüz soru yok</div>
     </header>
 
     <section class="hero" aria-labelledby="oracle-title">
 
       <!-- Sol: Başlık + Oracle akışı -->
       <div class="terminal-panel">
-        <div class="kicker">kapalı okuma</div>
+        <div class="kicker">yeni bir okuma</div>
         <h1 id="oracle-title">The<br>Oracle</h1>
-        <p class="subline">Seçimlerinden çok <strong>ne seçmediğini</strong> okur.<br>Konu seç, üç işareti işaretle — kehanet açılır.</p>
+        <p class="subline">Neyi seçtiğine değil, <strong>neyi seçmediğine</strong> bakar.<br>Bir konu seç, üç soruya cevap ver, gerisini Oracle söylesin.</p>
 
         <div class="oracle-flow">
 
@@ -894,19 +894,19 @@
             <div class="topic-grid" id="topic-grid">
               <button class="topic-btn" type="button" data-topic="0">
                 <strong>Aşk</strong>
-                <span>bağ, his, ilişki</span>
+                <span>bağlar, duygular, ilişkiler</span>
               </button>
               <button class="topic-btn" type="button" data-topic="1">
                 <strong>Karar</strong>
-                <span>seçim, yol ayrımı</span>
+                <span>karar, yol ayrımı</span>
               </button>
               <button class="topic-btn" type="button" data-topic="2">
-                <strong>Kopuş</strong>
-                <span>bırakmak, değişim</span>
+                <strong>Ayrılık</strong>
+                <span>bırakmak, değişmek</span>
               </button>
               <button class="topic-btn" type="button" data-topic="3">
-                <strong>İçe Bakış</strong>
-                <span>nerede olduğumu anlamak</span>
+                <strong>Kendim</strong>
+                <span>şu an neredeyim?</span>
               </button>
             </div>
           </div>
@@ -914,7 +914,7 @@
           <!-- Adım 2: Sorular (konu seçilince gösterilir) -->
           <div class="flow-step is-hidden" id="step-questions">
             <div class="step-head">
-              <div class="step-label">İşaret</div>
+              <div class="step-label">Cevapların</div>
               <div class="step-dots" id="step-dots">
                 <span></span><span></span><span></span>
               </div>
@@ -927,15 +927,15 @@
 
           <!-- Akış eylemleri -->
           <div class="flow-actions">
-            <button class="action-btn" id="draw-btn" type="button" disabled>Kehaneti Aç</button>
-            <button class="ghost-btn" id="stir-btn" type="button" disabled>Karıştır</button>
+            <button class="action-btn" id="draw-btn" type="button" disabled>Oracle'a Sor</button>
+            <button class="ghost-btn" id="stir-btn" type="button" disabled>Baştan Başla</button>
           </div>
 
         </div>
       </div>
 
       <!-- Sağ: Sigil + Sayaçlar -->
-      <aside class="ritual-panel" id="ritual-panel" aria-label="Oracle sinyali">
+      <aside class="ritual-panel" id="ritual-panel" aria-label="Oracle'ın sesi">
         <div class="sigil-stage" id="sigil-stage">
           <canvas id="sigil-canvas" aria-hidden="true"></canvas>
           <div class="sigil-core" aria-hidden="true">
@@ -954,7 +954,7 @@
             <div class="bar"><i id="luck-bar"></i></div>
           </div>
           <div class="meter">
-            <span>Güven</span>
+            <span>Ne kadar net?</span>
             <strong id="rarity-value">—</strong>
             <div class="bar"><i id="rarity-bar"></i></div>
           </div>
@@ -964,21 +964,21 @@
     </section>
 
     <!-- Okuma çıktısı -->
-    <section class="reading-grid" aria-label="Oracle çıktısı">
+    <section class="reading-grid" aria-label="Oracle'ın cevabı">
       <article class="reading-panel" aria-live="polite">
         <div class="panel-head">
           <span>okuma</span>
           <strong class="rarity" id="result-rarity">—</strong>
         </div>
         <div class="result-hero">
-          <div class="result-code" id="result-code">HAT KAPALI</div>
+          <div class="result-code" id="result-code">HENÜZ SORU YOK</div>
           <div class="result-name" id="result-name">Oracle</div>
           <div class="result-sub" id="result-sub"></div>
-          <div class="result-line" id="result-line">Konunu seç, üç işareti tamamla.</div>
+          <div class="result-line" id="result-line">Konunu seç, üç soruya cevap ver.</div>
         </div>
         <div class="oracle-output" id="oracle-output"></div>
         <div class="feedback-line" id="post-actions">
-          <span>Bu ses sende yankı uyandırdı mı?</span>
+          <span>Bu cevap sana bir şey söyledi mi?</span>
           <button class="feedback-btn" type="button" id="accept-btn">◆ Evet</button>
           <button class="feedback-btn" type="button" id="refuse-btn">◇ Hayır</button>
         </div>
@@ -986,11 +986,11 @@
 
       <aside class="history-panel">
         <div class="panel-head">
-          <span>geçmiş</span>
+          <span>önceki okumalar</span>
           <strong id="trace-count">0</strong>
         </div>
         <div class="history-list" id="history-list">
-          <p class="empty-state">Henüz okuma yok.</p>
+          <p class="empty-state">Henüz bir şey sormadın.</p>
         </div>
       </aside>
     </section>
@@ -1017,36 +1017,36 @@
 
       // Konu kartları — hem lens hem eksen önceliğini belirler
       const topics = [
-        { label: 'Aşk', sub: 'bağ, his, ilişki', score: { relation: 3, desire: 2, risk: 1 } },
-        { label: 'Karar', sub: 'seçim, yol ayrımı', score: { control: 3, urgency: 2, clarity: 1 } },
-        { label: 'Kopuş', sub: 'bırakmak, değişim', score: { exit: 3, risk: 2, clarity: 1 } },
-        { label: 'İçe Bakış', sub: 'nerede olduğumu anlamak', score: { returning: 3, evidence: 2, clarity: 1 } }
+        { label: 'Aşk', sub: 'bağlar, duygular, ilişkiler', score: { relation: 3, desire: 2, risk: 1 } },
+        { label: 'Karar', sub: 'karar, yol ayrımı', score: { control: 3, urgency: 2, clarity: 1 } },
+        { label: 'Ayrılık', sub: 'bırakmak, değişmek', score: { exit: 3, risk: 2, clarity: 1 } },
+        { label: 'Kendim', sub: 'şu an neredeyim?', score: { returning: 3, evidence: 2, clarity: 1 } }
       ];
 
       // Üç yapılandırılmış soru — her seçenek doğrudan eksenlere puan verir
       const choiceSteps = [
         {
-          q: 'Şu an bu konuda neredesin?',
+          q: 'Bu konuda şu an neredesin?',
           opts: [
             { label: 'Bekliyorum', score: { urgency: -1, returning: 2, clarity: 1 } },
-            { label: 'Harekete geçmem lazım', score: { urgency: 3, control: 2, risk: 1 } },
+            { label: 'Artık bir şey yapmam lazım', score: { urgency: 3, control: 2, risk: 1 } },
             { label: 'Yoruldum, bitsin istiyorum', score: { exit: 3, risk: 1, desire: -1 } }
           ]
         },
         {
-          q: 'Seni en çok durduran şey ne?',
+          q: 'Seni en çok ne durduruyor?',
           opts: [
             { label: 'Başka biri', score: { relation: 3, control: -1, urgency: 1 } },
-            { label: 'Kendi şüphem', score: { risk: 2, evidence: 2, clarity: -1 } },
-            { label: 'Zaman ve fırsat', score: { urgency: 3, evidence: 1, returning: 1 } }
+            { label: 'Kendimden emin değilim', score: { risk: 2, evidence: 2, clarity: -1 } },
+            { label: 'Zamanı değil', score: { urgency: 3, evidence: 1, returning: 1 } }
           ]
         },
         {
           q: 'İçten içe ne istiyorsun?',
           opts: [
-            { label: 'Netlik — bir cevap', score: { clarity: 3, evidence: 2, control: 1 } },
-            { label: 'Değişiklik — farklı bir yer', score: { exit: 3, risk: 2, desire: 1 } },
-            { label: 'Yakınlık — birini geri istemek', score: { relation: 3, desire: 2, returning: 2 } }
+            { label: 'Net bir cevap', score: { clarity: 3, evidence: 2, control: 1 } },
+            { label: 'Bir değişiklik, başka bir yer', score: { exit: 3, risk: 2, desire: 1 } },
+            { label: 'Yakınlık, birini geri istiyorum', score: { relation: 3, desire: 2, returning: 2 } }
           ]
         }
       ];
@@ -1060,29 +1060,29 @@
       }
 
       const answerThemes = [
-        { key: 'clarity', title: 'Görüş', axis: 'control', glyph: '□', profile: { control: 5, desire: 1, exit: 1, returning: 1, risk: 1, clarity: 5, urgency: 2, relation: 1, evidence: 4 }, signal: 'Bulanık görünen şeyin aslında çok net bir cevabı var.', action: 'bunu tek bir soruya indir', reward: 'Zihin netleşince yol kendiliğinden görünür' },
-        { key: 'boundary', title: 'Çizgi', axis: 'exit', glyph: '◇', profile: { control: 3, desire: 0, exit: 5, returning: 1, risk: 3, clarity: 4, urgency: 2, relation: 3, evidence: 2 }, signal: 'Bir sınır çizme zamanı geldi.', action: 'ne kabul etmeyeceğini sesli söyle', reward: 'Çizilen sınır seni küçültmez, büyütür' },
-        { key: 'courage', title: 'Cesur Adım', axis: 'desire', glyph: '✦', profile: { control: 2, desire: 5, exit: 0, returning: 1, risk: 4, clarity: 3, urgency: 4, relation: 2, evidence: 1 }, signal: 'İstediğin şey gerçek — ama henüz tam söylemedin.', action: 'istediğini açık ve net söyle', reward: 'Söylenen istek güç kazanır' },
-        { key: 'patience', title: 'Bekleme Zamanı', axis: 'returning', glyph: '◌', profile: { control: 3, desire: 1, exit: 1, returning: 5, risk: 1, clarity: 3, urgency: 0, relation: 3, evidence: 3 }, signal: 'Bu konu henüz olgunlaşmadı. Sabır burada güçtür.', action: 'biraz bekle ve izle', reward: 'Olgunlaşmış meyve daha tatlıdır' },
-        { key: 'evidence', title: 'Gerçek Yüz', axis: 'control', glyph: '⌖', profile: { control: 5, desire: 0, exit: 1, returning: 1, risk: 2, clarity: 4, urgency: 1, relation: 1, evidence: 5 }, signal: 'Hisler seni yanıltıyor olabilir. Elimdeki gerçek ne söylüyor?', action: 'elimdeki somut şeylere bak', reward: 'Gerçeği görmek ağır ama özgürleştirici' },
-        { key: 'talk', title: 'Söz Köprüsü', axis: 'returning', glyph: '⌬', profile: { control: 2, desire: 2, exit: 0, returning: 5, risk: 2, clarity: 3, urgency: 2, relation: 5, evidence: 2 }, signal: 'Bu düğüm ancak konuşmayla çözülür.', action: 'kısa ve dürüst bir konuşma aç', reward: 'Açılan söz köprüsü iki tarafı da taşır' },
-        { key: 'test', title: 'Küçük Kapı', axis: 'desire', glyph: '△', profile: { control: 4, desire: 4, exit: 1, returning: 1, risk: 1, clarity: 3, urgency: 3, relation: 1, evidence: 4 }, signal: 'Büyük karar vermeden önce küçük bir kapıdan gir.', action: 'küçük bir deneme yap', reward: 'Küçük kapı büyük kapının habercisidir' },
-        { key: 'closure', title: 'Bırakış', axis: 'exit', glyph: '●', profile: { control: 3, desire: 0, exit: 5, returning: 0, risk: 4, clarity: 5, urgency: 3, relation: 2, evidence: 3 }, signal: 'Bir şeyi bırakma zamanı geldi.', action: 'neyi taşımayı bırakacağını söyle', reward: 'Bırakılan yük omzunu değil, ruhunu hafifletir' },
-        { key: 'repair', title: 'Yara Sarma', axis: 'returning', glyph: '◈', profile: { control: 2, desire: 2, exit: 1, returning: 5, risk: 2, clarity: 3, urgency: 1, relation: 5, evidence: 3 }, signal: 'Kopmak değil, onarmak mümkün.', action: 'o yaranın adını koy', reward: 'Sarılan yara hem seni hem karşını iyileştirir' },
-        { key: 'opportunity', title: 'Açık Pencere', axis: 'desire', glyph: '⟡', profile: { control: 2, desire: 5, exit: 0, returning: 1, risk: 3, clarity: 3, urgency: 5, relation: 1, evidence: 2 }, signal: 'Bir pencere açık — fark etmeyebilirsin ama rüzgar esmeye başladı.', action: 'şu an önündeki küçük fırsatı gör', reward: 'Açık pencereden içeri giren, geride kalmaz' }
+        { key: 'clarity', title: 'Görüş', axis: 'control', glyph: '□', profile: { control: 5, desire: 1, exit: 1, returning: 1, risk: 1, clarity: 5, urgency: 2, relation: 1, evidence: 4 }, signal: 'Bulanık görünüyor ama cevabı aslında çok net.', action: 'bunu tek bir soruya indir', reward: 'Kafan netleşince ne yapacağını da görürsün' },
+        { key: 'boundary', title: 'Çizgi', axis: 'exit', glyph: '◇', profile: { control: 3, desire: 0, exit: 5, returning: 1, risk: 3, clarity: 4, urgency: 2, relation: 3, evidence: 2 }, signal: 'Artık bir sınır çizmen gerekiyor.', action: 'neyi kabul etmeyeceğini yüksek sesle söyle', reward: 'Sınır çizmek seni küçültmez, büyütür' },
+        { key: 'courage', title: 'Cesur Adım', axis: 'desire', glyph: '✦', profile: { control: 2, desire: 5, exit: 0, returning: 1, risk: 4, clarity: 3, urgency: 4, relation: 2, evidence: 1 }, signal: 'Ne istediğini biliyorsun ama henüz açıkça söylemedin.', action: 'ne istediğini açık açık söyle', reward: 'İstediğini söyleyince gerçekleşmesi de kolaylaşır' },
+        { key: 'patience', title: 'Bekleme Zamanı', axis: 'returning', glyph: '◌', profile: { control: 3, desire: 1, exit: 1, returning: 5, risk: 1, clarity: 3, urgency: 0, relation: 3, evidence: 3 }, signal: 'Bu konu henüz olgunlaşmadı. Şimdilik sabretmek iyi gelecek.', action: 'biraz bekle, ne olacağına bak', reward: 'Olgunlaşan meyve daha tatlı olur' },
+        { key: 'evidence', title: 'Gerçek Yüz', axis: 'control', glyph: '⌖', profile: { control: 5, desire: 0, exit: 1, returning: 1, risk: 2, clarity: 4, urgency: 1, relation: 1, evidence: 5 }, signal: 'Duyguların seni yanıltıyor olabilir. Elinde gerçekten ne var?', action: 'elindeki somut şeylere bak', reward: 'Gerçeği görmek ağır gelir ama insanı rahatlatır' },
+        { key: 'talk', title: 'Konuşma Vakti', axis: 'returning', glyph: '⌬', profile: { control: 2, desire: 2, exit: 0, returning: 5, risk: 2, clarity: 3, urgency: 2, relation: 5, evidence: 2 }, signal: 'Bu düğüm ancak konuşarak çözülür.', action: 'kısa ve dürüst bir konuşma başlat', reward: 'Açık konuşmak iki tarafı da rahatlatır' },
+        { key: 'test', title: 'Küçük Kapı', axis: 'desire', glyph: '△', profile: { control: 4, desire: 4, exit: 1, returning: 1, risk: 1, clarity: 3, urgency: 3, relation: 1, evidence: 4 }, signal: 'Büyük bir karar vermeden önce küçük bir şey dene.', action: 'küçük bir deneme yap', reward: 'Büyük kapılar çoğu zaman küçük bir kapıdan sonra açılır' },
+        { key: 'closure', title: 'Bırakış', axis: 'exit', glyph: '●', profile: { control: 3, desire: 0, exit: 5, returning: 0, risk: 4, clarity: 5, urgency: 3, relation: 2, evidence: 3 }, signal: 'Bir şeyi bırakma zamanın geldi.', action: 'artık neyi taşımayacağını söyle', reward: 'Bıraktığın yük yalnızca omzunu değil, içini de hafifletir' },
+        { key: 'repair', title: 'Yara Sarma', axis: 'returning', glyph: '◈', profile: { control: 2, desire: 2, exit: 1, returning: 5, risk: 2, clarity: 3, urgency: 1, relation: 5, evidence: 3 }, signal: 'Koparmak zorunda değilsin, onarabilirsin.', action: 'seni neyin kırdığını adıyla söyle', reward: 'Yaranı sarınca karşındaki de iyileşir' },
+        { key: 'opportunity', title: 'Açık Pencere', axis: 'desire', glyph: '⟡', profile: { control: 2, desire: 5, exit: 0, returning: 1, risk: 3, clarity: 3, urgency: 5, relation: 1, evidence: 2 }, signal: 'Bir pencere açılmış. Fark etmemiş olabilirsin ama rüzgâr esmeye başladı.', action: 'önündeki küçük fırsatı gör', reward: 'Pencere açıkken bakan, sonra keşke demez' }
       ];
 
       const answerForms = [
-        { label: 'İlk Işık', adjust: { urgency: 1 }, signal: (t) => `${t.signal} Küçük bir başlangıç yapmak zamanı.`, move: (t) => `Bugün sadece ${t.action}. Devamını hayat getirecek.`, trap: () => 'Mükemmel olmayı bekleyerek başlamamak.', reward: (t) => `${t.reward}.` },
-        { label: 'Koşul Koy', adjust: { control: 1, clarity: 1 }, signal: (t) => `${t.signal} Bir koşul koyarak ilerlemek seni korur.`, move: (t) => `${t.action}, ama önce kabul edeceğin koşulu söyle.`, trap: () => 'Koşulsuz vermek — ve sonra yorulmak.', reward: () => 'Koşul koyan yorulmaz.' },
-        { label: 'Sessizlik Ver', adjust: { urgency: -1, risk: -1 }, signal: (t) => `${t.signal} Acelesiz olmak burada bilgeliktir.`, move: (t) => `Bir gün dur. Sonra ${t.action}.`, trap: () => 'Durmayı kaçmakla karıştırmak.', reward: () => 'Dinlenen nehir daha uzağa akar.' },
-        { label: 'Tek Cümle', adjust: { relation: 1, returning: 1 }, signal: (t) => `${t.signal} Bir cümle yeter — en temiz olanı.`, move: () => 'Ne hissettiğini tek cümleyle söyle.', trap: () => 'Eskiyi yeninin içine karıştırmak.', reward: () => 'Tek gerçek cümle, binlerce açıklamadan güçlüdür.' },
-        { label: 'Dene ve Gör', adjust: { evidence: 1, control: 1 }, signal: (t) => `${t.signal} Düşünmek değil, küçük bir deneme cevabı verir.`, move: () => 'Küçük bir adım at ve sonucu gözle.', trap: () => 'Hissi tek kanıt saymak.', reward: () => 'Yaşanan tecrübe, tahminden daha doğrudur.' },
-        { label: 'Şimdi Hayır', adjust: { exit: 1, risk: -1 }, signal: (t) => `${t.signal} "Hayır" demek kaybetmek değil — kendin olmaktır.`, move: () => '"Hayır" de. Kapıyı tamamen kapatmak zorunda değilsin.', trap: () => 'Başkasını kırmamak için kendini incitmek.', reward: () => '"Hayır" söyleyebilen, "evet"ine güvenilir.' },
-        { label: 'Koşullu Evet', adjust: { desire: 1, risk: 1 }, signal: (t) => `${t.signal} Evet, ama sınırınla birlikte.`, move: () => '"Evet" de — ama nereye kadar olduğunu da söyle.', trap: () => 'İsteğin sınırı yutmasına izin vermek.', reward: () => 'Koşullu evet, hem seni hem karşını taşır.' },
-        { label: 'Dışarıdan Bak', adjust: { evidence: 1, clarity: 1 }, signal: (t) => `${t.signal} Güvendiğin bir ses, sana ayna olabilir.`, move: () => 'Bir kişiye, sadece bir kişiye danış.', trap: () => 'Herkese sormak kafayı değil, sesi çoğaltır.', reward: () => 'Güvenilir ayna, en kısa yolu gösterir.' },
-        { label: 'Geçmişte Ara', adjust: { returning: 1, evidence: 1 }, signal: (t) => `${t.signal} Benzer bir şey daha önce de oldu.`, move: () => 'O anı hatırla. Orada ne öğrenmiştin?', trap: () => 'Eski acıyı yeni isimle taşımak.', reward: () => 'Geçmiş tekrar etmez — ama ders verir.' },
-        { label: 'Son Bakış', adjust: { clarity: 1, risk: 1 }, signal: (t) => `${t.signal} Karar vermeden önce bir kez daha bak.`, move: () => 'Kaybedeceklerini, kazanacaklarını say.', trap: () => 'Sadece iyi ihtimali görmek.', reward: () => 'Gerçekçi bakış, pişmanlığı önceden bitirir.' }
+        { label: 'İlk Işık', adjust: { urgency: 1 }, signal: (t) => `${t.signal} Küçük bir başlangıç yapabilirsin.`, move: (t) => `Bugün yalnızca ${t.action}. Gerisi kendiliğinden gelir.`, trap: () => 'Her şey mükemmel olsun diye bekleyip hiç başlamamak.', reward: (t) => `${t.reward}.` },
+        { label: 'Şartını Söyle', adjust: { control: 1, clarity: 1 }, signal: (t) => `${t.signal} Şartını baştan söylersen kendini korursun.`, move: (t) => `${t.action}, ama önce hangi şartla kabul edeceğini söyle.`, trap: () => 'Hiç şart koymadan verip sonra yorulmak.', reward: () => 'Şartını söyleyen yorulmaz.' },
+        { label: 'Sessizlik Ver', adjust: { urgency: -1, risk: -1 }, signal: (t) => `${t.signal} Acele etmemek burada en akıllıcası.`, move: (t) => `Bir gün bekle. Sonra ${t.action}.`, trap: () => 'Beklemekle kaçmayı karıştırmak.', reward: () => 'Dinlenen insan daha uzağa gider.' },
+        { label: 'Tek Cümle', adjust: { relation: 1, returning: 1 }, signal: (t) => `${t.signal} Tek bir cümle yeter, en sade olanı.`, move: () => 'Ne hissettiğini tek cümleyle söyle.', trap: () => 'Eski meseleleri yenisine karıştırmak.', reward: () => 'Tek bir samimi cümle, uzun uzun açıklamaktan iyidir.' },
+        { label: 'Dene ve Gör', adjust: { evidence: 1, control: 1 }, signal: (t) => `${t.signal} Düşünerek değil, küçük bir şey deneyerek anlayacaksın.`, move: () => 'Küçük bir adım at, ne olduğuna bak.', trap: () => 'Yalnızca hislerine güvenmek.', reward: () => 'Deneyip görmek, tahmin etmekten iyidir.' },
+        { label: 'Şimdi Hayır', adjust: { exit: 1, risk: -1 }, signal: (t) => `${t.signal} "Hayır" demek kaybetmek değildir, bazen kendin olmaktır.`, move: () => '"Hayır" de. Kapıyı tamamen kapatman gerekmiyor.', trap: () => 'Başkası kırılmasın diye kendini kırmak.', reward: () => '"Hayır" diyebilenin "evet"ine güvenilir.' },
+        { label: 'Şartlı Evet', adjust: { desire: 1, risk: 1 }, signal: (t) => `${t.signal} Evet, ama bir sınırı olsun.`, move: () => '"Evet" de ama nereye kadar olduğunu da söyle.', trap: () => 'Çok istediğin için sınırını unutmak.', reward: () => 'Şartını bilen bir evet, ikinize de iyi gelir.' },
+        { label: 'Dışarıdan Bak', adjust: { evidence: 1, clarity: 1 }, signal: (t) => `${t.signal} Güvendiğin birine sorarsan kendini daha iyi görürsün.`, move: () => 'Bir kişiye, yalnızca bir kişiye danış.', trap: () => 'Herkese sormak. Kafan netleşmez, kalabalıklaşır.', reward: () => 'İyi bir dost sana yolu kısaltır.' },
+        { label: 'Geçmişte Ara', adjust: { returning: 1, evidence: 1 }, signal: (t) => `${t.signal} Buna benzer bir şeyi daha önce de yaşadın.`, move: () => 'O zamanı hatırla. Ne öğrenmiştin?', trap: () => 'Eski bir acıyı yeni bir isimle taşımak.', reward: () => 'Geçmiş aynen tekrarlanmaz ama bir şey öğretir.' },
+        { label: 'Son Bakış', adjust: { clarity: 1, risk: 1 }, signal: (t) => `${t.signal} Karar vermeden önce bir kez daha bak.`, move: () => 'Ne kaybedeceğini, ne kazanacağını tek tek say.', trap: () => 'Yalnızca iyi ihtimali görmek.', reward: () => 'Baştan gerçekçi bakan, sonradan daha az pişman olur.' }
       ];
 
       const answerBank = answerThemes.flatMap((theme, ti) => answerForms.map((form, fi) => {
@@ -1098,25 +1098,25 @@
           move: form.move(theme),
           trap: form.trap(theme),
           reward: form.reward(theme),
-          counter: `Bu okuma uymuyorsa, "${theme.title}" işareti değil, içindeki çekim değişmiş olabilir.`
+          counter: `Bu cevap sana uymuyorsa sorun "${theme.title}" işaretinde değil, belki de istediğin şey değişmiştir.`
         };
       }));
 
       const symbols = [
-        { code: 'S-01', name: 'Ayna Yüzlü', glyph: '◇', rarity: 'common', axis: 'control', profile: mergeProfile({ control: 4, desire: 1, exit: 1, returning: 2, risk: 2, clarity: 4, urgency: 1, relation: 3, evidence: 3 }), signal: 'Karşındakinde aslında kendini görüyorsun.', move: 'Bir adım geri çekil. Bu durumda seni rahatsız eden kısım gerçekten nerede?', trap: 'Sorunu onun üzerinden çözmeye çalışmak.', reward: 'Kendi içindeki düğüm çözülünce dışarısı da yumuşar.', subtitle: 'Nadir İz', counter: 'Diğerini değiştirmeye çalışmadan önce sende ne değişmeli sorusunu sor.' },
-        { code: 'S-02', name: 'Kır Atı', glyph: '□', rarity: 'common', axis: 'desire', profile: mergeProfile({ control: 2, desire: 5, exit: 1, returning: 1, risk: 2, clarity: 2, urgency: 4, relation: 1, evidence: 2 }), signal: 'Sende büyük bir enerji var — ama yönlendirilmeden dağılıyor.', move: 'Bugün tek bir alana odaklan. Tüm gücü oraya ver.', trap: 'Bu enerjiyi bastırmak ya da her yöne aynı anda göndermek.', reward: 'Odaklandığında ne kadar güçlü olduğunu hatırlarsın.', subtitle: 'Nadir İz', counter: 'Dağılmış ateş ısıtmaz; topla ve yönlendir.' },
-        { code: 'S-03', name: 'Kırık Beklenti', glyph: '✦', rarity: 'common', axis: 'returning', profile: mergeProfile({ control: 2, desire: 2, exit: 1, returning: 4, risk: 2, clarity: 3, urgency: 2, relation: 5, evidence: 2 }), signal: 'Söylemediğin bir beklenti var ve o, sessizce sizi uzaklaştırıyor.', move: 'O beklentiyi tek cümleye indir ve söyle.', trap: 'Anlaşılmasını beklemek — söylemeden.', reward: 'Söylenen beklenti, kırık hayale dönüşmez.', subtitle: 'Nadir İz', counter: 'Anlaşılmak istiyorsan önce anlaşılır olmayı dene.' },
-        { code: 'S-04', name: 'İki Kapı', glyph: '⌁', rarity: 'common', axis: 'exit', profile: mergeProfile({ control: 3, desire: 2, exit: 4, returning: 1, risk: 3, clarity: 3, urgency: 2, relation: 1, evidence: 2 }), signal: 'Bir kavşaktasın. Her iki yol da gerçek, ama sadece biri sana ait.', move: 'Hangisini seçersen seç, bütün kalpten seç.', trap: 'Her iki kapıyı da açık tutmaya çalışmak.', reward: 'Tam bir seçim, yarım iki seçimden daha güçlüdür.', subtitle: 'Nadir İz', counter: 'Kararsızlık da bir seçimdir — ama seni ilerletmez.' },
-        { code: 'S-05', name: 'Geç Saatte Doğru', glyph: '⌖', rarity: 'common', axis: 'control', profile: mergeProfile({ control: 3, desire: 2, exit: 1, returning: 2, risk: 2, clarity: 4, urgency: 1, relation: 1, evidence: 3 }), signal: 'Niyetin doğru — ama zamanlaması bozuk.', move: 'Bir adım geri çek. Zamanı sorgulamaya başla.', trap: 'Doğru şeyi yanlış anda yapmak ve neden işe yaramadığını anlamamak.', reward: 'Doğru zamanda yapılan küçük şey, yanlış zamanda yapılan büyüğünden güçlüdür.', subtitle: 'Nadir İz', counter: 'Doğruluğu sorgulama; zamanını sorgula.' },
-        { code: 'S-06', name: 'Yarım Söz', glyph: '⌬', rarity: 'common', axis: 'returning', profile: mergeProfile({ control: 2, desire: 1, exit: 1, returning: 4, risk: 2, clarity: 3, urgency: 2, relation: 4, evidence: 2 }), signal: 'Söylenmeden kalan bir şey var. O boşluk giderek büyüyor.', move: 'O yarım sözü tamamla — kâğıda ya da doğrudan.', trap: 'Geçip gittiğini sanmak.', reward: 'Tamamlanan söz, zihnini de tamamlar.', subtitle: 'Nadir İz', counter: 'Suskunluk her zaman huzur değildir.' },
-        { code: 'S-07', name: 'Eski Taş', glyph: '◌', rarity: 'common', axis: 'returning', profile: mergeProfile({ control: 2, desire: 1, exit: 1, returning: 5, risk: 1, clarity: 2, urgency: 1, relation: 3, evidence: 3 }), signal: 'Geçmişten bir şey yeniden yüzeye çıkıyor. Adını koymak istiyor.', move: 'Sadece adını koy. Şimdi çözmek zorunda değilsin.', trap: 'Tekrar gömmek.', reward: 'Adlandırılan şey gücünü kaybeder.', subtitle: 'Nadir İz', counter: 'Geçmiş geçmez — ama isim verilince hafifler.' },
-        { code: 'S-08', name: 'Uzak Ses', glyph: '△', rarity: 'common', axis: 'control', profile: mergeProfile({ control: 4, desire: 1, exit: 1, returning: 2, risk: 1, clarity: 4, urgency: 1, relation: 1, evidence: 4 }), signal: 'İçinde bir ses var ve ne dediğini zaten biliyorsun.', move: 'Beş dakika sessizlik. O sesi dinle.', trap: 'O sesi duymamak için kendini başka şeylerle meşgul etmek.', reward: 'Kendi sesini duymak, en güvenilir pusulayı buldurmaktır.', subtitle: 'Nadir İz', counter: 'Dışarıda cevap aramadan önce içeriye bak.' },
-        { code: 'R-11', name: 'Altın Kırık', glyph: '⟡', rarity: 'rare', axis: 'desire', profile: mergeProfile({ control: 2, desire: 4, exit: 1, returning: 3, risk: 3, clarity: 3, urgency: 2, relation: 3, evidence: 2 }), signal: 'Kırıldığın yer, en güçlü olduğun yere dönüşebilir.', move: 'O kırığı gizleme. Onunla konuş, onunla ilerle.', trap: 'Kırığı saklamak ya da onarmış gibi görünmek.', reward: 'Altın kırıklardan akar — ustalar bunu bilir.', subtitle: 'Nadir İşaret', counter: 'Kusursuz görünmek, büyümeyi durdurur.' },
-        { code: 'R-12', name: "Ay'ın Arkası", glyph: '◈', rarity: 'rare', axis: 'returning', profile: mergeProfile({ control: 2, desire: 1, exit: 1, returning: 4, risk: 2, clarity: 2, urgency: 1, relation: 2, evidence: 4 }), signal: 'Görünenden çok daha fazlası var. Tüm tablo henüz ortaya çıkmadı.', move: 'Acelesiz ol. Bir şeylerin netleşmesine izin ver.', trap: 'Elimdeki bilgiyle kesin karar vermek.', reward: 'Sabırla beklenen netlik, aceleyle çıkarılan sonuçtan değerlidir.', subtitle: 'Nadir İşaret', counter: 'Bilinmeyeni düşman sanma; bazen o seni koruyor.' },
-        { code: 'R-13', name: 'Kadim Dönüş', glyph: '✣', rarity: 'rare', axis: 'returning', profile: mergeProfile({ control: 2, desire: 2, exit: 1, returning: 5, risk: 2, clarity: 3, urgency: 1, relation: 3, evidence: 3 }), signal: 'Bu daha önce de oldu. Farklı isimde, ama aynı his.', move: 'O eski kez ne olmuştu? Bu sefer ne farklı yapabilirsin?', trap: 'Bunu yeni sanmak ve eski alışkanlıkla cevap vermek.', reward: 'Tekrar eden şeyi gören, ondan özgürleşebilir.', subtitle: 'Nadir İşaret', counter: 'Geçmiş ders kitabıdır — zindan değil.' },
-        { code: 'R-14', name: 'İki Ateş', glyph: '⊙', rarity: 'rare', axis: 'desire', profile: mergeProfile({ control: 2, desire: 5, exit: 2, returning: 1, risk: 3, clarity: 2, urgency: 3, relation: 2, evidence: 1 }), signal: 'İki gerçek istek arasındasın. Her ikisi de gerçek.', move: 'Her ikisini de kâğıda say. Hangisi şu an daha canlı?', trap: 'Birinin yanlış olduğuna ikna olmaya çalışmak.', reward: 'İki ateş arasında seçim yapmak yorucu — ama seçince güç büyür.', subtitle: 'Nadir İşaret', counter: 'Kendini suçlama; iki şeyi aynı anda sevmek insani.' },
-        { code: 'E-21', name: 'Tutulma', glyph: '●', rarity: 'eclipse', axis: 'exit', profile: mergeProfile({ control: 1, desire: 1, exit: 4, returning: 2, risk: 4, clarity: 2, urgency: 2, relation: 2, evidence: 2 }), signal: 'Şu an ışık görmek zor. Bu geçici — ama gerçek bir karanlık.', move: 'Sadece bugünü tamamla. Büyük kararları ışık döndüğünde ver.', trap: 'Bu karanlıkta büyük kararlar vermek.', reward: 'Tutulmadan sonra her şey daha net görünür.', subtitle: 'Gölge İşareti', counter: 'Karanlıkta yol haritası çizilmez; önce bekle.' },
-        { code: 'E-22', name: "Köklerin Sesi", glyph: '✶', rarity: 'eclipse', axis: 'returning', profile: mergeProfile({ control: 2, desire: 2, exit: 2, returning: 5, risk: 3, clarity: 3, urgency: 1, relation: 3, evidence: 4 }), signal: 'Temel bir şey değişiyor. Bu anlık bir duygu değil.', move: 'Sana en temel hissettiren şeye dön. O sesi dinle.', trap: 'Küçük düzeltmelerle geçiştirmeye çalışmak.', reward: 'Kökünden gelen değişim, kalıcı ve gerçektir.', subtitle: 'Gölge İşareti', counter: 'Yüzeydeki sesleri susturmak, kökteki sesi güçlendirir.' }
+        { code: 'S-01', name: 'Ayna Yüzlü', glyph: '◇', rarity: 'common', axis: 'control', profile: mergeProfile({ control: 4, desire: 1, exit: 1, returning: 2, risk: 2, clarity: 4, urgency: 1, relation: 3, evidence: 3 }), signal: 'Karşındakine bakarken aslında kendini görüyorsun.', move: 'Bir adım geri çekil. Seni rahatsız eden şey gerçekten onda mı?', trap: 'Kendi meseleni onun üzerinden çözmeye çalışmak.', reward: 'İçindeki düğüm çözülünce dışarısı da yumuşar.', subtitle: 'Nadir İz', counter: 'Onu değiştirmeye çalışmadan önce kendinde neyin değişmesi gerektiğini sor.' },
+        { code: 'S-02', name: 'Kır Atı', glyph: '□', rarity: 'common', axis: 'desire', profile: mergeProfile({ control: 2, desire: 5, exit: 1, returning: 1, risk: 2, clarity: 2, urgency: 4, relation: 1, evidence: 2 }), signal: 'Çok enerjin var ama her yere dağılıyor.', move: 'Bugün tek bir şeye odaklan, bütün gücünü ona ver.', trap: 'Bu enerjiyi bastırmak ya da her yere aynı anda harcamak.', reward: 'Odaklanınca ne kadar güçlü olduğunu hatırlayacaksın.', subtitle: 'Nadir İz', counter: 'Dağılan ateş ısıtmaz. Önce topla.' },
+        { code: 'S-03', name: 'Kırık Beklenti', glyph: '✦', rarity: 'common', axis: 'returning', profile: mergeProfile({ control: 2, desire: 2, exit: 1, returning: 4, risk: 2, clarity: 3, urgency: 2, relation: 5, evidence: 2 }), signal: 'Beklediğin bir şey var ama söylemiyorsun. Bu da sizi yavaş yavaş uzaklaştırıyor.', move: 'Ne beklediğini tek cümleyle söyle.', trap: 'Söylemeden anlaşılmayı beklemek.', reward: 'Söylenen beklenti hayal kırıklığına dönüşmez.', subtitle: 'Nadir İz', counter: 'Anlaşılmak istiyorsan önce açık konuş.' },
+        { code: 'S-04', name: 'İki Kapı', glyph: '⌁', rarity: 'common', axis: 'exit', profile: mergeProfile({ control: 3, desire: 2, exit: 4, returning: 1, risk: 3, clarity: 3, urgency: 2, relation: 1, evidence: 2 }), signal: 'Bir yol ayrımındasın. İki yol da gerçek ama biri senin değil.', move: 'Hangisini seçersen seç, içinden gelerek seç.', trap: 'İki kapıyı birden açık tutmaya çalışmak.', reward: 'Tam bir seçim, iki yarım seçimden iyidir.', subtitle: 'Nadir İz', counter: 'Kararsızlık da bir karardır ama seni bir yere götürmez.' },
+        { code: 'S-05', name: 'Geç Saatte Doğru', glyph: '⌖', rarity: 'common', axis: 'control', profile: mergeProfile({ control: 3, desire: 2, exit: 1, returning: 2, risk: 2, clarity: 4, urgency: 1, relation: 1, evidence: 3 }), signal: 'Niyetin doğru ama zamanı yanlış.', move: 'Bir adım geri çekil. Neden şimdi, bunu düşün.', trap: 'Doğru şeyi yanlış zamanda yapıp neden olmadığını anlamamak.', reward: 'Doğru zamanda yapılan küçük bir şey, yanlış zamanda yapılan büyük bir şeyden iyidir.', subtitle: 'Nadir İz', counter: 'Doğru mu diye değil, zamanı mı diye sor.' },
+        { code: 'S-06', name: 'Yarım Söz', glyph: '⌬', rarity: 'common', axis: 'returning', profile: mergeProfile({ control: 2, desire: 1, exit: 1, returning: 4, risk: 2, clarity: 3, urgency: 2, relation: 4, evidence: 2 }), signal: 'Yarım kalmış bir sözün var ve arası giderek açılıyor.', move: 'O sözü tamamla. İster yaz, ister yüzüne söyle.', trap: 'Üstünden zaman geçti diye bitti sanmak.', reward: 'Sözünü tamamlayınca kafan da rahatlar.', subtitle: 'Nadir İz', counter: 'Susmak her zaman huzur getirmez.' },
+        { code: 'S-07', name: 'Eski Taş', glyph: '◌', rarity: 'common', axis: 'returning', profile: mergeProfile({ control: 2, desire: 1, exit: 1, returning: 5, risk: 1, clarity: 2, urgency: 1, relation: 3, evidence: 3 }), signal: 'Geçmişten bir şey yeniden ortaya çıkıyor ve adını koymanı istiyor.', move: 'Yalnızca adını koy. Şimdi çözmek zorunda değilsin.', trap: 'Yeniden üstünü örtmek.', reward: 'Adını koyduğun şeyin gücü azalır.', subtitle: 'Nadir İz', counter: 'Geçmiş silinmez ama adını koyunca hafifler.' },
+        { code: 'S-08', name: 'Uzak Ses', glyph: '△', rarity: 'common', axis: 'control', profile: mergeProfile({ control: 4, desire: 1, exit: 1, returning: 2, risk: 1, clarity: 4, urgency: 1, relation: 1, evidence: 4 }), signal: 'İçinde bir ses var ve ne dediğini zaten biliyorsun.', move: 'Beş dakika sessizce otur ve o sesi dinle.', trap: 'Onu duymamak için kendini başka şeylerle oyalamak.', reward: 'Kendi sesini duyunca yönünü de bulursun.', subtitle: 'Nadir İz', counter: 'Cevabı dışarıda aramadan önce kendine sor.' },
+        { code: 'R-11', name: 'Altın Kırık', glyph: '⟡', rarity: 'rare', axis: 'desire', profile: mergeProfile({ control: 2, desire: 4, exit: 1, returning: 3, risk: 3, clarity: 3, urgency: 2, relation: 3, evidence: 2 }), signal: 'Kırıldığın yer, en güçlü olduğun yer olabilir.', move: 'O kırığı saklama. Onunla konuş, onunla devam et.', trap: 'Kırığı gizlemek ya da onarmış gibi yapmak.', reward: 'Ustalar kırıkları altınla doldurur, saklamaz.', subtitle: 'Nadir İşaret', counter: 'Kusursuz görünmeye çalışırsan büyüyemezsin.' },
+        { code: 'R-12', name: "Ay'ın Arkası", glyph: '◈', rarity: 'rare', axis: 'returning', profile: mergeProfile({ control: 2, desire: 1, exit: 1, returning: 4, risk: 2, clarity: 2, urgency: 1, relation: 2, evidence: 4 }), signal: 'Gördüğünden çok daha fazlası var. Henüz hepsi ortaya çıkmadı.', move: 'Acele etme. Bazı şeylerin netleşmesini bekle.', trap: 'Elindeki kadarıyla kesin karar vermek.', reward: 'Sabredip net görmek, aceleyle karar vermekten iyidir.', subtitle: 'Nadir İşaret', counter: 'Bilmediğin şey düşmanın değil, bazen seni korur.' },
+        { code: 'R-13', name: 'Kadim Dönüş', glyph: '✣', rarity: 'rare', axis: 'returning', profile: mergeProfile({ control: 2, desire: 2, exit: 1, returning: 5, risk: 2, clarity: 3, urgency: 1, relation: 3, evidence: 3 }), signal: 'Bunu daha önce de yaşadın. Adı başkaydı ama his aynı.', move: 'O zaman ne olmuştu? Bu sefer neyi farklı yapabilirsin?', trap: 'Bunu yeni sanıp eski alışkanlıkla davranmak.', reward: 'Tekrar ettiğini gören, bundan kurtulabilir.', subtitle: 'Nadir İşaret', counter: 'Geçmiş bir ders kitabıdır, hapishane değil.' },
+        { code: 'R-14', name: 'İki Ateş', glyph: '⊙', rarity: 'rare', axis: 'desire', profile: mergeProfile({ control: 2, desire: 5, exit: 2, returning: 1, risk: 3, clarity: 2, urgency: 3, relation: 2, evidence: 1 }), signal: 'İki şeyi birden istiyorsun ve ikisi de gerçek.', move: 'İkisini de kâğıda yaz. Şu an hangisi daha canlı?', trap: 'Birinin yanlış olduğuna kendini inandırmaya çalışmak.', reward: 'İkisi arasında seçmek yorar ama seçince rahatlarsın.', subtitle: 'Nadir İşaret', counter: 'Kendini suçlama. İki şeyi aynı anda sevmek çok insani.' },
+        { code: 'E-21', name: 'Tutulma', glyph: '●', rarity: 'eclipse', axis: 'exit', profile: mergeProfile({ control: 1, desire: 1, exit: 4, returning: 2, risk: 4, clarity: 2, urgency: 2, relation: 2, evidence: 2 }), signal: 'Şu an ışığı görmek zor. Geçecek ama karanlık olduğu da gerçek.', move: 'Yalnızca bugünü bitir. Büyük kararları ışık dönünce ver.', trap: 'Bu karanlıkta büyük kararlar vermek.', reward: 'Tutulma geçince her şey daha net görünür.', subtitle: 'Gölge İşareti', counter: 'Karanlıkta yol çizilmez, önce bekle.' },
+        { code: 'E-22', name: "Köklerin Sesi", glyph: '✶', rarity: 'eclipse', axis: 'returning', profile: mergeProfile({ control: 2, desire: 2, exit: 2, returning: 5, risk: 3, clarity: 3, urgency: 1, relation: 3, evidence: 4 }), signal: 'Temelden bir şey değişiyor. Gelip geçici bir his değil bu.', move: 'Sana kendini evinde hissettiren şeye dön ve onu dinle.', trap: 'Küçük düzeltmelerle geçiştirmeye çalışmak.', reward: 'Kökten gelen değişim kalıcı olur.', subtitle: 'Gölge İşareti', counter: 'Yüzeydeki sesler susunca kökteki sesi duyarsın.' }
       ];
 
       const allAnswers = [...answerBank, ...symbols];
@@ -1199,7 +1199,7 @@
 
       const joinClues = (clues) => {
         const c = clues.filter(Boolean);
-        if (!c.length) return 'boş iz';
+        if (!c.length) return 'boş';
         if (c.length === 1) return c[0];
         if (c.length === 2) return `${c[0]} ve ${c[1]}`;
         return `${c.slice(0, -1).join(', ')} ve ${c[c.length - 1]}`;
@@ -1400,8 +1400,8 @@
           confidence: matrix.confidence,
           axis: matrix.dominant.key,
           clues: matrix.clues,
-          clueLine: `${topicLabel} konusunda ${joinClues(matrix.clues.slice(1, 4))} işaretleri baskın çıktı.`,
-          entropyLine: `Oracle baktığı yer: ${axisLabels[matrix.dominant.key]}. Gölgede kalan: ${axisLabels[matrix.second.key]}.`,
+          clueLine: `${topicLabel} konusunda ${joinClues(matrix.clues.slice(1, 4))} öne çıktı.`,
+          entropyLine: `Oracle'ın baktığı yer: ${axisLabels[matrix.dominant.key]}. Geride kalan: ${axisLabels[matrix.second.key]}.`,
           ...answer
         };
       };
@@ -1437,9 +1437,9 @@
       };
 
       const readingRows = (reading) => [
-        row('işaret', reading.signal || 'Cevap net değil.'),
+        row('işaret', reading.signal || 'Cevap henüz net değil.'),
         row('yol', reading.move || 'Küçük bir adım at.'),
-        row('sakın', reading.trap || 'Kendini zorlama.')
+        row('dikkat', reading.trap || 'Kendini zorlama.')
       ];
 
       // ── UI: Sayaçlar ───────────────────────────────────────
@@ -1527,7 +1527,7 @@
           els.sigilMark.textContent = glyphs[(state.entropy + state.stirOffset) % glyphs.length];
 
           if (isMatrixComplete()) {
-            els.stamp.textContent = 'kehanet hazır';
+            els.stamp.textContent = 'cevap hazır';
             renderCompleteSummary();
           } else {
             renderQuestion();
@@ -1539,7 +1539,7 @@
       // ── Oracle AI yorumu ───────────────────────────────────
       const fetchOracleHint = async (reading) => {
         if (!ORACLE_ENDPOINT) return;
-        const question = `Konu: ${reading.topic}. Eksen: ${reading.axis}. Clue: ${(reading.clues || []).slice(0, 3).join(', ')}. Guven: ${reading.confidence}%. Okuma adi: ${reading.name}. İşaret: ${reading.signal}. Bu okumaya tek cumleyle, Oracle sesiyle, gizemli ve kisa bir yorum ekle.`;
+        const question = `Konu: ${reading.topic}. Eksen: ${reading.axis}. Clue: ${(reading.clues || []).slice(0, 3).join(', ')}. Güven: ${reading.confidence}%. Okuma adı: ${reading.name}. İşaret: ${reading.signal}. Bu okumaya tek cümleyle, Oracle sesiyle, gizemli ve kısa bir yorum ekle. Güncel ve doğal bir Türkçe kullan.`;
         try {
           const controller = new AbortController();
           const t = window.setTimeout(() => controller.abort(), 15000);
@@ -1572,7 +1572,7 @@
       // ── Okuma ─────────────────────────────────────────────
       const drawReading = () => {
         if (state.busy) return;
-        if (!isMatrixComplete()) { showToast('Önce konunu ve üç işareti seç.'); return; }
+        if (!isMatrixComplete()) { showToast('Önce bir konu seç ve üç soruya cevap ver.'); return; }
         audioCue('oracle.draw');
 
         state.busy = true;
@@ -1587,8 +1587,8 @@
         const duplicate = isDuplicateCombination();
 
         revealRows([
-          row('iz', duplicate ? 'Bu işaretler tanıdık. Oracle, aynı yoldan farklı bir sesle geçiyor.' : `${joinClues(matrix.clues.slice(0, 2))} kıpırdıyor.`),
-          row('okuma', 'Oracle cevabı arıyor...')
+          row('iz', duplicate ? 'Bunları daha önce de seçmiştin. Oracle bu sefer başka bir yerden bakıyor.' : `${joinClues(matrix.clues.slice(0, 2))} öne çıkıyor.`),
+          row('okuma', 'Oracle düşünüyor...')
         ]);
 
         window.setTimeout(() => {
@@ -1596,7 +1596,7 @@
           state.current = reading;
           setHero(reading);
           const outputRows = duplicate
-            ? [row('ayna', 'Bu işaretleri daha önce bıraktın. Oracle, denemeyi okur — ama aynı kapıdan iki kez geçilmez. Soru değişti mi, yoksa sadece cevap mı?'), ...readingRows(reading)]
+            ? [row('ayna', 'Bunları daha önce de seçmiştin. Oracle yine cevap verir ama şunu bir düşün: Sorun mu değişti, yoksa başka bir cevap mı arıyorsun?'), ...readingRows(reading)]
             : readingRows(reading);
           revealRows(outputRows);
           fetchOracleHint(reading);
@@ -1605,13 +1605,13 @@
           els.ritualPanel?.classList.remove('is-reading');
           updateMeters();
           els.stir.disabled = false;
-          els.stamp.textContent = `okuma açıldı — ${reading.confidence}%`;
+          els.stamp.textContent = `cevap geldi · netlik ${reading.confidence}%`;
           persistReading(reading, null);
 
           const _now = new Date();
           const _profile = loadUserProfile();
           const _recPromise = window.ConviviumActivity?.recordRecommendation({
-            recommendation_title: reading.name || reading.code || 'Oracle okuması',
+            recommendation_title: reading.name || reading.code || 'Oracle\'ın cevabı',
             recommendation_summary: reading.signal || reading.move || '',
             recommendation_meta: {
               code: reading.code,
@@ -1673,7 +1673,7 @@
         const store = loadStore();
         els.traceCount.textContent = String(store.readings.length);
         if (!store.readings.length) {
-          els.history.innerHTML = '<p class="empty-state">Henüz okuma yok.</p>';
+          els.history.innerHTML = '<p class="empty-state">Henüz bir şey sormadın.</p>';
           return;
         }
         els.history.replaceChildren(...store.readings.map(reading => {
@@ -1691,7 +1691,7 @@
             setHero(reading);
             revealRows(readingRows(reading));
             els.postActions.classList.add('is-visible');
-            showToast('Eski okuma açıldı.');
+            showToast('Eski okuman açıldı.');
           });
           return btn;
         }));
@@ -1710,8 +1710,8 @@
         state.stirOffset = (state.stirOffset + 1) % allAnswers.length;
         state.entropy = (state.entropy + 137 + state.stirOffset) % 1000003;
         els.sigilMark.textContent = glyphs[(state.entropy + state.stirOffset) % glyphs.length];
-        els.stamp.textContent = 'kül karıştı';
-        showToast('Kül karıştı. Kehaneti yeniden açabilirsin.');
+        els.stamp.textContent = 'baştan';
+        showToast('Seçimlerin temizlendi. Yeniden sorabilirsin.');
       };
 
       // ── Canvas ─────────────────────────────────────────────

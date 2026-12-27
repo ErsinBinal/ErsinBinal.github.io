@@ -13,8 +13,8 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-AB27226B">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demir At Terazisi — Motosiklet Kıyas | Convivium</title>
-  <meta name="description" content="Motosikletleri ağırlık, beygir ve tork üçlüsüyle kıyaslayan terminal: güç/ağırlık, tork/ağırlık ve şasi borcu oranlarını sınıf bağlamında okur.">
+  <title>Demir At Terazisi — Motosiklet karşılaştırma | Convivium</title>
+  <meta name="description" content="İki motosikleti ağırlık, beygir ve torkuyla yan yana koy. Güç/ağırlık ve tork/ağırlık oranlarını sınıfıyla birlikte gör.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/tools/demir-at.html">
   <meta name="robots" content="index, follow">
@@ -22,15 +22,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://convivium-oracle.convivium.workers.dev; media-src 'self' data: blob:; connect-src 'self'; font-src 'self';">
 
   <meta property="og:site_name" content="Convivium">
-  <meta property="og:title" content="Demir At Terazisi — Motosiklet Kıyas | Convivium">
-  <meta property="og:description" content="Ağırlık, beygir, tork. Asıl hikâye hp/ton, Nm/100kg ve kg/hp oranlarında.">
+  <meta property="og:title" content="Demir At Terazisi — Motosiklet karşılaştırma | Convivium">
+  <meta property="og:description" content="Ağırlık, beygir ve tork. Asıl fark ağırlığa göre oranlarda çıkıyor.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ersinbinal.github.io/tools/demir-at.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Demir At Terazisi — Motosiklet Kıyas">
-  <meta name="twitter:description" content="Ağırlık, beygir, tork. Asıl hikâye oranlarda.">
+  <meta name="twitter:title" content="Demir At Terazisi — Motosiklet karşılaştırma">
+  <meta name="twitter:description" content="Ağırlık, beygir ve tork. Asıl fark ağırlığa göre oranlarda çıkıyor.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <meta name="theme-color" content="#00ff00">
@@ -38,17 +38,17 @@
   <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
   <link rel="stylesheet" href="/assets/css/common.css">
   <link rel="stylesheet" href="/assets/css/components.css?v=39">
-  <link rel="stylesheet" href="/assets/css/demir-at.css?v=1">
+  <link rel="stylesheet" href="/assets/css/demir-at.css?v=2">
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="terazi-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <main id="content" class="terazi-shell" role="main">
-    <noscript><p>Bu sayfa JavaScript ile çalışır.</p></noscript>
+    <noscript><p>Bu sayfa için JavaScript gerekiyor.</p></noscript>
     <header class="terazi-top">
       <div>
-        <p class="kicker">Convivium / moto kıyas terminali</p>
+        <p class="kicker">Convivium / motosiklet karşılaştırma</p>
         <h1>Demir At Terazisi</h1>
       </div>
       <div class="spacer"></div>
@@ -58,7 +58,7 @@
       </div>
     </header>
 
-    <section class="terazi-filters" aria-label="Filtreler">
+    <section class="terazi-filters" aria-label="Süzgeçler">
       <div class="filter-row">
         <span class="filter-label" id="classLabel">Sınıf</span>
         <div id="classChips" role="group" aria-labelledby="classLabel"></div>
@@ -68,17 +68,17 @@
         <div id="brandChips" role="group" aria-labelledby="brandLabel"></div>
       </div>
       <div class="filter-row">
-        <span class="filter-label" id="modeLabel">Ölçüm</span>
+        <span class="filter-label" id="modeLabel">Neye göre</span>
         <div id="modeChips" role="group" aria-labelledby="modeLabel"></div>
         <label class="visually-hidden" for="search">Motosiklet ara</label>
         <input id="search" class="terazi-search" type="search" placeholder="ara: mt-09, bobber, bmw…" autocomplete="off">
       </div>
     </section>
 
-    <section class="slots" aria-label="Karşılaştırma slotları">
+    <section class="slots" aria-label="Karşılaştırılan motosikletler">
       <article class="slot" data-side="a">
         <div class="slot-frame">
-          <span class="frame-tag">slot a</span>
+          <span class="frame-tag">motor a</span>
           <img id="frameA" src="/assets/img/moto/yamaha-mt-09.webp" alt="" width="720" height="450" loading="eager" decoding="async">
         </div>
         <h2 class="slot-title" id="titleA">—</h2>
@@ -86,16 +86,16 @@
         <div class="slot-actions">
           <button class="btn" type="button" id="pickA" aria-expanded="false" aria-controls="pickerA">değiştir ▾</button>
         </div>
-        <div class="picker" id="pickerA" role="listbox" aria-label="Slot A için motosiklet seç" hidden></div>
+        <div class="picker" id="pickerA" role="listbox" aria-label="A için motosiklet seç" hidden></div>
       </article>
 
       <div class="swap-column">
-        <button class="btn" type="button" id="swap" title="Slotları takas et (S)">⇄</button>
+        <button class="btn" type="button" id="swap" title="İki motorun yerini değiştir (S)">⇄</button>
       </div>
 
       <article class="slot" data-side="b">
         <div class="slot-frame">
-          <span class="frame-tag">slot b</span>
+          <span class="frame-tag">motor b</span>
           <img id="frameB" src="/assets/img/moto/harley-davidson-fat-boy-114.webp" alt="" width="720" height="450" loading="eager" decoding="async">
         </div>
         <h2 class="slot-title" id="titleB">—</h2>
@@ -103,7 +103,7 @@
         <div class="slot-actions">
           <button class="btn" type="button" id="pickB" aria-expanded="false" aria-controls="pickerB">değiştir ▾</button>
         </div>
-        <div class="picker" id="pickerB" role="listbox" aria-label="Slot B için motosiklet seç" hidden></div>
+        <div class="picker" id="pickerB" role="listbox" aria-label="B için motosiklet seç" hidden></div>
       </article>
     </section>
 
@@ -116,15 +116,15 @@
     <section class="charts">
       <div class="panel" aria-labelledby="radarTitle">
         <h2 id="radarTitle">Radar</h2>
-        <p class="panel-note">Beş eksen üst üste: güç, tork, tork/ağırlık, hafiflik, güç/ağırlık.</p>
+        <p class="panel-note">Beş ölçü üst üste: güç, tork, tork/ağırlık, hafiflik, güç/ağırlık.</p>
         <div id="radar"></div>
-        <p class="legend"><span><i class="a"></i>slot a</span><span><i class="b"></i>slot b</span></p>
+        <p class="legend"><span><i class="a"></i>motor a</span><span><i class="b"></i>motor b</span></p>
       </div>
       <div class="panel" aria-labelledby="scatterTitle">
-        <h2 id="scatterTitle">Saçılım — tüm garaj</h2>
-        <p class="panel-note">Kesikli çizgiler eş güç/ağırlık oranları. Halkalı noktalar Pareto sınırında: kendi ağırlığında daha güçlüsü yok.</p>
+        <h2 id="scatterTitle">Bütün garaj tek grafikte</h2>
+        <p class="panel-note">Aynı kesikli çizgideki motorların güç/ağırlık oranı aynı. Halkalı motorların hem daha hafifi hem daha güçlüsü yok.</p>
         <div id="scatter"></div>
-        <p class="legend"><span><i class="a"></i>slot a</span><span><i class="b"></i>slot b</span><span><i class="pareto"></i>Pareto sınırı</span></p>
+        <p class="legend"><span><i class="a"></i>motor a</span><span><i class="b"></i>motor b</span><span><i class="pareto"></i>ağırlığına göre en güçlüler</span></p>
       </div>
     </section>
 
@@ -132,7 +132,7 @@
       <h2 id="verdictTitle" class="visually-hidden">Bilanço</h2>
       <p class="verdict" id="verdict" aria-live="polite"></p>
       <div class="verdict-actions">
-        <button class="btn" type="button" id="nextPair" title="Sıradaki çift (R)">sıradaki çift</button>
+        <button class="btn" type="button" id="nextPair" title="Başka bir çift getir (R)">başka bir çift</button>
         <button class="btn" type="button" id="copyLink">bağlantıyı kopyala</button>
         <button class="btn" type="button" id="toggleTable" aria-expanded="false" aria-controls="tableWrap">tabloyu göster</button>
         <button class="btn" type="button" id="csv">csv</button>
@@ -141,7 +141,7 @@
 
     <div class="panel data-table-wrap" id="tableWrap" hidden>
       <table class="data-table">
-        <caption class="visually-hidden">Garajdaki on motosikletin ağırlık, güç, tork ve türetilmiş oran değerleri</caption>
+        <caption class="visually-hidden">Garajdaki on motosikletin ağırlığı, gücü, torku ve ağırlığa göre oranları</caption>
         <thead>
           <tr>
             <th scope="col">motosiklet</th>
@@ -156,20 +156,20 @@
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
-      <p class="panel-note">* Üretici beygir yayımlamıyor; değer bağımsız ölçümlerden tahminidir.</p>
+      <p class="panel-note">* Üretici beygiri açıklamıyor, bu değer bağımsız ölçümlere dayanan bir tahmin.</p>
     </div>
 
     <footer class="terazi-foot">
-      <p>Ağırlıklar <strong>kerb (yaş, tüm sıvılar dolu)</strong>, güç ve tork üretici beyanı, AB homologasyon değerleridir. Kuru ağırlıkla karıştırılmaz.</p>
-      <p>Kareler Wikimedia Commons'taki özgür lisanslı fotoğraflardan üretilmiştir; kaynak ve lisans listesi <code>assets/img/moto/SOURCES.md</code> dosyasındadır. Marka ve model adları yalnızca tanımlayıcı olarak kullanılır; marka logosu kullanılmaz.</p>
-      <p>Kısayollar: <kbd>S</kbd> takas · <kbd>R</kbd> sıradaki çift · <kbd>Esc</kbd> seçiciyi kapat</p>
+      <p>Ağırlıklar <strong>yola hazır hâliyle (kerb, bütün sıvılar dolu)</strong> verildi. Güç ve tork, üreticinin AB onayında bildirdiği değerler. Kuru ağırlıkla karıştırma.</p>
+      <p>Görseller Wikimedia Commons'taki özgür lisanslı fotoğraflardan hazırlandı. Kaynak ve lisans listesi <code>assets/img/moto/SOURCES.md</code> dosyasında. Marka ve model adları yalnızca motorları tanıtmak için geçiyor, marka logosu kullanılmıyor.</p>
+      <p>Kısayollar: <kbd>S</kbd> yer değiştir · <kbd>R</kbd> başka bir çift · <kbd>Esc</kbd> seçim listesini kapat</p>
     </footer>
   </main>
 
-  <script src="/assets/js/moto-data.js?v=1" defer></script>
-  <script src="/assets/js/moto-metrics.js?v=1" defer></script>
-  <script src="/assets/js/demir-at.js?v=1" defer></script>
-  <script src="/assets/js/service-worker-register.js?v=4" defer></script>
+  <script src="/assets/js/moto-data.js?v=2" defer></script>
+  <script src="/assets/js/moto-metrics.js?v=2" defer></script>
+  <script src="/assets/js/demir-at.js?v=2" defer></script>
+  <script src="/assets/js/service-worker-register.js?v=5" defer></script>
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/origin-beacon.js?v=1"></script>
 </body>

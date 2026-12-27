@@ -228,7 +228,7 @@
         lines = tile.map(row => row.join(''));
       }
 
-      if (leak) lines = ['!!XX!!!', '!KACAK!', '!!XX!!!'];
+      if (leak) lines = ['!!XX!!!', '!KAÇAK!', '!!XX!!!'];
       if (cursor && !leak) {
         lines = lines.map((line, index) => {
           const chars = line.split('');
@@ -309,7 +309,7 @@
       rows.push(`ACTIVE: ${pipeGlyph(next)} ${next.id.toUpperCase()}   STATUS: ${pipeGame.status}`);
       rows.push('');
       rows.push('KEYS: arrows move | SPACE/R rotate | ENTER weld | F flow | X dump | Q quit');
-      rows.push('(oklar her zaman; harf kisayollari giris bos iken — "pipe flow" de yazabilirsin)');
+      rows.push('(oklar her zaman çalışır. harf tuşları yazı alanı boşken çalışır, "pipe flow" da yazabilirsin)');
       return rows.join('\n');
     };
 
@@ -446,7 +446,7 @@
           persist();
           scheduleWorldSave();
           updateAccess();
-          pipeGame.status = `CORE COOLING / muhur cozuldu: /core acildi (cd core) / ${pipeGame.score} pts`;
+          pipeGame.status = `CORE COOLING / kilit açıldı: /core odasına girebilirsin (cd core) / ${pipeGame.score} pts`;
         }
       } else {
         pulse(130, 0.08);

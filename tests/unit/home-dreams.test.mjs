@@ -30,17 +30,17 @@ test('ayni gun ayni ruya: compose deterministik', () => {
 
 test('istatistikler ruyaya dokunur; bilinmeyen anahtar atlanir', async () => {
   const text = await make().dreamCommand();
-  assert.ok(text.includes('] RUYA 2026-07-21'));
-  assert.ok(text.includes('7 kez kapi aralandi'));
+  assert.ok(text.includes('] RÜYA 2026-07-21'));
+  assert.ok(text.includes('7 kez kapı aralandı'));
   assert.ok(text.includes('2 kez soru soruldu'));
   assert.ok(!text.includes('bilinmeyen'));
-  assert.ok(text.includes('herkes bu gece ayni ruyayi gorur'));
+  assert.ok(text.includes('bu gece herkes aynı rüyayı görüyor'));
 });
 
 test('rpc hatasi soluk ruyaya duser, komut yine calisir', async () => {
   const text = await make({ fetchStats: async () => { throw new Error('yok'); } }).dreamCommand();
-  assert.ok(text.includes('Sinyal kaydi eksik'));
-  assert.ok(text.includes("seed'den dokundu"));
+  assert.ok(text.includes('Dün geceden pek bir şey kalmamış'));
+  assert.ok(text.includes('ziyaret sayılarına ulaşılamadı'));
 });
 
 test('kalinti: 7 gun oncesi, deterministik asinmis, senkron', () => {
@@ -50,7 +50,7 @@ test('kalinti: 7 gun oncesi, deterministik asinmis, senkron', () => {
   assert.equal(r1.id, 'ruya-arsivi.log');
   assert.equal(r1.body, r2.body);
   assert.ok(r1.body.includes('▒'));
-  assert.ok(r1.body.includes('RUYA ARSIVI // 2026-07-15'));
+  assert.ok(r1.body.includes('RÜYA ARŞİVİ // 2026-07-15'));
 });
 
 test('eksik dependency acik hata verir', () => {

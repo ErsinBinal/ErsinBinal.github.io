@@ -13,23 +13,23 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kullanım Kılavuzu 3 — Mekanizmayı görmek | Convivium</title>
-  <meta name="description" content="neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.">
+  <title>Kullanım Kılavuzu 3 — Terminal neye göre karar veriyor? | Convivium</title>
+  <meta name="description" content="Bir önerinin neden çıktığını gör, komutu çalıştırmadan incele, bulduğunu paylaş: neden, step ve iz.">
   <link rel="canonical" href="https://ersinbinal.github.io/y/kullanim-kilavuzu-mekanizma.html">
   <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
 
   <meta property="og:site_name" content="Convivium">
-  <meta property="og:title" content="Kullanım Kılavuzu 3 — Mekanizmayı görmek">
-  <meta property="og:description" content="neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.">
+  <meta property="og:title" content="Kullanım Kılavuzu 3 — Terminal neye göre karar veriyor?">
+  <meta property="og:description" content="Bir önerinin neden çıktığını gör, komutu çalıştırmadan incele, bulduğunu paylaş: neden, step ve iz.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ersinbinal.github.io/y/kullanim-kilavuzu-mekanizma.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kullanım Kılavuzu 3 — Mekanizmayı görmek">
-  <meta name="twitter:description" content="neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.">
+  <meta name="twitter:title" content="Kullanım Kılavuzu 3 — Terminal neye göre karar veriyor?">
+  <meta name="twitter:description" content="Bir önerinin neden çıktığını gör, komutu çalıştırmadan incele, bulduğunu paylaş: neden, step ve iz.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <meta name="theme-color" content="#00ff00">
@@ -40,10 +40,10 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="yazi-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <div class="site yazi-site">
-    <nav class="yazi-nav" aria-label="Site navigasyonu">
+    <nav class="yazi-nav" aria-label="Sayfalar">
       <a href="/" class="btn">&#8592; Ana Sayfa</a>
       <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
     </nav>
@@ -52,55 +52,55 @@
       <article class="yazi" data-tur="kilavuz">
         <header class="yazi-baslik">
           <p class="yazi-ust">KILAVUZ &middot; 29 Ağustos 2026 &middot; 1 dk okuma</p>
-          <h1>Kullanım Kılavuzu 3 — Mekanizmayı görmek</h1>
+          <h1>Kullanım Kılavuzu 3 — Terminal neye göre karar veriyor?</h1>
         </header>
         
         <div class="yazi-govde">
 <!-- GOVDE:BASLANGIC -->
-<p>Bu sitenin imzası tek cümle: <strong>hiçbir çıktı, kendisini nasıl ürettiğini
-        gösteremiyorsa yayınlanmaz.</strong> Bu bölümdeki üç komut o cümlenin karşılığı.</p>
+<p>Bu sitenin tek bir kuralı var: <strong>Bir sonuç nasıl çıktığını gösteremiyorsa
+        burada yeri yok.</strong> Bu bölümdeki üç komut bunun için.</p>
 
-        <h2><code>neden</code> — öneri motorunun gerekçesi</h2>
-        <p>Terminal sana bir komut önerdiğinde, <strong>neden</strong> önerdiğini sorabilirsin.
-        Cevap süslenmiş bir açıklama değil; motorun skoru hangi etkenlerden topladığının
-        dökümüdür.</p>
+        <h2><code>neden</code>: bu öneri niye çıktı?</h2>
+        <p>Terminal sana bir komut önerdiğinde <strong>neden</strong> önerdiğini sorabilirsin.
+        Süslü bir açıklama gelmez, puanı nereden topladığını kalem kalem
+        gösterir.</p>
         <pre><code>neden hepl</code></pre>
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-neden.webp"
                alt="neden komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption>Alttaki katkıların toplamı üstteki skora eşittir; eşit değilse bu bir hatadır.</figcaption>
+          <figcaption>Alttaki puanları toplayınca üstteki puan çıkar. Çıkmıyorsa bir hata var demektir.</figcaption>
         </figure>
-        <p>Buradaki kural önemli: alt satırlardaki katkıların toplamı, üstteki toplam skora
-        <strong>eşit olmak zorunda</strong>. Yani gösterilen gerekçe, gerçekten uygulanan karardır.</p>
+        <p>Alttaki puanların toplamı üstteki puana <strong>eşit olmak zorunda</strong>.
+        Yani gördüğün gerekçe sonradan uydurulmuş değil, karar gerçekten böyle verildi.</p>
 
-        <h2><code>step</code> — komutu çalıştırmadan incele</h2>
-        <p><code>step</code> bir komutu <strong>çalıştırmaz</strong>; kararın nasıl verildiğini
-        gösterir. Örneğin yazım hatası düzeltmesinin arkasındaki dinamik programlama matrisini
-        çizer ve hangi yolun izlendiğini işaretler.</p>
+        <h2><code>step</code>: komutu çalıştırmadan incele</h2>
+        <p><code>step</code> komutu <strong>çalıştırmaz</strong>, kararın nasıl verildiğini
+        gösterir. Örneğin bir yazım hatasını düzeltirken hangi harfleri karşılaştırdığını bir
+        tabloda gösterir, seçtiği yolu da işaretler.</p>
         <pre><code>step cd hepl
 step suggest hepl</code></pre>
-        <p>Makinenin <em>yapmadığı</em> şey de görünür: uzunluk farkı çok büyükse hiç hesaplamaz
-        ve bunu <code>BUDANDI</code> diye söyler. Kısayolu gizlemek yerine göstermek daha
-        öğretici.</p>
-        <p><code>step</code> hiçbir şey değiştirmez: çalıştırdıktan sonra sitede tek bir durum
-        bile değişmemiş olur.</p>
+        <p>Terminalin <em>yapmadığı</em> şeyi de görürsün. İki kelimenin uzunluğu çok farklıysa hiç
+        karşılaştırmaz ve <code>ATLANDI</code> yazar. Bu kısayolu gizlemek yerine göstermek
+        daha öğretici.</p>
+        <p><code>step</code> hiçbir şeyi değiştirmez. Çalıştırdıktan sonra site
+        nasılsa öyle kalır.</p>
 
-        <h2><code>iz</code> — çıktıyı paylaş</h2>
-        <p>Kazdığın bir tabakayı ya da bir arama sonucunu başkasına gönderebilirsin. Adres
-        çubuğunda <code>#iz=</code> ile başlayan kısa bir adres oluşur.</p>
+        <h2><code>iz</code>: bulduğunu paylaş</h2>
+        <p>Kazdığın bir parçayı ya da bir arama sonucunu başkasına gönderebilirsin. Adres
+        çubuğunda <code>#iz=</code> ile başlayan kısa bir bağlantı oluşur.</p>
         
         <figure class="article-image">
           <img class="responsive" src="/assets/img/guides/kilavuz/terminal-iz.webp"
                alt="iz komutunun çıktısı" width="1280" height="900" loading="lazy" decoding="async">
-          <figcaption>Adres, altı haneli mühür ve görsel parmak izi.</figcaption>
+          <figcaption>Bağlantı, altı haneli kontrol kodu ve küçük resmi.</figcaption>
         </figure>
-        <p>Bu adresin ilginç yanı: <strong>içerik taşımaz.</strong> Yalnızca "hangi tür, hangi
-        girdi" bilgisini taşır ve çıktı karşı tarafın cihazında yeniden hesaplanır. Sunucuda
-        hiçbir şey saklanmaz, link 10-20 karakterdir.</p>
-        <p>Her adres bir <strong>mühür</strong> taşır. Link eksik kopyalanmış ya da bozulmuşsa
-        sessizce yanlış bir şey açmak yerine açıkça reddedilir.</p>
-        <p>Ayrıca tarayıcının <strong>geri tuşu</strong> artık terminalde de çalışır.</p>
+        <p>Bu bağlantının güzel yanı, <strong>içinde sonucun kendisi yok.</strong> Yalnızca neye
+        bakıldığını taşıyor, sonuç karşı tarafın cihazında yeniden hesaplanıyor. Sunucuda
+        hiçbir şey saklanmıyor, bağlantı da 10-20 karakter.</p>
+        <p>Her bağlantıda bir <strong>kontrol kodu</strong> var. Bağlantı eksik kopyalandıysa ya da
+        bozulduysa sana yanlış bir şey göstermez, bozuk olduğunu söyler.</p>
+        <p>Tarayıcının <strong>geri tuşu</strong> da artık terminalde çalışıyor.</p>
 <!-- GOVDE:BITIS -->
         </div>
         
@@ -119,8 +119,8 @@ step suggest hepl</code></pre>
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Kullanım Kılavuzu 3 — Mekanizmayı görmek",
-  "description": "neden, step ve iz: kararın gerekçesini görmek, komutu çalıştırmadan incelemek ve çıktıyı paylaşmak.",
+  "headline": "Kullanım Kılavuzu 3 — Terminal neye göre karar veriyor?",
+  "description": "Bir önerinin neden çıktığını gör, komutu çalıştırmadan incele, bulduğunu paylaş: neden, step ve iz.",
   "url": "https://ersinbinal.github.io/y/kullanim-kilavuzu-mekanizma.html",
   "datePublished": "2026-08-29",
   "author": {

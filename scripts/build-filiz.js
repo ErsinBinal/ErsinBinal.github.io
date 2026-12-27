@@ -93,13 +93,13 @@ const known = new Set(existingPool.puzzles.map((p) => p.target.join(',')));
 
 const sieve = (candidate) => {
   const { target, program } = candidate;
-  if (target.length < 3) return 'uc terimden kisa';
-  if (new Set(target).size === 1) return 'sabit dizi — oruntu yok';
-  if (target.some((v) => Math.abs(v) > MAX_MAGNITUDE)) return 'sayilar okunamayacak kadar buyuk';
+  if (target.length < 3) return 'üç sayıdan kısa';
+  if (new Set(target).size === 1) return 'hep aynı sayı, ortada bir örüntü yok';
+  if (target.some((v) => Math.abs(v) > MAX_MAGNITUDE)) return 'sayılar okunamayacak kadar büyük';
   if (known.has(target.join(','))) return 'zaten OKKAM havuzunda';
   const dataBits = okkam._dataBits(target);
   const ruleBits = Math.round(program.length * Math.log2(K));
-  if (ruleBits >= dataBits) return `MDL kazanci yok (kural ${ruleBits} bit >= veri ${dataBits} bit)`;
+  if (ruleBits >= dataBits) return `MDL kazancı yok (kural ${ruleBits} bit >= veri ${dataBits} bit)`;
   return null;
 };
 

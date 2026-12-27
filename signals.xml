@@ -7,9 +7,9 @@
 -->
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Convivium — Son Sinyaller</title>
+    <title>Convivium — Yenilikler</title>
     <link>https://ersinbinal.github.io/</link>
-    <description>Convivium web laboratuvarina dusen yeni ozellikler, oyunlar ve deneyler. Ersin Binal'in kisisel deneysel web alani.</description>
+    <description>Ersin Binal'in sitesine yeni ne geldiyse: özellikler, oyunlar ve denemeler.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
     <lastBuildDate>Sun, 27 Dec 2026 04:55:57 +0000</lastBuildDate>
@@ -170,123 +170,123 @@
       <description>Oyunlar ve ritüel araçları artık girişsiz açılıyor; giriş yalnızca skorunu ve geçmişini saklar. Yazıların kalıcı adresleri onarıldı, yazılar için ayrı bir akış açıldı: /y/feed.xml. Yorumlar artık gerçek adınla değil, takma adınla görünür. Ana sayfa daha hafif açılıyor; açılış sekansı oturumda bir kez oynar.</description>
     </item>
     <item>
-      <title>Sizmis sifre kontrolu</title>
+      <title>Sızmış şifre kontrolü</title>
       <link>https://ersinbinal.github.io/account/auth.html</link>
       <guid isPermaLink="false">cvm-signal-2026-09-27-sizmis-sifre-kontrolu</guid>
       <pubDate>Sun, 27 Sep 2026 06:46:49 +0000</pubDate>
-      <description>Supabase'in leaked-password korumasi Pro plana kilitli. Ayni isi HaveIBeenPwned'in ucretsiz Pwned Passwords API'siyle kendimiz yapiyoruz. Sifre hicbir yere gitmiyor: tarayici SHA-1 ozetini KENDI hesapliyor ve yalnizca ilk 5 hex karakterini gonderiyor. Bes karakter 1.048.576 kovadan biri demek; icinde yaklasik 800 ozet var, hangisi oldugu anlasilmiyor. Eslestirme yine tarayicida yapiliyor. Ne sifre ne tam ozet disari cikiyor — bir test bunu dogruluyor: giden her istekte yalniz bes hex karakter var. Istek HIBP'ye DOGRUDAN degil Cloudflare Worker uzerinden gidiyor; boylece ziyaretcinin IP'si ucuncu tarafa ulasmiyor ve tarayicinin CSP'sine ucuncu bir host eklemek gerekmiyor. Worker yaniti Add-Padding ile istiyor: padding olmadan yanit BOYUTU tek basina bilgi sizdirir. Kontrol arizada ACIK kalir — Worker kapaliysa, baglanti yoksa veya zaman asimina ugrarsa kayit ENGELLENMEZ; bu bir ek katman, kapinin kendisi degil. Yazarken 700 ms sessizlikten sonra uyariyor, gonderirken engelliyor; politika kurallari saglanmadan ag istegi hic atilmiyor. Ilginc olan su: bes politika kurali da yesil olan bir sifre yine de milyonlarca kez sizmis olabiliyor — kurallarin yakalayamadigi sey tam olarak bu.</description>
+      <description>Supabase'in leaked-password koruması Pro plana kilitli. Aynı işi HaveIBeenPwned'in ücretsiz Pwned Passwords API'siyle kendimiz yapıyoruz. Şifre hiçbir yere gitmiyor: tarayıcı SHA-1 özetini KENDİ hesaplıyor ve yalnızca ilk 5 hex karakterini gönderiyor. Beş karakter 1.048.576 kovadan biri demek; içinde yaklaşık 800 özet var, hangisi olduğu anlaşılmıyor. Eşleştirme yine tarayıcıda yapılıyor. Ne şifre ne tam özet dışarı çıkıyor — bir test bunu doğruluyor: giden her istekte yalnız beş hex karakter var. İstek HIBP'ye DOĞRUDAN değil Cloudflare Worker üzerinden gidiyor; böylece ziyaretçinin IP'si üçüncü tarafa ulaşmıyor ve tarayıcının CSP'sine üçüncü bir host eklemek gerekmiyor. Worker yanıtı Add-Padding ile istiyor: padding olmadan yanıt BOYUTU tek başına bilgi sızdırır. Kontrol arızada AÇIK kalır — Worker kapalıysa, bağlantı yoksa veya zaman aşımına uğrarsa kayıt ENGELLENMEZ; bu bir ek katman, kapının kendisi değil. Yazarken 700 ms sessizlikten sonra uyarıyor, gönderirken engelliyor; politika kuralları sağlanmadan ağ isteği hiç atılmıyor. İlginç olan şu: beş politika kuralı da yeşil olan bir şifre yine de milyonlarca kez sızmış olabiliyor — kuralların yakalayamadığı şey tam olarak bu.</description>
     </item>
     <item>
-      <title>Yorumlar acildi</title>
+      <title>Yorumlar açıldı</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>
       <guid isPermaLink="false">cvm-signal-2026-09-21-yorumlar-acildi</guid>
       <pubDate>Mon, 21 Sep 2026 11:57:36 +0000</pubDate>
-      <description>Kalici adres sayfalarina ziyaretci yorumlari geldi. Supabase SDK'si KULLANILMADI: SDK jsDelivr'dan geliyor ve bu sayfaya baglamak CSP'ye ucuncu taraf bir script kaynagi eklemek demekti. Sayfanin SDK'dan ihtiyaci olan sey iki RPC cagrisi; onlari fetch ile yapmak 220 satir. Boylece CSP script-src 'self' kaliyor — inline yok, ucuncu taraf yok. Yorum adasi ILERLEYICI bir katman: sayfa JS olmadan da tam render oluyor, ada yuklenmezse yalniz yorumlar gorunmez, yazi degil. Yazma tabloya degil hiz sinirli fonksiyona gidiyor (10 dakikada 5, gunde 30) ve ziyaretci metni textContent ile basiliyor, HTML olarak asla yorumlanmiyor. Site oturumu sessionStorage'da tutuldugu icin paylasilan bir baglantiyla yeni sekmede gelen kisi oturumsuzdur: yorumlari okur, yazmak icin giris yapar — bunu gizlemiyoruz, arayuzde soyluyoruz. Bu arada eski bir hata da cikti: permalink sayfalari components.css cekmedigi icin .btn butonlari tarayici varsayilani olarak kaliyordu. Surum artik sablona YAZILMIYOR, her uretimde okuma odasinin HTML'inden turetiliyor — o an dogru olan bir sayi ilk bump'ta yalan olurdu. On uc uctan uca test eklendi.</description>
+      <description>Kalıcı adres sayfalarına ziyaretçi yorumları geldi. Supabase SDK'sı KULLANILMADI: SDK jsDelivr'dan geliyor ve bu sayfaya bağlamak CSP'ye üçüncü taraf bir script kaynağı eklemek demekti. Sayfanın SDK'dan ihtiyacı olan şey iki RPC çağrısı; onları fetch ile yapmak 220 satır. Böylece CSP script-src 'self' kalıyor — inline yok, üçüncü taraf yok. Yorum adası İLERLEYİCİ bir katman: sayfa JS olmadan da tam render oluyor, ada yüklenmezse yalnız yorumlar görünmez, yazı değil. Yazma tabloya değil hız sınırlı fonksiyona gidiyor (10 dakikada 5, günde 30) ve ziyaretçi metni textContent ile basılıyor, HTML olarak asla yorumlanmıyor. Site oturumu sessionStorage'da tutulduğu için paylaşılan bir bağlantıyla yeni sekmede gelen kişi oturumsuzdur: yorumları okur, yazmak için giriş yapar — bunu gizlemiyoruz, arayüzde söylüyoruz. Bu arada eski bir hata da çıktı: permalink sayfaları components.css çekmediği için .btn butonları tarayıcı varsayılanı olarak kalıyordu. Sürüm artık şablona YAZILMIYOR, her üretimde okuma odasının HTML'inden türetiliyor — o an doğru olan bir sayı ilk bump'ta yalan olurdu. On üç uçtan uca test eklendi.</description>
     </item>
     <item>
-      <title>Okuma odasi dort mercek kazandi</title>
+      <title>Okuma odası dört mercek kazandı</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>
       <guid isPermaLink="false">cvm-signal-2026-09-21-okuma-odasi-dort-mercek-kazandi</guid>
       <pubDate>Mon, 21 Sep 2026 11:49:39 +0000</pubDate>
-      <description>Makaleler sayfasi artik yalniz makale tasimadigi icin adi Okuma Odasi oldu; adresi degismedi. Ust satira kategori menusu geldi: Tumu, Makaleler, Kitaplar, Filmler, Karalamalar. Menu yalniz DOLU turleri gosteriyor — bos bir Filmler sekmesi bir vaat degil hayal kirikligidir, icerik gelince kendiliginden beliriyor. Her sekmede sayi var cunku bu sitede hicbir sey sadece etiket degil, olculuyor. Kitap ve film satirlarinda konu degil KUNYE okunuyor: Ozdemir Asaf / 1978 / 9 uzerinden 10. Puan bir sayi degil olcu — rakamin yaninda uzunluk olarak da goruluyor. Karalamalar baslik listesi DEGIL akis: basligi yok, ozeti yok, okunacak sey metnin kendisi; kartlar kronolojik akiyor ve her birinin kendi kalici adresi var. Konu cipleri artik secili turun icinde uretiliyor, tek konu kaldiginda gizleniyor: kitaplara bakarken makale konularini gostermek yanlis bir harita cizer. Devam rotalari da once ayni turden geliyor — bir karalamanin ardindan film onermek okuma akisini bozuyordu. Paylas baglantisi artik sayfa ici capa degil yazinin kendi adresi. Yedi uctan uca test eklendi: menu, suzgec, kunye, akis gorunumu ve kalici adres.</description>
+      <description>Makaleler sayfası artık yalnız makale taşımadığı için adı Okuma Odası oldu; adresi değişmedi. Üst satıra kategori menüsü geldi: Tümü, Makaleler, Kitaplar, Filmler, Karalamalar. Menü yalnız DOLU türleri gösteriyor — boş bir Filmler sekmesi bir vaat değil hayal kırıklığıdır, içerik gelince kendiliğinden beliriyor. Her sekmede sayı var çünkü bu sitede hiçbir şey sadece etiket değil, ölçülüyor. Kitap ve film satırlarında konu değil KÜNYE okunuyor: Özdemir Asaf / 1978 / 9 üzerinden 10. Puan bir sayı değil ölçü — rakamın yanında uzunluk olarak da görülüyor. Karalamalar başlık listesi DEĞİL akış: başlığı yok, özeti yok, okunacak şey metnin kendisi; kartlar kronolojik akıyor ve her birinin kendi kalıcı adresi var. Konu çipleri artık seçili türün içinde üretiliyor, tek konu kaldığında gizleniyor: kitaplara bakarken makale konularını göstermek yanlış bir harita çizer. Devam rotaları da önce aynı türden geliyor — bir karalamanın ardından film önermek okuma akışını bozuyordu. Paylaş bağlantısı artık sayfa içi çapa değil yazının kendi adresi. Yedi uçtan uca test eklendi: menü, süzgeç, künye, akış görünümü ve kalıcı adres.</description>
     </item>
     <item>
-      <title>Icerik dort ture acildi</title>
+      <title>İçerik dört türe açıldı</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>
       <guid isPermaLink="false">cvm-signal-2026-09-21-icerik-dort-ture-acildi</guid>
       <pubDate>Mon, 21 Sep 2026 11:41:32 +0000</pubDate>
-      <description>Makaleler alani tek bir seyi taniyordu: uzun yazi. Artik dort tur var ve dorduda AYNI omurgada: makale, kitap, film, karalama. Ayri tablo acilmadi cunku bunlar ayri bolum degil, ayni omurganin mercekleri — ayri tablo dort sorgu, dort RLS seti ve dort yayin yolu demekti; alti ay sonra biri bayatlardi. Kitap ve film birer degerlendirme, yani bir KONUSU var: yazar, yonetmen, yil, puan, kapak. Bu alanlar meta jsonb'de duruyor, ayri kolonlarda degil — filmin yazari yok, notun ikisi de yok; her tur icin kolon acsak tablo bos kolonla dolardi. Puan sayi degil OLCU: rakamin yaninda uzunluk olarak da okunuyor. Karalama basliksiz olabiliyor ve slug'ini tarihten kendisi uretiyor; baslik zorunlu kalsaydi kisa not yazma surtunmesi geri gelirdi. Ziyaretci yorumlari icin tablo, RLS ve hiz sinirli RPC kuruldu (10 dakikada 5, gunde 30); yazma tabloya degil fonksiyona gidiyor cunku hiz sinirini uygulayacak baska yer yok. Anon okuyabiliyor, yazamiyor, dogrudan INSERT ile RLS'i de atlatamiyor — ucu de canli veritabaninda sinandi. Admin paneli tur secici, etiket alani ve kunye formlariyla geldi; kitap kunyesi film yazarken gorunmuyor.</description>
+      <description>Makaleler alanı tek bir şeyi tanıyordu: uzun yazı. Artık dört tür var ve dördü de AYNI omurgada: makale, kitap, film, karalama. Ayrı tablo açılmadı çünkü bunlar ayrı bölüm değil, aynı omurganın mercekleri — ayrı tablo dört sorgu, dört RLS seti ve dört yayın yolu demekti; altı ay sonra biri bayatlardı. Kitap ve film birer değerlendirme, yani bir KONUSU var: yazar, yönetmen, yıl, puan, kapak. Bu alanlar meta jsonb'de duruyor, ayrı kolonlarda değil — filmin yazarı yok, notun ikisi de yok; her tür için kolon açsak tablo boş kolonla dolardı. Puan sayı değil ÖLÇÜ: rakamın yanında uzunluk olarak da okunuyor. Karalama başlıksız olabiliyor ve slug'ini tarihten kendisi üretiyor; başlık zorunlu kalsaydı kısa not yazma sürtünmesi geri gelirdi. Ziyaretçi yorumları için tablo, RLS ve hız sınırlı RPC kuruldu (10 dakikada 5, günde 30); yazma tabloya değil fonksiyona gidiyor çünkü hız sınırını uygulayacak başka yer yok. Anon okuyabiliyor, yazamıyor, doğrudan INSERT ile RLS'i de atlatamıyor — üçü de canlı veritabanında sınandı. Admin paneli tür seçici, etiket alanı ve künye formlarıyla geldi; kitap künyesi film yazarken görünmüyor.</description>
     </item>
     <item>
-      <title>Yazilarin artik adresi var</title>
+      <title>Yazıların artık adresi var</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>
       <guid isPermaLink="false">cvm-signal-2026-09-21-yazilarin-artik-adresi-var</guid>
       <pubDate>Mon, 21 Sep 2026 10:11:42 +0000</pubDate>
-      <description>Blogun sorunu tasarim degil adresti. Bugune kadar bir yazinin kendi URL'si yoktu: paylas baglantisi makaleler.html#slug uretiyordu, yani her yazi tek bir sayfanin icindeki bir capaydi. Disaridan link verilemiyor, arama motoru ayri ayri dizine alamiyor, yaziya ozel onizleme gorseli olamiyordu. Artik yayimlanmis her icerik kendi sayfasinda duruyor: /y/&lt;slug&gt;.html — sifir JS, kati CSP (script-src none), surumsuz CSS ve sitemap'e kendiliginden dusen bir girdi. Arkasinda tek bir omurga var: assets/data/icerik.json. Retro okuma odasi da ileride gelecek modern yuzey de ayni veriyi okuyacak; icerik bolunmuyor, yuzey boluniyor. Uzun yazinin yanina kisa not turu geldi, bir de hata duzeldi: slugify yalniz birlesik Turkce harfi taniyordu, macOS'tan yapistirilan ayrisik metinde Otesinde kelimesi o-tesinde diye ikiye boluniyordu.</description>
+      <description>Blogun sorunu tasarım değil adresti. Bugüne kadar bir yazının kendi URL'si yoktu: paylaş bağlantısı makaleler.html#slug üretiyordu, yani her yazı tek bir sayfanın içindeki bir çapaydı. Dışarıdan link verilemiyor, arama motoru ayrı ayrı dizine alamıyor, yazıya özel önizleme görseli olamıyordu. Artık yayımlanmış her içerik kendi sayfasında duruyor: /y/&lt;slug&gt;.html — sıfır JS, katı CSP (script-src none), sürümsüz CSS ve sitemap'e kendiliğinden düşen bir girdi. Arkasında tek bir omurga var: assets/data/icerik.json. Retro okuma odası da ileride gelecek modern yüzey de aynı veriyi okuyacak; içerik bölünmüyor, yüzey bölünüyor. Uzun yazının yanına kısa not türü geldi, bir de hata düzeldi: slugify yalnız birleşik Türkçe harfi tanıyordu, macOS'tan yapıştırılan ayrışık metinde Ötesinde kelimesi o-tesinde diye ikiye bölünüyordu.</description>
     </item>
     <item>
-      <title>Kenar dili siteye yayildi</title>
+      <title>Kenar dili siteye yayıldı</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-09-09-kenar-dili-siteye-yayildi</guid>
       <pubDate>Wed, 09 Sep 2026 16:41:31 +0000</pubDate>
-      <description>Kenar dili artik yalniz ana sayfada degil: 22 sayfaya yayildi — makaleler, changelog, arsiv, ozgecmis, oracle, hesap, admin, araclar. Site 34 HTML sayfasindan olusuyor ve yalniz 11i common.css cekiyordu; bu yuzden dil ayri bir dosyaya alindi (kenar.css) ve her sayfaya tek satirla baglandi: tek kaynak, kopya yok. Oyun sayfalari ve ekran koruyuculari bilerek disarida — tam ekran tuval, kendi sanat yonleri var. Ayrica hover tepkisi degisti: donen kenar enerjisi &quot;radar&quot; gibi okunuyordu, kaldirildi. Yerine mekanik bir tepki geldi: uzerine gelince kesik kose ACILIYOR. Donme yok, surekli animasyon yok.</description>
+      <description>Kenar dili artık yalnız ana sayfada değil: 22 sayfaya yayıldı — makaleler, changelog, arşiv, özgeçmiş, oracle, hesap, admin, araçlar. Site 34 HTML sayfasından oluşuyor ve yalnız 11'i common.css çekiyordu; bu yüzden dil ayrı bir dosyaya alındı (kenar.css) ve her sayfaya tek satırla bağlandı: tek kaynak, kopya yok. Oyun sayfaları ve ekran koruyucuları bilerek dışarıda — tam ekran tuval, kendi sanat yönleri var. Ayrıca hover tepkisi değişti: dönen kenar enerjisi &quot;radar&quot; gibi okunuyordu, kaldırıldı. Yerine mekanik bir tepki geldi: üzerine gelince kesik köşe AÇILIYOR. Dönme yok, sürekli animasyon yok.</description>
     </item>
     <item>
       <title>Kenar dili</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-09-09-kenar-dili</guid>
       <pubDate>Wed, 09 Sep 2026 16:23:26 +0000</pubDate>
-      <description>Sitede 74 kenar bildirimi vardi ve hepsi ayni: 1px solid, sifir clip-path. Kenar artik bir uslup degil bir DIL: uzerine basilan seyler (butonlar, kartlar) kesik koseli; izlenen seyler (terminal penceresi, HUD) kose ayracli — kenar cizilmiyor, ima ediliyor; dolasan kenar enerjisi ise yalniz hover ve odakta calisiyor, durgun sayfada sifir animasyon. HUD satirlari tekrarli oldugu icin tam ayrac yerine iki kose aldi: yarim murekkep, ayni okuma. Lab listesindeki 13 satira dokunulmadi — 13 centik yan yana liste gurultusu olurdu.</description>
+      <description>Sitede 74 kenar bildirimi vardı ve hepsi aynı: 1px solid, sıfır clip-path. Kenar artık bir üslup değil bir DİL: üzerine basılan şeyler (butonlar, kartlar) kesik köşeli; izlenen şeyler (terminal penceresi, HUD) köşe ayraçlı — kenar çizilmiyor, ima ediliyor; dolaşan kenar enerjisi ise yalnız hover ve odakta çalışıyor, durgun sayfada sıfır animasyon. HUD satırları tekrarlı olduğu için tam ayraç yerine iki köşe aldı: yarım mürekkep, aynı okuma. Lab listesindeki 13 satıra dokunulmadı — 13 çentik yan yana liste gürültüsü olurdu.</description>
     </item>
     <item>
-      <title>Yakindaki ve ziyaret nabzi</title>
+      <title>Yakındaki ve ziyaret nabzı</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-09-09-yakindaki-ve-ziyaret-nabzi</guid>
       <pubDate>Wed, 09 Sep 2026 15:01:29 +0000</pubDate>
-      <description>Iki canli yuzey daha. YAKINDAKI: HUD un SIGNALS satirinda kucuk bir takimyildizi — her ziyaretci bir nokta, biri girince beliriyor cikinca soniyor. Supabase gercek zamanli presence kanali zaten bagliydi, yalniz metinle gosteriliyordu; artik goruluyor. Sitede baska bir insan yuzunden degisen tek sey bu. ZIYARET NABZI: son 30 gunun gunluk sayfa acilisi. Tek bir buyuk sayi degil SEKIL — cunku olcum gelistirme gunlerinde patliyor ve bunu gizlemek yerine gostermek dogru. Etiket de ziyaretci degil sayfa acilisi: olculen sey tekil insan degil.</description>
+      <description>İki canlı yüzey daha. YAKINDAKİ: HUD'un SİGNALS satırında küçük bir takımyıldızı — her ziyaretçi bir nokta, biri girince beliriyor çıkınca sönüyor. Supabase gerçek zamanlı presence kanalı zaten bağlıydı, yalnız metinle gösteriliyordu; artık görülüyor. Sitede başka bir insan yüzünden değişen tek şey bu. ZİYARET NABZI: son 30 günün günlük sayfa açılışı. Tek bir büyük sayı değil ŞEKİL — çünkü ölçüm geliştirme günlerinde patlıyor ve bunu gizlemek yerine göstermek doğru. Etiket de ziyaretçi değil sayfa açılışı: ölçülen şey tekil insan değil.</description>
     </item>
     <item>
-      <title>Terminal oyunlarina kisayol</title>
+      <title>Terminal oyunlarına kısayol</title>
       <link>https://ersinbinal.github.io/#lab</link>
       <guid isPermaLink="false">cvm-signal-2026-09-08-terminal-oyunlarina-kisayol</guid>
       <pubDate>Tue, 08 Sep 2026 18:50:05 +0000</pubDate>
-      <description>Terminal oyunlari (pipe, outrun, bugy, deb, screen saver) Lab bolumunun proje listesinde HIC yoktu — yalniz yazarak ulasiliyorlardi. Artik listenin altinda tek tikla girilen kisayollar var; her biri terminali acip komutu kosuyor. Ayrica terminal penceresi OKUMAK icin optimize edildi: cikti tavani 320 pikseldi (950px ekranda ~19 satir), ekranin yarisindan fazlasini kullanabiliyor artik; punto 12,5 ten 13,1 e, satir araligi 1,3 ten 1,55 e cikti. Uzun bir cikti okurken 19 yerine 25 satir goruyorsun.</description>
+      <description>Terminal oyunları (pipe, outrun, bugy, deb, screen saver) Lab bölümünün proje listesinde HİÇ yoktu — yalnız yazarak ulaşılıyorlardı. Artık listenin altında tek tıkla girilen kısayollar var; her biri terminali açıp komutu koşuyor. Ayrıca terminal penceresi OKUMAK için optimize edildi: çıktı tavanı 320 pikseldi (950px ekranda ~19 satır), ekranın yarısından fazlasını kullanabiliyor artık; punto 12,5'ten 13,1'e, satır aralığı 1,3'ten 1,55'e çıktı. Uzun bir çıktı okurken 19 yerine 25 satır görüyorsun.</description>
     </item>
     <item>
-      <title>Ana sayfa nabzi</title>
+      <title>Ana sayfa nabzı</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-09-08-ana-sayfa-nabzi</guid>
       <pubDate>Tue, 08 Sep 2026 18:17:47 +0000</pubDate>
-      <description>Terminale koydugumuz canli grafiklerin ayni mantigi ana sayfaya tasindi. Dort yuzey: CMD butonuna gelince acilan kart (434 yazilabilir, 16 oyun komutu, 7 okkam bulmacasi, 27 sozluk terimi), hero altinda 575 commit ve 8 donemi tasiyan kazi seridi, dort kartin kosesinde kendi verisinden beslenen rozetler, ve FILIZ in gece calistigini gosteren atolye nabzi. Hicbiri yeni bir kutu ya da baslik eklemiyor; hepsi var olan elemanlara tutunuyor. Ana sayfada gorunen hicbir sayi elle yazilmadi: hepsi build de turetiliyor ve bayatlarsa kapi calıyor.</description>
+      <description>Terminale koyduğumuz canlı grafiklerin aynı mantığı ana sayfaya taşındı. Dört yüzey: CMD butonuna gelince açılan kart (434 yazılabilir, 16 oyun komutu, 7 okkam bulmacası, 27 sözlük terimi), hero altında 575 commit ve 8 dönemi taşıyan kazı şeridi, dört kartın köşesinde kendi verisinden beslenen rozetler, ve FİLİZ'in gece çalıştığını gösteren atölye nabzı. Hiçbiri yeni bir kutu ya da başlık eklemiyor; hepsi var olan elemanlara tutunuyor. Ana sayfada görünen hiçbir sayı elle yazılmadı: hepsi build'de türetiliyor ve bayatlarsa kapı çalıyor.</description>
     </item>
     <item>
-      <title>Tek tema, yol gosteren metin</title>
+      <title>Tek tema, yol gösteren metin</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-05-tek-tema-yol-gosteren-metin</guid>
       <pubDate>Sat, 05 Sep 2026 19:58:42 +0000</pubDate>
-      <description>Terminal tek font ailesine dondu. Baslik cubugunu ve gorsel altyazisini IBM Plex Mono ile yazmistim; terminalin geri kalani sitenin fontu Share Tech Mono kullaniyordu ve ikisi yan yana temadan kopuk duruyordu. Bes farkli boyut vardi, tutarli olcege indi. Ayrica sergi metinleri yeniden yazildi: once SONUC, sonra anlami, en sonda sonraki adim. Onceki hali uc satir algoritma anlatip ancak ondan sonra veriyi gosteriyordu — yol gostermek yerine ders veriyordu. Ekran okuyucu anonsu da ciktinin ilk 220 karakteri yerine yalniz ILK SATIRI duyuruyor.</description>
+      <description>Terminal tek font ailesine döndü. Başlık çubuğunu ve görsel altyazısını IBM Plex Mono ile yazmıştım; terminalin geri kalanı sitenin fontu Share Tech Mono kullanıyordu ve ikisi yan yana temadan kopuk duruyordu. Beş farklı boyut vardı, tutarlı ölçeğe indi. Ayrıca sergi metinleri yeniden yazıldı: önce SONUÇ, sonra anlamı, en sonda sonraki adım. Önceki hâli üç satır algoritma anlatıp ancak ondan sonra veriyi gösteriyordu — yol göstermek yerine ders veriyordu. Ekran okuyucu anonsu da çıktının ilk 220 karakteri yerine yalnız İLK SATIRI duyuruyor.</description>
     </item>
     <item>
-      <title>Gorseller tek tikla</title>
+      <title>Görseller tek tıkla</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-05-gorseller-tek-tikla</guid>
       <pubDate>Sat, 05 Sep 2026 19:47:55 +0000</pubDate>
-      <description>Gorsel acan alti komut artik yardim seridinde TEK TIKLA duruyor: CANLI GORSEL etiketi altinda kaz, tabaka, damar, okkam, step, iz. Onceden komutu bilmek ya da help yazip satiri gormek gerekiyordu. Cipler camgobegi — gorsel katmanin vurgu rengi — yani yesil komut ciplerinden ayrisiyorlar.</description>
+      <description>Görsel açan altı komut artık yardım şeridinde TEK TIKLA duruyor: CANLI GÖRSEL etiketi altında kaz, tabaka, damar, okkam, step, iz. Önceden komutu bilmek ya da help yazıp satırı görmek gerekiyordu. Çipler camgöbeği — görsel katmanın vurgu rengi — yani yeşil komut çiplerinden ayrışıyorlar.</description>
     </item>
     <item>
-      <title>Komut satiri nefes aldi</title>
+      <title>Komut satırı nefes aldı</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-05-komut-satiri-nefes-aldi</guid>
       <pubDate>Sat, 05 Sep 2026 19:18:14 +0000</pubDate>
-      <description>Komut satiri artik butun satiri kapliyor. Girisin etrafindaki parlak yesil kutu bir cerceve degil ODAK HALKASIYDI; kaldirmak erisilebilirlik gerilemesi olurdu, o yuzden odak gostergesi kutudan cikip SATIRIN kendisine tasindi — ust kenar canlaniyor, zemin isiniyor, imlec parliyor. Ayrica .command-row hala uc sutunluydu; ucuncu sutun basliga tasidigimiz kapatma butonu icindi ve 0px olcusunde olu duruyordu. Cikti dolgusu 12px den 18px e cikti: metin artik cerceveye degmiyor.</description>
+      <description>Komut satırı artık bütün satırı kaplıyor. Girişin etrafındaki parlak yeşil kutu bir çerçeve değil ODAK HALKASIYDI; kaldırmak erişilebilirlik gerilemesi olurdu, o yüzden odak göstergesi kutudan çıkıp SATIRIN kendisine taşındı — üst kenar canlanıyor, zemin ısınıyor, imleç parlıyor. Ayrıca .command-row hâlâ üç sütunluydu; üçüncü sütun başlığa taşıdığımız kapatma butonu içindi ve 0px ölçüsünde ölü duruyordu. Çıktı dolgusu 12px'ten 18px'e çıktı: metin artık çerçeveye değmiyor.</description>
     </item>
     <item>
       <title>Terminal penceresi</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-05-terminal-penceresi</guid>
       <pubDate>Sat, 05 Sep 2026 19:02:01 +0000</pubDate>
-      <description>Terminal artik gercek bir pencere: ust tarafta baslik cubugu var — canli lamba, kimlik ve GERCEK yol (cd yapinca degisiyor), sagda Esc ipucu ve kapatma. Kapatma butonu imlecin yanindan buraya tasindi; orada bir pencere kontrolu gibi degil, girise ilistirilmis bir dugme gibi duruyordu. Ayrica birincil butonun olcegi duzeldi: .action-link font-size vermiyordu, bu yuzden &lt;a&gt; etiketleri 16px alirken &lt;button&gt; tarayici varsayilani 13.3px kullaniyordu — birincil butonun yazisi ikincillerden kucuktu. Ayni siniftan ikinci hata: &lt;button&gt; metni ortaliyordu, &lt;a&gt; sola yasliyordu.</description>
+      <description>Terminal artık gerçek bir pencere: üst tarafta başlık çubuğu var — canlı lamba, kimlik ve GERÇEK yol (cd yapınca değişiyor), sağda Esc ipucu ve kapatma. Kapatma butonu imlecin yanından buraya taşındı; orada bir pencere kontrolü gibi değil, girişe iliştirilmiş bir düğme gibi duruyordu. Ayrıca birincil butonun ölçeği düzeldi: .action-link font-size vermiyordu, bu yüzden &lt;a&gt; etiketleri 16px alırken &lt;button&gt; tarayıcı varsayılanı 13.3px kullanıyordu — birincil butonun yazısı ikincillerden küçüktü. Aynı sınıftan ikinci hata: &lt;button&gt; metni ortalıyordu, &lt;a&gt; sola yaslıyordu.</description>
     </item>
     <item>
       <title>CMD / Terminal</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-05-cmd-terminal</guid>
       <pubDate>Sat, 05 Sep 2026 18:48:32 +0000</pubDate>
-      <description>Ana buton kardeslerinin kalibina dondu: kisa etiket + kisa ad. &quot;Buradan basla / Rehberli terminali ac&quot; yerine CMD / Terminal — mobildeki buton zaten CMD diyordu, artik iki yuzey ayni dili konusuyor. Buton &quot;rehberli&quot; demedigi icin 20+ satirlik rehberi de zorla acmiyor: terminal temiz aciliyor, panelin ust satirlari yukari kacmiyor. Rehber isteyen basla yazar. Ayrica gorsel acan komutlar pusulada listelendi.</description>
+      <description>Ana buton kardeşlerinin kalıbına döndü: kısa etiket + kısa ad. &quot;Buradan başla / Rehberli terminali aç&quot; yerine CMD / Terminal — mobildeki buton zaten CMD diyordu, artık iki yüzey aynı dili konuşuyor. Buton &quot;rehberli&quot; demediği için 20+ satırlık rehberi de zorla açmıyor: terminal temiz açılıyor, panelin üst satırları yukarı kaçmıyor. Rehber isteyen başla yazar. Ayrıca görsel açan komutlar pusulada listelendi.</description>
     </item>
     <item>
-      <title>Gorseller telefonda da duruyor</title>
+      <title>Görseller telefonda da duruyor</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-05-gorseller-telefonda-da-duruyor</guid>
       <pubDate>Sat, 05 Sep 2026 18:35:16 +0000</pubDate>
-      <description>Gorsel katman telefonda kiriliyordu ve sebebi tekti: canvas orani sabitti. 720x300 orani telefonda 390x163 demek — DP tablosunun alt yarisi kayboluyor, kuvvet yerlesimi kumeleri ayiramiyor, izgara tasiyordu. Dar ekranda oran uzatildi. Ustune: basliklar artik olculup cakismiyor, ince katmanlarin etiketleri ust uste binmiyor, dondurulmus donem adlari yerine numara yaziliyor, kume sayisi dar ekranda azaliyor. Ayrica gorsel acan komutlar artik pusulada yazili: CANLI GORSEL kaz, tabaka, damar, okkam, step, iz.</description>
+      <description>Görsel katman telefonda kırılıyordu ve sebebi tekti: canvas oranı sabitti. 720x300 oranı telefonda 390x163 demek — DP tablosunun alt yarısı kayboluyor, kuvvet yerleşimi kümeleri ayıramıyor, ızgara taşıyordu. Dar ekranda oran uzatıldı. Üstüne: başlıklar artık ölçülüp çakışmıyor, ince katmanların etiketleri üst üste binmiyor, dondurulmuş dönem adları yerine numara yazılıyor, küme sayısı dar ekranda azalıyor. Ayrıca görsel açan komutlar artık pusulada yazılı: CANLI GÖRSEL kaz, tabaka, damar, okkam, step, iz.</description>
     </item>
     <item>
-      <title>Makineyi gormek</title>
+      <title>Makineyi görmek</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-05-makineyi-gormek</guid>
       <pubDate>Sat, 05 Sep 2026 18:13:31 +0000</pubDate>
-      <description>Terminaldeki alti sergi guzel seyler hesapliyor ama hepsini ASCII tablo olarak basiyordu: 0 canvas, 0 animasyon. Artik hesap CIZILIYOR. kaz kazi kesitini gosteriyor (katman kalinligi gercek commit yogunlugu), tabaka PELT taramasini, damar Louvain kumelerinin yerine oturmasini, okkam arama uzayinin taranmasini, step Levenshtein tablosunun dolmasini, iz muhrun bir yuruyus olarak dogusunu. Dekorasyon eklenmedi: zaten hesaplanan sey gorunur kilindi. Metin ciktisi hic degismedi — gorsel onu anlatiyor, yerini almiyor.</description>
+      <description>Terminaldeki altı sergi güzel şeyler hesaplıyor ama hepsini ASCII tablo olarak basıyordu: 0 canvas, 0 animasyon. Artık hesap ÇİZİLİYOR. kaz kazı kesitini gösteriyor (katman kalınlığı gerçek commit yoğunluğu), tabaka PELT taramasını, damar Louvain kümelerinin yerine oturmasını, okkam arama uzayının taranmasını, step Levenshtein tablosunun dolmasını, iz mührün bir yürüyüş olarak doğuşunu. Dekorasyon eklenmedi: zaten hesaplanan şey görünür kılındı. Metin çıktısı hiç değişmedi — görsel onu anlatıyor, yerini almıyor.</description>
     </item>
     <item>
       <title>Ana yolculuk: retro kabuk, daha berrak yön</title>
@@ -296,163 +296,163 @@
       <description>Ana sayfanın retro terminal kimliği korunarak başlangıç sırası, kamusal yan rotalar, ritüel kilidi, Oracle onayı, klavye erişimi, mobil akış ve Bugy performansı baştan sona cilalandı.</description>
     </item>
     <item>
-      <title>Terminal artik kelime uydurmuyor</title>
+      <title>Terminal artık kelime uydurmuyor</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-04-terminal-artik-kelime-uydurmuyor</guid>
       <pubDate>Fri, 04 Sep 2026 23:52:28 +0000</pubDate>
-      <description>Terminal kendi kelimelerini uydurmayi birakti. Bize ozgu terimler (karot, taban kaya, damar, muhur, elek, zar, uretec, kalinti) yerine git-unix-bilgisayar bilimi terimleri kondu: commit, core files, cluster, epoch, checksum, filter, gate, generator, artifact. Sergi adlari kaldi ama artik her biri basliginda Ingilizce karsiligini basiyor. Iki yeni komut ikisi de GERCEK unix komutu: whatis &lt;terim&gt; bir kelimenin ne demek oldugunu VE nereden geldigini yazar, apropos &lt;kelime&gt; sozlukte arar. 27 terim kayitli; her biri kaynagini soyluyor, boylece hangisinin evrensel hangisinin bize ozgu oldugu ekranda belli.</description>
+      <description>Terminal kendi kelimelerini uydurmayı bıraktı. Bize özgü terimler (karot, taban kaya, damar, mühür, elek, zar, üreteç, kalıntı) yerine git-unix-bilgisayar bilimi terimleri kondu: commit, core files, cluster, epoch, checksum, filter, gate, generator, artifact. Sergi adları kaldı ama artık her biri başlığında İngilizce karşılığını basıyor. İki yeni komut ikisi de GERÇEK unix komutu: whatis &lt;terim&gt; bir kelimenin ne demek olduğunu VE nereden geldiğini yazar, apropos &lt;kelime&gt; sözlükte arar. 27 terim kayıtlı; her biri kaynağını söylüyor, böylece hangisinin evrensel hangisinin bize özgü olduğu ekranda belli.</description>
     </item>
     <item>
-      <title>FILIZ - sitenin atolyesi</title>
+      <title>FİLİZ - sitenin atölyesi</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-09-04-filiz-sitenin-atolyesi</guid>
       <pubDate>Fri, 04 Sep 2026 20:12:10 +0000</pubDate>
-      <description>Site artik kendi bulmacalarini URETIYOR. Uretec butun kisa OKK-8 programlarini tarar, elek mekanik olarak eler ve neyi neden eledigini yayinlar (ilk gecede 2414 adaydan 1624 elendi). Iki raf var: COZULEN, OKKAM in bulabildikleri; ACIK ise sitenin kendi cozemedigi sorular — FILIZ programi biliyor cunku kendisi uretti, ama arama onu bulamiyor. Uretim gece calisir ve main e ASLA dokunmaz, yalniz PR acar. Komutlar: filiz, filiz acik, filiz coz &lt;program&gt;, filiz nasil</description>
+      <description>Site artık kendi bulmacalarını ÜRETİYOR. Üreteç bütün kısa OKK-8 programlarını tarar, elek mekanik olarak eler ve neyi neden elediğini yayınlar (ilk gecede 2414 adaydan 1624 elendi). İki raf var: ÇÖZÜLEN, OKKAM'ın bulabildikleri; AÇIK ise sitenin kendi çözemediği sorular — FİLİZ programı biliyor çünkü kendisi üretti, ama arama onu bulamıyor. Üretim gece çalışır ve main'e ASLA dokunmaz, yalnız PR açar. Komutlar: filiz, filiz acik, filiz coz &lt;program&gt;, filiz nasıl</description>
     </item>
     <item>
-      <title>OKKAM dil ekrani artik yalan soyleyemiyor</title>
+      <title>OKKAM dil ekranı artık yalan söyleyemiyor</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-08-29-okkam-dil-ekrani-artik-yalan-soyleyemiyor</guid>
       <pubDate>Sat, 29 Aug 2026 07:07:23 +0000</pubDate>
-      <description>okkam dil ekrani INC SWP ADD OUT INC JNZ icin &quot;1, 4, 9, 16&quot; yaziyordu; o program 1, 4, 9, 17, 30 uretiyor. Makine uretmedigi bir ciktiyi ilan ediyordu. Ornek ciktilar artik elle yazilmiyor, ekran basilirken calistirilarak turetiliyor. Yakin-isabet silinmedi, serginin konusu yapildi: kisa ve YANLIS bir kural, uzun ve dogru olandan once bulunur.</description>
+      <description>okkam dil ekranı INC SWP ADD OUT INC JNZ için &quot;1, 4, 9, 16&quot; yazıyordu; o program 1, 4, 9, 17, 30 üretiyor. Makine üretmediği bir çıktıyı ilan ediyordu. Örnek çıktılar artık elle yazılmıyor, ekran basılırken çalıştırılarak türetiliyor. Yakın-isabet silinmedi, serginin konusu yapıldı: kısa ve YANLIŞ bir kural, uzun ve doğru olandan önce bulunur.</description>
     </item>
     <item>
-      <title>OKKAM - en kisa program</title>
+      <title>OKKAM - en kısa program</title>
       <link>https://ersinbinal.github.io/#terminal</link>
       <guid isPermaLink="false">cvm-signal-2026-08-29-okkam-en-kisa-program</guid>
       <pubDate>Sat, 29 Aug 2026 07:03:09 +0000</pubDate>
-      <description>Terminal artik bir oruntuyu ureten EN KISA programi evrensel (Levin) aramasiyla ariyor ve sonucu bit cinsinden olcuyor (MDL). Sekiz komutluk OKK-8 makinesinin hicbir talimati operand tasimaz; arama uzayi her talimatta 8 katina cikar. Makine bir yerde durur ve bunu saklamadan yazar: sen daha kisasini bulabilirsen makine kaybetmis olur. Komutlar: okkam, okkam dil, okkam calistir INC OUT JNZ</description>
+      <description>Terminal artık bir örüntüyü üreten EN KISA programı evrensel (Levin) aramasıyla arıyor ve sonucu bit cinsinden ölçüyor (MDL). Sekiz komutluk OKK-8 makinesinin hiçbir talimatı operand taşımaz; arama uzayı her talimatta 8 katına çıkar. Makine bir yerde durur ve bunu saklamadan yazar: sen daha kısasını bulabilirsen makine kaybetmiş olur. Komutlar: okkam, okkam dil, okkam calistir INC OUT JNZ</description>
     </item>
     <item>
-      <title>Ilk ziyaret 1,2 MB hafifledi</title>
+      <title>İlk ziyaret 1,2 MB hafifledi</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-29-ilk-ziyaret-1-2-mb-hafifledi</guid>
       <pubDate>Sat, 29 Aug 2026 06:45:44 +0000</pubDate>
-      <description>Her ilk ziyaretci, Crude Buster'in sekiz sprite sheet'ini (yaklasik 1,2 MB) hic oynamasa bile onbellege indiriyordu. Bu dosyalar precache listesinden cikarildi. Kayip yok: calisma ani onbellegi ilk oynayista zaten sakliyor, yani bir kez oynadiktan sonra cevrimdisi oynanabilirlik korunuyor. Hic oynamayan ise artik o 1,2 MB'i indirmiyor. Onbellek 5,1 MB'tan 3,9 MB'a, oge sayisi 139'dan 132'ye dustu.</description>
+      <description>Her ilk ziyaretçi, Crude Buster'ın sekiz sprite sheet'ini (yaklaşık 1,2 MB) hiç oynamasa bile önbelleğe indiriyordu. Bu dosyalar precache listesinden çıkarıldı. Kayıp yok: çalışma anı önbelleği ilk oynayışta zaten saklıyor, yani bir kez oynadıktan sonra çevrimdışı oynanabilirlik korunuyor. Hiç oynamayan ise artık o 1,2 MB'ı indirmiyor. Önbellek 5,1 MB'tan 3,9 MB'a, öğe sayısı 139'dan 132'ye düştü.</description>
     </item>
     <item>
-      <title>Makaleler panelindeki uc satir da artik yasiyor</title>
+      <title>Makaleler panelindeki üç satır da artık yaşıyor</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>
       <guid isPermaLink="false">cvm-signal-2026-08-29-makaleler-panelindeki-uc-satir-da-artik-yasiyor</guid>
       <pubDate>Sat, 29 Aug 2026 06:06:21 +0000</pubDate>
-      <description>Okuma odasinin ust panelindeki uc degerden biri hicbir zaman degismiyordu: Okuma satiri id'siz sabit bir metindi ve hangi makaleyi acarsan ac hep Odak modu yaziyordu. Ucu de gercek veriye baglandi. Durum artik arsivin kaynagini ve son yayin tarihini birlikte gosteriyor. Yazi filtre degisince gorunen/toplam olarak guncelleniyor: bir klasore girdiginde 5 / 16 diyor, filtreyi kaldirinca 16. Okuma ise acik makalenin okuma ilerlemesini yuzde olarak veriyor ve kaydirdikca artiyor; hicbir makale acik degilse hazir yaziyor.</description>
+      <description>Okuma odasının üst panelindeki üç değerden biri hiçbir zaman değişmiyordu: Okuma satırı id'siz sabit bir metindi ve hangi makaleyi açarsan aç hep Odak modu yazıyordu. Üçü de gerçek veriye bağlandı. Durum artık arşivin kaynağını ve son yayın tarihini birlikte gösteriyor. Yazı filtre değişince görünen/toplam olarak güncelleniyor: bir klasöre girdiğinde 5 / 16 diyor, filtreyi kaldırınca 16. Okuma ise açık makalenin okuma ilerlemesini yüzde olarak veriyor ve kaydırdıkça artıyor; hiçbir makale açık değilse hazır yazıyor.</description>
     </item>
     <item>
-      <title>Okuma odasina Kullanim Kilavuzu klasoru</title>
+      <title>Okuma odasına Kullanım Kılavuzu klasörü</title>
       <link>https://ersinbinal.github.io/pages/makaleler.html</link>
       <guid isPermaLink="false">cvm-signal-2026-08-29-okuma-odasina-kullanim-kilavuzu-klasoru</guid>
       <pubDate>Sat, 29 Aug 2026 05:53:36 +0000</pubDate>
-      <description>Makaleler bolumune yeni bir klasor dustu: Kullanim Kilavuzu. Bes bolumden olusuyor — terminale baslangic, kazi ve arsiv, mekanizmayi gormek, uyelikle acilanlar ve ileri kullanim (odalar, ag bulmacasi, kabuk). Icindeki ekran goruntuleri elle cizilmedi: her biri gercek terminalden, komut calistirilarak uretiliyor, yani komut degisirse gorsel de degisiyor. Kilavuz herkese acik ve cevrimdisi da okunabiliyor; gorseller tembel yuklenir.</description>
+      <description>Makaleler bölümüne yeni bir klasör düştü: Kullanım Kılavuzu. Beş bölümden oluşuyor — terminale başlangıç, kazı ve arşiv, mekanizmayı görmek, üyelikle açılanlar ve ileri kullanım (odalar, ağ bulmacası, kabuk). İçindeki ekran görüntüleri elle çizilmedi: her biri gerçek terminalden, komut çalıştırılarak üretiliyor, yani komut değişirse görsel de değişiyor. Kılavuz herkese açık ve çevrimdışı da okunabiliyor; görseller tembel yüklenir.</description>
     </item>
     <item>
-      <title>ARSIV: cevrimdisi arama, skoru gorunur</title>
+      <title>ARŞİV: çevrimdışı arama, skoru görünür</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-28-arsiv-cevrimdisi-arama-skoru-gorunur</guid>
       <pubDate>Fri, 28 Aug 2026 18:58:25 +0000</pubDate>
-      <description>ara komutu arsivi tamamen tarayicida ve tamamen cevrimdisi tariyor: 272 pasaj, 1752 terim, BM25 artı MMR cesitlilik, sifir Worker cagrisi. Onemli olan sonuc degil gerekce: her sonucun altinda hangi terimin ne kadar katki verdigi yaziyor (df, tf ve puan). Gomu bu soruyu cevaplayamazdi, o yuzden leksik omurga secildi. Indeks build-time'da uretiliyor, tembel cekiliyor ve precache'e girmiyor; ana sayfa ilk yuku degismedi. Iki icerik karari: /net bulmacasi indekse hic girmiyor ve bulmaca cevaplari otomatik redakte ediliyor — cunku bir bulmacanin cevabi mesru bir icerik sirridir, mekanizma ise asla sir degildir.</description>
+      <description>ara komutu arşivi tamamen tarayıcıda ve tamamen çevrimdışı tarıyor: 272 pasaj, 1752 terim, BM25 artı MMR çeşitlilik, sıfır Worker çağrısı. Önemli olan sonuç değil gerekçe: her sonucun altında hangi terimin ne kadar katkı verdiği yazıyor (df, tf ve puan). Gömü bu soruyu cevaplayamazdı, o yüzden leksik omurga seçildi. İndeks build-time'da üretiliyor, tembel çekiliyor ve precache'e girmiyor; ana sayfa ilk yükü değişmedi. İki içerik kararı: /net bulmacası indekse hiç girmiyor ve bulmaca cevapları otomatik redakte ediliyor — çünkü bir bulmacanın cevabı meşru bir içerik sırrıdır, mekanizma ise asla sır değildir.</description>
     </item>
     <item>
-      <title>STEP: komutu calistirmadan gerekcesini calistir</title>
+      <title>STEP: komutu çalıştırmadan gerekçesini çalıştır</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-28-step-komutu-calistirmadan-gerekcesini-calistir</guid>
       <pubDate>Fri, 28 Aug 2026 18:35:56 +0000</pubDate>
-      <description>step komutu bir komutu CALISTIRMAZ; kararin nasil verildigini gosterir. step cd hepl yazinca yazim mesafesinin dinamik programlama matrisi ciziliyor, geri izleme yolu koseli parantezle isaretleniyor ve her hucrede hangi secenegin neden kazandigi yaziyor. step suggest hepl oneri siralamasinin gerekcesini dokuyor. Onemli bir durustluk notu: navigator.js rolling DP kullaniyor ve matris tutmuyor, bu yuzden sergi icin ikinci bir uygulama yazildi; ikisinin ayni mesafeyi vermesi bir kabul kriteri ve on alti kelime cifti uzerinde capraz dogrulaniyor. Makinenin erken cikisi da gizlenmiyor: uzunluk farki ikiyi asinca hic hesaplamiyor ve sergi bunu BUDANDI diye soyluyor.</description>
+      <description>step komutu bir komutu ÇALIŞTIRMAZ; kararın nasıl verildiğini gösterir. step cd hepl yazınca yazım mesafesinin dinamik programlama matrisi çiziliyor, geri izleme yolu köşeli parantezle işaretleniyor ve her hücrede hangi seçeneğin neden kazandığı yazıyor. step suggest hepl öneri sıralamasının gerekçesini döküyor. Önemli bir dürüstlük notu: navigator.js rolling DP kullanıyor ve matris tutmuyor, bu yüzden sergi için ikinci bir uygulama yazıldı; ikisinin aynı mesafeyi vermesi bir kabul kriteri ve on altı kelime çifti üzerinde çapraz doğrulanıyor. Makinenin erken çıkışı da gizlenmiyor: uzunluk farkı ikiyi aşınca hiç hesaplamıyor ve sergi bunu BUDANDI diye söylüyor.</description>
     </item>
     <item>
-      <title>SIGIL: kazdigin sey artik paylasilabilir</title>
+      <title>SIGIL: kazdığın şey artık paylaşılabilir</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-28-sigil-kazdigin-sey-artik-paylasilabilir</guid>
       <pubDate>Fri, 28 Aug 2026 18:19:58 +0000</pubDate>
-      <description>Terminalde bugune kadar tek bir tarayici gecmisi cagrisi yoktu: kesfettigin hicbir seyin adresi yoktu, geri tusu dusuncede calismiyordu. Artik kaz, tabaka, damar, taban ve neden birer adres yaziyor. Adres icerik TASIMAZ; yalniz tur ve girdi tasir ve cikti alici cihazda YENIDEN TURETILIR — sunucuda depolama yok, link 10-19 karakter. Her adres FNV-1a muhru tasiyor: tek karakteri degisirse sessizce yanlis sey acmak yerine acikca reddediliyor. iz komutu bulundugun ciktinin adresini, alti haneli muhrunu ve Drunken Bishop gorsel parmak izini gosteriyor. Geri tusu artik terminalde de calisiyor.</description>
+      <description>Terminalde bugüne kadar tek bir tarayıcı geçmişi çağrısı yoktu: keşfettiğin hiçbir şeyin adresi yoktu, geri tuşu düşüncede çalışmıyordu. Artık kaz, tabaka, damar, taban ve neden birer adres yazıyor. Adres içerik TAŞIMAZ; yalnız tür ve girdi taşır ve çıktı alıcı cihazda YENİDEN TÜRETİLİR — sunucuda depolama yok, link 10-19 karakter. Her adres FNV-1a mührü taşıyor: tek karakteri değişirse sessizce yanlış şey açmak yerine açıkça reddediliyor. iz komutu bulunduğun çıktının adresini, altı haneli mührünü ve Drunken Bishop görsel parmak izini gösteriyor. Geri tuşu artık terminalde de çalışıyor.</description>
     </item>
     <item>
-      <title>TORTU tamamlandi: /ruins artik uydurdugunu soyluyor</title>
+      <title>TORTU tamamlandı: /ruins artık uydurduğunu söylüyor</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-28-tortu-tamamlandi-ruins-artik-uydurdugunu-soyluyor</guid>
       <pubDate>Fri, 28 Aug 2026 18:07:42 +0000</pubDate>
-      <description>Sitenin uc eski kalintisi — 1997 BBS oturumu, 2004 TODO'su, kurtarilmis arcade ekrani — hicbiri gercek degildi. Silinmediler; sitenin kurulus anlatisinin parcasilar. Ama artik KURULUS MITI rozeti tasiyorlar ve rozet hem incelerken hem okurken gorunuyor. Gunun ortak buluntusu ise artik o uydurma listeden gelmiyor: deponun gercek git gecmisinden kaziliyor. Oda tasvirI ikisini acikca ayiriyor. Ilke basit: site icerik hakkinda sir tutabilir, mekanizma hakkinda asla; eski diyorsa ya gercekten eski olmali ya da uydurma oldugunu soylemeli.</description>
+      <description>Sitenin üç eski kalıntısı — 1997 BBS oturumu, 2004 TODO'su, kurtarılmış arcade ekranı — hiçbiri gerçek değildi. Silinmediler; sitenin kuruluş anlatısının parçasılar. Ama artık KURULUŞ MİTİ rozeti taşıyorlar ve rozet hem incelerken hem okurken görünüyor. Günün ortak buluntusu ise artık o uydurma listeden gelmiyor: deponun gerçek git geçmişinden kazılıyor. Oda tasviri ikisini açıkça ayırıyor. İlke basit: site içerik hakkında sır tutabilir, mekanizma hakkında asla; eski diyorsa ya gerçekten eski olmalı ya da uydurma olduğunu söylemeli.</description>
     </item>
     <item>
       <title>TORTU: damarlar bulundu, Q=0.637</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-28-tortu-damarlar-bulundu-q-0-637</guid>
       <pubDate>Fri, 28 Aug 2026 17:52:36 +0000</pubDate>
-      <description>damar komutu birlikte degisen dosya kumelerini gosteriyor. Kenar agirligi ham sayim degil Jaccard; topluluk tespiti Louvain, deterministik dugum sirasiyla. Modulerlik Q=0.637 — anlamli yapi esiginin (0.30) iki kati. Taban kaya grafa hic girmiyor: girseydi index.html ve service-worker.js butun damarlari birbirine baglayip yapiyi yok ederdi. 20+ dosyaya dokunan supurme commit'leri de dislaniyor, cunku onlar anlamsal baglilik degil toplu bakim isaretidir. Cikan damarlar gercek tarihi doküyor: /tools/a tasinmadan onceki kok seviye arac donemi, depodan tamamen kaybolmus bir Godot denemesi, terk edilmis Candy_Pop prototipi. Ve graf, yayin ritueli bagliligini kimse soylemeden buldu.</description>
+      <description>damar komutu birlikte değişen dosya kümelerini gösteriyor. Kenar ağırlığı ham sayım değil Jaccard; topluluk tespiti Louvain, deterministik düğüm sırasıyla. Modülerlik Q=0.637 — anlamlı yapı eşiğinin (0.30) iki katı. Taban kaya grafa hiç girmiyor: girseydi index.html ve service-worker.js bütün damarları birbirine bağlayıp yapıyı yok ederdi. 20+ dosyaya dokunan süpürme commit'leri de dışlanıyor, çünkü onlar anlamsal bağlılık değil toplu bakım işaretidir. Çıkan damarlar gerçek tarihi döküyor: /tools/a taşınmadan önceki kök seviye araç dönemi, depodan tamamen kaybolmuş bir Godot denemesi, terk edilmiş Candy_Pop prototipi. Ve graf, yayın ritüeli bağlılığını kimse söylemeden buldu.</description>
     </item>
     <item>
-      <title>TORTU: deponun eralari bulundu</title>
+      <title>TORTU: deponun eraları bulundu</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-27-tortu-deponun-eralari-bulundu</guid>
       <pubDate>Thu, 27 Aug 2026 17:42:38 +0000</pubDate>
-      <description>Kazi artik katmanli. tabaka komutu deponun sekiz erasini Turkce adlariyla listeliyor: Atolye Katmani, Oyun Katmani, Zemin Katmani, Dokum Katmani... Eralar PELT degisim noktasi tespitiyle bulunuyor ve seri takvim gunu degil COMMIT INDEKSI — cunku 574 commit var ama yalniz 62 aktif gun, gun serisinin %89'u sifir olurdu ve bosluklar degisim sanilirdi. Gozlem her commit'in sekiz kategoriye dagilimi, maliyet cok terimli negatif log-olabilirlik. Era adi baskin kategoriden degil taban ortalamadan sapmadan uretiliyor. Kazilan her karot artik hangi katmana dustugunu da soyluyor. En carpici bulgu: algoritma 2026-07-17'yi tek gunluk ayri bir era olarak isaretledi — o gun uretim sertlestirme gunuydu.</description>
+      <description>Kazı artık katmanlı. tabaka komutu deponun sekiz erasını Türkçe adlarıyla listeliyor: Atölye Katmanı, Oyun Katmanı, Zemin Katmanı, Döküm Katmanı... Eralar PELT değişim noktası tespitiyle bulunuyor ve seri takvim günü değil COMMİT İNDEKSİ — çünkü 574 commit var ama yalnız 62 aktif gün, gün serisinin %89'u sıfır olurdu ve boşluklar değişim sanılırdı. Gözlem her commit'in sekiz kategoriye dağılımı, maliyet çok terimli negatif log-olabilirlik. Era adı baskın kategoriden değil taban ortalamadan sapmadan üretiliyor. Kazılan her karot artık hangi katmana düştüğünü da söylüyor. En çarpıcı bulgu: algoritma 2026-07-17'yi tek günlük ayrı bir era olarak işaretledi — o gün üretim sertleştirme günüydü.</description>
     </item>
     <item>
-      <title>TORTU: site artik kalinti yazmiyor, kaziyor</title>
+      <title>TORTU: site artık kalıntı yazmıyor, kazıyor</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-27-tortu-site-artik-kalinti-yazmiyor-kaziyor</guid>
       <pubDate>Thu, 27 Aug 2026 15:30:56 +0000</pubDate>
-      <description>Convivium'un /ruins kalintilari uydurmaydi. Artik gercek bir katman var: deponun 573 commit'lik git tarihi build-time'da kaziliyor ve terminalde kaz komutuyla bir karot cikariliyor. Karot suzgeci pazarliksiz — olculdu, hunk'larin %57'si surum bumpi ya da uc satirdan kisa gurultu; suzgec olmasa kazi surum bumpi arkeolojisine donerdi. taban komutu sitenin uzerinde durdugu zemini ayri gosteriyor: index.html %43, service-worker.js %42; bunlar bir damar degil taban kaya. Ortak-yazar atfi korunuyor ve gosteriliyor. Yazar e-postasi asla yayinlanmiyor: icerik redakte ediliyor ve yazim sonrasi bir kapi dosyayi tariyor.</description>
+      <description>Convivium'un /ruins kalıntıları uydurmaydı. Artık gerçek bir katman var: deponun 573 commit'lik git tarihi build-time'da kazılıyor ve terminalde kaz komutuyla bir karot çıkarılıyor. Karot süzgeci pazarlıksız — ölçüldü, hunk'ların %57'si sürüm bump'ı ya da üç satırdan kısa gürültü; süzgeç olmasa kazı sürüm bump'ı arkeolojisine dönerdi. taban komutu sitenin üzerinde durduğu zemini ayrı gösteriyor: index.html %43, service-worker.js %42; bunlar bir damar değil taban kaya. Ortak-yazar atfı korunuyor ve gösteriliyor. Yazar e-postası asla yayınlanmıyor: içerik redakte ediliyor ve yazım sonrası bir kapı dosyayı tarıyor.</description>
     </item>
     <item>
-      <title>Terminal okunur oldu: tek birincil yol, sakin arayuz</title>
+      <title>Terminal okunur oldu: tek birincil yol, sakin arayüz</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-08-27-terminal-okunur-oldu-tek-birincil-yol-sakin-arayuz</guid>
       <pubDate>Thu, 27 Aug 2026 15:05:08 +0000</pubDate>
-      <description>Terminal paneli yari saydamdi ve arkasindaki sayfa metni ciktinin icinden geciyordu; artik opak zemin ve arka plan bulanikligi var, saydamlik estetigi blur ile korundu. Dort esit agirlikli buton yerine tek birincil yol: Terminali ac. Uc buyuk telemetri kutusu tek sessiz satira indi. HUD'daki Oracle slotu artik 2.8 saniyede bir aforizma dondurmuyor, gercek durum gosteriyor; aforizmalar sinyal konsoluna tasindi ve dongu 9 saniyeye cikti, sayfa surekli kimildamiyor. Sol ray bir menu degil bu sayfadaki ilerleme gostergesi olarak geri cekildi; mobilde sekiz ciplak rakam yerine nokta seridi ve yalniz bulundugun adimin etiketi var. Gizli bolumun adi artik ekranda yazmiyor.</description>
+      <description>Terminal paneli yarı saydamdı ve arkasındaki sayfa metni çıktının içinden geçiyordu; artık opak zemin ve arka plan bulanıklığı var, saydamlık estetiği blur ile korundu. Dört eşit ağırlıklı buton yerine tek birincil yol: Terminali aç. Üç büyük telemetri kutusu tek sessiz satıra indi. HUD'daki Oracle slotu artık 2.8 saniyede bir aforizma döndürmüyor, gerçek durum gösteriyor; aforizmalar sinyal konsoluna taşındı ve döngü 9 saniyeye çıktı, sayfa sürekli kımıldamıyor. Sol ray bir menü değil bu sayfadaki ilerleme göstergesi olarak geri çekildi; mobilde sekiz çıplak rakam yerine nokta şeridi ve yalnız bulunduğun adımın etiketi var. Gizli bölümün adı artık ekranda yazmıyor.</description>
     </item>
     <item>
-      <title>Mekanizma gorunur: neden komutu ve girissiz dusunsel yuzeyler</title>
+      <title>Mekanizma görünür: neden komutu ve girişsiz düşünsel yüzeyler</title>
       <link>https://ersinbinal.github.io/pages/changelog.html</link>
       <guid isPermaLink="false">cvm-signal-2026-08-26-mekanizma-gorunur-neden-komutu-ve-girissiz-dusunsel-yuzeyler</guid>
       <pubDate>Wed, 26 Aug 2026 15:04:29 +0000</pubDate>
-      <description>Terminal artik kendi kararini gosteriyor: neden &lt;girdi&gt; yazinca oneri motorunun o komutu neden sectigi etken etken dokuluyor (komut oneki, bulundugun baglam, cekirdek komut, yazim mesafesi) ve katkilarin toplami ilan edilen skora esit. Oracle hangi motorun cevapladigini artik gizlemiyor, cevabin altina motor imzasi dusuyor; model yoksa bunu acikca soyluyor. Ekol Aynasi, Paradoks Terminali ve Oracle giris istemeden aciliyor: dusunmeyi gosteren hicbir sey duvarin arkasinda durmuyor, giris yalnizca kaliciligi aciyor.</description>
+      <description>Terminal artık kendi kararını gösteriyor: neden &lt;girdi&gt; yazınca öneri motorunun o komutu neden seçtiği etken etken dökülüyor (komut öneki, bulunduğun bağlam, çekirdek komut, yazım mesafesi) ve katkıların toplamı ilan edilen skora eşit. Oracle hangi motorun cevapladığını artık gizlemiyor, cevabın altına motor imzası düşüyor; model yoksa bunu açıkça söylüyor. Ekol Aynası, Paradoks Terminali ve Oracle giriş istemeden açılıyor: düşünmeyi gösteren hiçbir şey duvarın arkasında durmuyor, giriş yalnızca kalıcılığı açıyor.</description>
     </item>
     <item>
-      <title>Demir At Terazisi: motosiklet kiyas terminali</title>
+      <title>Demir At Terazisi: motosiklet kıyas terminali</title>
       <link>https://ersinbinal.github.io/tools/demir-at.html</link>
       <guid isPermaLink="false">cvm-signal-2026-08-18-demir-at-terazisi</guid>
       <pubDate>Tue, 18 Aug 2026 21:00:00 +0300</pubDate>
-      <description>Garaja bir terazi kuruldu: bes sinif (naked, cruiser, bobber, adventure, scrambler) x iki marka = on motosiklet; agirlik, beygir ve tork yan yana tartiliyor. Asil hikaye turetilmis oranlarda: hp/ton, Nm/100kg ve sasi borcu (kg/hp). Barlar iki kipte okunur (garajin %5-%95 araligi ya da sinif medyanina oran), sacilimda Pareto siniri isaretli, bilanco cumlesi deterministik bir kural tablosundan uretilir. Kareler Wikimedia Commons'un ozgur lisansli fotograflarindan fosfor-yesil tarama maskesiyle uretildi. Terminalde: moto</description>
+      <description>Garaja bir terazi kuruldu: beş sınıf (naked, cruiser, bobber, adventure, scrambler) x iki marka = on motosiklet; ağırlık, beygir ve tork yan yana tartılıyor. Asıl hikâye türetilmiş oranlarda: hp/ton, Nm/100kg ve şasi borcu (kg/hp). Barlar iki kipte okunur (garajın %5-%95 aralığı ya da sınıf medyanına oran), saçılımda Pareto sınırı işaretli, bilanço cümlesi deterministik bir kural tablosundan üretilir. Kareler Wikimedia Commons'un özgür lisanslı fotoğraflarından fosfor-yeşil tarama maskesiyle üretildi. Terminalde: moto</description>
     </item>
 
     <item>
-      <title>Hologram Kasasi: Kurtarilmis Sehir (prosedurel wireframe skyline)</title>
+      <title>Hologram Kasası: Kurtarılmış Şehir (prosedürel wireframe skyline)</title>
       <link>https://ersinbinal.github.io/holo/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-27-holo-kurtarilmis-sehir</guid>
       <pubDate>Mon, 27 Jul 2026 13:00:00 +0300</pubDate>
-      <description>Kasaya bir gece silueti dustu: Kurtarilmis Sehir. Nefertiti ve Dunya gibi GLB'siz, terminalin icinde three.js ile prosedurel orgulendu — merkeze dogru yukselen bina bloklari (downtown cekirdegi), setback'li kuleler, antenler ve altta akan yesil hologram izgara. Yerlesim deterministik (mulberry32), yani siluet her yuklemede ayni. Ayni yesil fresnel + tarama-cizgisi shader'i altinda donuyor; surukle-cevir, tekerlekle yakinlas.</description>
+      <description>Kasaya bir gece silueti düştü: Kurtarılmış Şehir. Nefertiti ve Dünya gibi GLB'siz, terminalin içinde three.js ile prosedürel örgülendi — merkeze doğru yükselen bina blokları (downtown çekirdeği), setback'li kuleler, antenler ve altta akan yeşil hologram ızgara. Yerleşim deterministik (mulberry32), yani siluet her yüklemede aynı. Aynı yeşil fresnel + tarama-çizgisi shader'i altında dönüyor; sürükle-çevir, tekerlekle yakınlaş.</description>
     </item>
 
     <item>
-      <title>Hologram Kasasi: Dunya (prosedurel graticule globe)</title>
+      <title>Hologram Kasası: Dünya (prosedürel graticule globe)</title>
       <link>https://ersinbinal.github.io/holo/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-27-holo-dunya</guid>
       <pubDate>Mon, 27 Jul 2026 12:30:00 +0300</pubDate>
-      <description>Kasaya sinyalin dogdugu gezegen dustu: Dunya. Nefertiti Tapinagi gibi bu da GLB'siz, terminalin icinde three.js ile prosedurel orgulendu — govde kuresi, enlem/boylam halkalari (graticule), yuzeye yapisik stilize kitalar, 23.5 derece egik eksen ve yorungede tek uydu. Ayni yesil fresnel + tarama-cizgisi hologram shader'i altinda donuyor; surukle-cevir, tekerlekle yakinlas.</description>
+      <description>Kasaya sinyalin doğduğu gezegen düştü: Dünya. Nefertiti Tapınağı gibi bu da GLB'siz, terminalin içinde three.js ile prosedürel örgülendi — gövde küresi, enlem/boylam halkaları (graticule), yüzeye yapışık stilize kıtalar, 23.5 derece eğik eksen ve yörüngede tek uydu. Aynı yeşil fresnel + tarama-çizgisi hologram shader'i altında dönüyor; sürükle-çevir, tekerlekle yakınlaş.</description>
     </item>
 
     <item>
-      <title>Hologram Kasasi: Nefertiti Tapinagi (prosedurel kalinti)</title>
+      <title>Hologram Kasası: Nefertiti Tapınağı (prosedürel kalıntı)</title>
       <link>https://ersinbinal.github.io/holo/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-27-holo-nefertiti-tapinagi</guid>
       <pubDate>Mon, 27 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Hologram Kasasi'na yeni bir anit dustu: Nefertiti'nin gunes tapinagi. Bu kalinti bir GLB dosyasindan degil, terminalin icinde three.js ile prosedurel olarak orgulendu — iki egik pilon ve gecit, obelisk cifti, papirus baslikli kolonad ve tacli muhafiz heykelleri. Ayni yesil fresnel + tarama-cizgisi hologram shader'i altinda donuyor; surukle-cevir, tekerlekle yakinlas.</description>
+      <description>Hologram Kasası'na yeni bir anıt düştü: Nefertiti'nin güneş tapınağı. Bu kalıntı bir GLB dosyasından değil, terminalin içinde three.js ile prosedürel olarak örgülendi — iki eğik pilon ve geçit, obelisk çifti, papirus başlıklı kolonad ve taçlı muhafız heykelleri. Aynı yeşil fresnel + tarama-çizgisi hologram shader'i altında dönüyor; sürükle-çevir, tekerlekle yakınlaş.</description>
     </item>
 
     <item>
-      <title>Crude Buster: E.Binal artik render edilmis 3D karakter</title>
+      <title>Crude Buster: E.Binal artık render edilmiş 3D karakter</title>
       <link>https://ersinbinal.github.io/games/crude-buster.html</link>
       <guid isPermaLink="false">cvm-signal-2026-07-25-crude-buster-3d-karakter</guid>
       <pubDate>Sat, 25 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Kutu tavanini kirdik: E.Binal artik prosedurel dikdortgenlerle degil, 3D'den render edilmis detayli bir sprite ile ciziliyor. Hat: Meshy 3D model -> otomatik rig -> animasyonlar (idle/yuru/yumruk/hasar) -> yan ortografik render -> sprite sheet. Oyunda aynalanir ve duruma gore animasyon secilir. Dusmanlar simdilik prosedurel; gecis kademeli.</description>
+      <description>Kutu tavanını kırdık: E.Binal artık prosedürel dikdörtgenlerle değil, 3D'den render edilmiş detaylı bir sprite ile çiziliyor. Hat: Meshy 3D model -> otomatik rig -> animasyonlar (idle/yuru/yumruk/hasar) -> yan ortografik render -> sprite sheet. Oyunda aynalanır ve duruma göre animasyon seçilir. Düşmanlar şimdilik prosedürel; geçiş kademeli.</description>
     </item>
 
     <item>
-      <title>Crude Buster: gorsel cila gecisi</title>
+      <title>Crude Buster: görsel cila geçişi</title>
       <link>https://ersinbinal.github.io/games/crude-buster.html</link>
       <guid isPermaLink="false">cvm-signal-2026-07-24-crude-buster-cila</guid>
       <pubDate>Fri, 24 Jul 2026 23:30:00 +0300</pubDate>
-      <description>Crude Buster'a davranis-notr bir cila kati: kahramanlar konturlu ve golgeli, vurusta beyaz flas ve squash&amp;stretch; her darbe hasar sayisi/halka/toz, KO'da freeze-frame + ekran flasi. Sahneye CRT tarama + vignette, ufuk parlakligi, titresen isik ve ucusan korlar. Arka plan derinlesti: pencereleri yanip sonen binalar, uzak pus, baca dumani; metroda fayans duvar, boru ve sinyal isiklari. Zemin dokulu: kaldirim derzleri, catlaklar, cakil ve yansimali su birikintileri (metroda ray + traversler). Kahraman yuzu detaylandi: belirgin kas, goz pariltisi, burun golgesi. HUD'da segmentli can barlari ve parildayan skor. Oynanis aynen korundu.</description>
+      <description>Crude Buster'a davranış-nötr bir cila katı: kahramanlar konturlu ve gölgeli, vuruşta beyaz flaş ve squash&amp;stretch; her darbe hasar sayisi/halka/toz, KO'da freeze-frame + ekran flaşı. Sahneye CRT tarama + vignette, ufuk parlaklığı, titreşen ışık ve uçuşan korlar. Arka plan derinleşti: pencereleri yanıp sönen binalar, uzak pus, baca dumanı; metroda fayans duvar, boru ve sinyal ışıkları. Zemin dokulu: kaldırım derzleri, çatlaklar, çakıl ve yansımalı su birikintileri (metroda ray + traversler). Kahraman yüzü detaylandı: belirgin kas, göz parıltısı, burun gölgesi. HUD'da segmentli can barları ve parıldayan skor. Oynanış aynen korundu.</description>
     </item>
 
     <item>
@@ -460,135 +460,135 @@
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-24-terminal-onramp</guid>
       <pubDate>Fri, 24 Jul 2026 23:00:00 +0300</pubDate>
-      <description>Terminal yeni gelene daha nazik: acilista dost karsilama + net ilk adimlar; look sadelesti (tek oneri, oda isimlerine duz-dil aciklama, tam liste map'te); imlec artik altta, cikti yukari akiyor. Komutlar/odalar/puzzle'lar korundu, sadece sunum netlesti.</description>
+      <description>Terminal yeni gelene daha nazik: açılışta dost karşılama + net ilk adımlar; look sadeleşti (tek öneri, oda isimlerine düz-dil açıklama, tam liste map'te); imleç artık altta, çıktı yukarı akıyor. Komutlar/odalar/puzzle'lar korundu, sadece sunum netleşti.</description>
     </item>
 
     <item>
-      <title>Sinyal Agi: kasa + indirilebilir hologram ekran koruyucular (Faz 3)</title>
+      <title>Sinyal Ağı: kasa + indirilebilir hologram ekran koruyucular (Faz 3)</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-24-sinyal-agi-faz3</guid>
       <pubDate>Fri, 24 Jul 2026 20:00:00 +0300</pubDate>
-      <description>Sinyal Agi bulmacasi tamamlandi: zinciri cozup gizli kasayi (wake + pass) acinca odul, download ile indirilen tam-ekran donen hologram ekran koruyuculari. Bagimsiz HTML, Windows+Mac, internetsiz calisir. Ilerleme kalici.</description>
+      <description>Sinyal Ağı bulmacası tamamlandı: zinciri çözüp gizli kasayı (wake + pass) açınca ödül, download ile indirilen tam-ekran dönen hologram ekran koruyucuları. Bağımsız HTML, Windows+Mac, internetsiz çalışır. İlerleme kalıcı.</description>
     </item>
 
     <item>
-      <title>Sinyal Agi: sifre bulmacasi + Wake-on-LAN (Faz 2)</title>
+      <title>Sinyal Ağı: şifre bulmacası + Wake-on-LAN (Faz 2)</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-24-sinyal-agi-faz2</guid>
       <pubDate>Fri, 24 Jul 2026 16:00:00 +0300</pubDate>
-      <description>/net bilmece zinciri: connect ile kilitli dugume bagla, pass ile sifre dene (ipucu: hint), wake ile uyuyan dugumu uyandir (Wake-on-LAN). Ilk halka CAM-BALKON (Log: altin deger -> altin oran 1618), zincir NAS-EV ve GSM-TEL'e uzaniyor. Ilerleme kalici; odul ekran koruyucular Faz 3.</description>
+      <description>/net bilmece zinciri: connect ile kilitli düğüme bağla, pass ile şifre dene (ipucu: hint), wake ile uyuyan düğümü uyandır (Wake-on-LAN). İlk halka CAM-BALKON (Log: altın değer -> altın oran 1618), zincir NAS-EV ve GSM-TEL'e uzanıyor. İlerleme kalıcı; ödül ekran koruyucular Faz 3.</description>
     </item>
 
     <item>
-      <title>Sinyal Agi: terminale ag kesfi (Faz 1)</title>
+      <title>Sinyal Ağı: terminale ağ keşfi (Faz 1)</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-24-sinyal-agi-faz1</guid>
       <pubDate>Fri, 24 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Terminale ag-kesif katmani: cd net, nmap ile cevredeki dugumleri tara (online/offline; isimler o an gezen kullanicilardan), connect ile online sifresiz dugume baglan, ls/cat/cd ile dosyalarini gez. Deterministik + cevrimdisi. Sifre bulmacasi ve odul ekran koruyucular sonraki fazlarda.</description>
+      <description>Terminale ağ-keşif katmanı: cd net, nmap ile çevredeki düğümleri tara (online/offline; isimler o an gezen kullanıcılardan), connect ile online şifresiz düğüme bağlan, ls/cat/cd ile dosyalarını gez. Deterministik + çevrimdışı. Şifre bulmacası ve ödül ekran koruyucular sonraki fazlarda.</description>
     </item>
 
     <item>
-      <title>Kasaya dort retro kalinti: bobber, kaykay, konsol, avuc konsolu</title>
+      <title>Kasaya dört retro kalıntı: bobber, kaykay, konsol, avuç konsolu</title>
       <link>https://ersinbinal.github.io/holo/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-23-kasa-retro-objeler</guid>
       <pubDate>Thu, 23 Jul 2026 22:00:00 +0300</pubDate>
-      <description>Hologram Kasasi 15'ten 19 kayda cikti: bobber motosiklet, kaykay, ev oyun konsolu ve avuc konsolu (game boy), hepsi terminalin yesil hologramina cevrildi.</description>
+      <description>Hologram Kasası 15'ten 19 kayda çıktı: bobber motosiklet, kaykay, ev oyun konsolu ve avuç konsolu (game boy), hepsi terminalin yeşil hologramına çevrildi.</description>
     </item>
 
     <item>
-      <title>Hane kayitlari: aile Hologram Kasasi'na girdi</title>
+      <title>Hane kayıtları: aile Hologram Kasası'na girdi</title>
       <link>https://ersinbinal.github.io/holo/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-23-hane-kayitlari</guid>
       <pubDate>Thu, 23 Jul 2026 16:00:00 +0300</pubDate>
-      <description>Hologram Kasasi'na uc sicak kayit eklendi: ERSINUS, EBUS ve DEB. Fotograftan 3D taranip terminalin yesil hologramina cevrildi; kasada diger kalintilarla birlikte doner ama tonlari terk edilmedi, hala evde. DEB ayni zamanda De.Binal, Crude Buster co-op'unun diger eli. Kasa 12'den 15 kayda cikti.</description>
+      <description>Hologram Kasası'na üç sıcak kayıt eklendi: ERSINUS, EBUS ve DEB. Fotoğraftan 3D taranıp terminalin yeşil hologramına çevrildi; kasada diğer kalıntılarla birlikte döner ama tonları terk edilmedi, hâlâ evde. DEB aynı zamanda De.Binal, Crude Buster co-op'ünün diğer eli. Kasa 12'den 15 kayda çıktı.</description>
     </item>
 
     <item>
-      <title>Kurtarilmis Esyalar: piksel envanteri</title>
+      <title>Kurtarılmış Eşyalar: piksel envanteri</title>
       <link>https://ersinbinal.github.io/arsiv/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-23-kurtarilmis-esyalar</guid>
       <pubDate>Thu, 23 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Hologram Kasasi'nin 2D kardesi: sekiz esya (sogutucu bidonu, devre parcasi, ses kaseti, erisim karti, tahta sandik, celik fici, dart tahtasi, ritual takimi) 3D taranip terminalin yesiline dusuruldu. Her biri sitenin kendi mitolojisine bagli; "kaynak" etiketi esyanin ait oldugu odaya goturur. Terminalde "esyalar" komutu ya da Ruins odasindan ulasilir; WebGL gerekmez.</description>
+      <description>Hologram Kasası'nin 2D kardeşi: sekiz eşya (soğutucu bidonu, devre parçası, ses kaseti, erişim kartı, tahta sandık, çelik fıçı, dart tahtası, ritüel takımı) 3D taranıp terminalin yeşiline düşürüldü. Her biri sitenin kendi mitolojisine bağlı; "kaynak" etiketi eşyanın ait olduğu odaya götürür. Terminalde "eşyalar" komutu ya da Ruins odasından ulaşılır; WebGL gerekmez.</description>
     </item>
 
     <item>
-      <title>Hologram Kasasi: kurtarilmis 3D kalintilar</title>
+      <title>Hologram Kasası: kurtarılmış 3D kalıntılar</title>
       <link>https://ersinbinal.github.io/holo/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-22-hologram-kasasi</guid>
       <pubDate>Wed, 22 Jul 2026 21:00:00 +0300</pubDate>
-      <description>Sinyal Arkeolojisi'nin 3D evrimi: terminalin kurtarilmis kalintilari (bozuk terminal, sinyal rolesi, arcade dolabi, prizma, atil drone, veri cekirdegi) artik yesil tel-kafes hologram olarak taraniyor. Surukle-cevir; her gun bir kalinti "gunun buluntusu" olur. Terminalde "hologram" komutu ya da Ruins odasindan ulasilir.</description>
+      <description>Sinyal Arkeolojisi'nin 3D evrimi: terminalin kurtarılmış kalıntıları (bozuk terminal, sinyal rölesi, arcade dolabı, prizma, atıl drone, veri çekirdeği) artık yeşil tel-kafes hologram olarak taranıyor. Sürükle-çevir; her gün bir kalıntı "günün buluntusu" olur. Terminalde "hologram" komutu ya da Ruins odasından ulaşılır.</description>
     </item>
 
     <item>
-      <title>finger ve kart hediyesi: gezgin kartlari sosyallesti</title>
+      <title>finger ve kart hediyesi: gezgin kartları sosyalleşti</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-22-finger-hediye</guid>
       <pubDate>Wed, 22 Jul 2026 18:00:00 +0300</pubDate>
-      <description>Eski internetin finger protokolu Convivium'da: "finger @handle" ile acik gezgin kartlarina bak (shards, kart sayisi, acilan odalar; varsayilan kapali, "finger on" ile acilir). "gift card:YYYY-MM-DD @handle" ile arkadaslara sinyal karti hediye edilir; transfer sunucuda atomiktir ve ozel sohbete not duser.</description>
+      <description>Eski internetin finger protokolü Convivium'da: "finger @handle" ile açık gezgin kartlarına bak (shards, kart sayısı, açılan odalar; varsayılan kapalı, "finger on" ile açılır). "gift card:YYYY-MM-DD @handle" ile arkadaşlara sinyal kartı hediye edilir; transfer sunucuda atomiktir ve özel sohbete not düşer.</description>
     </item>
 
     <item>
-      <title>Ruya Gunlugu: site her gece ruya goruyor</title>
+      <title>Rüya Günlüğü: site her gece rüya görüyor</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-22-ruya-gunlugu</guid>
       <pubDate>Wed, 22 Jul 2026 15:00:00 +0300</pubDate>
-      <description>"dream" komutu sitenin dun gece gordugu ortak ruyayi okur: dunun kimliksiz sinyal toplamlari gunun seed'iyle deterministik bir ruya metnine dokunur — herkes ayni ruyayi gorur. Yedi gun onceki ruya /ruins'e asinmis bir kalinti olarak duser.</description>
+      <description>"dream" komutu sitenin dün gece gördüğü ortak rüyayı okur: dünün kimliksiz sinyal toplamları günün seed'iyle deterministik bir rüya metnine dokunur — herkes aynı rüyayı görür. Yedi gün önceki rüya /ruins'e aşınmış bir kalıntı olarak düşer.</description>
     </item>
 
     <item>
-      <title>Kolektif Rituel: frekans esigi</title>
+      <title>Kolektif Ritüel: frekans eşiği</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-22-kolektif-rituel</guid>
       <pubDate>Wed, 22 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Gunluk sinyal karti toplamalari artik site genelinde sayiliyor: gun icinde 5 gezgin karti toplarsa frekans esigi asilir ve o gun kart toplayan herkes +2 shard ortak rezonans bonusu alir. "frekans" komutu gunun nabzini ASCII barla gosterir.</description>
+      <description>Günlük sinyal kartı toplamaları artık site genelinde sayılıyor: gün içinde 5 gezgin kartı toplarsa frekans eşiği aşılır ve o gün kart toplayan herkes +2 shard ortak rezonans bonusu alır. "frekans" komutu günün nabzını ASCII barla gösterir.</description>
     </item>
 
     <item>
-      <title>Ozel mesaj merkezi ve tuslu telefon sembolleri</title>
+      <title>Özel mesaj merkezi ve tuşlu telefon sembolleri</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-20-social-chat-symbols</guid>
       <pubDate>Mon, 20 Jul 2026 17:40:00 +0300</pubDate>
-      <description>Chat guvertesinde uyelikli kalici birebir mesaj ortak ucucu kanaldan acikca ayrildi. Kisi engelleme arama, arkadas listesi ve aktif konusmada gorunur; sonucu islemden once anlatilir. Ortak ve ozel mesaj kutusuna emoji olmayan 24 parcalik SMS donemi ASCII sembol rafi eklendi.</description>
+      <description>Chat güvertesinde üyelikli kalıcı birebir mesaj ortak uçucu kanaldan açıkça ayrıldı. Kişi engelleme arama, arkadaş listesi ve aktif konuşmada görünür; sonucu işlemden önce anlatılır. Ortak ve özel mesaj kutusuna emoji olmayan 24 parçalık SMS dönemi ASCII sembol rafı eklendi.</description>
     </item>
 
     <item>
-      <title>Pusulanin eski govdesi sokuldu</title>
+      <title>Pusulanın eski gövdesi söküldü</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-18-navigator-consolidation</guid>
       <pubDate>Sat, 18 Jul 2026 22:15:00 +0300</pubDate>
-      <description>Help all artik elle yazilmis eski bir liste yerine 132 kanonik komutun canli indeksinden uretiliyor. Yazim duzeltmesi tek Pusula motorunda toplandi; mevcut alias'lar, gizli ilerleme ve kisisel kisayollar korundu.</description>
+      <description>Help all artık elle yazılmış eski bir liste yerine 132 kanonik komutun canlı indeksinden üretiliyor. Yazım düzeltmesi tek Pusula motorunda toplandı; mevcut alias'lar, gizli ilerleme ve kişisel kısayollar korundu.</description>
     </item>
 
     <item>
-      <title>Sinyal Pusulasi: terminal yolunu isaretliyor</title>
+      <title>Sinyal Pusulası: terminal yolunu işaretliyor</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-18-navigator</guid>
       <pubDate>Sat, 18 Jul 2026 22:00:00 +0300</pubDate>
-      <description>Terminal help komutu alti niyetli kisa bir Pusulaya donustu. Yazarken en fazla uc baglamsal canonical onerisi; Turkce alias, guvenli typo, oda ve nesne tamamlama destegiyle gorunuyor. Tab, ok tuslari, dokunma, ekran okuyucu ve offline reload akislari korunuyor.</description>
+      <description>Terminal help komutu altı niyetli kısa bir Pusulaya dönüştü. Yazarken en fazla üç bağlamsal canonical önerisi; Türkçe alias, güvenli typo, oda ve nesne tamamlama desteğiyle görünüyor. Tab, ok tuşları, dokunma, ekran okuyucu ve offline reload akışları korunuyor.</description>
     </item>
 
     <item>
-      <title>Sinyal Arkeolojisi: /ruins kazisi</title>
+      <title>Sinyal Arkeolojisi: /ruins kazısı</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-18-ruins</guid>
       <pubDate>Sat, 18 Jul 2026 20:30:00 +0300</pubDate>
-      <description>Terminalin altinda unutulmus /ruins hacmi bulundu: kurmaca 1997 BBS kaydi, yarim TODO parcasi ve kayip arcade ekrani ls/cd/look/examine/cat ile kesfediliyor. Her gun herkese ayni kalinti yuzeye cikiyor; deneyim statik ve cevrimdisi calisiyor.</description>
+      <description>Terminalin altında unutulmuş /ruins hacmi bulundu: kurmaca 1997 BBS kaydı, yarım TODO parçası ve kayıp arcade ekranı ls/cd/look/examine/cat ile keşfediliyor. Her gün herkese aynı kalıntı yüzeye çıkıyor; deneyim statik ve çevrimdışı çalışıyor.</description>
     </item>
 
     <item>
-      <title>Bugy sohbeti balonunda soyluyor</title>
+      <title>Bugy sohbeti balonunda söylüyor</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-bugy-chat-say</guid>
       <pubDate>Fri, 17 Jul 2026 23:30:00 +0300</pubDate>
-      <description>Bugy V4 aktifken gelen sohbet mesajlari "Sana X yazdı." kalibiyla balonunda okunuyor (canavar modunda ilgisizce kim yazdigini soyler). Sinyal cipi de kucuk bir elektrik kivilcimiyla dikkat cekiyor.</description>
+      <description>Bugy V4 aktifken gelen sohbet mesajları "Sana X yazdı." kalıbıyla balonunda okunuyor (canavar modunda ilgisizce kim yazdığını söyler). Sinyal çipi de küçük bir elektrik kıvılcımıyla dikkat çekiyor.</description>
     </item>
 
     <item>
-      <title>Chat Guvertesi: fisilti + oyun davetleri</title>
+      <title>Chat Güvertesi: fısıltı + oyun davetleri</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-chat-deck</guid>
       <pubDate>Fri, 17 Jul 2026 23:00:00 +0300</pubDate>
-      <description>"chat" artik tam ekran guverte aciyor: canli akis, aktif gezginler listesi, rumuza tiklayinca fisilti ve tek tikla Crude Buster co-op / Dart online davetleri. Davet linki iki taraf icin de odayi otomatik kurar/katar.</description>
+      <description>"chat" artık tam ekran güverte açıyor: canlı akış, aktif gezginler listesi, rumuza tıklayınca fısıltı ve tek tıkla Crude Buster co-op / Dart online davetleri. Davet linki iki taraf için de odayı otomatik kurar/katar.</description>
     </item>
 
     <item>
@@ -596,15 +596,15 @@
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-shared-saver</guid>
       <pubDate>Fri, 17 Jul 2026 22:00:00 +0300</pubDate>
-      <description>Ekran koruyucu canli bir gozlem guvertesi oldu: o an sitede gezen ziyaretciler galakside uydu olarak dolasir, sohbetten gecen "say" mesajlari kayan yildiz olur.</description>
+      <description>Ekran koruyucu canlı bir gözlem güvertesi oldu: o an sitede gezen ziyaretçiler galakside uydu olarak dolaşır, sohbetten geçen "say" mesajları kayan yıldız olur.</description>
     </item>
 
     <item>
-      <title>Canli sohbet: chat + say</title>
+      <title>Canlı sohbet: chat + say</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-chat</guid>
       <pubDate>Fri, 17 Jul 2026 21:00:00 +0300</pubDate>
-      <description>Terminalde canli sohbet: "chat" ile kanali ac, "say mesaj" ile o an sitede olan gezginlere yaz. Presence rumuzlariyla, ucucu kanal — mesajlar kaydedilmez, yalniz o an dinleyenler duyar.</description>
+      <description>Terminalde canlı sohbet: "chat" ile kanalı aç, "say mesaj" ile o an sitede olan gezginlere yaz. Presence rumuzlarıyla, uçucu kanal — mesajlar kaydedilmez, yalnız o an dinleyenler duyar.</description>
     </item>
 
     <item>
@@ -612,15 +612,15 @@
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-radio</guid>
       <pubDate>Fri, 17 Jul 2026 20:00:00 +0300</pubDate>
-      <description>Terminalde prosedurel ambient radyo: "radio" ile ac, "radio next" ile istasyon degistir (drift/pulse/rain). Tamamen tarayicida uretilir; gunun seed'iyle herkes ayni yayini duyar.</description>
+      <description>Terminalde prosedürel ambient radyo: "radio" ile aç, "radio next" ile istasyon değiştir (drift/pulse/rain). Tamamen tarayıcıda üretilir; günün seed'iyle herkes aynı yayını duyar.</description>
     </item>
 
     <item>
-      <title>Gece frekansi</title>
+      <title>Gece frekansı</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-night-frequency</guid>
       <pubDate>Fri, 17 Jul 2026 19:00:00 +0300</pubDate>
-      <description>00:00-05:59 arasi site alcak kontrastli soluk banda gecer: "low frequency" HUD ibaresi, gece varyantli oracle satirlari ve yalnizca o saatlerde gorunen bir kapi.</description>
+      <description>00:00-05:59 arası site alçak kontrastlı soluk banda geçer: "low frequency" HUD ibaresi, gece varyantlı oracle satırları ve yalnızca o saatlerde görünen bir kapı.</description>
     </item>
 
     <item>
@@ -628,15 +628,15 @@
       <link>https://ersinbinal.github.io/account/dashboard.html</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-wrapped</guid>
       <pubDate>Fri, 17 Jul 2026 18:00:00 +0300</pubDate>
-      <description>Kisisel iz raporu: oyun skorlari, protokol sureleri, favori uygulama, dart ve oracle izleri tek kartta. Terminalde "wrapped", dashboard'da indirilebilir retro PNG kart.</description>
+      <description>Kişisel iz raporu: oyun skorları, protokol süreleri, favori uygulama, dart ve oracle izleri tek kartta. Terminalde "wrapped", dashboard'da indirilebilir retro PNG kart.</description>
     </item>
 
     <item>
-      <title>Gunun sinyal karti</title>
+      <title>Günün sinyal kartı</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-daily-card</guid>
       <pubDate>Fri, 17 Jul 2026 17:00:00 +0300</pubDate>
-      <description>Her gun herkese ayni prosedurel kart dogar: glif kombinasyonu, ton kodu, kisa soz. "card" ile gor, "collect" ile topla (gunde 1), "cards" ile koleksiyonunu listele. Kacan gun kacar.</description>
+      <description>Her gün herkese aynı prosedürel kart doğar: glif kombinasyonu, ton kodu, kısa söz. "card" ile gör, "collect" ile topla (günde 1), "cards" ile koleksiyonunu listele. Kaçan gün kaçar.</description>
     </item>
 
     <item>
@@ -644,31 +644,31 @@
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-shards</guid>
       <pubDate>Fri, 17 Jul 2026 16:00:00 +0300</pubDate>
-      <description>Kesiflerin karsiligi: gunluk ziyaret, esik kesfi, take/unlock ve ritueller signal shard kazandiriyor. "shards" bakiye, "shop" kozmetik dukkan: yeni terminal temalari, ekran koruyucu varyanti, bugy bayragi.</description>
+      <description>Keşiflerin karşılığı: günlük ziyaret, eşik keşfi, take/unlock ve ritüeller signal shard kazandırıyor. "shards" bakiye, "shop" kozmetik dükkân: yeni terminal temaları, ekran koruyucu varyantı, bugy bayrağı.</description>
     </item>
 
     <item>
-      <title>Sisedeki mesaj: bottle komutu</title>
+      <title>Şişedeki mesaj: bottle komutu</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-bottle</guid>
       <pubDate>Fri, 17 Jul 2026 15:00:00 +0300</pubDate>
-      <description>Terminale asenkron rastlantisal posta: "bottle throw" ile sise birak (gunde 3), "bottle catch" ile okyanustan rastgele bir sise yakala. Kimin eline gececegini okyanus secer.</description>
+      <description>Terminale asenkron rastlantısal posta: "bottle throw" ile şişe bırak (günde 3), "bottle catch" ile okyanustan rastgele bir şişe yakala. Kimin eline geçeceğini okyanus seçer.</description>
     </item>
 
     <item>
-      <title>Canli varlik katmani: who komutu</title>
+      <title>Canlı varlık katmanı: who komutu</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-presence</guid>
       <pubDate>Fri, 17 Jul 2026 14:00:00 +0300</pubDate>
-      <description>Ana terminal artik o an sitede gezen anonim ziyaretcileri hissediyor: HUD'da "Signals" sayaci, "who" komutuyla gezgin rumuzlari ve odalar, sinyal haritasinda insan olan dugumlerin parlamasi. Kimliksiz, kayitsiz, gecici.</description>
+      <description>Ana terminal artık o an sitede gezen anonim ziyaretçileri hissediyor: HUD'da "Signals" sayacı, "who" komutuyla gezgin rumuzları ve odalar, sinyal haritasında insan olan düğümlerin parlaması. Kimliksiz, kayıtsız, geçici.</description>
     </item>
 
     <item>
-      <title>Sinyal aboneligi: RSS feed</title>
+      <title>Sinyal aboneliği: RSS feed</title>
       <link>https://ersinbinal.github.io/pages/changelog.html</link>
       <guid isPermaLink="false">cvm-signal-2026-07-17-rss</guid>
       <pubDate>Fri, 17 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Convivium artik disariya tek abonelik kanali sunuyor: /signals.xml. Yeni oyunlar, araclar ve deneyler dustukce bu frekansa duser.</description>
+      <description>Convivium artık dışarıya tek abonelik kanalı sunuyor: /signals.xml. Yeni oyunlar, araçlar ve deneyler düştükçe bu frekansa düşer.</description>
     </item>
 
     <item>
@@ -676,7 +676,7 @@
       <link>https://ersinbinal.github.io/games/crude-buster.html</link>
       <guid isPermaLink="false">cvm-signal-2026-07-14-crude-buster</guid>
       <pubDate>Tue, 14 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Data East'in 1990 klasiginin sifirdan remake'i: harabe Big Apple'da E.Binal ve De.Binal her seyi kaldirip firlatir. Solo, yerel co-op ve iki giris yapmis kullaniciyla online co-op (Supabase Realtime, host-otoriter). Klavye + mobil dokunmatik.</description>
+      <description>Data East'in 1990 klasiğinin sıfırdan remake'i: harabe Big Apple'da E.Binal ve De.Binal her şeyi kaldırıp fırlatır. Solo, yerel co-op ve iki giriş yapmış kullanıcıyla online co-op (Supabase Realtime, host-otoriter). Klavye + mobil dokunmatik.</description>
     </item>
 
     <item>
@@ -684,47 +684,47 @@
       <link>https://ersinbinal.github.io/games/neon-serpent.html</link>
       <guid isPermaLink="false">cvm-signal-2026-07-02-neon-serpent</guid>
       <pubDate>Thu, 02 Jul 2026 12:00:00 +0300</pubDate>
-      <description>Neon izgarada klasik yilan: nabiz atan sinyaller, sureli glitch bonusu, artan hiz, combo puani ve Supabase skor tablosu.</description>
+      <description>Neon ızgarada klasik yılan: nabız atan sinyaller, süreli glitch bonusu, artan hız, combo puanı ve Supabase skor tablosu.</description>
     </item>
 
     <item>
-      <title>Kabuk cekirdegi: gercek terminal hissi</title>
+      <title>Kabuk çekirdeği: gerçek terminal hissi</title>
       <link>https://ersinbinal.github.io/</link>
       <guid isPermaLink="false">cvm-signal-2026-07-02-shell-core</guid>
       <pubDate>Thu, 02 Jul 2026 11:00:00 +0300</pubDate>
-      <description>Ana terminale boru hatti (help | grep oyun), kalici /home dosyalari, degiskenler, komut zinciri, gecmis genisletme ve fortune / cowsay / sudo geldi.</description>
+      <description>Ana terminale boru hattı (help | grep oyun), kalıcı /home dosyaları, değişkenler, komut zinciri, geçmiş genişletme ve fortune / cowsay / sudo geldi.</description>
     </item>
 
     <item>
-      <title>Yeni surum bildirimi + changelog</title>
+      <title>Yeni sürüm bildirimi + changelog</title>
       <link>https://ersinbinal.github.io/pages/changelog.html</link>
       <guid isPermaLink="false">cvm-signal-2026-07-02-changelog</guid>
       <pubDate>Thu, 02 Jul 2026 10:00:00 +0300</pubDate>
-      <description>Site guncellenince acik sekmelerde "yeni surum hazir" cipi beliriyor; ayrica changelog sayfasi ve terminale changelog komutu eklendi.</description>
+      <description>Site güncellenince açık sekmelerde "yeni sürüm hazır" çipi beliriyor; ayrıca changelog sayfası ve terminale changelog komutu eklendi.</description>
     </item>
 
     <item>
-      <title>Kul Hatti II — Yorunge</title>
+      <title>Kül Hattı II — Yörünge</title>
       <link>https://ersinbinal.github.io/games/ash-runner-2.html</link>
       <guid isPermaLink="false">cvm-signal-2026-06-29-ash-runner-2</guid>
       <pubDate>Mon, 29 Jun 2026 12:00:00 +0300</pubDate>
-      <description>Kul Hatti'nin uzayda gecen devami: istasyonda yaya beat'em-up + gemiyle yatay shmup hibrit dongusu, 12 modullu yetenek agaci, boss savaslari.</description>
+      <description>Kül Hattı'nın uzayda geçen devamı: istasyonda yaya beat'em-up + gemiyle yatay shmup hibrit döngüsü, 12 modüllü yetenek ağacı, boss savaşları.</description>
     </item>
 
     <item>
-      <title>Interaktif ozgecmis terminali</title>
+      <title>İnteraktif özgeçmiş terminali</title>
       <link>https://ersinbinal.github.io/pages/ozgecmisim.html</link>
       <guid isPermaLink="false">cvm-signal-2026-06-29-cv-terminal</guid>
       <pubDate>Mon, 29 Jun 2026 11:00:00 +0300</pubDate>
-      <description>Ozgecmis sayfasi gercek bir komut kabuguna donustu: whoami / experience / skills / contact komutlariyla gezilir, Tab tamamlama ve komut gecmisi destekli.</description>
+      <description>Özgeçmiş sayfası gerçek bir komut kabuğuna dönüştü: whoami / experience / skills / contact komutlarıyla gezilir, Tab tamamlama ve komut geçmişi destekli.</description>
     </item>
 
     <item>
-      <title>"Bugy seni arastirsin" — profil zenginlestirme</title>
+      <title>"Bugy seni araştırsın" — profil zenginleştirme</title>
       <link>https://ersinbinal.github.io/account/dashboard.html</link>
       <guid isPermaLink="false">cvm-signal-2026-06-26-bugy-research</guid>
       <pubDate>Fri, 26 Jun 2026 12:00:00 +0300</pubDate>
-      <description>Kayitli kullanicilar icin Bugy, adiyla gercek bir arama yapip meslek/egitim tahmini sunar; sonuc yalnizca kullanici onaylarsa profile yazilir.</description>
+      <description>Kayıtlı kullanıcılar için Bugy, adıyla gerçek bir arama yapıp meslek/eğitim tahmini sunar; sonuç yalnızca kullanıcı onaylarsa profile yazılır.</description>
     </item>
 
     <item>
@@ -732,15 +732,15 @@
       <link>https://ersinbinal.github.io/tools/bugy-studio.html</link>
       <guid isPermaLink="false">cvm-signal-2026-06-25-bugy-evolution</guid>
       <pubDate>Thu, 25 Jun 2026 12:00:00 +0300</pubDate>
-      <description>Her Bugy yaratigi imza yetenegini kazandi (Yildirim, Dalga, Yangin, Asiri Yuk, Cicek, Tipi, Ay Tozu); 7 retro yaratik cyberpunk formuna evrildi.</description>
+      <description>Her Bugy yaratığı imza yeteneğini kazandı (Yıldırım, Dalga, Yangın, Aşırı Yük, Çiçek, Tipi, Ay Tozu); 7 retro yaratık cyberpunk formuna evrildi.</description>
     </item>
 
     <item>
-      <title>Tema tutarliligi + dashboard trendleri</title>
+      <title>Tema tutarlılığı + dashboard trendleri</title>
       <link>https://ersinbinal.github.io/account/dashboard.html</link>
       <guid isPermaLink="false">cvm-signal-2026-06-24-theme-dashboard</guid>
       <pubDate>Wed, 24 Jun 2026 12:00:00 +0300</pubDate>
-      <description>Kayitli tema tercihi tum hesap/arac sayfalarinda uygulanir; dashboard'a oyun skoru ve oturum suresi sparkline grafikleri eklendi.</description>
+      <description>Kayıtlı tema tercihi tüm hesap/araç sayfalarında uygulanır; dashboard'a oyun skoru ve oturum süresi sparkline grafikleri eklendi.</description>
     </item>
   </channel>
 </rss>

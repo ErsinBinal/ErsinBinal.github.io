@@ -13,23 +13,23 @@
 <meta name="x-convivium-origin" content="ersinbinal.github.io#CVM-28386996">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skor, Oturum ve Dashboard / Score and Session Guide | Convivium</title>
-  <meta name="description" content="Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.">
+  <title>Puanlar, Giriş ve Panelin / Score and Session Guide | Convivium</title>
+  <meta name="description" content="Dart skor tablosu, oyun puanları, giriş ve panelin. Türkçe ve İngilizce.">
   <link rel="canonical" href="https://ersinbinal.github.io/y/skor-oturum-dashboard-guide.html">
   <link rel="alternate" type="application/rss+xml" title="Convivium — Okuma Odası" href="/y/feed.xml">
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src https://*.supabase.co; form-action 'none'">
 
   <meta property="og:site_name" content="Convivium">
-  <meta property="og:title" content="Skor, Oturum ve Dashboard / Score and Session Guide">
-  <meta property="og:description" content="Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.">
+  <meta property="og:title" content="Puanlar, Giriş ve Panelin / Score and Session Guide">
+  <meta property="og:description" content="Dart skor tablosu, oyun puanları, giriş ve panelin. Türkçe ve İngilizce.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ersinbinal.github.io/y/skor-oturum-dashboard-guide.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Skor, Oturum ve Dashboard / Score and Session Guide">
-  <meta name="twitter:description" content="Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.">
+  <meta name="twitter:title" content="Puanlar, Giriş ve Panelin / Score and Session Guide">
+  <meta name="twitter:description" content="Dart skor tablosu, oyun puanları, giriş ve panelin. Türkçe ve İngilizce.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
 
   <meta name="theme-color" content="#00ff00">
@@ -40,10 +40,10 @@
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="yazi-page">
-  <a class="skip-link" href="#content">İçeriği atla</a>
+  <a class="skip-link" href="#content">İçeriğe geç</a>
 
   <div class="site yazi-site">
-    <nav class="yazi-nav" aria-label="Site navigasyonu">
+    <nav class="yazi-nav" aria-label="Sayfalar">
       <a href="/" class="btn">&#8592; Ana Sayfa</a>
       <a href="/pages/makaleler.html" class="btn">Okuma Odası</a>
     </nav>
@@ -52,32 +52,32 @@
       <article class="yazi" data-tur="kilavuz">
         <header class="yazi-baslik">
           <p class="yazi-ust">KILAVUZ &middot; 9 Temmuz 2026 &middot; 1 dk okuma</p>
-          <h1>Skor, Oturum ve Dashboard / Score and Session Guide</h1>
+          <h1>Puanlar, Giriş ve Panelin / Score and Session Guide</h1>
         </header>
         
         <div class="yazi-govde">
 <!-- GOVDE:BASLANGIC -->
 <figure class="article-image">
-          <img class="responsive" src="/assets/img/guides/score-guide.svg" alt="Skor ve dashboard rehberi görseli" width="1200" height="630" loading="lazy" decoding="async">
-          <figcaption>Skor katmanı oyun, dart ve dashboard izlerini aynı oturum hafızasında okur.</figcaption>
+          <img class="responsive" src="/assets/img/guides/score-guide.svg" alt="Puanlar ve panel" width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Oyun puanların, dart maçların ve ziyaretlerin panelinde bir arada durur.</figcaption>
         </figure>
-        <h2>Türkçe: Skorlar nerede yaşar?</h2>
-        <p>Convivium'da skor ve oturum katmanı iki amaca hizmet eder: oyunlardan kalan ilerlemeyi görünür yapmak ve Dart Skorbord gibi araçlarda maç akışını düzenlemek. Giriş yapmadan da gezebilirsin; ancak bazı kayıt ve cihazlar arası taşıma davranışları hesap gerektirebilir.</p>
+        <h2>Türkçe: Puanların nerede duruyor?</h2>
+        <p>Giriş yaparsan oyun puanların ve dart maçların hesabına kaydedilir, başka cihazda da görürsün. Giriş yapmadan da siteyi gezebilir, oyun oynayabilirsin ama bazı şeyler kaydedilmez.</p>
         <table class="command-table">
-          <thead><tr><th>Bölüm</th><th>Komut</th><th>Not</th></tr></thead>
+          <thead><tr><th>Bölüm</th><th>Komut</th><th>Ne var?</th></tr></thead>
           <tbody>
-            <tr><td>Dart Skorbord</td><td><code>dart</code></td><td>501, ATC ve Cricket modları; manuel giriş, butonlar, CPU ve oda akışı.</td></tr>
-            <tr><td>Dashboard</td><td><code>dashboard</code></td><td>Kayıtlı skorlar, oturum izleri ve kullanıcı yüzeyi.</td></tr>
-            <tr><td>Giriş</td><td><code>access</code></td><td>Hesap gerektiren kayıtlar için auth ekranını açar.</td></tr>
-            <tr><td>Komut geçmişi</td><td><code>history</code></td><td>Terminalde son komutlarını listeler; site hesabı değildir.</td></tr>
+            <tr><td>Dart Skorbord</td><td><code>dart</code></td><td>501, Around the Clock ve Cricket. Skoru elle, tuşlarla ya da tahtadan girersin. Bilgisayara karşı ya da internetten biriyle de oynarsın.</td></tr>
+            <tr><td>Panelin</td><td><code>dashboard</code></td><td>Kaydedilen puanların, ziyaretlerin ve kullanıcı bilgilerin.</td></tr>
+            <tr><td>Giriş</td><td><code>access</code></td><td>Kaydetmek için gereken giriş sayfasını açar.</td></tr>
+            <tr><td>Komut geçmişi</td><td><code>history</code></td><td>Terminale son yazdığın komutları gösterir. Hesabınla ilgisi yok.</td></tr>
           </tbody>
         </table>
-        <h3>Dart Skorbord hızlı kullanım</h3>
+        <h3>Dart skor tablosu nasıl kullanılır?</h3>
         <ol>
-          <li>Modu seç: 501, Around the Clock veya Cricket.</li>
-          <li>Oyuncu/karşılaşma ayarlarını yap; istersen CPU seç.</li>
-          <li>Ok skorunu sayısal alandan veya segment butonlarından gir.</li>
-          <li>Yanlış girişte <strong>Geri Al</strong> ile son hamleyi düzelt.</li>
+          <li>Modunu seç: 501, Around the Clock ya da Cricket.</li>
+          <li>Kiminle oynayacağını seç. İstersen bilgisayara karşı oyna.</li>
+          <li>Vurduğun yeri tahtadan seç ya da skoru tuşlarla gir.</li>
+          <li>Yanlış girdiysen <strong>Geri Al</strong>'a bas.</li>
         </ol>
         <h2>English: Scores and sessions</h2>
         <p>The score layer keeps runs, matches and session traces visible. You can browse without signing in, while some persistence and cross-device behavior may require an account.</p>
@@ -106,8 +106,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Skor, Oturum ve Dashboard / Score and Session Guide",
-  "description": "Dart Skorbord, oyun skor kaydı, hesap girişi ve dashboard akışının iki dilli özeti.",
+  "headline": "Puanlar, Giriş ve Panelin / Score and Session Guide",
+  "description": "Dart skor tablosu, oyun puanları, giriş ve panelin. Türkçe ve İngilizce.",
   "url": "https://ersinbinal.github.io/y/skor-oturum-dashboard-guide.html",
   "datePublished": "2026-07-09",
   "author": {

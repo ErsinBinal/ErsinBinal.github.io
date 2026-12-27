@@ -238,7 +238,7 @@
     function turnText() {
       if (state.isComplete) return state.winner ? ['{0} kazandı', display(state.winner)] : 'Berabere';
       var slot = state.currentTurn;
-      if (isOnline()) return slot === host.localSlot() ? 'Sıra sende' : ['Rakip oynuyor: {0}', display(slot)];
+      if (isOnline()) return slot === host.localSlot() ? 'Sıra sende' : ['Rakip atıyor: {0}', display(slot)];
       if (cpuFor(slot)) return ['{0} düşünüyor...', display(slot)];
       return ['Sıradaki: {0}', display(slot)];
     }

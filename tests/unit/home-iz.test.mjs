@@ -62,8 +62,8 @@ test('erken cikis SAKLANMIYOR, serginin konusu oluyor', () => {
   assert.equal(trace.budandi, true);
   assert.equal(trace.sonuc, 99);
   assert.equal(trace.matris, null, 'budanan cift icin matris hesaplanmamali');
-  assert.match(iz.render(trace), /BUDANDI/);
-  assert.match(iz.render(trace), /hic hesaplamadi/);
+  assert.match(iz.render(trace), /ATLANDI/);
+  assert.match(iz.render(trace), /hiç karşılaştırmadı/);
 });
 
 test('matris ve geri izleme yolu tutarli', () => {
@@ -123,14 +123,14 @@ test('oneri izi navigator gerekcesini oldugu gibi tasiyor', () => {
   assert.equal(trace.sonuc, 'help');
   assert.equal(trace.kareler.length, 2);
   assert.deepEqual(Array.from(trace.kareler[0].why), suggestions[0].why);
-  assert.match(iz.render(trace), /yazim mesafesi/);
+  assert.match(iz.render(trace), /yazım farkı/);
 });
 
 test('bos oneri listesi cokmuyor', () => {
   const iz = loadIz();
   const trace = iz.traceSuggest('zzz', []);
   assert.equal(trace.sonuc, null);
-  assert.match(iz.render(trace), /aday uretilmedi/);
+  assert.match(iz.render(trace), /bir öneri çıkmadı/);
 });
 
 test('modul saf: DOM, ag ve zaman kullanmiyor', () => {

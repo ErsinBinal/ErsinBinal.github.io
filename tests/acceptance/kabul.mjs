@@ -76,8 +76,8 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
     { timeout: 20000 }
   ).catch(() => {});
   const kaz = await page.textContent('#command-output');
-  check('kaz gercek bir commit kaziyor', /COMMIT/.test(kaz) && /commit/.test(kaz) && /uydurulmadi/.test(kaz));
-  check('kazilan tabaka surum bumpi degil', !/\?v=\d+/.test(kaz.slice(kaz.indexOf('kazilan katman'))));
+  check('kaz gercek bir değişiklik kaziyor', /COMMIT/.test(kaz) && /değişiklik/.test(kaz) && /uydurulmadi/.test(kaz));
+  check('kazilan tabaka surum bumpi degil', !/\?v=\d+/.test(kaz.slice(kaz.indexOf('kazilan dönem'))));
 
   await page.fill('#command-input', 'tabaka');
   await page.press('#command-input', 'Enter');
@@ -89,7 +89,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   const tabaka = await page.textContent('#command-output');
   check('tabaka epoch lari Turkce adlariyla listeliyor',
     /EPOCHS/.test(tabaka) && /Katmani/.test(tabaka) && /neyle ugrastigi/.test(tabaka)
-    && /Nasil bulundu/.test(tabaka));
+    && /Nasil bulunan/.test(tabaka));
 
   await page.fill('#command-input', 'damar');
   await page.press('#command-input', 'Enter');
@@ -100,7 +100,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   const damar = await page.textContent('#command-output');
   check('cluster sonucu ONCE, anlami sonra, yol en sonda',
     /CLUSTERS/.test(damar) && /Q = 0\.[3-9]/.test(damar)
-    && /kumeler gercekten ayrisiyor/.test(damar) && /Nasil bulundu/.test(damar));
+    && /kümeler birbirinden iyi ayrılıyor/.test(damar) && /Nasil bulunan/.test(damar));
 
   await page.fill('#command-input', 'taban');
   await page.press('#command-input', 'Enter');
@@ -113,7 +113,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
     { timeout: 20000 }
   ).catch(() => {});
   const taban = await page.textContent('#command-output');
-  check('cekirdek dosyalar ayri gosteriliyor', /CORE FILES/.test(taban) && /index\.html/.test(taban) && /service-worker\.js/.test(taban));
+  check('çekirdek dosyalar ayri gosteriliyor', /CORE FILES/.test(taban) && /index\.html/.test(taban) && /service-worker\.js/.test(taban));
 
   // --- Z1.4: /ruins devri — kurmaca ile kazilmis ayriliyor ---
   await page.fill('#command-input', 'cd ruins');
@@ -169,7 +169,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
     { timeout: 15000 }
   ).catch(() => {});
   const tr = await page.textContent('#command-output');
-  check('bize ozel adlar ACIKCA isaretleniyor', /bu siteye ozel ad/.test(tr));
+  check('bize ozel adlar ACIKCA isaretleniyor', /bu siteye özel bir ad/.test(tr));
 
   await page.fill('#command-input', 'apropos git');
   await page.press('#command-input', 'Enter');
@@ -178,12 +178,12 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
     { timeout: 15000 }
   ).catch(() => {});
   const ap = await page.textContent('#command-output');
-  check('apropos kelimeye gore ariyor', /commit/.test(ap));
+  check('apropos kelimeye gore ariyor', /değişiklik/.test(ap));
 
   await page.fill('#command-input', 'help');
   await page.press('#command-input', 'Enter');
   await page.waitForFunction(
-    () => /BILMEDIGIN KELIME whatis <terim> · apropos <kelime>/.test(document.getElementById('command-output')?.textContent || ''),
+    () => /BİLMEDİĞİN KELİME whatis <terim> · apropos <kelime>/.test(document.getElementById('command-output')?.textContent || ''),
     { timeout: 15000 }
   ).catch(() => {});
   const h = await page.textContent('#command-output');
@@ -256,7 +256,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   ).catch(() => {});
   const solved = await page.textContent('#command-output');
   check('okkam en kisa programi buluyor',
-    /INC OUT JNZ/.test(solved) && /bit/.test(solved) && /kazanc/.test(solved));
+    /INC OUT JNZ/.test(solved) && /bit/.test(solved) && /kazanç/.test(solved));
 
   // Makinenin siniri gizlenmemeli.
   await page.fill('#command-input', 'okkam 7 13 2 99');
@@ -296,7 +296,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   await page.press('#command-input', 'Enter');
   await page.waitForFunction(
     // Son satiri bekle: cikti animasyonla yazilir.
-    () => /Tamamen tarayicida, cevrimdisi/.test(document.getElementById('command-output')?.textContent || ''),
+    () => /Tamamen tarayicida, çevrimdışı/.test(document.getElementById('command-output')?.textContent || ''),
     { timeout: 25000 }
   ).catch(() => {});
   const araOut = await page.textContent('#command-output');
@@ -347,7 +347,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   await page.fill('#command-input', 'step cd hepl');
   await page.press('#command-input', 'Enter');
   await page.waitForFunction(
-    () => /sonuc: mesafe/.test(document.getElementById('command-output')?.textContent || ''),
+    () => /sonuç: mesafe/.test(document.getElementById('command-output')?.textContent || ''),
     { timeout: 20000 }
   ).catch(() => {});
   const stepOut = await page.textContent('#command-output');
@@ -364,7 +364,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); c
   await page.press('#command-input', 'Enter');
   await page.waitForFunction(
     // Son satiri bekle: cikti animasyonla yazilir, `nav-why` ilk satirda.
-    () => /secilen: /.test(document.getElementById('command-output')?.textContent || ''),
+    () => /seçilen: /.test(document.getElementById('command-output')?.textContent || ''),
     { timeout: 15000 }
   ).catch(() => {});
   const suggestOut = await page.textContent('#command-output');

@@ -61,7 +61,7 @@
     actor.el.classList.add('bugy-v2-actor');
     actor.el.setAttribute('role', 'button');
     actor.el.tabIndex = 0;
-    actor.el.setAttribute('aria-label', 'Bugy V2 aksiyon tetikle');
+    actor.el.setAttribute('aria-label', 'Bugy\'ye bir hareket yaptır');
 
     const state = {
       active: false,

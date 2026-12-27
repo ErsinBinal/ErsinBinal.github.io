@@ -262,21 +262,21 @@
     }
 
     if (!backend || !backend.isConfigured()) {
-      yaz(els.syncStatus, 'Supabase bağlantısı yok. Skorbord misafir modunda çalışır.');
+      yaz(els.syncStatus, 'Hesap bağlantısı kurulamadı. Misafir olarak oynayabilirsin.');
       return;
     }
 
     if (slotAuth.RED.user && slotAuth.BLUE.user && slotAuth.RED.user.id === slotAuth.BLUE.user.id) {
-      yaz(els.syncStatus, 'İki farklı hesap gerekli. Aynı hesapla oynanan maç kaydedilmez.');
+      yaz(els.syncStatus, 'Kayıt için iki ayrı hesap gerekiyor. Aynı hesapla oynanan maç kaydedilmez.');
       return;
     }
 
     if (hasTwoDistinctUsers()) {
-      yaz(els.syncStatus, 'Veritabanı modu aktif. Maç bitince detaylı atışlar iki panele yazılır.');
+      yaz(els.syncStatus, 'Hesaplar bağlı. Maç bitince bütün atışlar iki oyuncunun da paneline kaydedilir.');
       return;
     }
 
-    yaz(els.syncStatus, 'Misafir modu aktif. İki oyuncu giriş yaparsa maç istatistikleri kaydedilir.');
+    yaz(els.syncStatus, 'Misafir olarak oynuyorsunuz. İki oyuncu da giriş yaparsa maç kaydedilir.');
   }
 
   async function refreshSlotSession(slot) {
@@ -297,7 +297,7 @@
     } catch (error) {
       auth.user = null;
       auth.label = SLOT_NAMES[slot];
-      setSlotStatus(slot, error.message || 'Oturum okunamadı.');
+      setSlotStatus(slot, error.message || 'Oturumun açılmadı.');
     }
 
     render();
@@ -313,7 +313,7 @@
 
     const data = Object.fromEntries(new FormData(form).entries());
     if (!data.email || !data.password) {
-      setSlotStatus(slot, 'E-posta ve şifre gerekli.');
+      setSlotStatus(slot, 'E-postanı ve şifreni yaz.');
       return;
     }
 
@@ -455,8 +455,8 @@
       cueUnlessSpoken('game.bust');
       spiker('bust', state.scores[otherSlot(slot)]);
       const bustMsg = (doubleOut && nextScore === 0 && !finishesOnDouble)
-        ? 'Double-out: bitiş için double gerekli (çift sayı ya da Bull). Sıra rakibe geçiyor.'
-        : 'Skor geçersiz oldu. Sıra rakibe geçiyor.';
+        ? 'Bitirmek için son okun double ya da Bull olması gerekiyor. Sıra rakibe geçti.'
+        : 'Fazla attın, bu tur sayılmadı. Sıra rakibe geçti.';
       resolveTurn('Bust', bustMsg, true);
       return;
     }
@@ -476,7 +476,7 @@
       render();
       cueUnlessSpoken('game.win');
       spiker('win', slot, displayName(slot));
-      showOverlay('Leg kazanıldı', ['{0} maçı bitirdi.', displayName(slot)], true);
+      showOverlay('Leg senin', ['{0} maçı bitirdi.', displayName(slot)], true);
       persistCompletedMatch(slot);
       return;
     }
@@ -489,11 +489,11 @@
       spiker('score', scored, state.scores[otherSlot(slot)]);
       if (scored >= 100) {
         cueUnlessSpoken(scored === 180 ? 'app.highScore' : 'game.power');
-        resolveTurn(scored === 180 ? 'Perfect 180' : 'Harika set', ['Set toplamı: {0}', scored], false);
+        resolveTurn(scored === 180 ? 'Perfect 180' : 'Harika tur', ['Bu tur toplam: {0}', scored], false);
       } else if (scored <= 40) {
-        resolveTurn('Düşük set', ['Set toplamı: {0}', scored], false);
+        resolveTurn('Düşük tur', ['Bu tur toplam: {0}', scored], false);
       } else if (!cpuConfig[slot] && (cpuConfig.RED || cpuConfig.BLUE)) {
-        resolveTurn('Set', ['{0} puan', scored], false, 900);
+        resolveTurn('Tur', ['{0} puan', scored], false, 900);
       } else {
         advanceTurn();
       }
@@ -507,7 +507,7 @@
     window.setTimeout(() => {
       hideOverlay();
       advanceTurn();
-      if (isBust) updateSyncStatus('Bust kaydedildi. Maç bitince senkron durumu tekrar kontrol edilir.');
+      if (isBust) updateSyncStatus('Tur sayılmadı. Kayıt durumuna maç bitince yeniden bakılacak.');
     }, delay);
   }
 
@@ -611,11 +611,11 @@
 
   async function persistCompletedMatch(winnerSlot) {
     if (onlineMode) {
-      updateSyncStatus('Online maç tamamlandı. (Online maçlar şu an kaydedilmiyor.)');
+      updateSyncStatus('Online maç bitti. (Online maçlar şimdilik kaydedilmiyor.)');
       return;
     }
     if (!backend || !backend.isConfigured()) {
-      updateSyncStatus('Maç misafir modunda bitti. Supabase bağlantısı olmadığı için kayıt yapılmadı.');
+      updateSyncStatus('Maç bitti. Hesap bağlantısı olmadığı için kaydedilmedi.');
       return;
     }
 
@@ -623,12 +623,12 @@
     const blueUser = slotAuth.BLUE.user;
 
     if (!redUser && !blueUser) {
-      updateSyncStatus('Maç misafir modunda bitti. Kayıt için en az bir hesapla giriş gerekli.');
+      updateSyncStatus('Maç bitti. Kaydedilmesi için en az bir oyuncunun giriş yapması gerekiyordu.');
       return;
     }
 
     try {
-      updateSyncStatus('Dart maçı kaydediliyor...');
+      updateSyncStatus('Maç kaydediliyor...');
 
       const bothDistinct = Boolean(redUser && blueUser && redUser.id !== blueUser.id);
 
@@ -687,7 +687,7 @@
       updateSyncStatus('Maç kaydedildi.');
       render();
     } catch (error) {
-      updateSyncStatus(['Dart kaydı tamamlanamadı: {0}', error.message || error]);
+      updateSyncStatus(['Maç kaydedilemedi: {0}', error.message || error]);
     }
   }
 
@@ -729,7 +729,7 @@
   async function persistCustomMatch(winnerSlot) {
     if (customPersistDone) return;
     if (onlineMode) {
-      updateSyncStatus('Online maç tamamlandı. (Online maçlar şu an kaydedilmiyor.)');
+      updateSyncStatus('Online maç bitti. (Online maçlar şimdilik kaydedilmiyor.)');
       return;
     }
     if (!backend || !backend.isConfigured()) return;
@@ -739,7 +739,7 @@
     const redUser = slotAuth.RED.user;
     const blueUser = slotAuth.BLUE.user;
     if (!redUser && !blueUser) {
-      updateSyncStatus('Maç bitti. Kayıt için en az bir hesapla giriş gerekli.');
+      updateSyncStatus('Maç bitti. Kaydedilmesi için en az bir oyuncunun giriş yapması gerekiyordu.');
       return;
     }
 
@@ -788,7 +788,7 @@
       updateSyncStatus('Maç kaydedildi.');
     } catch (error) {
       customPersistDone = false;
-      updateSyncStatus(['Dart kaydı tamamlanamadı: {0}', error.message || error]);
+      updateSyncStatus(['Maç kaydedilemedi: {0}', error.message || error]);
     }
   }
 
@@ -916,7 +916,7 @@
     if (checkoutRoutes[score]) {
       yaz(target, checkoutRoutes[score]);
     } else if (score <= 170 && score > 1) {
-      yaz(target, 'Setup shot düşünün');
+      yaz(target, 'Bitişe hazırlık atışı yap');
     } else {
       yaz(target, '');
     }
@@ -943,7 +943,7 @@
     if (onlineMode) {
       yaz(els.turnIndicator, state.isComplete
         ? '{0} kazandı'
-        : (state.currentTurn === localSlot ? 'Sıra sende' : 'Rakip oynuyor: {0}'), displayName(state.currentTurn));
+        : (state.currentTurn === localSlot ? 'Sıra sende' : 'Rakip atıyor: {0}'), displayName(state.currentTurn));
     } else {
       yaz(els.turnIndicator, isCpuTurn ? '{0} düşünüyor...' : 'Sıradaki: {0}', displayName(state.currentTurn));
     }
@@ -971,7 +971,7 @@
     const value = Number(els.keyboardInput.value);
     if (Number.isNaN(value) || value < 0 || value > 60) {
       audioCue('app.denied');
-      showOverlay('Geçersiz skor', 'Tek ok için 0 ile 60 arasında bir değer girin.', false);
+      showOverlay('Böyle bir skor yok', 'Tek ok için 0 ile 60 arasında bir sayı yaz.', false);
       window.setTimeout(hideOverlay, 1200);
       return;
     }
@@ -1000,7 +1000,7 @@
         Array.from(form.elements).forEach((element) => {
           element.disabled = true;
         });
-        setSlotStatus(slot, 'Supabase SDK yüklenemedi.');
+        setSlotStatus(slot, 'Hesap bağlantısı yüklenemedi.');
         return;
       }
       refreshSlotSession(slot);
@@ -1260,15 +1260,15 @@
         break;
       case 'waiting':
         enterOnlineFresh('RED');
-        yaz(els.onlineStatus, 'Oda kodu: {0} — rakip bekleniyor.', info.code);
+        yaz(els.onlineStatus, 'Oda kodu: {0}. Rakibini bekliyoruz.', info.code);
         if (els.onlineCode) els.onlineCode.textContent = info.code;
         break;
       case 'joined':
         enterOnlineFresh('BLUE');
-        yaz(els.onlineStatus, 'Odaya katıldınız. Rakip senkronu bekleniyor...');
+        yaz(els.onlineStatus, 'Odaya girdin. Rakibin bağlanmasını bekliyoruz...');
         break;
       case 'ready':
-        yaz(els.onlineStatus, 'Rakip bağlandı. İyi oyunlar!');
+        yaz(els.onlineStatus, 'Rakibin geldi. İyi oyunlar!');
         if (online && online.isHost()) {
           const cmReady = customMode();
           if (cmReady) cmReady.newMatch({ remote: true });
@@ -1277,14 +1277,14 @@
         }
         break;
       case 'opponent-left':
-        yaz(els.onlineStatus, 'Rakip ayrıldı. Yeniden bağlanmasını bekleyin.');
+        yaz(els.onlineStatus, 'Rakibin ayrıldı. Yeniden bağlanmasını bekle.');
         break;
       case 'closed':
         exitOnline();
-        yaz(els.onlineStatus, 'Online oturum kapatıldı.');
+        yaz(els.onlineStatus, 'Online oyundan çıktın.');
         return;
       case 'error':
-        yaz(els.onlineStatus, info.message || 'Online bağlantı hatası.');
+        yaz(els.onlineStatus, info.message || 'Online bağlantı kurulamadı.');
         break;
     }
     updateOnlineUi();
@@ -1315,7 +1315,7 @@
 
   function setupOnline() {
     if (!backend || !backend.isConfigured() || !window.ConviviumDartOnline) {
-      if (els.onlineStatus) yaz(els.onlineStatus, 'Online için Supabase yapılandırması gerekli.');
+      if (els.onlineStatus) yaz(els.onlineStatus, 'Online oyun şu an açılamıyor.');
       updateOnlineUi();
       return;
     }
@@ -1350,7 +1350,7 @@
       if (!online) return;
       const code = ((els.onlineCodeInput && els.onlineCodeInput.value) || '').trim().toUpperCase();
       if (!code) {
-        if (els.onlineStatus) yaz(els.onlineStatus, 'Oda kodu girin.');
+        if (els.onlineStatus) yaz(els.onlineStatus, 'Oda kodunu yaz.');
         return;
       }
       online.join(code, localDisplayName('Misafir'));

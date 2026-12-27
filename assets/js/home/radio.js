@@ -194,16 +194,16 @@
 
     const start = () => {
       if (typeof isAudioEnabled === 'function' && !isAudioEnabled()) {
-        return 'radio: ses kapali. once "volume on" de, sonra frekansi ac.';
+        return 'radio: ses kapalı. önce "volume on" yaz, sonra radyoyu aç.';
       }
-      if (!ensureContext()) return 'radio: bu tarayici WebAudio konusamiyor.';
+      if (!ensureContext()) return 'radio: bu tarayıcıda ses çalışmıyor.';
       try { ctx.resume?.(); } catch { /* uyandirma best-effort */ }
       active = true;
       startStation();
       return [
-        `radio: ${STATIONS[stationIndex]} istasyonu acik (gunun yayini).`,
-        'radio next -> istasyon degistir · radio -> kapat',
-        '(herkes bugun ayni yayini duyar; oda farki kucuk bir perde kaymasidir)'
+        `radio: ${STATIONS[stationIndex]} çalıyor (bugünün yayını).`,
+        'radio next -> başka istasyon · radio -> kapat',
+        '(bugün herkes aynı yayını dinliyor, odadan odaya sesi hafifçe değişiyor)'
       ].join('\n');
     };
 
@@ -212,28 +212,28 @@
       if (!arg || arg === 'toggle') {
         if (active) {
           stop();
-          return 'radio: kapandi. frekans sessizlige dondu.';
+          return 'radio: kapandı. ortalık yine sessiz.';
         }
         return start();
       }
-      if (arg === 'on' || arg === 'ac') return active ? `radio: zaten acik (${STATIONS[stationIndex]}).` : start();
+      if (arg === 'on' || arg === 'ac') return active ? `radio: zaten açık (${STATIONS[stationIndex]}).` : start();
       if (arg === 'off' || arg === 'kapat' || arg === 'stop') {
-        if (!active) return 'radio: zaten kapali.';
+        if (!active) return 'radio: zaten kapalı.';
         stop();
-        return 'radio: kapandi.';
+        return 'radio: kapandı.';
       }
       if (arg === 'next' || arg === 'sonraki') {
         stationIndex = (stationIndex + 1) % STATIONS.length;
-        if (!active) return `radio: istasyon ${STATIONS[stationIndex]} secildi (acmak icin: radio).`;
+        if (!active) return `radio: istasyon ${STATIONS[stationIndex]} seçildi (açmak için: radio).`;
         if (typeof isAudioEnabled === 'function' && !isAudioEnabled()) {
           stop();
-          return 'radio: ses kapali.';
+          return 'radio: ses kapalı.';
         }
         startStation();
-        return `radio: istasyon degisti -> ${STATIONS[stationIndex]}`;
+        return `radio: yeni istasyon -> ${STATIONS[stationIndex]}`;
       }
       if (arg === 'status' || arg === 'durum') {
-        return `radio: ${active ? `acik (${STATIONS[stationIndex]})` : 'kapali'} / istasyonlar: ${STATIONS.join(', ')}`;
+        return `radio: ${active ? `açık (${STATIONS[stationIndex]})` : 'kapalı'} / istasyonlar: ${STATIONS.join(', ')}`;
       }
       return 'radio: usage radio | radio next | radio off | radio status';
     };

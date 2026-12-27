@@ -73,7 +73,7 @@
     svg.setAttribute('viewBox', '-200 -200 400 400');
     svg.setAttribute('class', 'dart-board-svg');
     svg.setAttribute('role', 'group');
-    svg.setAttribute('aria-label', 'Dart tahtası, segmente tıklayarak skor girin');
+    svg.setAttribute('aria-label', 'Dart tahtası, vurduğun yere dokun');
     svg.replaceChildren();
 
     // Arka plan dış halka.

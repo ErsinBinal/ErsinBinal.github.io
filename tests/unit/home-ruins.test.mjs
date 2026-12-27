@@ -4,7 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 // Z1.4 kurulus miti rozeti — ruins.js icindeki MYTH_BADGE ile ayni olmali.
-const MYTH_BADGE = '[KURULUS MITI - bu kayit uydurmadir, kazilmadi]';
+const MYTH_BADGE = '[UYDURMA HİKÂYE: bu kayıt gerçek değil, sitenin efsanesi]';
 
 const ruinsSource = await readFile(
   new URL('../../assets/js/home/ruins.js', import.meta.url),
@@ -57,35 +57,35 @@ const expectedArtifacts = [
     id: 'bbs-1997.log',
     object: 'terminal',
     title: 'Kapanmayan BBS',
-    summary: '1997 tarihli kapanmamis bir BBS oturumu. Tasiyici sesi kaydin sonunda hala acik.',
+    summary: '1997\'den kalma, hiç kapatılmamış bir BBS oturumu. Kaydın sonunda modemin sesi hâlâ geliyor.',
     body: [
       'CONVIVIUM RELAY // NODE 04',
       '1997-11-03 02:14',
-      '> baglanti sayisi: 1',
-      '> son kullanici cikti ama tasiyici hala acik.',
-      '> mesaj: "gelecekte biri bu satiri bulursa, sistemi kapatma."',
+      '> bağlantı sayısı: 1',
+      '> son kullanıcı çıktı ama hat hâlâ açık.',
+      '> mesaj: "ileride biri bu satırı bulursa sistemi kapatmasın."',
       'NO CARRIER_'
     ].join('\n')
   },
   {
     id: 'todo-fragment.txt',
     object: 'todo',
-    title: 'Yarim TODO',
-    summary: '2004 tarihli bir gelistirme listesi. Bazi maddeler yirmi iki yil sonra kendiliginden tamamlanmis.',
+    title: 'Yarım Kalan Liste',
+    summary: '2004\'ten kalma bir yapılacaklar listesi. Bazı maddeler yirmi iki yıl sonra kendi kendine tamamlanmış.',
     body: [
-      'TODO // kurtarilan parca // 2004',
-      '[x] haritayi ciz',
+      'TODO // kurtarılan parça // 2004',
+      '[x] haritayı çiz',
       '[x] terminale ses ver',
-      '[ ] ziyaretcilerin birbirini hissetmesini sagla',
-      '[ ] arsivi tamamla',
-      'not: bitmis bir sistem, terk edilmis bir sistemdir.'
+      '[ ] ziyaretçiler birbirini fark etsin',
+      '[ ] arşivi tamamla',
+      'not: bitmiş bir sistem, terk edilmiş bir sistemdir.'
     ].join('\n')
   },
   {
     id: 'arcade-recovery.scr',
     object: 'ekran',
-    title: 'Kayip Baslangic Ekrani',
-    summary: 'Tarihsiz bir arcade ekran dokumu. Oyun baslamadan once oyuncunun adini unutmus.',
+    title: 'Kayıp Açılış Ekranı',
+    summary: 'Tarihi belli olmayan bir oyun ekranı. Oyun başlamadan oyuncunun adını unutmuş.',
     body: [
       'RECOVERED SCREEN 03',
       '+------------------------------+',
@@ -123,14 +123,14 @@ test('Ruins creates the exact world room and VFS mount without side effects', ()
   const { ruins } = createRuinsFixture();
 
   assert.equal(ruins.roomExtension.path, '/ruins');
-  assert.equal(ruins.roomExtension.title, 'Sinyal Arkeolojisi');
+  assert.equal(ruins.roomExtension.title, 'Kalıntılar');
   assert.deepEqual(JSON.parse(JSON.stringify(ruins.roomExtension.room)), {
-    look: 'Sinyal Arkeolojisi. Uc KURMACA kalinti var: terminal, todo, ekran — ucu de kurulus miti, rozetli duruyorlar. Bugunun buluntusu ise uydurulmadi: deponun gercek gecmisinden kazilir.',
+    look: 'Kalıntılar odası. Burada üç UYDURMA kayıt var: terminal, todo, ekran. Üçünün üstünde de uydurma olduğu yazıyor. Bugünün buluntusu ise gerçek, sitenin değişiklik geçmişinden kazılıyor.',
     objects: {
-      terminal: '[KURULUS MITI - bu kayit uydurmadir, kazilmadi] 1997 tarihli kapanmamis bir BBS oturumu. Tasiyici sesi kaydin sonunda hala acik. Oku: cat bbs-1997.log',
-      todo: '[KURULUS MITI - bu kayit uydurmadir, kazilmadi] 2004 tarihli bir gelistirme listesi. Bazi maddeler yirmi iki yil sonra kendiliginden tamamlanmis. Oku: cat todo-fragment.txt',
-      ekran: '[KURULUS MITI - bu kayit uydurmadir, kazilmadi] Tarihsiz bir arcade ekran dokumu. Oyun baslamadan once oyuncunun adini unutmus. Oku: cat arcade-recovery.scr',
-      buluntu: 'Bugunun ortak buluntusu uydurulmadi, KAZILDI. Deponun gercek git gecmisinden cikar; her gezgin bugun ayni tabakayi gorur. Cikar: kaz'
+      terminal: '[UYDURMA HİKÂYE: bu kayıt gerçek değil, sitenin efsanesi] 1997\'den kalma, hiç kapatılmamış bir BBS oturumu. Kaydın sonunda modemin sesi hâlâ geliyor. Oku: cat bbs-1997.log',
+      todo: '[UYDURMA HİKÂYE: bu kayıt gerçek değil, sitenin efsanesi] 2004\'ten kalma bir yapılacaklar listesi. Bazı maddeler yirmi iki yıl sonra kendi kendine tamamlanmış. Oku: cat todo-fragment.txt',
+      ekran: '[UYDURMA HİKÂYE: bu kayıt gerçek değil, sitenin efsanesi] Tarihi belli olmayan bir oyun ekranı. Oyun başlamadan oyuncunun adını unutmuş. Oku: cat arcade-recovery.scr',
+      buluntu: 'Bugünün buluntusu uydurma değil, KAZILDI. Sitenin gerçek değişiklik geçmişinden çıkıyor, bugün herkes aynısını görüyor. Çıkarmak için: kaz'
     },
     navigation: ['examine buluntu', 'kaz', 'cd /']
   });
@@ -174,16 +174,16 @@ test('World accepts Ruins as an optional ninth room while preserving core progre
   assert.equal(world.roomPanel('/ruins'), [
     '] /CONVIVIUM/RUINS',
     '',
-    '  SINYAL ARKEOLOJISI  ::  GEZGIN',
-    '  Sinyal Arkeolojisi. Uc KURMACA kalinti var: terminal, todo, ekran — ucu de kurulus miti, rozetli duruyorlar. Bugunun buluntusu ise uydurulmadi: deponun gercek gecmisinden kazilir.',
+    '  KALINTILAR  ::  GEZGİN',
+    '  Kalıntılar odası. Burada üç UYDURMA kayıt var: terminal, todo, ekran. Üçünün üstünde de uydurma olduğu yazıyor. Bugünün buluntusu ise gerçek, sitenin değişiklik geçmişinden kazılıyor.',
     '',
-    "  SIRADAKI notes odasina gir (cd notes), 'clue'yu incele ve shard'i al",
-    '  GIT      home (ana hat)  ·  routes (sayfalar)  ·  lab (oyunlar)  ·  notes (saha notlari)  ·  system (sistem araclari)',
-    '           kilitli: vault   ·   tam liste: map',
-    '  BAK      terminal · todo · ekran · buluntu   (examine <sey>)',
-    '  CANTA    (bos)',
+    "  SIRADA   notes odasına gir (cd notes), 'clue'ya bak ve shard'ı al",
+    '  GİT      home (giriş)  ·  routes (sayfalar)  ·  lab (oyunlar)  ·  notes (kısa notlar)  ·  system (sistem araçları)',
+    '           kilitli: vault   ·   hepsi: map',
+    '  BAK      terminal · todo · ekran · buluntu   (yakından bakmak için: examine <sey>)',
+    '  ÇANTA    (boş)',
     '',
-    '  kaybolursan: basla · yardim: help',
+    '  yolunu kaybedersen: basla · yardım: help',
     ']'
   ].join('\n'));
 });
@@ -233,8 +233,8 @@ test('VFS mounts Ruins files and documents without changing personal storage sem
     vfs.cat('arcade-recovery.scr'),
     `${MYTH_BADGE}\n\n${expectedArtifacts[2].body}`
   );
-  assert.equal(vfs.writeFile('kaz-notu.txt', 'bulundu'), 'yazildi: /home/kaz-notu.txt (7 karakter)');
-  assert.equal(vfs.readFile('kaz-notu.txt'), 'bulundu');
+  assert.equal(vfs.writeFile('kaz-notu.txt', 'bulunan'), 'yazıldı: /home/kaz-notu.txt (7 karakter)');
+  assert.equal(vfs.readFile('kaz-notu.txt'), 'bulunan');
 });
 
 test('Ruins factory rejects a missing day provider and keeps orchestration ownership outside', () => {
@@ -264,6 +264,6 @@ test('Optional VFS mounts cannot override core public documents', () => {
 
   assert.equal(
     vfs.cat('about'),
-    'Convivium: public deneysel terminal alanı. Route, oyun, oracle ve not katmanları browser içinde çalışır.'
+    'Convivium: Ersin Binal\'in kişisel sitesi. Yazılar, oyunlar, oracle ve notlar tarayıcının içinde çalışıyor.'
   );
 });

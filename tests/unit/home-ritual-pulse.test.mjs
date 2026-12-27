@@ -31,8 +31,8 @@ const harness = (overrides = {}) => {
 test('esik asildiginda bonus bir kez verilir ve gun isaretlenir', async () => {
   const { mod, calls, claimed } = harness();
   const lines = await mod.maybeClaim();
-  assert.ok(lines.some((line) => line.includes('FREKANS ESIGI ASILDI')));
-  assert.deepEqual(calls.bonus, [[2, 'frekans esigi']]);
+  assert.ok(lines.some((line) => line.includes('GÜNÜN HEDEFİ TUTTU')));
+  assert.deepEqual(calls.bonus, [[2, 'günün hedefi']]);
   assert.deepEqual(calls.storm, [7]);
   assert.equal(claimed(), '2026-07-22');
   // ikinci cagri: ayni gun tekrar odul yok
@@ -50,19 +50,19 @@ test('esik altinda veya kartsiz gezginde bonus verilmez', async () => {
   assert.equal(noCard.calls.bonus.length, 0);
 });
 
-test('sayim hatasi/rpc yoklugu sessiz gecer; report cevrimdisi der', async () => {
+test('sayim hatasi/rpc yoklugu sessiz gecer; report çevrimdışı der', async () => {
   const broken = harness({ fetchPulse: async () => { throw new Error('rpc yok'); } });
   assert.equal((await broken.mod.maybeClaim()).length, 0);
   const text = await broken.mod.report();
-  assert.ok(text.includes('olcum cevrimdisi'));
+  assert.ok(text.includes('şu an ulaşılamıyor'));
   assert.equal(broken.calls.bonus.length, 0);
 });
 
 test('report esik durumunu ve bari dogru cizer; esikte claim de tetiklenir', async () => {
   const { mod, calls } = harness({ fetchPulse: async () => 5 });
   const text = await mod.report();
-  assert.ok(text.includes('bugunku toplama: 5'));
-  assert.ok(text.includes('ESIK ASILDI'));
+  assert.ok(text.includes('bugün kart toplayan: 5'));
+  assert.ok(text.includes('HEDEF TUTTU'));
   assert.ok(text.includes('█████'));
   assert.equal(calls.bonus.length, 1); // report da hakki teslim eder
 });

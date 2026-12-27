@@ -55,7 +55,7 @@
       if (entry.kind === 'invite') {
         return `${entry.tag} davet > ${INVITE_GAMES[entry.game] || entry.game} / oda ${entry.code}`;
       }
-      if (entry.to) return `${entry.tag} (fisilti) > ${entry.body}`;
+      if (entry.to) return `${entry.tag} (özel) > ${entry.body}`;
       return `${entry.tag} ${entry.room || '/'} > ${entry.body}`;
     };
 
@@ -131,12 +131,12 @@
     // Ortak gonderim cekirdegi: say / fisilti / davet ayni yoldan gecer.
     const transmit = (fields) => {
       ensureChannel();
-      if (!channel) return { error: 'sinyal agi cevrimdisi.' };
+      if (!channel) return { error: 'şu an bağlantı yok.' };
       listening = true; // konusan duymaya da baslar
       rememberOptin();
-      if (!connected) return { error: 'kanal isiniyor; bir saniye sonra tekrar dene.' };
+      if (!connected) return { error: 'sohbet açılıyor, bir saniye sonra tekrar dene.' };
       const now = Date.now();
-      if (now - lastSentAt < MIN_SEND_GAP_MS) return { error: 'yavas. frekans flood sevmez.' };
+      if (now - lastSentAt < MIN_SEND_GAP_MS) return { error: 'biraz yavaş, art arda çok mesaj attın.' };
       lastSentAt = now;
       const entry = {
         tag: typeof getTag === 'function' ? getTag() : 'wanderer-????',
@@ -160,7 +160,7 @@
           }
         });
       } catch {
-        return { error: 'mesaj gonderilemedi.' };
+        return { error: 'mesajın gönderilemedi.' };
       }
       pushHistory(entry);
       emitEvent(entry);
@@ -169,19 +169,19 @@
 
     const open = () => {
       ensureChannel();
-      if (!channel) return 'chat: sinyal agi cevrimdisi. sohbet acilamadi.';
+      if (!channel) return 'chat: şu an bağlantı yok, sohbet açılamadı.';
       listening = true;
       rememberOptin();
       const recent = history.slice(-6);
       const lines = [
-        '] CHAT ACIK',
+        '] SOHBET AÇIK',
         '',
-        `  rumuzun: ${typeof getTag === 'function' ? getTag() : '?'}`,
+        `  buradaki adın: ${typeof getTag === 'function' ? getTag() : '?'}`,
         '  yaz: say <mesaj>   kapat: chat off',
-        '  (ucucu kanal: mesajlar kaydedilmez, yalniz o an acik olanlar duyar)'
+        '  (mesajlar kaydedilmez, yalnızca o an sohbeti açık olanlar görür)'
       ];
       if (recent.length) {
-        lines.push('', '  son duyulanlar:');
+        lines.push('', '  son yazılanlar:');
         recent.forEach((entry) => lines.push(`    ${formatLine(entry)}`));
       }
       lines.push(']');
@@ -189,10 +189,10 @@
     };
 
     const close = () => {
-      if (!listening) return 'chat: zaten kapali.';
+      if (!listening) return 'chat: zaten kapalı.';
       listening = false;
       forgetOptin(); // "chat off" diyen sonraki ziyaretlerde de rahatsiz edilmez
-      return 'chat: kapandi. (say yazarsan tekrar acilir)';
+      return 'chat: kapandı. (say yazarsan yeniden açılır)';
     };
 
     const say = (rawBody) => {
@@ -201,7 +201,7 @@
       const wasListening = listening;
       const result = transmit({ body });
       if (result.error) return `say: ${result.error}`;
-      const prefix = wasListening ? '' : '(chat acildi) ';
+      const prefix = wasListening ? '' : '(sohbet açıldı) ';
       return `${prefix}sen ${result.entry.room} > ${body}`;
     };
 
@@ -220,23 +220,23 @@
     const sendDirect = async (toTag, rawBody) => {
       const to = cleanTag(toTag);
       const body = cleanBody(rawBody);
-      if (!to) return { error: 'hedef rumuz gecersiz.' };
-      if (!body) return { error: 'bos fisilti olmaz.' };
+      if (!to) return { error: 'böyle bir kullanıcı adı olmaz.' };
+      if (!body) return { error: 'boş mesaj gönderemezsin.' };
       const backend = window.ConviviumBackend;
-      if (!backend?.openDirectChat) return { error: 'uye sohbeti hazir degil.' };
+      if (!backend?.openDirectChat) return { error: 'üye sohbeti yüklenemedi.' };
       try {
         const threadId = await backend.openDirectChat(to);
         await backend.sendChatMessage(threadId, body);
         return { threadId };
       } catch (error) {
-        return { error: error.message || 'ozel mesaj gonderilemedi.' };
+        return { error: error.message || 'özel mesajın gönderilemedi.' };
       }
     };
 
     const sendInvite = (toTag, game) => {
       const to = cleanTag(toTag);
-      if (!to) return { error: 'hedef rumuz gecersiz.' };
-      if (!INVITE_GAMES[game]) return { error: 'bilinmeyen oyun.' };
+      if (!to) return { error: 'böyle bir kullanıcı adı olmaz.' };
+      if (!INVITE_GAMES[game]) return { error: 'böyle bir oyun yok.' };
       const code = randomRoomCode();
       const result = transmit({
         to,
@@ -251,21 +251,21 @@
     const command = (rawArg = '') => {
       const arg = String(rawArg || '').trim().toLowerCase();
       if (!arg || arg === 'toggle') return listening ? close() : open();
-      if (arg === 'on' || arg === 'ac') return listening ? 'chat: zaten acik.' : open();
+      if (arg === 'on' || arg === 'ac') return listening ? 'chat: zaten açık.' : open();
       if (arg === 'off' || arg === 'kapat') return close();
       if (arg === 'status' || arg === 'durum') {
-        return `chat: ${listening ? 'acik' : 'kapali'} / kanal: ${connected ? 'bagli' : 'kapali'} / duyulan: ${history.length} mesaj`;
+        return `chat: ${listening ? 'açık' : 'kapalı'} / kanal: ${connected ? 'bağlı' : 'kapalı'} / görülen: ${history.length} mesaj`;
       }
       if (arg === 'log' || arg === 'gecmis') {
-        if (!history.length) return 'chat: henuz mesaj duyulmadi. (kanal actiginda duymaya baslarsin)';
+        if (!history.length) return 'chat: henüz bir şey yazılmadı. (sohbeti açtığında gelenleri görürsün)';
         return [
-          '] CHAT LOG (ucucu, son ' + history.length + ')',
+          '] SOHBET (kaydedilmez, son ' + history.length + ')',
           '',
           ...history.slice(-12).map((entry) => `  ${entry.self ? 'sen' : entry.tag} > ${entry.kind === 'invite' ? formatLine(entry) : entry.body}`),
           ']'
         ].join('\n');
       }
-      return 'chat: usage chat | chat off | chat status | chat log · yazmak icin: say <mesaj>';
+      return 'chat: usage chat | chat off | chat status | chat log · yazmak için: say <mesaj>';
     };
 
     return {

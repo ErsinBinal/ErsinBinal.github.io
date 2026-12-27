@@ -165,25 +165,25 @@
       lines.push('');
 
       if (!result.found) {
-        lines.push(result.exhausted ? '  MAKINE PES ETTI (arama butcesi bitti).' : '  MAKINE BULAMADI.');
+        lines.push(result.exhausted ? '  MAKİNE PES ETTİ (ayrılan süre bitti).' : '  MAKİNE BULAMADI.');
         lines.push(`  ${result.tried.toLocaleString('tr-TR')} program denendi.`);
         lines.push('');
-        lines.push(`  Bu makine ${result.maxLength} talimattan uzun programi arayamaz:`);
-        lines.push('  arama uzayi her talimatta 8 katina cikiyor.');
+        lines.push(`  Bu makine ${result.maxLength} talimattan uzun programları deneyemiyor:`);
+        lines.push('  her talimatta denenecek program sayısı 8 katına çıkıyor.');
         lines.push(`    6 talimat -> ${(8 ** 6).toLocaleString('tr-TR')} program`);
         lines.push(`    9 talimat -> ${(8 ** 9).toLocaleString('tr-TR')} program`);
-        lines.push('  Sen daha kisasini bulabilirsen makine kaybetmis olur.');
+        lines.push('  Sen daha kısasını bulursan makine kaybetmiş olur.');
         return lines.join('\n');
       }
 
       const gain = Math.round(((dataCost - result.bits) / dataCost) * 100);
       lines.push(`  program ${result.text}`);
       lines.push(`  uzunluk ${result.length} talimat = ${result.bits} bit`);
-      lines.push(`  kazanc  %${gain}  (${dataCost} bit veri -> ${result.bits} bit kural)`);
+      lines.push(`  kazanç  %${gain}  (${dataCost} bit veri -> ${result.bits} bit kural)`);
       lines.push('');
       lines.push(`  arama   faz ${result.phase}, ${result.tried.toLocaleString('tr-TR')} program denendi`);
       lines.push('');
-      lines.push('  Daha kisasini bulursan makine kaybeder. Denemek icin:');
+      lines.push('  Daha kısasını bulursan makine kaybeder. Denemek için:');
       lines.push('    okkam calistir INC OUT JNZ');
       return lines.join('\n');
     };
@@ -194,24 +194,24 @@
 
       if (!query) {
         const puzzle = daily();
-        if (!puzzle) return 'okkam: bulmaca havuzu yuklenmedi. Birazdan tekrar dene.';
+        if (!puzzle) return 'okkam: bulmacalar yüklenemedi. Birazdan tekrar dene.';
         const target = puzzle.target;
         const lines = [
-          '] OKKAM — en kisa program',
-          '  (yazilim dilinde: program synthesis + MDL — whatis MDL)',
+          '] OKKAM: en kısa program',
+          '  (yazılımcı diliyle: program synthesis + MDL. ayrıntısı: whatis MDL)',
           '',
-          '  Bir oruntunun kuralini ariyoruz: bu diziyi ureten en KISA program hangisi?',
-          '  Olcu bit cinsinden (MDL). Makine evrensel arama yapar; sen daha kisasini',
-          '  bulabilirsen makine acikca kaybeder.',
+          '  Bir dizinin kuralını arıyoruz: Bu sayıları üreten en KISA program hangisi?',
+          '  Bit ile ölçüyoruz (MDL). Makine bütün programları sırayla deniyor. Sen daha',
+          '  kısasını bulursan makine kaybeder.',
           '',
-          `  GUNUN DIZISI  (${puzzle.label})`,
+          `  GÜNÜN DİZİSİ  (${puzzle.label})`,
           ''
         ];
         const result = search(target, { maxPhase: puzzle.phase, maxLength: puzzle.length });
         lines.push(renderResult(target, result));
         lines.push('');
         lines.push('  Kendi dizini dene: okkam 1 2 3 4');
-        lines.push('  Dili gor:          okkam dil');
+        lines.push('  Talimatlara bak:   okkam dil');
         return lines.join('\n');
       }
 
@@ -225,26 +225,26 @@
           return `    ${text.padEnd(24)} -> ${out.join(', ')}, ...`;
         };
         return [
-          '] OKK-8 — sekiz opcode, iki kayit (A, B), bir cikti bandi',
+          '] OKK-8: sekiz talimat, iki kutu (A ve B), bir çıktı şeridi',
           '',
           '  INC   A = A + 1        ADD   A = A + B',
           '  DEC   A = A - 1        MUL   A = A * B',
-          '  SWP   A ile B degisir  OUT   A yi banda yaz',
-          '  CLR   A = 0            JNZ   A sifir degilse basa don',
+          '  SWP   A ile B değişir    OUT   A\'yı şeride yazar',
+          '  CLR   A = 0            JNZ   A sıfır değilse başa döner',
           '',
-          '  Hicbiri operand tasimaz. Tasisaydi arama uzayi 8^n olmaktan cikardi',
-          '  ve Levin agirliklandirmasi anlamsizlasirdi.',
+          '  Hiçbiri yanında sayı taşımaz. Taşısaydı denenecek program sayısı 8^n olmaktan',
+          '  çıkar, Levin aramasının bir anlamı kalmazdı.',
           '',
-          '  Ornekler (ciktilar bu satirlar basilirken CALISTIRILDI):',
+          '  Örnekler (çıktıları sen bu satırları açınca HESAPLANDI):',
           demo('INC OUT JNZ'),
           demo('INC INC OUT JNZ'),
           demo('INC SWP ADD OUT INC JNZ'),
           '',
-          '  Ucuncusune dikkat: ilk uc terimi 1, 4, 9 — kareler gibi duruyor,',
-          '  sonra ayriliyor. En kisa programi aramanin zor olmasinin sebebi bu:',
-          '  kisa ve YANLIS bir kural, uzun ve dogru olandan once bulunur.',
+          '  Üçüncüsüne dikkat et. İlk üç sayısı 1, 4, 9, yani kareler gibi duruyor',
+          '  ama sonra ayrılıyor. En kısa programı aramak bu yüzden zor:',
+          '  kısa ama YANLIŞ bir kural, uzun ama doğru olandan önce bulunuyor.',
           '',
-          '  Calistir: okkam calistir INC OUT JNZ'
+          '  Çalıştır: okkam calistir INC OUT JNZ'
         ].join('\n');
       }
 
@@ -254,31 +254,31 @@
         const program = tokens.map((token) => OPS.indexOf(token));
         if (program.some((op) => op === -1)) {
           const bad = tokens.filter((token) => !OPS.includes(token));
-          return `okkam: bilinmeyen opcode: ${bad.join(', ')}. Dili gormek icin: okkam dil`;
+          return `okkam: böyle bir talimat yok: ${bad.join(', ')}. Hangileri var, görmek için: okkam dil`;
         }
         if (!program.length || program.length > 24) {
-          return 'okkam: program 1-24 talimat olmali.';
+          return 'okkam: program 1 ile 24 talimat arasında olmalı.';
         }
         const result = run(program, 4096, 10);
         return [
-          `] OKKAM calistir`,
+          `] OKKAM çalıştır`,
           `  program ${describe(program)}`,
           `  uzunluk ${program.length} talimat = ${Math.round(program.length * BITS_PER_OP)} bit`,
-          `  cikti   [${result.out.join(', ')}]${result.out.length ? '' : ' (bos)'}`,
-          `  adim    ${result.steps}${result.overflow ? ' (tasma ile durdu)' : ''}`
+          `  çıktı   [${result.out.join(', ')}]${result.out.length ? '' : ' (boş)'}`,
+          `  adım    ${result.steps}${result.overflow ? ' (sayı çok büyüdüğü için durdu)' : ''}`
         ].join('\n');
       }
 
       const target = parseSequence(query);
       if (target.length < 2) {
-        return 'okkam: en az iki sayi ver. Ornek: okkam 1 2 3 4';
+        return 'okkam: en az iki sayı yaz. Örnek: okkam 1 2 3 4';
       }
       if (target.length > 8) {
-        return 'okkam: en fazla sekiz terim aranabilir.';
+        return 'okkam: en fazla sekiz sayı yazabilirsin.';
       }
 
       const result = search(target, { maxPhase: 10 });
-      return ['] OKKAM — arama', ''].concat(renderResult(target, result)).join('\n');
+      return ['] OKKAM: arama', ''].concat(renderResult(target, result)).join('\n');
     };
 
     const navigation = () => deepFreeze(['okkam', 'okkam dil', 'cd /']);

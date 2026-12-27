@@ -33,8 +33,8 @@ test('sozluk "bu bize mi ozgu" sorusunu CEVAPLIYOR', () => {
   assert.match(g.whatis('cluster'), /graf teorisi/);
   assert.match(g.whatis('gate'), /CI\/CD/);
   // ...bize ozel adlar ise ACIKCA boyle isaretlenir.
-  assert.match(g.whatis('TORTU'), /bu siteye ozel ad/);
-  assert.match(g.whatis('FILIZ'), /bu siteye ozel ad/);
+  assert.match(g.whatis('TORTU'), /bu siteye özel bir ad/);
+  assert.match(g.whatis('FILIZ'), /bu siteye özel bir ad/);
 });
 
 test('bize ozel her adin INGILIZCE karsiligi yazili', () => {
@@ -48,8 +48,8 @@ test('bize ozel her adin INGILIZCE karsiligi yazili', () => {
 
 test('apropos tanimlarda arayabiliyor', () => {
   const g = loadGlossary();
-  assert.match(g.apropos('git'), /commit/);
-  assert.match(g.apropos('bilinmeyenkelimexyz'), /eslesen terim yok/);
+  assert.match(g.apropos('git'), /değişiklik/);
+  assert.match(g.apropos('bilinmeyenkelimexyz'), /geçen bir terim yok/);
 });
 
 test('whatis bilinmeyen terimde apropos a yonlendiriyor', () => {
@@ -59,7 +59,7 @@ test('whatis bilinmeyen terimde apropos a yonlendiriyor', () => {
 test('argumansiz whatis butun terimleri listeliyor', () => {
   const g = loadGlossary();
   const out = g.whatis('');
-  assert.match(out, /terim kayitli/);
+  assert.match(out, /terim var/);
   assert.ok(g.size() >= 20, 'anlamli sayida terim olmali');
 });
 
@@ -89,7 +89,7 @@ test('FILIZ ciktisi artik UYDURMA terim basmiyor', () => {
 });
 
 test('sergiler kendi INGILIZCE karsiligini basiyor', () => {
-  assert.match(filizSource, /yazilim dilinde: fuzzing/);
+  assert.match(filizSource, /yazılımcı diliyle: fuzzing/);
 });
 
 test('sozluk modulu saf: DOM, ag, zaman, rastgelelik yok', () => {

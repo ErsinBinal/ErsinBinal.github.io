@@ -5,7 +5,7 @@ test.describe('Ana sayfa UX sozlesmesi', () => {
     await page.goto('/');
   });
 
-  test('kapali terminal odak almaz; TEMIZ acilis uzun rehberi basmaz', async ({ page }) => {
+  test('kapalı terminal odak almaz; TEMIZ acilis uzun rehberi basmaz', async ({ page }) => {
     const shell = page.locator('#command-shell');
     await expect(shell).toHaveAttribute('aria-hidden', 'true');
     expect(await shell.evaluate((node) => node.inert)).toBe(true);
@@ -20,8 +20,8 @@ test.describe('Ana sayfa UX sozlesmesi', () => {
     // NOT: "BASLANGIC / TERMINAL READY" acilis animasyonunun degil, `basla`
     // REHBERININ basligiydi — rehber kosmayinca dogal olarak yok.
     await page.waitForTimeout(1200);
-    await expect(page.locator('#command-output')).toContainText('yardim: help');
-    await expect(page.locator('#command-output')).not.toContainText('hizli rota');
+    await expect(page.locator('#command-output')).toContainText('yardım: help');
+    await expect(page.locator('#command-output')).not.toContainText('Burası komut yazarak gezdiğin bir site.');
     await expect(page.locator('#command-output')).not.toContainText('] basla');
 
     await page.locator('#command-input').press('Escape');
@@ -55,11 +55,11 @@ test.describe('Ana sayfa UX sozlesmesi', () => {
     await page.locator('#command-launch').click();
     await page.locator('#command-input').fill('Bugün hangi varsayımı test etmeliyim?');
     await page.locator('#command-input').press('Enter');
-    await expect(page.locator('#command-output')).toContainText('Oracle kanalına göndereyim mi?');
+    await expect(page.locator('#command-output')).toContainText('Oracle\'a sorayım mı?');
     expect(oracleRequests).toBe(0);
     await page.locator('#command-input').fill('oracle no');
     await page.locator('#command-input').press('Enter');
-    await expect(page.locator('#command-output')).toContainText('bekleyen sorgu iptal edildi');
+    await expect(page.locator('#command-output')).toContainText('sorundan vazgeçildi');
   });
 
   test('gizli oda hesapla degil rituel sirasi ile acilir', async ({ page }) => {

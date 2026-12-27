@@ -51,7 +51,7 @@ test.describe('Yorum adasi', () => {
   // Omurgada hic yayin yoksa test edecek sayfa da yok.
   test.skip(!YOL, 'icerik.json bos: test edilecek kalici adres yok');
 
-  test('oturumsuz ziyaretci okur ama yazamaz', async ({ page }) => {
+  test('oturumsuz ziyaretçi okur ama yazamaz', async ({ page }) => {
     await rpcKarsila(page);
     await page.goto(YOL);
     await expect(page.locator('#yorumlarDurum')).toHaveText('1 yorum');
@@ -67,7 +67,7 @@ test.describe('Yorum adasi', () => {
   test('bos liste ilk sozu davet eder', async ({ page }) => {
     await rpcKarsila(page, { liste: [] });
     await page.goto(YOL);
-    await expect(page.locator('#yorumlarDurum')).toContainText('Ilk sozu sen soyle');
+    await expect(page.locator('#yorumlarDurum')).toContainText('İlk yorumu sen yaz');
   });
 
   test('oturumlu kisi form gorur ve sayac calisir', async ({ page }) => {
@@ -85,10 +85,10 @@ test.describe('Yorum adasi', () => {
     await page.goto(YOL);
     await page.locator('.yorum-alan').fill('cok hizli yaziyorum');
     await page.locator('.yorum-form button[type="submit"]').click();
-    await expect(page.locator('.yorum-uyari')).toContainText('birkac dakika bekle');
+    await expect(page.locator('.yorum-uyari')).toContainText('birkaç dakika bekle');
   });
 
-  test('yorum ziyaretci metnidir: HTML olarak yorumlanmaz', async ({ page }) => {
+  test('yorum ziyaretçi metnidir: HTML olarak yorumlanmaz', async ({ page }) => {
     await rpcKarsila(page, { liste: [{
       id: 'c9', body: '<img src=x onerror=alert(1)> kotu niyetli',
       created_at: '2026-09-10T09:00:00Z',

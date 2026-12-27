@@ -92,7 +92,7 @@
     function attach(roomCode, asHost, name) {
       var c = client();
       if (!c || typeof c.channel !== 'function') {
-        cb.onState({ status: 'error', message: 'Supabase Realtime kullanılamıyor.' });
+        cb.onState({ status: 'error', message: 'Online bağlantı şu an kullanılamıyor.' });
         return false;
       }
       code = String(roomCode).toUpperCase();
@@ -125,7 +125,7 @@
           channel.track({ name: selfName, slot: slot });
           cb.onState({ status: asHost ? 'waiting' : 'joined', code: code, slot: slot });
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          cb.onState({ status: 'error', message: ['Kanal bağlantısı kurulamadı ({0}).', status] });
+          cb.onState({ status: 'error', message: ['Odaya bağlanılamadı ({0}).', status] });
         }
       });
       return true;

@@ -69,25 +69,25 @@
       const elek = d.elek || {};
       const cozulen = list('cozulen');
       const acik = list('acik');
-      const red = list('red');
+      const red = list('elendi');
       const redOrani = elek.aday ? Math.round((elek.elenen / elek.aday) * 100) : 0;
 
       const lines = [
-        '] FILIZ — atolye',
-        '  (yazilim dilinde: fuzzing + filter + CI gate — whatis fuzz)',
+        '] FİLİZ: atölye',
+        '  (yazılımcı diliyle: fuzzing + filter + CI gate. ayrıntısı: whatis fuzz)',
         '',
-        '  TORTU gecmisi kazar. FILIZ yeni olani uretir.',
-        '  Uretilen her dizinin altinda onu GERCEKTEN ureten bir program var;',
-        '  o program her an tekrar kosulabilir. Dogrulanamayan sey uretilmez.',
+        '  TORTU sitenin geçmişini kazar, FİLİZ yeni bir şey üretir.',
+        '  Ürettiği her dizinin arkasında o diziyi GERÇEKTEN üreten bir program var.',
+        '  O programı istediğin an yeniden çalıştırabilirsin. Kontrol edilemeyen bir şey üretmez.',
         '',
-        '  GENERATOR  (uretec)',
-        `    tarandi   ${Number(uretim.tarandi || 0).toLocaleString('tr-TR')} program (uzunluk <= ${uretim.uzunluk || '?'})`,
-        `    bulundu   ${Number(uretim.dizi || 0).toLocaleString('tr-TR')} farkli dizi`,
+        '  GENERATOR  (üreten)',
+        `    denenen   ${Number(uretim.tarandi || 0).toLocaleString('tr-TR')} program (uzunluk <= ${uretim.uzunluk || '?'})`,
+        `    bulunan   ${Number(uretim.dizi || 0).toLocaleString('tr-TR')} farklı dizi`,
         '',
-        '  FILTER  (elek)',
+        '  FILTER  (eleyen)',
         `    aday      ${elek.aday || 0}`,
-        `    gecen     ${elek.gecen || 0}`,
-        `    elenen    ${elek.elenen || 0}  (%${redOrani} red)`,
+        `    geçen     ${elek.gecen || 0}`,
+        `    elenen    ${elek.elenen || 0}  (%${redOrani} elendi)`,
         ''
       ];
 
@@ -96,7 +96,7 @@
       // saymak "1624 elendi" deyip 40 gostermek olurdu.
       const sayim = (elek && elek.sayim) ? elek.sayim : null;
       if (sayim) {
-        lines.push('    filtreden neden gecemediler:');
+        lines.push('    neden elendiler:');
         Object.entries(sayim)
           .sort((a, b) => b[1] - a[1])
           .forEach(([why, n]) => lines.push(`      ${String(n).padStart(5)}  ${why}`));
@@ -107,71 +107,71 @@
       const raf = d.raf || { cozulen: cozulen.length, acik: acik.length };
       lines.push(`  BUCKETS   solved ${raf.cozulen} · open ${raf.acik}`);
       if (elek.siniflandirilamayan) {
-        lines.push(`            ${elek.siniflandirilamayan} aday siniflandirilamadi — gece butcesi yetmedi.`);
-        lines.push('            Bu bir eksiklik degil, ILAN EDILEN bir sinir.');
+        lines.push(`            ${elek.siniflandirilamayan} adaya bakılamadı, gece ayrılan süre yetmedi.`);
+        lines.push('            Bu bir eksik değil, AÇIKÇA SÖYLENEN bir sınır.');
       }
       lines.push('');
 
       if (cozulen.length) {
-        lines.push('  SOLVED — OKKAM bunlari buluyor:');
+        lines.push('  SOLVED: OKKAM bunları buluyor');
         cozulen.slice(0, 5).forEach((p) => lines.push(
-          `    ${seq(p.target).padEnd(26)} ${String(p.program).padEnd(28)} %${p.gain} kazanc`
+          `    ${seq(p.target).padEnd(26)} ${String(p.program).padEnd(28)} %${p.gain} kazanç`
         ));
         lines.push('');
       }
 
       const today = dailyOpen();
       if (today) {
-        lines.push('  OPEN — site kendi cozemedigi soruyu soruyor:');
+        lines.push('  OPEN: site kendi çözemediği soruyu sana soruyor');
         lines.push('');
         lines.push(`    ${seq(today.target)}`);
-        lines.push(`    FILIZ bu diziyi ureten ${today.length} talimatlik bir program BILIYOR`);
-        lines.push('    — kendisi uretti. Ama OKKAM ziyaretci butcesiyle onu bulamiyor.');
-        lines.push(`    checksum ${today.seal}   (cevabin dogrulugu bununla olculur)`);
+        lines.push(`    FİLİZ bu diziyi üreten ${today.length} talimatlık bir program BİLİYOR,`);
+        lines.push('    çünkü kendisi üretti. Ama OKKAM sana ayrılan sürede onu bulamıyor.');
+        lines.push(`    checksum ${today.seal}   (cevabın doğru mu, buna bakılarak anlaşılır)`);
         lines.push('');
-        lines.push('    Denemek icin:  filiz coz INC OUT JNZ');
+        lines.push('    Denemek için:  filiz coz INC OUT JNZ');
       }
 
       lines.push('');
-      lines.push('  Butun acik meydan okumalar: filiz acik');
-      lines.push('  Nasil calisiyor:            filiz nasil');
+      lines.push('  Çözülmeyi bekleyenler: filiz acik');
+      lines.push('  Nasıl çalışıyor:       filiz nasil');
       return lines.join('\n');
     };
 
     const openList = () => {
       const acik = list('acik');
-      if (!acik.length) return 'filiz: acik meydan okuma yok.';
+      if (!acik.length) return 'filiz: şu an çözülmeyi bekleyen bulmaca yok.';
       const lines = [
-        '] FILIZ — open (acik meydan okumalar)',
-        '  FILIZ bu dizileri ureten programi biliyor. OKKAM bulamiyor.',
-        '  Makinenin siniri burada somut: uzunlugu yaziyor, cevabi degil.',
+        '] FİLİZ: çözülmeyi bekleyenler',
+        '  FİLİZ bu dizileri üreten programı biliyor, OKKAM bulamıyor.',
+        '  Programın kaç talimat olduğunu yazıyor, kendisini yazmıyor.',
         ''
       ];
       acik.slice(0, 16).forEach((p) => lines.push(
         `    ${seq(p.target).padEnd(30)} ${p.length} talimat / ${p.bits} bit   checksum ${p.seal}`
       ));
       lines.push('');
-      lines.push('  Cozmek icin: filiz coz <program>   (ornek: filiz coz INC OUT JNZ)');
+      lines.push('  Çözmek için: filiz coz <program>   (örnek: filiz coz INC OUT JNZ)');
       return lines.join('\n');
     };
 
     const how = () => [
-      '] FILIZ nasil calisiyor',
+      '] FİLİZ nasıl çalışıyor?',
       '',
-      '  UC ORGAN  (hepsi standart yazilim terimi — whatis ile bak)',
-      '    GENERATOR  butun kisa programlari tarar, ne urettiklerine bakar',
-      '    FILTER     mekanik olarak eler ve REDDEDEBILIR; redlerini yayinlar',
-      '    GATE       hicbir sey siteye kendiliginden girmez: git diff + onay',
+      '  ÜÇ PARÇASI VAR  (hepsinin anlamına whatis ile bakabilirsin)',
+      '    GENERATOR  bütün kısa programları dener, ne ürettiklerine bakar',
+      '    FILTER     adayları eler, HAYIR DİYEBİLİR ve neden elediğini de yazar',
+      '    GATE       hiçbir şey siteye kendiliğinden girmez: önce diff, sonra onay',
       '',
-      '  UC KURAL (Anayasa Madde 6)',
-      '    1. Dogrulayicisi olmayan sey uretilmez.',
-      '       Bulmaca uretilebilir — calistirip bakariz.',
-      '       Gecmis hakkinda hikaye uretilemez — calistiracak halimiz yok.',
-      '    2. Filter reddedebilmeli. Red orani sifira duserse gate bozulmustur.',
-      '    3. Generator kendi filtresini, anayasasini ya da yayin ritualini uretemez.',
+      '  ÜÇ KURALI VAR (Anayasa Madde 6)',
+      '    1. Doğruluğu kontrol edilemeyen bir şey üretilmez.',
+      '       Bulmaca üretilebilir, çünkü çalıştırıp bakabiliriz.',
+      '       Geçmişle ilgili bir hikâye üretilemez, çünkü onu çalıştıramayız.',
+      '    2. Filter hayır diyebilmeli. Hiçbir şeyi elemiyorsa gate bozulmuştur.',
+      '    3. Generator kendi filtresini, kurallarını ya da yayın adımlarını üretemez.',
       '',
-      '  Generator ile filter AYNI motoru kullanir (okkam.js): olculen zorluk,',
-      '  senin gordugun zorluktur.',
+      '  Generator da filter da AYNI motoru kullanıyor (okkam.js). Yani ölçülen zorluk,',
+      '  senin karşılaştığın zorluk.',
       '',
       '  Havuz: filiz · Kaynak: /assets/data/filiz.json'
     ].join('\n');
@@ -179,47 +179,47 @@
     // Ziyaretcinin cevabini DOGRULA. Cevap saklidir, dogrulugu degil.
     const verify = (raw, ops, runner) => {
       const tokens = String(raw || '').toUpperCase().split(/[\s,]+/).filter(Boolean);
-      if (!tokens.length) return 'filiz: bir program ver. Ornek: filiz coz INC OUT JNZ';
+      if (!tokens.length) return 'filiz: bir program yaz. Örnek: filiz coz INC OUT JNZ';
       const program = tokens.map((token) => ops.indexOf(token));
       const bad = tokens.filter((token) => !ops.includes(token));
-      if (bad.length) return `filiz: bilinmeyen opcode: ${bad.join(', ')}. Dili gormek icin: okkam dil`;
-      if (program.length > 24) return 'filiz: program en fazla 24 talimat.';
+      if (bad.length) return `filiz: böyle bir talimat yok: ${bad.join(', ')}. Hangileri var, görmek için: okkam dil`;
+      if (program.length > 24) return 'filiz: program en fazla 24 talimat olabilir.';
 
       const acik = list('acik');
-      if (!acik.length) return 'filiz: acik meydan okuma yok.';
+      if (!acik.length) return 'filiz: şu an çözülmeyi bekleyen bulmaca yok.';
 
       const out = Array.from(runner(program, 4096, 8).out);
       // Hangi acik hedefi tutturdu?
       const hit = acik.find((p) => p.target.every((value, i) => out[i] === value));
       if (!hit) {
         return [
-          '] FILIZ coz',
+          '] FİLİZ coz',
           `  program ${tokens.join(' ')}`,
-          `  cikti   [${out.join(', ')}]`,
+          `  çıktı   [${out.join(', ')}]`,
           '',
-          '  Bu cikti acik hedeflerin hicbirini tutturmuyor.',
-          '  Acik listeyi gor: filiz acik'
+          '  Bu çıktı, çözülmeyi bekleyen dizilerin hiçbirine uymuyor.',
+          '  Listeye bakmak için: filiz acik'
         ].join('\n');
       }
 
       const bits = Math.round(program.length * 3);
       const lines = [
-        '] FILIZ coz',
+        '] FİLİZ coz',
         `  hedef   ${seq(hit.target)}`,
         `  program ${tokens.join(' ')}`,
         `  uzunluk ${program.length} talimat = ${bits} bit`,
         ''
       ];
       if (sealOf(program) === hit.seal) {
-        lines.push('  DOGRULANDI — FILIZ in bildigi programin ta kendisi.');
-        lines.push('  OKKAM bunu arayarak bulamamisti. Sen buldun.');
+        lines.push('  DOĞRU! FİLİZ\'in bildiği programın ta kendisi.');
+        lines.push('  OKKAM bunu arayıp bulamamıştı, sen buldun.');
       } else if (program.length < hit.length) {
-        lines.push(`  MAKINE KAYBETTI — FILIZ ${hit.length} talimat biliyordu, sen ${program.length} buldun.`);
-        lines.push('  Bu bir jest degil: arama uzayi ustel, insan sezgisi degil.');
+        lines.push(`  MAKİNE KAYBETTİ! FİLİZ ${hit.length} talimatlık bir program biliyordu, sen ${program.length} buldun.`);
+        lines.push('  Bu hiç kolay değil, çünkü eklenen her talimat denenecek program sayısını katlıyor.');
       } else if (program.length === hit.length) {
-        lines.push('  ESIT UZUNLUKTA baska bir program buldun. Ikisi de gecerli.');
+        lines.push('  AYNI UZUNLUKTA başka bir program buldun. İkisi de doğru.');
       } else {
-        lines.push(`  Tutuyor ama daha uzun: FILIZ ${hit.length} talimatlik bir program biliyor.`);
+        lines.push(`  Doğru ama biraz uzun: FİLİZ ${hit.length} talimatlık bir program biliyor.`);
       }
       return lines.join('\n');
     };

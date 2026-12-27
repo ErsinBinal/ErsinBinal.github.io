@@ -39,28 +39,28 @@
       key: 'v1',
       name: 'Bugy Classic',
       tag: 'v1 / neon-sheep',
-      note: 'Taban katman. DOM tabanli neon kuzu; her zaman hazir.',
+      note: 'En eski Bugy. Neon bir kuzu, her zaman hazır.',
       api: () => window.Bugy
     },
     {
       key: 'v2',
       name: 'Bugy Arcade',
       tag: 'v2 / arcade-kit',
-      note: 'ConviviumArcadeKit sahnesi. Retro paletli mascot.',
+      note: 'Atari salonu havasında, eski oyunların renklerinde bir maskot.',
       api: () => window.BugyV2
     },
     {
       key: 'v3',
       name: 'Bugy Native',
       tag: 'v3 / canvas core',
-      note: 'Kenney atlas + canvas cekirdek. En gelismis efektler.',
+      note: 'Kenney çizimleriyle hazırlandı. En gelişmiş efektler bunda.',
       api: () => window.BugyV3
     },
     {
       key: 'v4',
-      name: 'Bugy Yaratiklar',
+      name: 'Bugy Yaratıkları',
       tag: 'v4 / retro creatures',
-      note: 'Bitik, Voltik, Glupi, Korcuk, Filizo, Buzcuk, Pufmis. Evrim geciren synthwave yaratiklar.',
+      note: 'Bitik, Voltik, Glupi, Korcuk, Filizo, Buzcuk, Pufmış. Büyüdükçe evrim geçiren retro yaratıklar.',
       api: () => window.BugyV4
     }
   ];
@@ -159,7 +159,7 @@
   function setEngine(key) {
     // Kilit: cozmeyen v4'u etkinlestiremez.
     if (engineLocked(key)) {
-      log(`motor kilitli: ${key} — offline node bulmacasini coz`);
+      log(`Bugy kilitli: ${key} — çevrimdışı sayfasındaki bulmacayı çöz`);
       sfx('ui.error');
       return;
     }
@@ -207,17 +207,17 @@
       const note = document.createElement('p');
       note.className = 'engine-note';
       note.textContent = locked
-        ? 'Gizli ödül — sinyali kaybedince açılan offline node bulmacasını çöz.'
+        ? 'Gizli ödül. İnternetin kesilince açılan sayfadaki bulmacayı çözünce geliyor.'
         : def.note;
 
       const status = document.createElement('span');
       status.className = 'engine-flag';
-      status.textContent = locked ? 'KİLİTLİ' : !loaded ? 'YUKLENMEDI' : isActive ? 'AKTIF' : 'BEKLEMEDE';
+      status.textContent = locked ? 'KİLİTLİ' : !loaded ? 'YÜKLENMEDİ' : isActive ? 'AÇIK' : 'BEKLİYOR';
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn' + (isActive ? '' : ' btn-primary');
-      btn.textContent = locked ? '🔒 Kilitli' : isActive ? 'Aktif' : 'Etkinlestir';
+      btn.textContent = locked ? '🔒 Kilitli' : isActive ? 'Açık' : 'Aç';
       btn.disabled = locked || !loaded || isActive;
       btn.addEventListener('click', () => setEngine(def.key));
 
@@ -256,19 +256,19 @@
     const dl = els.telemetryGrid;
     dl.innerHTML = '';
     if (!st) {
-      row(dl, 'Durum', 'motor okunamadi');
+      row(dl, 'Durum', 'Bugy\'nin durumu okunamadı');
       return;
     }
     flashRow(dl, 'Motor', key);
     flashRow(dl, 'Hal', st.state);
     flashRow(dl, 'Skin', st.skinLabel ? `${st.skin} (${st.skinLabel})` : st.skin);
-    flashRow(dl, 'Rastgele', st.randomEnabled ? 'acik' : 'kapali');
+    flashRow(dl, 'Rastgele', st.randomEnabled ? 'açık' : 'kapalı');
     flashRow(dl, 'Konum', `x:${st.x ?? '?'}  y:${st.y ?? '?'}`);
     if (st.mode) flashRow(dl, 'Mod', st.mode);
-    if (st.assetSource) flashRow(dl, 'Varlik', st.assetSource);
+    if (st.assetSource) flashRow(dl, 'Yaratık', st.assetSource);
     if (key === 'v4' && window.BugyCinema && window.BugyCinema.getState) {
       const cs = window.BugyCinema.getState();
-      flashRow(dl, 'Sinematik', cs.casting ? 'oynatiliyor' : cs.ready ? 'hazir' : `sarj %${Math.round(cs.charge * 100)}`);
+      flashRow(dl, 'Sinematik', cs.casting ? 'oynatılıyor' : cs.ready ? 'hazır' : `şarj %${Math.round(cs.charge * 100)}`);
     }
     updateStats();
   }
@@ -304,7 +304,7 @@
 
   function applySkin(skin) {
     const { key, api } = resolveActive();
-    if (!api || !api.setSkin) { log(`skin uygulanamadi: ${key} motoru hazir degil`); sfx('ui.error'); return; }
+    if (!api || !api.setSkin) { log(`görünüm değiştirilemedi: ${key} hazır değil`); sfx('ui.error'); return; }
     api.setSkin(skin);
     if (SKIN_KEYS[key]) writeLS(SKIN_KEYS[key], skin);
     sfx('ui.select');
@@ -346,11 +346,11 @@
 
   function runAction(action) {
     const { key, api } = resolveActive();
-    if (!api || !api.trigger) { log(`aksiyon basarisiz: ${key} hazir degil`); sfx('ui.error'); return; }
+    if (!api || !api.trigger) { log(`hareket yapılamadı: ${key} hazır değil`); sfx('ui.error'); return; }
     if (api.summon) api.summon();
     const ok = api.trigger(action);
     if (ok) { session.actions += 1; sfx('ui.confirm'); } else { sfx('ui.error'); }
-    log(`${key} aksiyon "${action}" -> ${ok ? 'ok' : 'reddedildi'}`);
+    log(`${key} hareket "${action}" -> ${ok ? 'ok' : 'olmadı'}`);
     pulseRadar();
     window.setTimeout(refresh, 700);
   }
@@ -360,7 +360,7 @@
     const deb = getDeb();
     const st = deb && deb.getState ? deb.getState() : null;
     const online = Boolean(st && st.active);
-    els.debStatus.textContent = !deb ? 'yuklenmedi' : online ? `cevrimici · ${st.state}` : 'cevrimdisi';
+    els.debStatus.textContent = !deb ? 'yüklenmedi' : online ? `çevrimiçi · ${st.state}` : 'çevrimdışı';
     els.debStatus.className = 'badge' + (online ? '' : ' badge-dim');
     els.debActivate.disabled = !deb || online;
     els.debDeactivate.disabled = !deb || !online;
@@ -381,7 +381,7 @@
         d.trigger(action);
         session.actions += 1;
         sfx('ui.transmit');
-        log(`deb aksiyon "${action}"`);
+        log(`deb hareketi "${action}"`);
         window.setTimeout(refresh, 700);
       });
       els.debActionGrid.appendChild(btn);
@@ -392,7 +392,7 @@
   function renderStorage() {
     const dl = els.storageGrid;
     dl.innerHTML = '';
-    row(dl, ENGINE_KEY, readLS(ENGINE_KEY) || 'v1 (varsayilan)');
+    row(dl, ENGINE_KEY, readLS(ENGINE_KEY) || 'v1 (başlangıçtaki)');
     row(dl, SKIN_KEYS.v2, readLS(SKIN_KEYS.v2));
     row(dl, SKIN_KEYS.v3, readLS(SKIN_KEYS.v3));
   }
@@ -522,8 +522,8 @@
   function setChaos(on) {
     window.clearInterval(chaosTimer);
     document.body.classList.toggle('chaos-on', on);
-    if (!on) { log('kaos modu kapandi'); return; }
-    log('kaos modu basladi');
+    if (!on) { log('kaos modu kapandı'); return; }
+    log('kaos modu başladı');
     sfx('system.unlock');
     chaosTimer = window.setInterval(() => {
       const { key, api } = resolveActive();
@@ -554,7 +554,7 @@
   function syncSoundToggle() {
     const engine = window.ConviviumSFX;
     const on = Boolean(engine && engine.enabled);
-    els.soundToggle.textContent = `Ses: ${on ? 'acik' : 'kapali'}`;
+    els.soundToggle.textContent = `Ses: ${on ? 'açık' : 'kapalı'}`;
     els.soundToggle.setAttribute('aria-pressed', String(on));
     els.soundToggle.classList.toggle('is-on', on);
   }
@@ -570,8 +570,8 @@
     renderStorage();
     const loaded = ENGINES.filter((e) => e.api()).map((e) => e.key);
     els.globalStatus.textContent = loaded.length
-      ? `Yuklu motorlar: ${loaded.join(', ')} · aktif: ${resolveActive().key}`
-      : 'Motor bulunamadi.';
+      ? `Yüklü Bugy'ler: ${loaded.join(', ')} · açık olan: ${resolveActive().key}`
+      : 'Hiç Bugy bulunamadı.';
   }
 
   // ---- Olay baglantilari ----
@@ -580,37 +580,37 @@
       const { key, api } = resolveActive();
       if (api && api.setRandom) {
         api.setRandom(els.randomToggle.checked);
-        log(`${key} rastgele -> ${els.randomToggle.checked ? 'acik' : 'kapali'}`);
+        log(`${key} rastgele -> ${els.randomToggle.checked ? 'açık' : 'kapalı'}`);
       }
       refresh();
     });
     els.summonBtn.addEventListener('click', () => {
       const { key, api } = resolveActive();
       if (api && api.summon) api.summon();
-      log(`${key} cagrildi`);
+      log(`${key} çağrıldı`);
       refresh();
     });
     els.nextBtn.addEventListener('click', () => {
       const { key, api } = resolveActive();
       if (api && api.next) api.next();
-      log(`${key} siradaki aksiyon`);
+      log(`${key} sıradaki hareketi yaptı`);
       window.setTimeout(refresh, 700);
     });
     els.resetEngineBtn.addEventListener('click', () => setEngine('v1'));
 
     els.debActivate.addEventListener('click', () => {
       const d = getDeb();
-      if (d && d.activate) { d.activate(); log('deb etkinlestirildi'); }
+      if (d && d.activate) { d.activate(); log('deb açıldı'); }
       window.setTimeout(refresh, 300);
     });
     els.debDeactivate.addEventListener('click', () => {
       const d = getDeb();
-      if (d && d.deactivate) { d.deactivate(); log('deb kapatildi'); }
+      if (d && d.deactivate) { d.deactivate(); log('deb kapatıldı'); }
       window.setTimeout(refresh, 300);
     });
     els.debDetail.addEventListener('click', () => {
       const d = getDeb();
-      if (d && d.toggleDetail) { d.toggleDetail(); log('deb detay panel'); }
+      if (d && d.toggleDetail) { d.toggleDetail(); log('deb ayrıntı paneli'); }
       window.setTimeout(refresh, 200);
     });
 
@@ -618,20 +618,20 @@
       const json = JSON.stringify(snapshot(), null, 2);
       try {
         await navigator.clipboard.writeText(json);
-        log('durum panoya kopyalandi');
+        log('durum panoya kopyalandı');
       } catch {
-        log('pano erisimi yok — konsola yazildi');
+        log('panoya kopyalanamadı — konsola yazıldı');
         // eslint-disable-next-line no-console
         console.log(json);
       }
     });
     els.resetPrefsBtn.addEventListener('click', () => {
-      if (!window.confirm('Bugy tercihleri (motor + skin) sifirlansin mi?')) return;
+      if (!window.confirm('Bugy seçimlerin (hangi Bugy ve görünümü) sıfırlansın mı?')) return;
       [ENGINE_KEY, SKIN_KEYS.v1, SKIN_KEYS.v2, SKIN_KEYS.v3].forEach((k) => {
         try { localStorage.removeItem(k); } catch { /* ignore */ }
       });
       setEngine('v1');
-      log('tercihler sifirlandi');
+      log('seçimler sıfırlandı');
     });
     els.clearLogBtn.addEventListener('click', () => { els.eventLog.innerHTML = ''; });
 
@@ -639,7 +639,7 @@
       const engine = window.ConviviumSFX;
       if (engine && engine.setEnabled) engine.setEnabled(!engine.enabled, true);
       syncSoundToggle();
-      log(`ses -> ${window.ConviviumSFX && window.ConviviumSFX.enabled ? 'acik' : 'kapali'}`);
+      log(`ses -> ${window.ConviviumSFX && window.ConviviumSFX.enabled ? 'açık' : 'kapalı'}`);
     });
     els.chaosToggle.addEventListener('change', () => setChaos(els.chaosToggle.checked));
     window.addEventListener('keydown', handleKey);
@@ -672,7 +672,7 @@
       window.Bugy && window.Bugy.summon && window.Bugy.summon();
       touched = true;
     }
-    if (touched) log('kilitli motor kapatildi (v1)');
+    if (touched) log('kilitli Bugy kapatıldı (v1)');
   }
 
   function boot() {

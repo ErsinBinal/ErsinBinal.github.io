@@ -59,22 +59,22 @@ test.describe('Chat guvertesi kesif ve sembol akisi', () => {
     await page.locator('#command-input').fill('chat');
     await page.locator('#command-input').press('Enter');
 
-    const deck = page.getByRole('dialog', { name: 'Convivium chat guvertesi' });
+    const deck = page.getByRole('dialog', { name: 'Convivium sohbeti' });
     await expect(deck).toBeVisible();
-    await expect(deck).toContainText('Ozel mesaj, kisi engelleme ve grup icin giris yap');
-    await expect(deck).toContainText('OZEL MESAJ · KISI ENGELLEME · GRUP SOHBETI');
+    await expect(deck).toContainText('Özel mesaj, engelleme ve gruplar için giriş yap');
+    await expect(deck).toContainText('ÖZEL MESAJ · ENGELLEME · GRUP SOHBETİ');
 
     await deck.getByRole('button', { name: 'SEMBOLLER' }).click();
-    const shelf = deck.getByRole('dialog', { name: 'Tuslu telefon sembol rafi' });
+    const shelf = deck.getByRole('dialog', { name: 'Sembol rafı' });
     await expect(shelf).toBeVisible();
     expect(await deck.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
-    await shelf.getByRole('button', { name: 'gulumseme: :)', exact: true }).click();
+    await shelf.getByRole('button', { name: 'gülümseme: :)', exact: true }).click();
     await expect(deck.locator('.deck-input-row .deck-input')).toHaveValue(':)');
 
     await page.keyboard.press('Escape');
     await expect(shelf).toBeHidden();
     await expect(deck).toBeVisible();
-    await deck.getByRole('button', { name: 'EXIT' }).click();
+    await deck.getByRole('button', { name: 'ÇIK', exact: true }).click();
     await expect(deck).toBeHidden();
   });
 
@@ -107,20 +107,20 @@ test.describe('Chat guvertesi kesif ve sembol akisi', () => {
     await page.locator('#command-launch').click();
     await page.locator('#command-input').fill('chat');
     await page.locator('#command-input').press('Enter');
-    const deck = page.getByRole('dialog', { name: 'Convivium chat guvertesi' });
-    await expect(deck).toContainText('OZEL MESAJ MERKEZI');
-    await deck.getByRole('button', { name: /OZEL · Ada/ }).click();
-    await expect(deck).toContainText('Bu konusma sunucuda saklanir ve yalniz taraflara aciktir.');
+    const deck = page.getByRole('dialog', { name: 'Convivium sohbeti' });
+    await expect(deck).toContainText('ÖZEL MESAJLAR');
+    await deck.getByRole('button', { name: /ÖZEL · Ada/ }).click();
+    await expect(deck).toContainText('Bu konuşma sunucuda saklanır, yalnızca ikinize açık.');
 
     page.once('dialog', async (dialog) => {
-      expect(dialog.message()).toContain('Arkadaslik ve birebir sohbet kanali kapanir');
+      expect(dialog.message()).toContain('Arkadaşlığınız biter, özel sohbetiniz kapanır');
       await dialog.accept();
     });
-    await deck.getByRole('button', { name: 'KISIYI ENGELLE' }).click();
+    await deck.getByRole('button', { name: 'KİŞİYİ ENGELLE' }).click();
 
     await expect.poll(() => page.evaluate(() => window.__blockedHandle)).toBe('ada');
-    await expect(deck).toContainText('GUVENLIK / ENGELLENENLER · 1');
-    await expect(deck.getByRole('button', { name: 'ENGELI KALDIR' })).toBeVisible();
+    await expect(deck).toContainText('ENGELLEDİKLERİM · 1');
+    await expect(deck.getByRole('button', { name: 'ENGELİ KALDIR' })).toBeVisible();
   });
 });
 

@@ -59,7 +59,7 @@ test('turetilmis metrikler: hp/ton, Nm/100kg, kg/hp', () => {
   assert.equal(Number(derived.nmPer100.toFixed(2)), 48.19);
   assert.equal(Number(derived.kgPerHp.toFixed(3)), 1.645);
   assert.equal(metrics.valueOf(mt09, 'weight'), 193);
-  assert.throws(() => metrics.valueOf(mt09, 'yakit'), /Bilinmeyen metrik/);
+  assert.throws(() => metrics.valueOf(mt09, 'yakit'), /Böyle bir ölçü yok/);
 });
 
 test('garaj olcegi kirpma sonrasi [0,1] araliginda kalir', () => {
@@ -85,7 +85,7 @@ test('sinif olcegi medyan oranidir: medyanin ustu 0.5 ustu verir', () => {
   assert.equal(Number(scale(doubled, 'power').toFixed(6)), 1);
 });
 
-test('Pareto siniri: agirligina gore domine edilmeyenler', () => {
+test('Pareto sınırı: agirligina gore domine edilmeyenler', () => {
   assert.deepEqual([...metrics.paretoFront(GARAGE)], [
     'yamaha-mt-09',
     'bmw-r-1300-gs',
@@ -107,8 +107,8 @@ test('bilanco deterministiktir ve sasi borcunu okur', () => {
   const first = metrics.verdict(mt09, fatboy, GARAGE);
   const second = metrics.verdict(mt09, fatboy, GARAGE);
   assert.equal(first, second);
-  assert.match(first, /MT-09 her beygire 1\.65 kg düşürüyor/);
-  assert.match(first, /Fat Boy 114 aynı işi 3\.37 kg ile yazıyor/);
-  assert.match(first, /Pareto sınırında/);
+  assert.match(first, /MT-09 her beygirle 1\.65 kg taşıyor/);
+  assert.match(first, /Fat Boy 114 ise 3\.37 kg\./);
+  assert.match(first, /ağırlığına göre önde/);
   assert.equal(metrics.verdict(null, fatboy, GARAGE), '');
 });

@@ -42,7 +42,7 @@
     spark: {
       label: 'Bitik', accent: '#00ff88', accent2: '#00f3ff', spark: '▚',
       abilities: { hatchling: 'Tarama', juvenile: 'Derleme', adult: 'Aşırı Yük' },
-      quips: ['Önbelleğimi temizledim ama seni unutmadım.', 'Bugün 99 sekme açtın, biri de bendim.', 'Ben bulutta değilim, hep buradayım.', 'Çekirdeğim ısındı, biraz övgü iyi gelir.'],
+      quips: ['Önbelleğimi temizledim ama seni unutmadım.', 'Bugün 99 sekme açtın, biri de bendim.', 'Ben bulutta falan değilim, hep buradayım.', 'Çok ısındım, biraz övsen iyi gelir.'],
       svg: `
         <g class="cr">
           <!-- Aperture/Portal tarzi temiz panel govde -->
@@ -72,7 +72,7 @@
     volt: {
       label: 'Voltik', accent: '#ffd23f', accent2: '#ff4fd8', spark: '⚡',
       abilities: { hatchling: 'Kıvılcım', juvenile: 'Şok', adult: 'Yıldırım' },
-      quips: ['Priz nerede? Şaka, sana bakınca şarj oluyorum.', 'Statikten saçların diken diken, kusura bakma.', 'Bugün enerjim 220 volt, sen?', 'Koşalım! Yoksa fazla mesai mi var?'],
+      quips: ['Priz nerede? Şaka, sana bakınca şarj oluyorum.', 'Saçların diken diken oldu, kusura bakma, statik.', 'Bugün 220 voltum, ya sen?', 'Hadi koşalım! Yoksa mesaiye mi kaldın?'],
       svg: `
         <g class="cr">
           <!-- Cyberpunk neon sasi + kablo kuyruk + tesla anten -->
@@ -100,7 +100,7 @@
     aqua: {
       label: 'Glupi', accent: '#38e1ff', accent2: '#3a6bff', spark: '◌',
       abilities: { hatchling: 'Damla', juvenile: 'Kabarcık', adult: 'Dalga' },
-      quips: ['Stresliysen akışına bırak, ben öyle yapıyorum.', 'Bugün biraz sulu espri yapsam?', 'Hidrasyon önemli; sen su içtin mi?', 'İçim su gibi, kafam berrak. Seninki?'],
+      quips: ['Canın sıkkınsa akışına bırak, ben öyle yapıyorum.', 'Bugün biraz sulu bir espri yapsam?', 'Su içmek önemli, sen içtin mi?', 'İçim su, kafam berrak. Seninki?'],
       svg: `
         <g class="cr">
           <!-- Sogutucu/sivi muhafaza dronu: govde + sivi pencere + LED optik -->
@@ -129,7 +129,7 @@
     ember: {
       label: 'Korcuk', accent: '#ff7a2f', accent2: '#ffd23f', spark: '✸',
       abilities: { hatchling: 'Kor', juvenile: 'Alev', adult: 'Yangın' },
-      quips: ['İçimde bir ateş var, umarım deadline değildir.', 'Üşüdüysen sarıl; faturası bedava.', 'Bugün biraz kıvılcımlıyım, dikkat.', 'Soğuk kahve içme, bana ver ısıtayım.'],
+      quips: ['İçimde bir ateş var, umarım teslim tarihi değildir.', 'Üşüdüysen sarıl, doğalgaz faturası yazmaz.', 'Bugün biraz kıvılcım saçıyorum, dikkat et.', 'Kahven soğuduysa ver, ısıtayım.'],
       svg: `
         <g class="cr">
           <!-- Half-Life tarzi reaktor bot: tehlike seridi + kor cekirdek vent -->
@@ -158,7 +158,7 @@
     leaf: {
       label: 'Filizo', accent: '#5dff8f', accent2: '#2fd0a0', spark: '✿',
       abilities: { hatchling: 'Tomurcuk', juvenile: 'Sürgün', adult: 'Çiçek' },
-      quips: ['Acele etme, ben bile yavaş büyüyorum.', 'Bugün fotosentez yaptım, ya sen?', 'Beni sulamayı unutma, sevgi de su sayılır.', 'Köklerim derin, dostluğumuz da öyle.'],
+      quips: ['Acele etme, ben de yavaş büyüyorum.', 'Bugün fotosentez yaptım, sen ne yaptın?', 'Beni sulamayı unutma, sevgi de su sayılır.', 'Köklerim derin, dostluğumuz da öyle.'],
       svg: `
         <g class="cr">
           <!-- Hidroponik terraryum dronu: cam kubbe filiz + panel + visor -->
@@ -191,7 +191,7 @@
     frost: {
       label: 'Buzcuk', accent: '#8fe9ff', accent2: '#c9b8ff', spark: '❄',
       abilities: { hatchling: 'Buz', juvenile: 'Kırağı', adult: 'Tipi' },
-      quips: ['Soğukkanlı kal, benden öğren.', 'Buz gibiyim ama kalbim sıcak, klişe oldu.', 'Mola? Ben buzlu olanı tercih ederim.', 'Sessizlik güzeldir, ama seninle gürültü de iyi.'],
+      quips: ['Soğukkanlı ol, benden öğren.', 'Buz gibiyim ama kalbim sıcak. Klişe oldu, biliyorum.', 'Mola mı? Benimki buzlu olsun.', 'Sessizlik güzel ama seninle gürültü de güzel.'],
       svg: `
         <g class="cr">
           <!-- Kriyo unitesi: kristal sasi + sogutma finleri + LED optik -->
@@ -219,7 +219,7 @@
     luna: {
       label: 'Pufmis', accent: '#b98bff', accent2: '#ff8bd6', spark: '✦',
       abilities: { hatchling: 'Toz', juvenile: 'Pırıltı', adult: 'Ay Tozu' },
-      quips: ['Gece kuşusun, ben de. İyi ekip olduk.', 'Ay ışığında daha komiğim, denesene.', 'Rüyanda beni gördün mü? Ben seni gördüm.', 'Kanatlarım var ama yine de yanında kalıyorum.'],
+      quips: ['Gece kuşusun, ben de öyle. İyi bir ekip olduk.', 'Ay ışığında daha komik oluyorum, denesene.', 'Rüyanda beni gördün mü? Ben seni gördüm.', 'Kanatlarım var ama yine de yanından ayrılmıyorum.'],
       svg: `
         <g class="cr">
           <!-- Kesif holo-dronu: neon hologram kanatlar + anten + buyuk optik -->
@@ -331,7 +331,7 @@
       char.dataset.skin = state.skin;
       char.dataset.stage = state.stage;
       char.dataset.feral = state.feral ? '1' : '0';
-      char.setAttribute('aria-label', `${def().label} yaratığına yeni bir hareket yaptır`);
+      char.setAttribute('aria-label', `${def().label} dokununca başka bir hareket yapar`);
       char.style.setProperty('--v4-accent', def().accent);
       char.style.setProperty('--v4-accent2', def().accent2);
       char.style.setProperty('--v4-grow', GROW[state.stage] || 1);
@@ -610,7 +610,7 @@
       version: '4.1.0',
       actions: [...actions],
       assistants: [...skins],
-      assetSource: 'Convivium SVG — retro yaratiklar (synthwave/CRT)',
+      assetSource: 'Convivium SVG — retro yaratıklar (synthwave/CRT)',
       activate() {
         state.active = true;
         writeLS(engineKey, 'v4');

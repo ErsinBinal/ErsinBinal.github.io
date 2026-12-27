@@ -30,11 +30,11 @@ function normalizeCommand(value) {
 }
 
 const definitions = [
-  { command: 'help', description: 'kisa yon pusulasi', aliases: ['?', 'yardim'] },
+  { command: 'help', description: 'kisa yon yardımı', aliases: ['?', 'yardim'] },
   { command: 'home', description: 'ana sayfa baslangici', aliases: ['origin'] },
   { command: 'history', description: 'komut gecmisi', aliases: ['gecmis'] },
   { command: 'how to play', description: 'oyun ozeti', aliases: ['nasil oynanir'] },
-  { command: 'look', description: 'bulundugun yeri oku', aliases: ['bak'] },
+  { command: 'look', description: 'nerede olduğunu gör', aliases: ['bak'] },
   { command: 'map', description: 'sinyal haritasi', aliases: ['harita'] },
   { command: 'examine', description: 'bir nesneyi incele', aliases: ['incele'] },
   { command: 'cat', description: 'dosya oku', aliases: ['type'] },
@@ -42,7 +42,7 @@ const definitions = [
   { command: 'run logic', description: 'Logic oyununu ac', aliases: ['logic'] },
   { command: 'run signal', description: 'Signal oyununu ac', aliases: ['signal game'] },
   { command: 'card', description: 'gunun karti', aliases: ['kart'] },
-  { command: 'man', description: 'komut kilavuzu', aliases: ['kilavuz'] }
+  { command: 'man', description: 'komut kılavuzu', aliases: ['kilavuz'] }
 ];
 
 function loadFactory() {
@@ -80,19 +80,19 @@ test('Sinyal Pusulasi renders a compact contextual main help', () => {
   const { navigator } = createFixture();
 
   assert.equal(navigator.help(), [
-    '] SINYAL PUSULASI',
+    '] YARDIM',
     '',
-    '  KESFET   look · cd · kaz',
+    '  KEŞFET   look · cd · kaz',
     '  OKU      open dossier · notes',
     '  OYNA     game guide · run logic',
-    '  RITUEL   open oracle · daily · card',
-    '  BAGLAN   who · chat · wall',
-    '  SISTEM   pwd · ls · neden',
-    '  BURADAYIM /CONVIVIUM/RUINS',
-    '  SIRADAKI examine buluntu',
-    '  DERINLES help kesfet · TAM LISTE help all',
-    '  BILMEDIGIN KELIME whatis <terim> · apropos <kelime>',
-    '  CANLI GORSEL kaz · tabaka · damar · okkam · step · iz',
+    '  GÜNLÜK   open oracle · daily · card',
+    '  BAĞLAN   who · chat · wall',
+    '  SİSTEM   pwd · ls · neden',
+    '  BURADASIN /CONVIVIUM/RUINS',
+    '  SIRADA examine buluntu',
+    '  DAHASI help kesfet · HEPSİ help all',
+    '  BİLMEDİĞİN KELİME whatis <terim> · apropos <kelime>',
+    '  EKRANDA ÇİZEN kaz · tabaka · damar · okkam · step · iz',
     ']'
   ].join('\n'));
 });
@@ -101,20 +101,20 @@ test('Pusula intent help stays short and rejects unknown frequencies clearly', (
   const { navigator } = createFixture();
 
   assert.equal(navigator.help('oyna'), [
-    '] PUSULA / OYNA',
+    '] YARDIM / OYNA',
     '',
-    '  Oyun ve oynanabilir deneyimleri baslat.',
-    '  game guide      kisa oyun secicisi',
-    '  run logic       dusunme bulmacasi',
-    '  run ash         hareket ve refleks',
-    '  pipe · outrun   terminal ici oyunlar',
+    '  Oyunlar.',
+    '  game guide      hangi oyunu açsan',
+    '  run logic       kafa yoran bir bulmaca',
+    '  run ash         hızlı parmak isteyen bir oyun',
+    '  pipe · outrun   terminalde oynanan oyunlar',
     '',
-    '  GERI help',
+    '  GERİ help',
     ']'
   ].join('\n'));
   assert.equal(
     navigator.help('bilinmeyen'),
-    'help: "bilinmeyen" frekansi yok. sec: kesfet, oku, oyna, rituel, baglan, sistem, all'
+    'help: "bilinmeyen" diye bir başlık yok. şunlardan birini yaz: kesfet, oku, oyna, rituel, baglan, sistem, all'
   );
 });
 
@@ -122,11 +122,11 @@ test('Full command index is generated from canonical live definitions', () => {
   const { navigator } = createFixture();
   const index = navigator.helpAll();
 
-  assert.match(index, /^] TAM KOMUT INDEKSI\n/);
-  assert.match(index, /13 KANONIK · 27 ETIKET/);
+  assert.match(index, /^] BÜTÜN KOMUTLAR\n/);
+  assert.match(index, /13 KOMUT · 27 YAZILIŞ/);
   definitions.forEach(({ command }) => assert.match(index, new RegExp(`(^| · |  )${command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($| · |\n)`)));
   assert.doesNotMatch(index, /yardim|origin|rezonans/);
-  assert.match(index, /AYRINTI man <komut> · PUSULA help/);
+  assert.match(index, /BİR KOMUTU ÖĞREN man <komut> · YARDIM help/);
 });
 
 test('Canonical completion ranks help first and collapses aliases into their owner', () => {

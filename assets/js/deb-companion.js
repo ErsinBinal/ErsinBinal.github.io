@@ -43,7 +43,7 @@
     coreButton.className = 'nova-core-button';
     coreButton.type = 'button';
     coreButton.hidden = true;
-    coreButton.setAttribute('aria-label', 'DEB protokolunu tetikle');
+    coreButton.setAttribute('aria-label', 'DEB\'i çağır');
     coreButton.innerHTML = '<span>DEB</span>';
 
     const chip = document.createElement('div');

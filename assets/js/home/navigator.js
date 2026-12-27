@@ -12,19 +12,19 @@
   const navigationIntentRegistry = deepFreeze([
     {
       id: 'kesfet',
-      label: 'KESFET',
+      label: 'KEŞFET',
       aliases: ['kesif', 'explore'],
       brief: 'look · cd · kaz',
-      description: 'Terminal odalarini, gorunur izleri ve sitenin kendi gecmisini kesfet.',
+      description: 'Odaları gez, bulduklarına bak, sitenin geçmişini kaz.',
       commands: [
-        ['look', 'bulundugun yeri oku'],
-        ['cd <oda>', 'terminal odasina gec'],
-        ['examine <nesne>', 'gorunur bir izi incele'],
-        ['kaz', 'deponun gercek gecmisinden bir tabaka kaz'],
-        ['tabaka', 'deponun eralarini gor'],
-        ['damar', 'birlikte degisen dosya kumeleri'],
-        ['iz', 'bulundugun ciktinin paylasilabilir adresi'],
-        ['map', 'genel sinyal haritasina bak']
+        ['look', 'nerede olduğunu gör'],
+        ['cd <oda>', 'başka bir odaya geç'],
+        ['examine <nesne>', 'bir şeye yakından bak'],
+        ['kaz', 'sitenin geçmişinden bir değişikliği çıkar'],
+        ['tabaka', 'sitenin dönemlerini gör'],
+        ['damar', 'hep birlikte değişen dosyalar'],
+        ['iz', 'bu sonucu paylaşacağın bağlantı'],
+        ['map', 'haritaya bak']
       ]
     },
     {
@@ -32,15 +32,15 @@
       label: 'OKU',
       aliases: ['read'],
       brief: 'open dossier · notes',
-      description: 'Makalelere, notlara ve yayin izlerine ulas.',
+      description: 'Yazılar, notlar ve siteye yeni eklenenler.',
       commands: [
-        ['open dossier', 'makale ve uzun notlar'],
-        ['notes', 'kisa saha notlari'],
-        ['archive', 'arsiv katmani'],
-        ['ara <sorgu>', 'arsivi cevrimdisi tara, skoru gor'],
-        ['okkam', 'en kisa program duellosu'],
-        ['filiz', 'atolye: sitenin kendi urettikleri'],
-        ['changelog', 'son degisiklik sinyalleri']
+        ['open dossier', 'yazılar ve uzun notlar'],
+        ['notes', 'kısa notlar'],
+        ['archive', 'arşiv odası'],
+        ['ara <sorgu>', 'yazılarda ara'],
+        ['okkam', 'en kısa programı bulma yarışı'],
+        ['filiz', 'sitenin kendi ürettiği bulmacalar'],
+        ['changelog', 'siteye son eklenenler']
       ]
     },
     {
@@ -48,53 +48,53 @@
       label: 'OYNA',
       aliases: ['oyun', 'play'],
       brief: 'game guide · run logic',
-      description: 'Oyun ve oynanabilir deneyimleri baslat.',
+      description: 'Oyunlar.',
       commands: [
-        ['game guide', 'kisa oyun secicisi'],
-        ['run logic', 'dusunme bulmacasi'],
-        ['run ash', 'hareket ve refleks'],
-        ['pipe · outrun', 'terminal ici oyunlar']
+        ['game guide', 'hangi oyunu açsan'],
+        ['run logic', 'kafa yoran bir bulmaca'],
+        ['run ash', 'hızlı parmak isteyen bir oyun'],
+        ['pipe · outrun', 'terminalde oynanan oyunlar']
       ]
     },
     {
       id: 'rituel',
-      label: 'RITUEL',
+      label: 'GÜNLÜK',
       aliases: ['ritual'],
       brief: 'open oracle · daily · card',
-      description: 'Gunluk sinyal, Oracle ve kisisel ritleri ac.',
+      description: 'Oracle, günün sözü ve günün kartı.',
       commands: [
-        ['open oracle', 'karar ve isaret deneyimi'],
-        ['daily', 'gunun ortak sinyali'],
-        ['card · collect', 'gunun karti ve koleksiyon'],
-        ['shop', 'signal shard kozmetikleri']
+        ['open oracle', 'aklındaki soruyu sor'],
+        ['daily', 'bugün herkese gelen söz'],
+        ['card · collect', 'günün kartı ve koleksiyonun'],
+        ['shop', 'shard\'larınla alabileceklerin']
       ]
     },
     {
       id: 'baglan',
-      label: 'BAGLAN',
+      label: 'BAĞLAN',
       aliases: ['sosyal', 'connect'],
       brief: 'who · chat · wall',
-      description: 'Diger gezginlerin canli ve gecikmeli izlerini hisset.',
+      description: 'Sitedeki diğer insanlarla konuş, onlara iz bırak.',
       commands: [
-        ['who', 'yakindaki anonim sinyaller'],
-        ['chat', 'canli sohbet guvertesi'],
-        ['wall · mark', 'oda izlerini oku veya birak'],
-        ['bottle', 'sisedeki asenkron mesaj']
+        ['who', 'şu an kimler burada'],
+        ['chat', 'canlı sohbet'],
+        ['wall · mark', 'duvardaki izleri oku ya da iz bırak'],
+        ['bottle', 'şişeyle mesaj yolla']
       ]
     },
     {
       id: 'sistem',
-      label: 'SISTEM',
+      label: 'SİSTEM',
       aliases: ['system', 'shell'],
       brief: 'pwd · ls · neden',
-      description: 'Kabuk, dosya sistemi ve mekanizma kontrolleri.',
+      description: 'Dosyalar, kısayollar ve terminalin nasıl çalıştığı.',
       commands: [
-        ['pwd · ls · cat', 'konum ve dosya okuma'],
-        ['man <komut>', 'tek komut kilavuzu'],
-        ['neden <girdi>', 'oneri motorunun gerekcesini dokur'],
-        ['step <komut>', 'komutu calistirmaz, kararin nasil verildigini gosterir'],
-        ['keys', 'klavye kisayollari'],
-        ['shell', 'ileri kabuk ozeti']
+        ['pwd · ls · cat', 'neredesin, ne var, dosyayı oku'],
+        ['man <komut>', 'bir komutu öğren'],
+        ['neden <girdi>', 'bu komutu neden önerdiğini sor'],
+        ['step <komut>', 'komutu çalıştırmaz, nasıl karar verdiğini gösterir'],
+        ['keys', 'klavye kısayolları'],
+        ['shell', 'meraklısına terminal kılavuzu']
       ]
     }
   ]);
@@ -175,16 +175,16 @@
     const help = (topic = '') => {
       const key = normalized(topic);
       if (!key) {
-        const objective = String(getObjective() || 'look ile bulundugun yeri oku').trim();
+        const objective = String(getObjective() || 'nerede olduğunu görmek için look yaz').trim();
         return [
-          '] SINYAL PUSULASI',
+          '] YARDIM',
           '',
           ...navigationIntentRegistry.map((intent) => `  ${`${intent.label}        `.slice(0, 9)}${intent.brief}`),
-          `  BURADAYIM ${prodosPath()}`,
-          `  SIRADAKI ${objective}`,
-          '  DERINLES help kesfet · TAM LISTE help all',
-          '  BILMEDIGIN KELIME whatis <terim> · apropos <kelime>',
-          '  CANLI GORSEL kaz · tabaka · damar · okkam · step · iz',
+          `  BURADASIN ${prodosPath()}`,
+          `  SIRADA ${objective}`,
+          '  DAHASI help kesfet · HEPSİ help all',
+          '  BİLMEDİĞİN KELİME whatis <terim> · apropos <kelime>',
+          '  EKRANDA ÇİZEN kaz · tabaka · damar · okkam · step · iz',
           ']'
         ].join('\n');
       }
@@ -193,16 +193,16 @@
         entry.id === key || entry.aliases.some((alias) => normalized(alias) === key)
       );
       if (!intent) {
-        return `help: "${topic}" frekansi yok. sec: kesfet, oku, oyna, rituel, baglan, sistem, all`;
+        return `help: "${topic}" diye bir başlık yok. şunlardan birini yaz: kesfet, oku, oyna, rituel, baglan, sistem, all`;
       }
 
       return [
-        `] PUSULA / ${intent.label}`,
+        `] YARDIM / ${intent.label}`,
         '',
         `  ${intent.description}`,
         ...intent.commands.map(([command, description]) => `  ${`${command}                `.slice(0, 16)}${description}`),
         '',
-        '  GERI help',
+        '  GERİ help',
         ']'
       ].join('\n');
     };
@@ -231,12 +231,12 @@
       if (row.trim()) rows.push(row);
 
       return [
-        '] TAM KOMUT INDEKSI',
-        `  ${commands.length} KANONIK · ${labelCount} ETIKET`,
+        '] BÜTÜN KOMUTLAR',
+        `  ${commands.length} KOMUT · ${labelCount} YAZILIŞ`,
         '',
         ...rows,
         '',
-        '  AYRINTI man <komut> · PUSULA help',
+        '  BİR KOMUTU ÖĞREN man <komut> · YARDIM help',
         ']'
       ].join('\n');
     };
@@ -276,7 +276,7 @@
           const clean = String(path || '').replace(/^\//, '');
           const value = path === '/' ? 'cd /' : `cd ${clean}`;
           if (normalized(value).startsWith(query)) {
-            addCandidate(candidates, { value, description: 'terminal odasi', reason: 'tamamla', score: 1200 - index });
+            addCandidate(candidates, { value, description: 'başka bir oda', reason: 'tamamla', score: 1200 - index });
           }
         });
       }
@@ -287,7 +287,7 @@
         objects.forEach((name, index) => {
           const value = `examine ${name}`;
           if (normalized(value).startsWith(query)) {
-            addCandidate(candidates, { value, description: 'buradaki iz', reason: 'baglam', score: 1200 - index });
+            addCandidate(candidates, { value, description: 'buradaki bir iz', reason: 'baglam', score: 1200 - index });
           }
         });
       }
@@ -296,11 +296,11 @@
         navigationIntentRegistry.forEach((intent, index) => {
           const value = `help ${intent.id}`;
           if (normalized(value).startsWith(query)) {
-            addCandidate(candidates, { value, description: `${intent.label.toLowerCase()} pusulasi`, reason: 'tamamla', score: 1200 - index });
+            addCandidate(candidates, { value, description: `${intent.label.toLocaleLowerCase('tr-TR')} yardımı`, reason: 'tamamla', score: 1200 - index });
           }
         });
         if (normalized('help all').startsWith(query)) {
-          addCandidate(candidates, { value: 'help all', description: 'tam komut dokumu', reason: 'tamamla', score: 1100 });
+          addCandidate(candidates, { value: 'help all', description: 'bütün komutlar', reason: 'tamamla', score: 1100 });
         }
       }
 
@@ -308,7 +308,7 @@
         commandDefinitions().forEach((entry, index) => {
           const value = `man ${entry.command}`;
           if (normalized(value).startsWith(query)) {
-            addCandidate(candidates, { value, description: 'komut kilavuzu', reason: 'tamamla', score: 1200 - index });
+            addCandidate(candidates, { value, description: 'komut kılavuzu', reason: 'tamamla', score: 1200 - index });
           }
         });
       }
@@ -395,7 +395,7 @@
         if (command.startsWith(query)) {
           addCandidate(candidates, {
             value,
-            description: 'buradaki akisa uygun',
+            description: 'buraya uygun',
             reason: 'baglam',
             score: 1300 - index,
             why: Object.freeze([{ etken: 'bulundugun oda', deger: `sira ${index + 1}`, katki: 1300 - index }])

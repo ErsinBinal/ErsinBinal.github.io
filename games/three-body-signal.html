@@ -14,21 +14,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Üç Güneş Sinyali | Convivium</title>
-  <meta name="description" content="Üç cisim kaosu etrafında kurulan, terminal komutlarıyla oynanan kısa bilimkurgu mini oyun.">
+  <meta name="description" content="Üç güneşli bir sistemden gelen sinyali terminalden çözdüğün kısa bir bilimkurgu oyunu.">
   <meta name="author" content="Ersin Binal">
   <link rel="canonical" href="https://ersinbinal.github.io/games/three-body-signal.html">
   <meta name="robots" content="index, follow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self';">
   <meta property="og:site_name" content="Convivium">
   <meta property="og:title" content="Üç Güneş Sinyali | Convivium">
-  <meta property="og:description" content="Terminal tabanlı 15 dakikalık bilimkurgu mini oyun.">
+  <meta property="og:description" content="Üç güneşli bir sistemden gelen sinyali terminalden çözüyorsun. Yaklaşık 15 dakika.">
   <meta property="og:type" content="game">
   <meta property="og:url" content="https://ersinbinal.github.io/games/three-body-signal.html">
   <meta property="og:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Üç Güneş Sinyali | Convivium">
-  <meta name="twitter:description" content="Terminal tabanlı 15 dakikalık bilimkurgu mini oyun.">
+  <meta name="twitter:description" content="Üç güneşli bir sistemden gelen sinyali terminalden çözüyorsun. Yaklaşık 15 dakika.">
   <meta name="twitter:image" content="https://ersinbinal.github.io/assets/icons/og-image.png">
   <meta name="theme-color" content="#08f7fe">
   <link rel="manifest" href="/manifest.json">
@@ -662,55 +662,55 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#terminal-output">Terminale atla</a>
-  <noscript><p style="padding:24px;text-align:center">Bu oyun JavaScript gerektirir.</p></noscript>
+  <a class="skip-link" href="#terminal-output">Terminale geç</a>
+  <noscript><p style="padding:24px;text-align:center">Bu oyun için JavaScript gerekiyor.</p></noscript>
   <main class="shell" aria-label="Üç Güneş Sinyali oyunu">
     <header class="topbar">
       <div class="brand">
         <div class="mark" aria-hidden="true">3B</div>
         <div>
           <h1>Üç Güneş Sinyali<span aria-hidden="true">_</span></h1>
-          <p class="subline">Terminal mini op / 15 dk</p>
+          <p class="subline">Terminalde kısa bir görev / 15 dk</p>
         </div>
       </div>
-      <nav class="top-actions" aria-label="Oyun gezinme">
+      <nav class="top-actions" aria-label="Sayfalar">
         <a class="btn" href="/">Ana sayfa</a>
-        <button class="btn" id="new-run" type="button">Yeni operasyon</button>
-        <button class="btn" id="help-button" type="button">Yardim</button>
+        <button class="btn" id="new-run" type="button">Baştan başla</button>
+        <button class="btn" id="help-button" type="button">Yardım</button>
       </nav>
     </header>
 
-    <section class="panel map-panel" aria-label="Sinyal haritasi">
+    <section class="panel map-panel" aria-label="Sinyal haritası">
       <div class="panel-title"><span>Orbit sim</span><small id="orbit-state">chaotic drift</small></div>
       <div class="star-map">
-        <canvas id="orbit-canvas" aria-label="Uc yildizli sistem simülasyonu"></canvas>
+        <canvas id="orbit-canvas" aria-label="Üç güneşli sistemin hareketi"></canvas>
         <div class="map-readout">
           <div class="readout"><span>stability</span><strong id="stability-readout">0.18</strong></div>
           <div class="readout"><span>window</span><strong id="window-readout">unknown</strong></div>
           <div class="readout"><span>relay</span><strong id="relay-readout">locked</strong></div>
         </div>
       </div>
-      <div class="nodes" id="node-list" aria-label="Ag dugumleri"></div>
+      <div class="nodes" id="node-list" aria-label="Ağdaki duraklar"></div>
     </section>
 
-    <section class="panel terminal-panel" aria-label="Operasyon terminali">
+    <section class="panel terminal-panel" aria-label="Görev terminali">
       <div class="panel-title"><span>Convivium secure terminal</span><small id="session-readout">session: cold</small></div>
       <div class="terminal-output" id="terminal-output" tabindex="0" aria-live="polite"></div>
       <form class="input-row" id="command-form" autocomplete="off">
         <span class="prompt" aria-hidden="true">&gt;</span>
-        <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false" aria-label="Komut gir" placeholder="komut yaz">
-        <button class="btn" type="submit">Gonder</button>
+        <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false" aria-label="Komutunu yaz" placeholder="komutunu yaz">
+        <button class="btn" type="submit">Gönder</button>
       </form>
     </section>
 
-    <aside class="panel side-panel" aria-label="Gorev paneli">
+    <aside class="panel side-panel" aria-label="Görev">
       <div class="panel-title"><span>Mission board</span><small>spoiler-light</small></div>
       <section class="mission">
-        <h2 id="mission-title">Baglanti bekleniyor</h2>
-        <p id="mission-text">Terminalden scan komutunu calistir.</p>
+        <h2 id="mission-title">Bağlantı bekleniyor</h2>
+        <p id="mission-text">Terminale scan yaz.</p>
         <div class="ending" id="ending-box"></div>
       </section>
-      <section class="progress-wrap" aria-label="Operasyon ilerlemesi">
+      <section class="progress-wrap" aria-label="Nerede kaldın?">
         <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
         <div class="stats">
           <div class="stat"><span>stage</span><strong id="stage-readout">0/6</strong></div>
@@ -719,11 +719,11 @@
           <div class="stat"><span>score</span><strong id="score-readout">0</strong></div>
         </div>
       </section>
-      <section class="quick-commands" aria-label="Hizli komutlar">
+      <section class="quick-commands" aria-label="Hızlı komutlar">
         <div class="quick-grid" id="quick-grid"></div>
       </section>
-      <section class="files" aria-label="Okunan dosyalar">
-        <h3>Read buffer</h3>
+      <section class="files" aria-label="Okuduğun dosyalar">
+        <h3>Okuduklarım</h3>
         <div class="file-list" id="file-list"></div>
       </section>
     </aside>
@@ -748,96 +748,96 @@
     const nodes = {
       'gaia-lab': {
         label: 'GAIA-LAB',
-        meta: 'Dunya alici istasyonu',
+        meta: 'Dünya\'daki dinleme istasyonu',
         files: {
           'briefing.txt': [
             'briefing.txt',
-            'Uc gunesli uzak bir sistemden gelen dar bantli bir sinyal yakalandi.',
-            'Sinyal matematiksel, ama icinde sakli rota basliklari var.',
-            'Isin kotu tarafi: bizim cevap protokolumuz da koordinat sizdiriyor.',
-            'Ilk hedef: gozlem dugumune gec, kaotik pencereyi hesapla.'
+            'Üç güneşli, çok uzak bir sistemden zayıf bir sinyal geldi.',
+            'Matematikle yazılmış ama içinde gizlenmiş adresler var.',
+            'Kötü haber şu: bizim gönderdiğimiz cevaplar da yerimizi ele veriyor.',
+            'Önce gözlemevine (observatory) bağlan ve güneşlerin sakinleştiği aralığı bul.'
           ].join('\\n'),
           'ops.note': [
             'ops.note',
             'Komutlar: scan, connect <node>, ls, cat <file>, decrypt <file> <key>, run <program>, transmit <mode>.',
-            'Bu terminalde iyi karar, hizdan degerlidir.'
+            'Acele etme. Burada hızlı olmak değil, doğru karar vermek önemli.'
           ].join('\\n')
         }
       },
       observatory: {
         label: 'OBSERVATORY',
-        meta: 'Uc cisim izleme dizisi',
+        meta: 'Üç güneşi izleyen teleskoplar',
         lockedUntil: 2,
         files: {
           'orbit.log': [
             'orbit.log',
-            'Model notu: uc kutle birbirini kararlı bir takvim gibi degil, gecici pencereler gibi iter.',
-            'Son gozlemde sessiz pencere perihelion etiketiyle isaretlendi.',
-            'Sifreli dosya: cycle.lock. Anahtar: perihelion.'
+            'Üç güneş birbirini düzenli bir takvimle çekmiyor. Arada kısa süren sakin aralıklar oluyor.',
+            'Son gözlemde sakin aralık perihelion diye işaretlenmiş.',
+            'Şifreli dosya: cycle.lock. Anahtarı: perihelion.'
           ].join('\\n'),
           'cycle.lock': 'encrypted://unstable-calendar'
         }
       },
       listener: {
         label: 'LISTENER',
-        meta: 'Derin uzay cevap filtresi',
+        meta: 'Uzaydan gelen cevapları süzen istasyon',
         lockedUntil: 3,
         files: {
           'inbound.txt': [
             'inbound.txt',
-            'Mesaj parcasi: "Bizde mevsim yok, sadece hesaplanamayan ates var."',
-            'Filtre motoru frekans toplamiyla aciliyor: 3 gunes + 5 sessiz saat.',
+            'Mesajdan bir parça: "Bizde mevsim yok, ne zaman geleceği belli olmayan bir ateş var."',
+            'Süzgeç, iki sayının toplamıyla açılıyor: 3 güneş + 5 sessiz saat.',
             'Program: run filter <toplam>'
           ].join('\\n'),
           'reply.draft': [
             'reply.draft',
-            'Taslak cevap koordinat basliklarini acik birakiyor.',
-            'Guvenli rota bulunmadan cevap gonderme.'
+            'Hazırlanan cevapta yerimizi gösteren satırlar açıkta duruyor.',
+            'Güvenli bir yol bulmadan cevap gönderme.'
           ].join('\\n')
         }
       },
       archive: {
         label: 'ARCHIVE',
-        meta: 'Etik ve rota deposu',
+        meta: 'Eski kararların ve yolların saklandığı yer',
         lockedUntil: 4,
         files: {
           'ethics.txt': [
             'ethics.txt',
-            'Tam sessizlik merhamet olabilir; tam yayin kibir olabilir.',
-            'Ama matematiksel selam, koordinatsiz gonderilirse iki turu da oldurmez.',
-            'Rota motoru icin komut: route shadow'
+            'Hiç ses çıkarmamak merhamet olabilir, her şeyi söylemek kibir.',
+            'Ama yerimizi söylemeden gönderilen matematiksel bir selam iki türe de zarar vermez.',
+            'Yerimizi gizlemek için: route shadow'
           ].join('\\n'),
           'contact.memo': [
             'contact.memo',
-            'Bir uygarligin korkusu, baska bir uygarligin kaynak planina donusebilir.',
-            'Bu operasyonun amaci zafer degil: yerimizi saklayip anlamli bir selam birakmak.'
+            'Bir uygarlığın korkusu, başka bir uygarlığın kaynak planına dönüşebilir.',
+            'Burada amaç kazanmak değil. Yerimizi saklayıp anlamlı bir selam bırakmak.'
           ].join('\\n')
         }
       },
       beacon: {
         label: 'BEACON',
-        meta: 'Son yayin tamponu',
+        meta: 'Son mesajın gönderileceği yer',
         lockedUntil: 5,
         files: {
           'final.txt': [
             'final.txt',
-            'Uc secenek hazir:',
-            'transmit coordinates  -> hizli, parlak, felaket',
-            'transmit silence      -> koordinatsiz matematiksel selam',
-            'transmit purge        -> tum kanali yakar, iz de birakmaz'
+            'Üç seçenek var:',
+            'transmit coordinates  -> yerimizi de gönderir. Hızlı, parlak, felaket',
+            'transmit silence      -> yerimizi söylemeden matematiksel bir selam gönderir',
+            'transmit purge        -> bütün hattı yakar, geride iz bırakmaz'
           ].join('\\n')
         }
       }
     };
 
     const missions = [
-      { title: 'Soguk baslatma', text: 'Ag katmanini gormek icin scan komutunu calistir.', quick: ['scan', 'help'] },
-      { title: 'Brifingi oku', text: 'connect gaia-lab, sonra ls ve cat briefing.txt komutlariyla gorevi ac.', quick: ['connect gaia-lab', 'ls', 'cat briefing.txt'] },
-      { title: 'Kaotik pencere', text: 'Observatory dugumunde orbit.log dosyasini oku ve cycle.lock sifresini coz.', quick: ['connect observatory', 'cat orbit.log', 'decrypt cycle.lock perihelion'] },
-      { title: 'Filtreyi calistir', text: 'Listener dugumunde gelen mesaji oku; frekans toplamiyla filtreyi baslat.', quick: ['connect listener', 'cat inbound.txt', 'run filter 8'] },
-      { title: 'Rotayi perdele', text: 'Archive dosyalarindan etik rotayi bul ve yayin basliklarini karart.', quick: ['connect archive', 'cat ethics.txt', 'route shadow'] },
-      { title: 'Son karar', text: 'Beacon dugumune gec. Koordinatsiz selam icin dogru transmit komutunu sec.', quick: ['connect beacon', 'cat final.txt', 'transmit silence'] },
-      { title: 'Operasyon tamam', text: 'Sinyal koordinatsiz gonderildi. Uc gunesli korkuya cevap verildi, Dunya haritadan silindi.', quick: ['restart', 'scan'] }
+      { title: 'İlk adım', text: 'Ağda neler olduğunu görmek için scan yaz.', quick: ['scan', 'help'] },
+      { title: 'Görevi oku', text: 'Önce connect gaia-lab, sonra ls ve cat briefing.txt yaz.', quick: ['connect gaia-lab', 'ls', 'cat briefing.txt'] },
+      { title: 'Sakin aralık', text: 'Observatory\'de orbit.log dosyasını oku ve cycle.lock dosyasının şifresini çöz.', quick: ['connect observatory', 'cat orbit.log', 'decrypt cycle.lock perihelion'] },
+      { title: 'Süzgeci aç', text: 'Listener\'da gelen mesajı oku, iki sayıyı topla ve süzgeci başlat.', quick: ['connect listener', 'cat inbound.txt', 'run filter 8'] },
+      { title: 'Yerimizi gizle', text: 'Archive\'daki dosyaları oku ve yerimizi mesajdan çıkarmanın yolunu bul.', quick: ['connect archive', 'cat ethics.txt', 'route shadow'] },
+      { title: 'Son karar', text: 'Beacon\'a bağlan. Selamı yerimizi belli etmeden gönderecek transmit komutunu seç.', quick: ['connect beacon', 'cat final.txt', 'transmit silence'] },
+      { title: 'Görev tamam', text: 'Selam gönderildi, içinde yerimiz yok. Üç güneşin altında korkanlar cevabını aldı, Dünya da haritada görünmüyor.', quick: ['restart', 'scan'] }
     ];
 
     const state = {
@@ -888,16 +888,16 @@
     const readCurrentFile = (fileName) => {
       const node = activeNode();
       if (!node) {
-        write('node yok. Once connect <node> kullan.', 'warn');
+        write('henüz bir yere bağlı değilsin. Önce connect <node> yaz.', 'warn');
         return;
       }
       const file = node.files[fileName];
       if (!file) {
-        write(`${fileName} bulunamadi. ls ile dosyalari kontrol et.`, 'error');
+        write(`${fileName} diye bir dosya yok. ls yazıp dosyalara bak.`, 'error');
         return;
       }
       if (file.startsWith('encrypted://') && !state.decrypted.has(fileName)) {
-        write(`${fileName} sifreli. decrypt ${fileName} <key> kullan.`, 'warn');
+        write(`${fileName} şifreli. Açmak için: decrypt ${fileName} <key>`, 'warn');
         return;
       }
       write(file, 'story');
@@ -910,19 +910,19 @@
       help() {
         write([
           'komutlar:',
-          'scan                         ag dugumlerini gosterir',
-          'connect <node>               dugume baglanir',
-          'ls                           aktif dugum dosyalarini listeler',
-          'cat <file>                   dosya okur',
-          'decrypt <file> <key>         sifreli dosyayi acar',
-          'run filter <number>          cevap filtresini baslatir',
-          'route shadow                 koordinat basliklarini perdeler',
-          'transmit silence             final yayinini gonderir',
+          'scan                         ağda neler olduğunu gösterir',
+          'connect <node>               seçtiğin yere bağlanır',
+          'ls                           bulunduğun yerdeki dosyaları gösterir',
+          'cat <file>                   dosyayı okur',
+          'decrypt <file> <key>         şifreli dosyayı açar',
+          'run filter <number>          süzgeci başlatır',
+          'route shadow                 yerimizi mesajdan çıkarır',
+          'transmit silence             son mesajı gönderir',
           'hint, status, clear, restart'
         ].join('\\n'), 'system');
       },
       scan() {
-        write('scan: yerel ag + derin uzay relay indeksleniyor...', 'system');
+        write('scan: yakındaki ağa ve uzaydaki aktarıcılara bakılıyor...', 'system');
         Object.entries(nodes).forEach(([id, node]) => {
           const open = state.unlocked.has(id);
           write(`${open ? 'open ' : 'lock '} ${id.padEnd(12)} ${node.meta}`, open ? 'system' : 'warn');
@@ -932,11 +932,11 @@
       connect(args) {
         const target = normalize(args);
         if (!target || !nodes[target]) {
-          write('bilinmeyen dugum. scan ile liste al.', 'error');
+          write('böyle bir yer yok. scan yazıp listeye bak.', 'error');
           return;
         }
         if (!state.unlocked.has(target)) {
-          write(`${target} kilitli. Once mevcut gorevi tamamla.`, 'warn');
+          write(`${target} kilitli. Önce sıradaki görevi bitir.`, 'warn');
           return;
         }
         state.activeNode = target;
@@ -947,7 +947,7 @@
       ls() {
         const node = activeNode();
         if (!node) {
-          write('node yok. Once connect <node> kullan.', 'warn');
+          write('henüz bir yere bağlı değilsin. Önce connect <node> yaz.', 'warn');
           return;
         }
         write(Object.keys(node.files).map(file => `- ${file}`).join('\\n'), 'system');
@@ -958,18 +958,18 @@
       decrypt(args) {
         const [fileName, key] = normalize(args).split(' ');
         if (state.activeNode !== 'observatory' || fileName !== 'cycle.lock') {
-          write('decrypt hedefi gecersiz veya yanlis dugum.', 'error');
+          write('bu dosya burada açılmıyor. Dosya adına ve bağlı olduğun yere bak.', 'error');
           return;
         }
         if (key !== 'perihelion') {
-          write('anahtar reddedildi. orbit.log icinde isaretli etiketi ara.', 'error');
+          write('anahtar yanlış. orbit.log dosyasında işaretlenen kelimeyi ara.', 'error');
           return;
         }
         state.decrypted.add('cycle.lock');
         nodes.observatory.files['cycle.lock'] = [
           'cycle.lock',
-          'Sifre cozuldu: kararsiz takvim icinde 8 dakikalik sessiz pencere var.',
-          'Listener dugumu acildi. Cevap filtresi ancak dogru toplamla calisir.'
+          'Şifre çözüldü: düzensiz takvimin içinde 8 dakikalık sakin bir aralık var.',
+          'Listener açıldı. Süzgeç ancak doğru toplamla çalışıyor.'
         ].join('\\n');
         write(nodes.observatory.files['cycle.lock'], 'story');
         advanceTo(3);
@@ -977,45 +977,45 @@
       run(args) {
         const parts = normalize(args).split(' ');
         if (parts[0] !== 'filter') {
-          write('calistirilabilir program bulunamadi. Ornek: run filter 8', 'error');
+          write('böyle bir program yok. Örnek: run filter 8', 'error');
           return;
         }
         if (state.activeNode !== 'listener') {
-          write('filter yalniz listener dugumunde calisir.', 'warn');
+          write('filter yalnızca listener\'da çalışır.', 'warn');
           return;
         }
         if (parts[1] !== '8') {
-          write('filter reddedildi. inbound.txt frekans toplamlarini soyluyor.', 'error');
+          write('filter: sayı yanlış. Hangi sayıları toplayacağın inbound.txt dosyasında yazıyor.', 'error');
           return;
         }
         state.filterReady = true;
-        write('filter: koordinat kokleri ayrildi, metin kanali temizlendi.', 'system');
+        write('filter: yerimizi gösteren satırlar ayrıldı, mesaj temiz.', 'system');
         advanceTo(4);
       },
       route(args) {
         if (normalize(args) !== 'shadow') {
-          write('rota modu taninmadi. Archive icindeki etik notu oku.', 'error');
+          write('böyle bir yol yok. Archive\'daki notu oku.', 'error');
           return;
         }
         if (state.activeNode !== 'archive') {
-          write('route motoru archive dugumunden imzalanmali.', 'warn');
+          write('route yalnızca archive\'da çalışır.', 'warn');
           return;
         }
         state.routeShielded = true;
-        write('route: shadow aktif. Dunya koordinatlari yayin basligindan dusuruldu.', 'system');
+        write('route: shadow açık. Dünya\'nın yeri mesajdan çıkarıldı.', 'system');
         advanceTo(5);
       },
       transmit(args) {
         const mode = normalize(args);
         if (state.activeNode !== 'beacon') {
-          write('transmit yalniz beacon dugumunde yapilabilir.', 'warn');
+          write('transmit yalnızca beacon\'da çalışır.', 'warn');
           return;
         }
         state.ended = true;
         if (mode === 'silence' && state.routeShielded && state.filterReady) {
           write('transmit: silence', 'command');
-          write('Matematiksel selam gonderildi. Koordinat yok. Tehdit yok. Sadece: "Buradayiz, ama harita degiliz."', 'story');
-          endingBox.textContent = 'En iyi son: Dunya yerini sakladi; uc gunesli uygarliga savas degil, temkinli bir anlam birakti.';
+          write('Matematiksel selam gönderildi. İçinde adres yok, tehdit yok. Yalnızca şu yazıyor: "Buradayız ama yerimizi söylemiyoruz."', 'story');
+          endingBox.textContent = 'En iyi son: Dünya yerini sakladı. Üç güneşli uygarlığa savaş değil, dikkatle seçilmiş bir selam gönderdi.';
           endingBox.classList.add('is-visible');
           advanceTo(6);
           award(500);
@@ -1023,14 +1023,14 @@
         }
         if (mode === 'coordinates') {
           write('transmit: coordinates', 'error');
-          write('Beacon parladi. Harita da parladi. Birilerinin uzun yolculugu simdi bizim ev adresimize dogru.', 'error');
-          endingBox.textContent = 'Kotu son: Hizin bedeli koordinat oldu.';
+          write('Beacon parladı, haritadaki yerimiz de parladı. Şimdi birileri uzun bir yolculuğa çıktı, buraya geliyor.', 'error');
+          endingBox.textContent = 'Kötü son: Acele ettin, yerimiz ortaya çıktı.';
         } else if (mode === 'purge') {
           write('transmit: purge', 'warn');
-          write('Kanal yandi. Dunya saklandi, ama karsidaki korkuya yalnizca karanlik dondu.', 'warn');
-          endingBox.textContent = 'Sessiz son: Guvenli, ama meraksiz.';
+          write('Hat yandı. Dünya saklandı ama karşıda korkanlara karanlıktan başka cevap gitmedi.', 'warn');
+          endingBox.textContent = 'Sessiz son: Güvendeyiz ama kimin yazdığını hiç öğrenemeyeceğiz.';
         } else {
-          write('final modu gecersiz. final.txt seceneklerini oku.', 'error');
+          write('böyle bir seçenek yok. final.txt dosyasındaki seçenekleri oku.', 'error');
           state.ended = false;
           return;
         }
@@ -1061,7 +1061,7 @@
       const [name, ...rest] = input.split(' ');
       const handler = commands[name];
       if (!handler) {
-        write('komut taninmadi. help yaz.', 'error');
+        write('böyle bir komut yok. help yaz.', 'error');
         return;
       }
       handler(rest.join(' '));
@@ -1110,7 +1110,7 @@
       if (state.readFiles.size === 0) {
         const item = document.createElement('div');
         item.className = 'file';
-        item.textContent = 'buffer bos';
+        item.textContent = 'henüz bir şey okumadın';
         fileList.appendChild(item);
       } else {
         [...state.readFiles].forEach(file => {
@@ -1208,7 +1208,7 @@
     requestAnimationFrame(drawOrbit);
 
     write('boot: Convivium secure relay v3.0', 'system');
-    write('operator: Dunya cevap protokolu koordinat sizdiriyor. Ilk komut: scan', 'story');
+    write('operatör: Dünya\'dan giden cevaplar yerimizi ele veriyor. İlk komutun: scan', 'story');
     render();
     setInterval(render, 1000);
   </script>

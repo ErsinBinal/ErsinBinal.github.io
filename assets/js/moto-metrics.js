@@ -13,7 +13,7 @@
     Object.freeze({ key: 'torque', label: 'tork', unit: 'Nm', decimals: 1, group: 'raw' }),
     Object.freeze({ key: 'hpPerTon', label: 'güç/ağırlık', unit: 'hp/ton', decimals: 0, group: 'derived' }),
     Object.freeze({ key: 'nmPer100', label: 'tork/ağırlık', unit: 'Nm/100kg', decimals: 1, group: 'derived' }),
-    Object.freeze({ key: 'kgPerHp', label: 'şasi borcu', unit: 'kg/hp', decimals: 2, group: 'derived', lowerIsBetter: true })
+    Object.freeze({ key: 'kgPerHp', label: 'beygir başına yük', unit: 'kg/hp', decimals: 2, group: 'derived', lowerIsBetter: true })
   ]);
 
   const METRIC_BY_KEY = Object.freeze(Object.fromEntries(METRICS.map((metric) => [metric.key, metric])));
@@ -34,7 +34,7 @@
     if (key === 'torque') return bike.torque.nm;
     const derived = derive(bike);
     if (key in derived) return derived[key];
-    throw new Error(`Bilinmeyen metrik: ${key}`);
+    throw new Error(`Böyle bir ölçü yok: ${key}`);
   }
 
   // Dogrusal enterpolasyonlu yuzdelik; tek bir uc deger (ornegin 1868cc bir
@@ -140,36 +140,36 @@
 
     if (relativeGap(da.kgPerHp, db.kgPerHp) > 0.40) {
       lines.push(
-        `${shortName(lighter)} her beygire ${round(lighterDerived.kgPerHp, 2)} kg düşürüyor; `
-        + `${shortName(heavier)} aynı işi ${round(heavierDerived.kgPerHp, 2)} kg ile yazıyor.`
+        `${shortName(lighter)} her beygirle ${round(lighterDerived.kgPerHp, 2)} kg taşıyor, `
+        + `${shortName(heavier)} ise ${round(heavierDerived.kgPerHp, 2)} kg.`
       );
     } else {
       lines.push(
-        `Şasi borcu yakın: ${round(da.kgPerHp, 2)} kg/hp ile ${round(db.kgPerHp, 2)} kg/hp. `
-        + 'İkisi de kütlesini benzer biçimde taşıyor.'
+        `Beygir başına taşıdıkları ağırlık yakın: ${round(da.kgPerHp, 2)} kg/hp ve ${round(db.kgPerHp, 2)} kg/hp. `
+        + 'Bu yönden pek farkları yok.'
       );
     }
 
     if (relativeGap(da.nmPer100, db.nmPer100) < 0.05) {
       lines.push(
-        `Tork/ağırlıkta başabaşlar (${round(da.nmPer100, 1)} ↔ ${round(db.nmPer100, 1)} Nm/100kg): `
-        + 'biri bunu deviriyor, diğeri taşıyor.'
+        `Ağırlığa göre torkları neredeyse aynı (${round(da.nmPer100, 1)} ↔ ${round(db.nmPer100, 1)} Nm/100kg): `
+        + 'burada kazanan yok.'
       );
     } else {
       const torquier = da.nmPer100 > db.nmPer100 ? a : b;
       const torquierValue = torquier === a ? da.nmPer100 : db.nmPer100;
       const otherValue = torquier === a ? db.nmPer100 : da.nmPer100;
       const percent = Math.round(((torquierValue / otherValue) - 1) * 100);
-      lines.push(`${shortName(torquier)} her kiloya %${percent} daha fazla tork düşürüyor.`);
+      lines.push(`${shortName(torquier)} kilo başına %${percent} daha fazla tork veriyor.`);
     }
 
     if (garage && garage.length) {
       const front = new Set(paretoFront(garage));
       const onFront = [a, b].filter((bike) => front.has(bike.id));
       if (onFront.length === 2) {
-        lines.push('İkisi de garajın Pareto sınırında: kendi ağırlığında daha güçlüsü yok.');
+        lines.push('Garajda ikisinden de hem daha hafif hem daha güçlü bir motor yok.');
       } else if (onFront.length === 1) {
-        lines.push(`${shortName(onFront[0])} Pareto sınırında; diğerini ağırlığına göre geçiyor.`);
+        lines.push(`${shortName(onFront[0])} ağırlığına göre önde: garajda hem daha hafif hem daha güçlü bir motor yok.`);
       }
     }
 
