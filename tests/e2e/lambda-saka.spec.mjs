@@ -59,3 +59,33 @@ test('lambda sakasi: baska simgede calismaz, Esc ve dugme hemen kapatir, yeniden
   await expect(saka(page)).toHaveCount(0);
   expect(hatalar).toEqual([]);
 });
+
+test('lambda sakasi: ses tiklaninca calar, kapaninca susar; sesi kapatana calmaz', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__ses = [];
+    const basla = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...a) {
+      if (this.context instanceof AudioContext) window.__ses.push(this.context);
+      return basla.apply(this, a);
+    };
+  });
+  const hatalar = await ac(page);
+  const calan = () => page.evaluate(() => window.__ses.length);
+  expect(await calan()).toBe(0);
+  await page.locator('.signal-frame').click();
+  await expect.poll(calan).toBe(1);
+  await page.keyboard.press('Escape');
+  await expect.poll(() => page.evaluate(() => window.__ses[0].state)).toBe('closed');
+  // Ses hazirlanirken kapatilirsa sonradan calmaz.
+  await page.locator('.signal-frame').click();
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(1200);
+  const once = await calan();
+  await page.evaluate(() => localStorage.setItem('convivium.audio.enabled', 'false'));
+  await page.locator('.signal-frame').click();
+  await page.waitForTimeout(1200);
+  await expect(saka(page)).toBeVisible();
+  expect(await calan()).toBe(once);
+  expect(await page.evaluate(() => window.__ses.every((c) => c.state === 'closed'))).toBe(true);
+  expect(hatalar).toEqual([]);
+});

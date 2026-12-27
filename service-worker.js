@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v321';
+const CACHE_NAME = 'convivium-v322';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -82,7 +82,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/home/ruins.js?v=4',
   '/assets/js/home/tortu.js?v=6',
   '/assets/js/home/sigil.js?v=1',
-  '/assets/js/home/lambda.js?v=1',
+  '/assets/js/home/lambda.js?v=2',
   '/assets/js/home/iz.js?v=2',
   '/assets/js/home/arsiv.js?v=2',
   '/assets/js/home/okkam.js?v=4',
