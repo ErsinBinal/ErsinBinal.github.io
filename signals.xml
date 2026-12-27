@@ -12,9 +12,16 @@
     <description>Ersin Binal'in sitesine yeni ne geldiyse: özellikler, oyunlar ve denemeler.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Sun, 27 Dec 2026 04:55:57 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 06:05:40 +0000</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/signals.xml" rel="self" type="application/rss+xml"/>
 
+    <item>
+      <title>Tik ile Işıl: Yerin Altı ve final</title>
+      <link>https://ersinbinal.github.io/games/tik-isil.html</link>
+      <guid isPermaLink="false">cvm-signal-2026-12-27-tik-ile-isil-yerin-alti-ve-final</guid>
+      <pubDate>Sun, 27 Dec 2026 06:05:40 +0000</pubDate>
+      <description>Son üç bölüm geldi. Kökler'de Tik toprağı kazıyor, Işıl kökleri gösteriyor. Işıktan İp'te lavın üstünde ışıktan bir iple sallanıyorsun. Dünyanın Kalbi'nde dövülecek kimse yok: saplanan matkapları söküp kalbin ritmini birlikte tutuyorsunuz. Sonunda bir de final sahnesi var.</description>
+    </item>
     <item>
       <title>Tik ile Işıl: Buz Kıran</title>
       <link>https://ersinbinal.github.io/games/tik-isil.html</link>

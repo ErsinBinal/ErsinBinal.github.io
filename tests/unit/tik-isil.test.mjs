@@ -48,8 +48,8 @@ BOLUM.forEach((bolum, i) => {
     const parilti = new Oyun(bolum).nes.filter((n) => n.t === 'parilti');
     assert.equal(parilti.length, son ? 8 : 3);
     if (son) { assert.equal(sonuc.c, '8/8'); return; }
-    // Devin ve söğüdün bölümünde zemin değişir; parıltıları bot yolda toplar.
-    if (bolum.boss?.ahtapot || bolum.boss?.sogut) { assert.equal(sonuc.c, '3/3'); return; }
+    // Devin, söğüdün ve köklerin bölümünde zemin değişir; parıltıları bot yolda toplar.
+    if (bolum.boss?.ahtapot || bolum.boss?.sogut || bolum.kaz) { assert.equal(sonuc.c, '3/3'); return; }
     for (const n of parilti) assert.ok(alinir(bolum, n.id), `parıltı ${n.id} alınamıyor`);
   });
 });
@@ -189,4 +189,55 @@ test('buz kıran: çevrim içi konuk ev sahibini sonuna kadar izler', () => {
   }
   konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
   assert.equal(ev.son, 'kazandi'); assert.equal(konuk.son, 'kazandi'); assert.equal(konuk.isil.p.id, 'gv');
+});
+
+const kalpKur = (can, hal) => { const o = new Oyun(BOLUM[23]); Object.assign(o.boss, { can, hal, nis: 5 - Math.max(3, can) }); return o; };
+const kalpOyna = (o, sn, secim) => {
+  const c = { tik: 0, isil: 0 };
+  for (let i = 0; i < sn * 60 && !o.son; i++) {
+    const g = {};
+    for (const k of ['tik', 'isil']) { const q = secim(o, k, i); if (q.a) c[k]++; g[k] = { x: q.x || 0, z: q.z || 0, a: c[k] }; }
+    o.step(g); o.ev = [];
+  }
+  return o;
+};
+
+test('kökler: Işıl sorunca kökler görünür, köke vuran kazı toprağı kapatır', () => {
+  const o = new Oyun(BOLUM[21]);
+  const kok = [...o.tp.values()].find((q) => q.kok);
+  const w = o.topYer(kok);
+  o.koksor({ x: w.x, y: w.y, z: w.z });
+  assert.ok(kok.gor > 0);
+  const acik = [...o.tp.values()].filter((q) => !q.kok && q.p === kok.p).slice(0, 5);
+  for (const q of acik) q.ac = 1;
+  Object.assign(o.tik, { x: w.x, z: w.z + 1, f: 0 }); o.kaziHedef = () => kok; o.kazi(o.tik);
+  assert.ok(!kok.ac, 'kök kesilip geçilmez');
+});
+
+test('dünyanın kalbi: matkap Işıl olmadan sökülmez', () => {
+  const o = kalpOyna(kalpKur(5, 'sok'), 60, (b, k, i) => {
+    if (k === 'isil') return {};
+    if (!b.boss.ok) { const q = b.kalpEs('tik'); return { ...q, a: q.a && i % 40 === 0 }; }
+    return { x: Math.floor(i / 8) % 2 ? 1 : -1 };
+  });
+  assert.equal(o.boss.can, 5);
+});
+
+test('dünyanın kalbi: gelişigüzel basmak ritmi kurmaz', () => {
+  const o = kalpOyna(kalpKur(2, 'ritim'), 60, (b, k, i) => ({ ...b.kalpEs(k), a: i % 25 === (k === 'tik' ? 0 : 9) }));
+  assert.equal(o.boss.can, 2);
+});
+
+test('dünyanın kalbi: çevrim içi konuk sonuna kadar izler', () => {
+  const ev = kalpKur(3, 'sok'); const konuk = kalpKur(3, 'sok');
+  ev.isil.uzak = 1; konuk.tik.uzak = 1; const c = { tik: 0, isil: 0 };
+  for (let k = 0; k < 60 * 120 && !ev.son; k++) {
+    const g = {};
+    for (const [ad, o] of [['tik', ev], ['isil', konuk]]) { const q = o.kalpEs(ad); if (q.a || (ad === 'tik' && ev.boss.hal === 'sus' && k % 100 === 0)) c[ad]++; g[ad] = { x: q.x, z: q.z, a: c[ad] }; }
+    ev.step(g); konuk.step(g); ev.ev = []; konuk.ev = [];
+    if (k % 4 === 0) { ev.kisiOku(ev.isil, konuk.kisiYaz(konuk.isil)); konuk.kisiOku(konuk.tik, ev.kisiYaz(ev.tik)); }
+    if (k % 6 === 0) konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
+  }
+  konuk.oku(JSON.parse(JSON.stringify(ev.yaz())));
+  assert.equal(ev.son, 'kazandi'); assert.equal(konuk.son, 'kazandi');
 });

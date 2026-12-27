@@ -396,8 +396,59 @@ const BOLUM = [
       { id: 'gv', x: -5, z: -16, y: 5.2, makine: 2, m: ['...........', '...........', '...........'] },
       { x: -14, z: 4, y: .3, m: ['o,', ',.'], n: { o: P } }, { x: 13, z: 5, y: .3, m: [',o', '.,'], n: { o: P } }, { x: 13, z: -7, y: .4, m: ['.o', ',,'], n: { o: P } }
     ]
+  },
+  // Yer Kabuğu. kaz: 't' toprak, 'q' içinden kök geçen toprak (Işıl parlayınca görünür). kapan: kazılan yer bu kadar saniyede geri dolar. gom: toprağa gömülü nesne, zemini çizilmez.
+  {
+    ad: 'Kökler', yeralti: 1, kaz: 1, evre: 2, gok: 'kabuk', ozet: 'Tik kazar, Işıl parlayınca topraktaki kökler görünür. Kökü kesmeden yol açın.',
+    giris: 'Buzdaki çatlaktan indiler, indiler. Burada gökyüzü yoktu, onun yerine kökler vardı. Tik kepçesini çıkardı. “Dur,” dedi Işıl. “Yukarıdakiler de böyle başlamış, sormadan.” Tik düşündü. “O zaman sen sor,” dedi. “Ben beklerim.”',
+    son: 'Arkalarında tek bir kesik kök yoktu. Işıl avucunu duvara koydu, kökler onun parmaklarına doğru azıcık ışıldadı. “Yukarıda bir söğüt var ya,” dedi. “Bunlar onun ayakları.” Tik toprağa baktı. “İyi ki sormuşuz,” dedi.', sonBas: 'Söğüdün ayakları',
+    ipucu: 'Işıl’ın ışığı kökleri altı saniye kadar gösterir. Tik baktığı kareyi kazar. Kök kesilirse tünel kapanır. Gevşek toprak bir süre sonra kendiliğinden dolar, orada oyalanmayın.',
+    parca: [
+      { x: 0, z: 0, m: [',,,,,,,', ',.,,,.,', ',,T,Y,,', ',,,,,,,', ' ,.,., '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { x: -1, z: -6, m: ['#ttqtttt#', '#tqqtqqt#', '#ttttqtt#', '#qqtqqtq#', '#tttttqt#', '#tqtqttt#'], top: 1 },
+      { x: -1, z: -11, m: [',,,,.,,,,', ',,,,,,,,,', ',.,,,,,,,', ',,,,K,,.,', '.,,,,,,,,'], n: { K: { t: 'kayit' } } },
+      { x: -9, z: -12, m: ['########', '#,,qttqt', '#,itttqt', '#,,qqttt', '#######t', '########'], n: { i: { t: 'iz', s: 'z1' } }, top: 1 },
+      { x: 2, z: -16, y: -3.2, m: ['===', '===', '===', '===', '==='], kay: { s: 'z1', y: 3.2, sure: 1.6, gizli: 1 }, kokkopru: 1 },
+      { x: -1, z: -20, m: [',,,.,,,,,', ',,,,K,,.,', ',.,,,,,,,', ',,,,,,,,,'], n: { K: { t: 'kayit' } } },
+      { x: -2, z: -28, m: ['#tttqttqtt#', '#qqtttqttq#', '#tttqqqtqt#', '#tqttttqtt#', '#tqqqqttqt#', '#ttttqtqtt#', '#qtqttttqt#', '#ttqtqqttt#'], top: 1, kapan: 11 },
+      { x: -1, z: -33, m: [' ,,,.,,, ', ',,,,,,,,,', ',,.,X,.,,', ',,,,,,,,,', ',,,,,,,,,'], n: { X: { t: 'cikis' } } },
+      { x: 6, z: -2, m: ['o'], n: { o: P }, gom: 1 }, { x: 7, z: -24, m: ['o'], n: { o: P }, gom: 1 }, { x: 11, z: -15, y: .4, m: ['.,', ',o'], n: { o: P } }
+    ]
+  },
+  // Magma. lav: lavın yüksekliği. asma: Işıl'ın girip ip sarkıttığı kristal; ray: Işıl içindeyken kristali sürer. batar: Tik üstündeyken batan taş. fis: [x, z, süre, evre] lav fıskiyesi
+  {
+    ad: 'Işıktan İp', yeralti: 1, ip: 1, lav: -4.2, evre: 2, gok: 'magma', ozet: 'Işıl tavandaki kristale girip ip sarkıtsın. Tik tutunsun, sallansın, tam yerinde bıraksın.',
+    fis: [[7.4, -26, 3.6, 0], [2.6, -26, 3.6, .45], [-2.4, -26, 3.6, .9]],
+    giris: 'Toprak bitti, altı kıpkırmızıydı. Tik aşağı baktı, sonra hemen yukarı baktı. “Uçamam,” dedi. “Biliyorum,” dedi Işıl. Tavandaki kristale girdi, içinden ışıktan bir ip sarktı. “Tutun. Bırakmam.” “Ya bırakırsan?” “O zaman ben de düşerim.”',
+    son: 'Tik son taşa indiğinde elleri hâlâ ipi tutuyormuş gibiydi. “Bir daha yapalım mı?” dedi Işıl. “Hayır,” dedi Tik. Üç adım yürüdü, durdu. “Belki dönüşte.”', sonBas: 'Bırakmadı',
+    ipucu: 'Sallanırken gittiğin yöne basarsan hızlanırsın. İpi en öne varmadan az önce bırak. Raylı kristali Işıl sürer; fıskiye kabarınca bekleyin, sönünce geçin.',
+    parca: [
+      { x: 0, z: 0, m: [',.,,,.,', ',,,,,,,', ',,T,Y,,', '.,,,,,,', ' ,,.,, '], n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { x: 3, z: -5, m: ['A'], n: { A: { t: 'asma', h: 5.6 } }, asma: 1 },
+      { x: 0, z: -13, m: [',,,.,,,', '.,,,,,,', ',,,K,,.', ',,,,,,,'], n: { K: { t: 'kayit' } } },
+      { x: 11, z: -12, m: ['A'], n: { A: { t: 'asma', h: 5.6 } }, asma: 1 },
+      { x: 15, z: -13, m: [',,,,', ',.,,', ',,,,'], batar: .55 },
+      { x: 17, z: -18, m: ['A'], n: { A: { t: 'asma', h: 5.6 } }, asma: 1 },
+      { x: 14, z: -27, m: [',,,,.,,', ',,,,,,,', '.,,K,,,', ',,,,,.,', ',,,,,,,'], n: { K: { t: 'kayit' } } },
+      { x: 11, z: -26, m: ['A'], n: { A: { t: 'asma', h: 5.6 } }, asma: 1, ray: { x: [-8, 11] } },
+      { x: -13, z: -29, m: [' ,,,,,, ', ',,,.,,,,', ',,X,,,,,', ',,,,,,.,', ',.,,,,,,', ',,,,,,, '], n: { X: { t: 'cikis' } } },
+      { x: -5, z: -8, y: .3, m: ['o,', ',.'], n: { o: P } }, { x: 20, z: -18, y: .4, m: ['.o', ',,'], n: { o: P } }, { x: -10, z: -34, y: .3, m: [',o', '.,'], n: { o: P } }
+    ]
+  },
+  // Dünyanın Kalbi. mat: kalbe saplanmış matkaplar, yer: ritim tutulan iki yer (Tik, Işıl)
+  {
+    ad: 'Dünyanın Kalbi', yeralti: 1, evre: 2, gok: 'cekirdek', ozet: 'Kalbe saplanan matkapları vuruş aralarında sökün, sonra ritmi ikiniz tutun.',
+    boss: { kalp: 1, mat: [[-3.6, 4.1], [4.9, 2.4], [-.9, 5.4]], yer: [[-4.2, 6.6], [4.2, 6.6]] },
+    asama: ['Tik matkabı tutup çubuğu çevirsin, kalp atarken dursun. Işıl tam vuruşta parlayıp acısını alsın.', 'Halka daralıp yerine oturunca basın. Önce Tik, hemen ardından Işıl. Güm güm.', 'Kalp sustu. İkiniz aynı anda basın.'],
+    giris: 'Dünyanın ortası sandıkları gibi değildi. Ateş yoktu, gürültü yoktu. Bir oda vardı, odada bir kalp. Üstüne üç matkap saplanmıştı. Işıl’ın sesi çıkmadı. Tik yavaşça yaklaştı. “Merhaba,” dedi. “Biz geldik. Nasılsın?” Dünyaya bunu daha önce kimse sormamıştı.',
+    son: 'Kalp bir kez attı. Sonra bir daha. Sıcaklık duvarlardan yukarı tırmandı; köklere, buza, denize, ta fenere kadar. “Nasılsın diye sorduk,” dedi Işıl. “Galiba iyiyim dedi.” Tik elini göğsüne koydu. Kendi motoru da aynı ritimde atıyordu.', sonBas: 'İyiyim dedi',
+    ipucu: 'Çubuğu daire gibi çevirin, klavyede sağ sol yapmak da olur. Kalp parladığı an bırakın, sonra devam edin. Acı dolarsa kalp kasılır. Ritimde halkayı izleyin, sese kulak verin.',
+    parca: [
+      { id: 'oda', x: -12, z: -12, m: Array.from({ length: 25 }, (_, j) => Array.from({ length: 25 }, (_, i) => { const r = Math.hypot(i - 12, j - 12); return r > 11.3 || r < 4.3 ? ' ' : j === 21 && i === 10 ? 'T' : j === 21 && i === 14 ? 'Y' : (i * 5 + j * 3) % 13 < 2 ? '.' : ','; }).join('')), n: { T: { t: 'tik' }, Y: { t: 'isil' } } },
+      { x: -17, z: 2, y: .4, m: ['o,', ',.'], n: { o: P } }, { x: 15, z: 1, y: .4, m: [',o', '.,'], n: { o: P } }, { x: 0, z: -16, y: .5, m: ['.o', ',,'], n: { o: P } }
+    ]
   }
 ];
 // Gezegenler: b sırayla oynanan bölümler, gizli ise üç anahtarla açılan bölüm. Sıra numaraları kayıtta kullanılır, değişmemeli.
-const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }, { ad: 'Buzul', b: [17, 18, 19, 20] }];
+const DUNYA = [{ ad: 'Fener Adaları', b: [0, 1, 2, 3, 4, 5], gizli: 10 }, { ad: 'Gelgit', b: [6, 7, 8, 9, 12], gizli: 11 }, { ad: 'Çiçek Dünyası', b: [13, 14, 15, 16] }, { ad: 'Buzul', b: [17, 18, 19, 20] }, { ad: 'Yerin Altı', b: [21, 22, 23] }];
 if (typeof module !== 'undefined') module.exports = { BOLUM, DUNYA };

@@ -32,7 +32,7 @@ for (const [ad, ekran] of [
       await expect.poll(async () => (await sahne()).i).toBeGreaterThan(0);
       await page.locator('#shg').click();
       await expect(page.locator('#sahne')).toBeHidden();
-      await expect(page.locator('#lv button')).toHaveCount(21);
+      await expect(page.locator('#lv button')).toHaveCount(24);
       await expect(page.locator('#lv button').nth(1)).toBeDisabled();
       await page.locator('#lv button').first().click();
       await expect(page.locator('#pb')).toHaveText('Uyanış');
