@@ -171,14 +171,20 @@ execFileSync(process.execPath, [path.join(root, 'scripts', 'sync-cache-versions.
   cwd: root, stdio: 'inherit'
 });
 
-// 6) Nabiz: ana sayfadaki sayilar changelog ve RSS'ten TURETILIYOR, bu yuzden
+// 6) Arama dizini: changelog girdisi `ara` sonuclarina da girer. Nabiz pasaj
+// sayisini buradan okudugu icin ONCE calisir.
+execFileSync(process.execPath, [path.join(root, 'scripts', 'build-arsiv-index.js')], {
+  cwd: root, stdio: 'inherit'
+});
+
+// 7) Nabiz: ana sayfadaki sayilar changelog ve RSS'ten TURETILIYOR, bu yuzden
 // onlar yazildiktan SONRA yeniden uretilmeli. Sira yanlis oldugunda kendi
 // surukleme kapimiz yayini durduruyordu (changelog 77, nabiz.json 76).
 execFileSync(process.execPath, [path.join(root, 'scripts', 'build-nabiz.js')], {
   cwd: root, stdio: 'inherit'
 });
 
-// 7) Kapi.
+// 8) Kapi.
 console.log('\nnpm run check:');
 try {
   execFileSync('npm', ['run', 'check'], { cwd: root, stdio: 'inherit' });

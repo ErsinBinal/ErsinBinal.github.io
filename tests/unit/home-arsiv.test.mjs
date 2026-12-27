@@ -93,6 +93,30 @@ test('/net bulmacasi indekse hic girmiyor', () => {
   assert.match(buildSource, /net\.js BILEREK DISARIDA/, 'gerekce kaynakta yazili olmali');
 });
 
+// --- Icerik: ziyaretci metni, kod degil -----------------------------------
+
+test('indekste kod parcasi yok', () => {
+  for (const doc of index.docs.filter((d) => d.s !== 'changelog')) {
+    assert.doesNotMatch(
+      doc.x,
+      /=>|\bconst |\btypeof\b|\bfunction\b|===|&&|<\/|&#\d+;|deepFreeze/,
+      `kod sizmis: ${doc.t}`
+    );
+  }
+});
+
+test('yayindaki her yazi kendi adresi ve basligiyla indekste', async () => {
+  const { kayitlar } = JSON.parse(await readFile(
+    new URL('../../assets/data/icerik.json', import.meta.url),
+    'utf8'
+  ));
+  for (const kayit of kayitlar) {
+    const doc = index.docs.find((d) => d.r === `/y/${kayit.slug}.html`);
+    assert.ok(doc, `indekste yok: ${kayit.slug}`);
+    assert.equal(doc.t, kayit.baslik.slice(0, 120));
+  }
+});
+
 // --- BM25 davranisi -------------------------------------------------------
 
 test('arama sonuc buluyor ve skoru dokuyor', () => {
@@ -180,7 +204,7 @@ test('indeks butcesi: gzip disi ham boyut makul', async () => {
   const { size } = await readFile(
     new URL('../../assets/data/arsiv-index.json', import.meta.url)
   ).then((buffer) => ({ size: buffer.length }));
-  // gzip ile ~55 KB telden gecer; ham dosya tembel cekilir ve precache disidir.
-  assert.ok(size < 400 * 1024, `indeks ${Math.round(size / 1024)} KB — cok buyudu`);
+  // gzip ile ~95 KB telden gecer; ham dosya tembel cekilir ve precache disidir.
+  assert.ok(size < 600 * 1024, `indeks ${Math.round(size / 1024)} KB — cok buyudu`);
   assert.ok(index.docs.length > 100, 'anlamli sayida pasaj olmali');
 });

@@ -68,20 +68,34 @@ const tokenize = (text) => foldTurkish(text)
 // yayimlanmadan indekslenirse arama, ziyaretcinin goremedigi bir seye
 // dayanak gosterir. Yayimlandiginda buraya eklenecek.
 
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+
 const stripTags = (html) => String(html)
   .replace(/<script[\s\S]*?<\/script>/gi, ' ')
   .replace(/<style[\s\S]*?<\/style>/gi, ' ')
   .replace(/<[^>]+>/g, ' ')
-  .replace(/&[a-z]+;/gi, ' ')
+  .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+  .replace(/&([a-z]+);/gi, (_, name) => ENTITIES[name.toLowerCase()] || ' ')
   .replace(/\s+/g, ' ')
   .trim();
 
+// Sayfanin yalniz <main> govdesi: menu ve ust bilgi arama sonucu degildir.
+const mainOf = (html) => (String(html).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '';
+
 // JS kaynagindan tek/cift tirnakli uzun metin parcalari cikar.
+//
+// Tek bir desenle tirnak eslemek YETMEZ: yorumdaki bir kesme isareti
+// ("Oracle'in") eslesmeyi kaydirir ve iki metnin ARASINDAKI kod indekse girer.
+// Bu yuzden yorumlar, sablonlar ve regex'ler sirayla taninip atlanir.
+const JS_TOKEN = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|`(?:[^`\\]|\\[\s\S])*`|'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|(?<=[(,=:[!&|?{};]\s*)\/(?:[^/\\\n[]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*/g;
+
 const stringsFrom = (source, minLength = 40) => {
   const out = [];
-  for (const match of String(source).matchAll(/'((?:[^'\\]|\\.){40,})'|"((?:[^"\\]|\\.){40,})"/g)) {
-    const value = (match[1] || match[2] || '').replace(/\\n/g, ' ').replace(/\\'/g, "'");
-    if (value.length >= minLength && /\s/.test(value)) out.push(value);
+  for (const match of String(source).matchAll(JS_TOKEN)) {
+    const raw = match[1] || match[2] || '';
+    const value = raw.replace(/\\n/g, ' ').replace(/\\(['"\\])/g, '$1');
+    // Gelistiriciye yazilan hata metinleri ziyaretci metni degildir.
+    if (value.length >= minLength && /\s/.test(value) && !/zorunlu fonksiyon/.test(value)) out.push(value);
   }
   return out;
 };
@@ -115,10 +129,15 @@ function collectDocuments() {
     docs.push({ source, route, title, text: redactAnswers(clean) });
   };
 
-  // Makaleler
-  stringsFrom(read('assets/js/articles.js')).forEach((text, i) => {
-    add('makale', '/pages/makaleler.html', `Makale parcasi ${i + 1}`, text);
-  });
+  // Yazilar ve kilavuzlar: icerik omurgasindaki her kayit, yayindaki kendi
+  // sayfasindan (y/<slug>.html) okunur. Sonuc dogrudan o yaziyi gosterir.
+  const { kayitlar } = JSON.parse(read('assets/data/icerik.json'));
+  for (const kayit of kayitlar) {
+    const page = read(`y/${kayit.slug}.html`);
+    const body = (page.match(/<!-- GOVDE:BASLANGIC -->([\s\S]*?)<!-- GOVDE:BITIS -->/) || [])[1] || '';
+    add(kayit.tur === 'kilavuz' ? 'kılavuz' : kayit.tur, `/y/${kayit.slug}.html`, kayit.baslik,
+      `${kayit.ozet || ''} ${stripTags(body)}`);
+  }
 
   // Changelog — sitenin kendi degisim kaydi
   const changelog = read('pages/changelog.html');
@@ -130,26 +149,32 @@ function collectDocuments() {
     add('changelog', '/pages/changelog.html', `${date} ${title}`.trim(), `${title} ${body}`);
   }
 
-  // Terminal dunyasi: odalar, kalintilar, ruyalar.
+  // Terminal dunyasi: odalar ve kalintilar.
   //
   // net.js BILEREK DISARIDA. Sifreleri kaynakta zaten aciktir, ama terminalden
   // ARANABILIR olmasi bariyeri "kaynagi oku"dan "ara sifre yaz"a indirir ve
   // bulmacayi bozar. Madde 3 bunu zaten ayirir: site ICERIK hakkinda sir
   // tutabilir (bir bulmacanin cevabi), MEKANIZMA hakkinda asla.
   [
-    ['oda', '/', 'assets/js/home/world.js'],
-    ['kalinti', '/', 'assets/js/home/ruins.js'],
-    ['ruya', '/', 'assets/js/home/dreams.js']
-  ].forEach(([source, route, file]) => {
-    stringsFrom(read(file)).forEach((text, i) => {
-      add(source, route, `${source} ${i + 1}`, text);
+    ['oda', 'Terminaldeki odalar', 'assets/js/home/world.js'],
+    ['kalıntı', 'Kalıntılar', 'assets/js/home/ruins.js']
+  ].forEach(([source, title, file]) => {
+    stringsFrom(read(file)).forEach((text) => {
+      add(source, '/', title, text);
     });
   });
 
-  // Ozgecmis ve hukuk metinleri
-  add('profil', '/pages/ozgecmisim.html', 'Ozgecmis', stripTags(read('pages/ozgecmisim.html')));
-  add('hukuk', '/legal/kullanim-kosullari.html', 'Kullanim kosullari', stripTags(read('legal/kullanim-kosullari.html')));
-  add('hukuk', '/legal/kvkk-aydinlatma.html', 'KVKK aydinlatma', stripTags(read('legal/kvkk-aydinlatma.html')));
+  // Ruya cumleleri tek basina cok kisa (pasaj esiginin altinda): tek belge olur.
+  add('rüya', '/', 'Rüya günlüğü', stringsFrom(read('assets/js/home/dreams.js'), 15).join(' '));
+
+  // Ozgecmis: metin sayfaya betikle basilir, bu yuzden veri listelerinden okunur.
+  const cv = read('pages/ozgecmisim.html');
+  const cvList = (name) => stringsFrom((cv.match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\];`)) || [])[1] || '', 1);
+  add('profil', '/pages/ozgecmisim.html', 'Özgeçmiş', ['ABOUT', 'SKILLS'].flatMap(cvList).join(' '));
+
+  // Hukuk metinleri
+  add('hukuk', '/legal/kullanim-kosullari.html', 'Kullanım Koşulları', stripTags(mainOf(read('legal/kullanim-kosullari.html'))));
+  add('hukuk', '/legal/kvkk-aydinlatma.html', 'KVKK Aydınlatma Metni', stripTags(mainOf(read('legal/kvkk-aydinlatma.html'))));
 
   return docs;
 }
@@ -242,7 +267,7 @@ const payload = {
   docs: kept.map((passage, i) => ({
     s: passage.source,
     r: passage.route,
-    t: passage.title.slice(0, 80),
+    t: passage.title.slice(0, 120),
     x: passage.text.slice(0, 400),
     l: lengths[i]
   })),
