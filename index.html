@@ -61,7 +61,7 @@
   <!-- Preload Critical Assets -->
   <link rel="preload" href="/assets/css/common.css" as="style">
   <link rel="preload" href="/assets/css/animations.css" as="style">
-  <link rel="preload" href="/assets/css/home.css?v=54" as="style">
+  <link rel="preload" href="/assets/css/home.css?v=55" as="style">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/common.css">
@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
 
   <!-- Page-specific styles -->
-  <link rel="stylesheet" href="/assets/css/home.css?v=54">
+  <link rel="stylesheet" href="/assets/css/home.css?v=55">
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="scanline-effect">
@@ -198,7 +198,7 @@
           <a class="rail-link" href="#lab" data-step="2" aria-label="02 Lab — oyunlar ve araçlar"><span>02</span><em>Lab</em></a>
           <a class="rail-link" href="#trace" data-step="3" aria-label="03 Trace — bu site neden var"><span>03</span><em>Trace</em></a>
           <a class="rail-link" href="#map" data-step="4" aria-label="04 Map — sitenin haritası"><span>04</span><em>Map</em></a>
-          <a class="rail-link" href="#archive" data-step="5" aria-label="05 Archive — her şey tek listede"><span>05</span><em>Archive</em></a>
+          <a class="rail-link" href="#archive" data-step="5" aria-label="05 Archive — bütün sayfalar klasörlerde"><span>05</span><em>Archive</em></a>
           <a class="rail-link" href="#notes" data-step="6" aria-label="06 Notes — kısa notlar"><span>06</span><em>Notes</em></a>
           <a class="rail-link is-sealed" href="#hidden" data-step="7" aria-label="07 Arka oda — kilitli" aria-disabled="true"><span>07</span><em>???</em></a>
         </nav>
@@ -438,23 +438,86 @@
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Archive Room / complete file system</p>
             <h2 id="archive-title">Arşiv odası</h2>
-            <p class="gate-copy">Sitenin kalıcı sayfaları burada, tek listede.</p>
+            <p class="gate-copy">Oyunlar, araçlar, yazılar: hepsi bu altı klasörde. Birine dokun, içi açılsın.</p>
             <div class="archive-tree" aria-label="Convivium'un sayfaları">
-              <a href="/pages/makaleler.html"><span>/notes</span><strong>pricing.strategy</strong><em>open dossier</em></a>
-              <a href="/games/cyberpunk-logic-game.html"><span>/games</span><strong>cyberpunk.logic</strong><em>run logic</em></a>
-              <a href="/games/three-body-signal.html"><span>/games</span><strong>three.body.signal</strong><em>run relay</em></a>
-              <a href="/games/ash-runner.html"><span>/games</span><strong>ash.runner</strong><em>run ash</em></a>
-              <a href="/games/crude-buster.html"><span>/games</span><strong>crude.buster</strong><em>run crude</em></a>
-              <a href="/tools/bartender.html"><span>/rituals</span><strong>bartender.mix</strong><em>bar</em></a>
-              <a href="/tools/barista.html"><span>/rituals</span><strong>barista.brew</strong><em>coffee</em></a>
-              <a href="/oracle/"><span>/signals</span><strong>oracle.ask</strong><em>open oracle</em></a>
-              <a href="/tools/paradox-terminal.html"><span>/terminals</span><strong>paradox.run</strong><em>paradox</em></a>
-              <a href="/tools/ekol-aynasi.html"><span>/mirrors</span><strong>ekol.aynasi</strong><em>reflect</em></a>
-              <a href="/tools/demir-at.html"><span>/garage</span><strong>demir.at</strong><em>weigh</em></a>
-              <a href="/games/neon-serpent.html"><span>/games</span><strong>neon.serpent</strong><em>run serpent</em></a>
-              <a href="/games/ash-runner-2.html"><span>/games</span><strong>ash.runner.2</strong><em>run ash2</em></a>
-              <a href="/holo/"><span>/arşiv</span><strong>holo.kasa</strong><em>kilitsiz</em></a>
-              <a href="/arsiv/"><span>/arşiv</span><strong>kurtarılmış.eşya</strong><em>tozlu raf</em></a>
+              <details class="klasor klasor-oyun">
+                <summary>
+                  <span class="klasor-simge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="klasor-ad"><small>/games</small><strong>Oyunlar</strong></span>
+                  <span class="klasor-sayi">11 dosya</span>
+                </summary>
+                <ul>
+                  <li><a href="/games/neon-river.html"><strong>Neon River</strong><em>neon nehirde uçuş</em></a></li>
+                  <li><a href="/games/neon-serpent.html"><strong>Neon Serpent</strong><em>yılan oyunu</em></a></li>
+                  <li><a href="/games/cyberpunk-logic-game.html"><strong>Cyberpunk Logic</strong><em>kısa mantık soruları</em></a></li>
+                  <li><a href="/games/three-body-signal.html"><strong>Üç Güneş Sinyali</strong><em>terminalde bilimkurgu</em></a></li>
+                  <li><a href="/games/ash-runner.html"><strong>Kül Hattı</strong><em>atari havasında aksiyon</em></a></li>
+                  <li><a href="/games/ash-runner-2.html"><strong>Kül Hattı II: Yörünge</strong><em>istasyon ve uzay savaşı</em></a></li>
+                  <li><a href="/games/kul-hatti-neo.html"><strong>Kül Hattı Neo</strong><em>3B aksiyon · 18+</em></a></li>
+                  <li><a href="/games/crude-buster.html"><strong>Crude Buster</strong><em>iki kişilik kavga</em></a></li>
+                  <li><a href="/games/yanki-protokolu.html"><strong>Yankı Protokolü</strong><em>hikâyeli bulmaca</em></a></li>
+                  <li><a href="/games/dort-saniye.html"><strong>Dört Saniye</strong><em>3B küp bulmacası</em></a></li>
+                  <li><a href="/games/tik-isil.html"><strong>Tik ile Işıl</strong><em>iki kişilik 3B bulmaca</em></a></li>
+                </ul>
+              </details>
+              <details class="klasor klasor-bar">
+                <summary>
+                  <span class="klasor-simge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="klasor-ad"><small>/rituals</small><strong>Bar ve kahve</strong></span>
+                  <span class="klasor-sayi">3 dosya</span>
+                </summary>
+                <ul>
+                  <li><a href="/tools/bartender.html"><strong>Bartender</strong><em>ruh haline göre kokteyl</em></a></li>
+                  <li><a href="/tools/barista.html"><strong>Cyber Barista</strong><em>ruh haline göre kahve</em></a></li>
+                  <li><a href="/tools/the-realists-bar.html"><strong>The Realists Bar</strong><em>alkolsüz, gerekçeli tarifler</em></a></li>
+                </ul>
+              </details>
+              <details class="klasor klasor-sinyal">
+                <summary>
+                  <span class="klasor-simge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="klasor-ad"><small>/signals</small><strong>Soru ve düşünce</strong></span>
+                  <span class="klasor-sayi">3 dosya</span>
+                </summary>
+                <ul>
+                  <li><a href="/oracle/"><strong>The Oracle</strong><em>üç soru, bir yorum</em></a></li>
+                  <li><a href="/tools/paradox-terminal.html"><strong>Paradox Terminal</strong><em>kafa karıştıran paradokslar</em></a></li>
+                  <li><a href="/tools/ekol-aynasi.html"><strong>Ekol Aynası</strong><em>hangi düşünceye yakınsın?</em></a></li>
+                </ul>
+              </details>
+              <details class="klasor klasor-alet">
+                <summary>
+                  <span class="klasor-simge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="klasor-ad"><small>/garage</small><strong>Araçlar</strong></span>
+                  <span class="klasor-sayi">2 dosya</span>
+                </summary>
+                <ul>
+                  <li><a href="/tools/dart-skorbord.html"><strong>Dart Skorbord</strong><em>501, Cricket, Around the Clock</em></a></li>
+                  <li><a href="/tools/demir-at.html"><strong>Demir At Terazisi</strong><em>iki motosikleti karşılaştır</em></a></li>
+                </ul>
+              </details>
+              <details class="klasor klasor-yazi">
+                <summary>
+                  <span class="klasor-simge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="klasor-ad"><small>/notes</small><strong>Yazılar ve site</strong></span>
+                  <span class="klasor-sayi">3 dosya</span>
+                </summary>
+                <ul>
+                  <li><a href="/pages/makaleler.html"><strong>Okuma Odası</strong><em>yazılar, kitap ve film notları</em></a></li>
+                  <li><a href="/pages/ozgecmisim.html"><strong>Ersin Binal</strong><em>özgeçmiş ve iletişim</em></a></li>
+                  <li><a href="/pages/changelog.html"><strong>Yenilikler</strong><em>siteye son eklenenler</em></a></li>
+                </ul>
+              </details>
+              <details class="klasor klasor-kalinti">
+                <summary>
+                  <span class="klasor-simge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="klasor-ad"><small>/arşiv</small><strong>Kalıntılar</strong></span>
+                  <span class="klasor-sayi">2 dosya</span>
+                </summary>
+                <ul>
+                  <li><a href="/holo/"><strong>Hologram Kasası</strong><em>3B kalıntılar</em></a></li>
+                  <li><a href="/arsiv/"><strong>Kurtarılmış Eşyalar</strong><em>sekiz küçük eşya, sekiz hikâye</em></a></li>
+                </ul>
+              </details>
             </div>
           </div>
           <aside class="gate-drawer" aria-label="Arşiv komutları">
