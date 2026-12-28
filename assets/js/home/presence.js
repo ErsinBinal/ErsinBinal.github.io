@@ -13,7 +13,7 @@
     const { getClient, getRoom } = deps;
 
     const TAG_KEY = 'convivium.presence.tag';
-    // Terminal odalari -> sinyal haritasi dugumleri (data-signal-node).
+    // Terminal odalari -> soldaki menunun baglantilari (data-signal-node).
     const ROOM_TO_NODE = {
       '/': 'origin',
       '/routes': 'index',

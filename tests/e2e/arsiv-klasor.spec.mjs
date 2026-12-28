@@ -35,7 +35,7 @@ test('arsiv klasorleri: Lab\'daki her sayfa arsivde de var, sayilar dogru', asyn
   const { eksik, yanlis } = await page.evaluate(() => {
     const arsiv = [...document.querySelectorAll('.klasor a')].map((a) => a.getAttribute('href'));
     return {
-      eksik: [...document.querySelectorAll('.project-row')].map((a) => a.getAttribute('href')).filter((h) => !arsiv.includes(h)),
+      eksik: [...document.querySelectorAll('.cvm-liste a')].map((a) => a.getAttribute('href')).filter((h) => !arsiv.includes(h)),
       yanlis: [...document.querySelectorAll('.klasor')].filter((k) => parseInt(k.querySelector('.klasor-sayi').textContent, 10) !== k.querySelectorAll('li').length).length
     };
   });

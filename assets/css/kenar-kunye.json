@@ -30,11 +30,9 @@
     "auth-linkish",
     "action-link",
     "terminal-command",
-    "project-row",
     "route-link",
     "drawer-link",
     "rail-link",
-    "atlas-node",
     "command-trigger",
     "gate-toggle",
     "access-chip",
@@ -125,6 +123,8 @@
       "animations.css": "yalniz hareket tanimlari"
     },
     "_sinif": {
+      "gate-drawer": "artik kutu degil: uc nokta dugmesinin konumlayicisi, kenari sifirlandi",
+      "drawer-menu": "uc noktadan acilan kucuk menu — ayrac dugmede, menude tekrarlanmaz",
       "container": "duzen sarmalayicisi, gorsel kimlik degil",
       "sr-only": "ekran okuyucu; gorunmez",
       "full": "duzen degistiricisi",
@@ -233,7 +233,8 @@
     "_onek": {
       "deck-": "sohbet guvertesi — kendi arayuzu, site kabugu degil",
       "lambda-": "tam ekran oyun acilisi sakasi — kendi sanat yonu, site kabugu degil",
-      "klasor": "arsiv klasorleri — kapagi acilan kendi bicimi var, kose dili ust uste biner"
+      "klasor": "arsiv klasorleri — kapagi acilan kendi bicimi var, kose dili ust uste biner",
+      "cvm-": "Lab fosfor ekrani — ayraci ve kesik kosesi kendi rengiyle (yesil/kehribar) cizilir"
     }
   },
   "zeminliler": {

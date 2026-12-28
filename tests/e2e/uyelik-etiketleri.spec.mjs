@@ -3,11 +3,17 @@ import { test, expect } from '@playwright/test';
 test('ana sayfa: uyelik isteyen ogeler etiketli, ilk Oyna girissiz acilir', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('a[href="/account/dashboard.html"] .uyelik-notu')).toContainText('üyelik gerekir');
-  await expect(page.locator('.project-row[href="/games/crude-buster.html"] .uyelik-notu')).toContainText('online: üyelik gerekir');
+  const crude = page.locator('.cvm-liste a[href="/games/crude-buster.html"]');
+  await expect(crude.locator('.kilit')).toBeVisible();
+  await crude.hover();
+  await expect(page.locator('.cvm-yazi p')).toContainText('Çevrim içi oynamak için üyelik gerekir');
   const ilk = page.locator('.route-link', { hasText: 'Oyna' }).first();
   await expect(ilk).toContainText('üyelik gerekmez');
   await page.goto(await ilk.getAttribute('href'));
-  await page.waitForLoadState('networkidle');
+  // Oneri 3B bir oyun: cizim islemciyi doldurunca 'networkidle' hic gelmiyor.
+  // Onun yerine menunun girissiz acildigini ve orada kaldigini denetle.
+  await expect(page.locator('#m2')).toBeVisible({ timeout: 25_000 });
+  await page.waitForTimeout(2000);
   expect(page.url()).not.toContain('/account/auth');
 });
 

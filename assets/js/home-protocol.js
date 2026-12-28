@@ -502,9 +502,9 @@
 
       const routeSuggestions = {
         0: 'Trace -> Oracle -> Dossier',
-        1: 'Lab -> Map -> Archive',
+        1: 'Lab -> Archive -> Notes',
         2: 'Dashboard -> Notes -> Ritual',
-        3: 'Dossier -> Oracle -> Map',
+        3: 'Dossier -> Oracle -> Archive',
         4: 'Archive -> Hidden -> Manifest',
         5: 'Notes -> Random -> Command',
         6: 'Signal -> Oracle -> Manifest',
@@ -525,8 +525,11 @@
         });
 
         if (progress) {
+          // Adim numaralari seviyeye de baglidir ve arada bosluk var (harita
+          // kalkti); cizgi numaraya degil menudeki siraya gore dolar.
           const max = Math.max(railLinks.length - 1, 1);
-          progress.style.setProperty('--rail-progress', `${(Number(step) / max) * 100}%`);
+          const sira = railLinks.findIndex(link => link.dataset.step === String(step));
+          progress.style.setProperty('--rail-progress', `${(Math.max(sira, 0) / max) * 100}%`);
         }
 
         if (hudRoute) hudRoute.textContent = routeNames[Number(step)] || 'ROUTE';
@@ -545,8 +548,6 @@
           node.classList.toggle('is-visited', visible);
           node.classList.toggle('is-locked', id === 'hidden' && !unlocked.has('hidden'));
           node.classList.toggle('is-linked', linked.has(id));
-          const label = node.querySelector('em');
-          if (label && visible) label.textContent = id === 'hidden' && !unlocked.has('hidden') ? 'seen' : 'online';
         });
       };
 
@@ -2163,8 +2164,19 @@
         return `next: ${unopened.id}`;
       };
 
+      // Harita ayri bir bolum degil: gezilen yerler soldaki menude yanar,
+      // komut ayni bilgiyi yaziyla verir.
+      const mapCommand = () => {
+        const gezilen = new Set(['origin', ...(state.opened || [])]);
+        const satirlar = railLinks.map(link => {
+          const [no, ad] = [link.querySelector('span'), link.querySelector('em')].map(el => el?.textContent || '');
+          return `  ${gezilen.has(link.dataset.signalNode) ? '●' : '○'} ${no} ${ad}`;
+        });
+        return ['HARİTA', ...satirlar, '', '● gezdin   ○ henüz bakmadın'].join('\n');
+      };
+
       const tourCommand = () => {
-        const ids = ['origin', 'index', 'lab', 'trace', 'map', 'archive', 'notes', 'hidden'];
+        const ids = ['origin', 'index', 'lab', 'trace', 'archive', 'notes', 'hidden'];
         ids.forEach((id, index) => {
           window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), index * 950);
         });
@@ -2716,9 +2728,9 @@
         },
         {
           command: 'map',
-          description: 'sitenin haritasına gider',
+          description: 'ana sayfada gezdiğin yerleri gösterir',
           aliases: ['signal map', 'harita', 'atlas'],
-          action: () => scrollToSection('map', 'signal map')
+          action: mapCommand
         },
         {
           command: 'archive',
@@ -4730,7 +4742,7 @@
           else if (letter === 't') location.href = '/games/three-body-signal.html';
           else if (letter === 'b') location.href = '/games/ash-runner.html';
           else if (letter === 'f') location.href = '/games/neon-river.html';
-          else if (letter === 'm') scrollToSection('map', 'signal map');
+          else if (letter === 'm') { openCommand(); printTerminal(mapCommand()); }
           else if (letter === 'n') scrollToSection('notes', 'field notes');
           else if (letter === 'a') location.href = '/account/auth.html';
         }
@@ -4754,30 +4766,6 @@
           vx: (((index * 13) % 9) - 4) * 0.08,
           vy: (((index * 17) % 9) - 4) * 0.08
         }));
-      };
-
-      const drawProtocolConnections = () => {
-        const route = ['origin', ...(state.opened || [])];
-        const uniqueRoute = [...new Set(route)]
-          .map(id => document.querySelector(`[data-signal-node="${id}"]`))
-          .filter(Boolean);
-        if (uniqueRoute.length < 2) return;
-
-        context.save();
-        context.lineWidth = 1;
-        context.strokeStyle = 'rgba(0, 234, 255, 0.26)';
-        context.shadowColor = 'rgba(0, 234, 255, 0.52)';
-        context.shadowBlur = 10;
-        context.beginPath();
-        uniqueRoute.forEach((node, index) => {
-          const box = node.getBoundingClientRect();
-          const x = box.left + box.width / 2;
-          const y = box.top + box.height / 2;
-          if (index === 0) context.moveTo(x, y);
-          else context.lineTo(x, y);
-        });
-        context.stroke();
-        context.restore();
       };
 
       let mapRaf = 0;
@@ -4805,7 +4793,6 @@
           context.fillStyle = 'rgba(0,255,102,0.34)';
           context.fillRect(node.x, node.y, 1.4, 1.4);
         });
-        drawProtocolConnections();
         if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) mapRaf = requestAnimationFrame(drawMap);
       };
 

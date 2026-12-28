@@ -52,7 +52,7 @@
 
 @layer kenar {
 
-  /* --- BASILAN: kesik kose (44 sinif) --------------------- */
+  /* --- BASILAN: kesik kose (42 sinif) --------------------- */
   .btn,
   .card,
   .back-to-top,
@@ -62,11 +62,9 @@
   .auth-linkish,
   .action-link,
   .terminal-command,
-  .project-row,
   .route-link,
   .drawer-link,
   .rail-link,
-  .atlas-node,
   .command-trigger,
   .gate-toggle,
   .access-chip,
@@ -136,9 +134,6 @@
   .terminal-command:hover,
   .terminal-command:focus-visible,
   .terminal-command:focus-within,
-  .project-row:hover,
-  .project-row:focus-visible,
-  .project-row:focus-within,
   .route-link:hover,
   .route-link:focus-visible,
   .route-link:focus-within,
@@ -148,9 +143,6 @@
   .rail-link:hover,
   .rail-link:focus-visible,
   .rail-link:focus-within,
-  .atlas-node:hover,
-  .atlas-node:focus-visible,
-  .atlas-node:focus-within,
   .command-trigger:hover,
   .command-trigger:focus-visible,
   .command-trigger:focus-within,
@@ -301,11 +293,9 @@
     .auth-linkish,
     .action-link,
     .terminal-command,
-    .project-row,
     .route-link,
     .drawer-link,
     .rail-link,
-    .atlas-node,
     .command-trigger,
     .gate-toggle,
     .access-chip,
