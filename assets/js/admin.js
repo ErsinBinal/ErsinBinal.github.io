@@ -171,6 +171,16 @@
     return 'Taslak';
   }
 
+  // Kutudaki saat her zaman Istanbul saatidir (yaz saati yok, UTC+3),
+  // veritabanindaki UTC. Cevrilmeden gosterilirse her kayit 3 saat geri gider.
+  function istanbulSaati(utc) {
+    return new Date(new Date(utc).getTime() + 3 * 3600e3).toISOString().slice(0, 16);
+  }
+
+  function istanbuldanUtc(kutu) {
+    return new Date(`${kutu}+03:00`).toISOString();
+  }
+
   function rowDate(article) {
     return String(article.published_at || article.updated_at || article.created_at || '').slice(0, 10) || 'Tarihsiz';
   }
@@ -312,7 +322,7 @@
     form.elements.slug.value = hasArticle ? article.slug || '' : '';
     form.elements.summary.value = hasArticle ? article.summary || '' : '';
     form.elements.status.value = hasArticle ? article.status || 'draft' : 'draft';
-    form.elements.published_at.value = hasArticle && article.published_at ? article.published_at.slice(0, 16) : '';
+    form.elements.published_at.value = hasArticle && article.published_at ? istanbulSaati(article.published_at) : '';
     setEditorHtml(hasArticle ? article.content_html || '' : '');
 
     const kind = hasArticle && KIND_UI[article.kind] ? article.kind : 'makale';
@@ -368,7 +378,7 @@
     if (data.status === 'published' && !data.published_at) {
       data.published_at = new Date().toISOString();
     } else if (data.published_at) {
-      data.published_at = new Date(data.published_at).toISOString();
+      data.published_at = istanbuldanUtc(data.published_at);
     }
 
     validateArticle(data);

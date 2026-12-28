@@ -43,3 +43,21 @@ test('siradan duzenleme soru sormadan kaydedilir', async ({ page }) => {
   await expect.poll(() => kayitSayisi(page)).toBe(1);
   expect(soruldu).toBe(false);
 });
+
+for (const dilim of ['Europe/Istanbul', 'UTC']) {
+  test.describe(`cihaz saati ${dilim}`, () => {
+    test.use({ timezoneId: dilim });
+    test('yayin zamani Istanbul saatiyle gorunur, kaydedince kaymaz', async ({ page }) => {
+      await ac(page);
+      const kutu = page.locator('input[name="published_at"]');
+      await expect(kutu).toHaveValue('2026-06-12T18:41');
+      await page.locator('#submitArticle').click();
+      await expect.poll(() => kayitSayisi(page)).toBe(1);
+      await kutu.fill('2026-06-13T01:30');
+      await page.locator('#submitArticle').click();
+      await expect.poll(() => kayitSayisi(page)).toBe(2);
+      expect(await page.evaluate(() => window.__kayit.map((k) => k.published_at)))
+        .toEqual(['2026-06-12T15:41:00.000Z', '2026-06-12T22:30:00.000Z']);
+    });
+  });
+}
