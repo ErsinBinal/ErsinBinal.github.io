@@ -132,6 +132,7 @@
     ac.hidden = !adres;
     komutAc.hidden = Boolean(adres);
     if (adres) { ac.href = adres; resim.href = adres; } else resim.removeAttribute('href');
+    cvm.dispatchEvent(new CustomEvent('cvm:sec', { bubbles: true })); // Bugy bakar
   };
 
   const bantSec = (b, odak) => {

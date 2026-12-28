@@ -152,8 +152,6 @@
       "auth-rules": "kural metni",
       "auth-panel-tag": "kucuk etiket — 8px centik etiketi yer",
       "auth-page": "sayfa sarmalayicisi",
-      "hypothesis": "metin blogu",
-      "field-note": "metin blogu",
       "inline-command": "satir ici kod parcasi",
       "chat-signal-chip": "sohbet ic parcasi",
       "command-help": "yardim seridi sarmalayicisi",
@@ -234,7 +232,8 @@
       "deck-": "sohbet guvertesi — kendi arayuzu, site kabugu degil",
       "lambda-": "tam ekran oyun acilisi sakasi — kendi sanat yonu, site kabugu degil",
       "klasor": "arsiv klasorleri — kapagi acilan kendi bicimi var, kose dili ust uste biner",
-      "cvm-": "Lab fosfor ekrani — ayraci ve kesik kosesi kendi rengiyle (yesil/kehribar) cizilir"
+      "cvm-": "Lab fosfor ekrani — ayraci ve kesik kosesi kendi rengiyle (yesil/kehribar) cizilir",
+      "not-": "delikli kart — kendi bicimi var"
     }
   },
   "zeminliler": {

@@ -18,7 +18,7 @@
       '/': 'origin',
       '/routes': 'index',
       '/lab': 'lab',
-      '/system': 'trace',
+      '/system': 'lab',
       '/home': 'archive',
       '/notes': 'notes',
       '/vault': 'hidden',

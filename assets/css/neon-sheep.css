@@ -968,3 +968,18 @@
     display: block;
   }
 }
+
+/* --- Sayfayi fark eden Bugy (neon-sheep.js) ------------------------------ */
+.neon-sheep.kosuyor .neon-sheep__leg { animation-duration: 0.12s; }
+.neon-sheep.oturuyor .neon-sheep__leg { animation: none; transform: scaleY(0.5); transform-origin: 50% 0; }
+.neon-sheep[data-state="perch"]:not(.oturuyor) .neon-sheep__leg,
+.neon-sheep[data-state="klasor"] .neon-sheep__leg { animation: sheep-step 0.2s steps(2, end) infinite; }
+.neon-sheep.dalgic { opacity: 0; pointer-events: none; }
+.neon-sheep[data-state="bak"] .neon-sheep__head { transform: translateY(-3px); }
+.neon-sheep__fener { display: none; position: absolute; z-index: -1; left: 48px; top: -22px; width: 150px; height: 92px; background: radial-gradient(70% 60% at 0 45%, rgba(255, 226, 150, 0.5), transparent); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 50%); pointer-events: none; }
+.neon-sheep.fenerli .neon-sheep__fener { display: block; }
+.neon-sheep__kagit { display: none; position: absolute; left: 12px; top: -12px; width: 17px; height: 21px; background: repeating-linear-gradient(#0000 0 3px, #0a2c18 3px 4px), #d9ffe6; box-shadow: 0 0 10px #d9ffe6; transform: rotate(-9deg); }
+.neon-sheep.kagitli .neon-sheep__kagit { display: block; }
+.bugy-soz { position: fixed; z-index: 146; left: 0; top: 0; max-width: min(250px, calc(100vw - 24px)); padding: 7px 11px; background: #020a07; color: #c9ffdc; box-shadow: inset 0 0 0 1px #00ff6688, 0 6px 22px #000; font: 0.95rem/1.35 var(--font-display, monospace); pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.bugy-soz.acik { opacity: 1; }
+.bugy-v1-muted .bugy-soz { display: none; }

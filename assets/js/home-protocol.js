@@ -501,7 +501,7 @@
       })();
 
       const routeSuggestions = {
-        0: 'Trace -> Oracle -> Dossier',
+        0: 'Lab -> Oracle -> Dossier',
         1: 'Lab -> Archive -> Notes',
         2: 'Dashboard -> Notes -> Ritual',
         3: 'Dossier -> Oracle -> Archive',
@@ -823,20 +823,10 @@
         return scrollToSection('origin', 'origin');
       };
 
-      const quickSignals = [
-        'signal: Karar vermekte zorlanıyorsan en küçük parçasını dene, gerisi gelir.',
-        'signal: Yolun açık. İyi bir adımı uzun uzun açıklaman gerekmez.',
-        'signal: Bir sistemin ne dediğine değil, ne yaptığına bak.',
-        'signal: harita daha tamamlanmadı, eksik yeri sen bulacaksın.',
-        'signal: Hızlı olmak iyidir, doğru soruyla uğraşıyorsan.'
-      ];
-
-      const fieldNoteLines = [
-        'note: Fiyat, müşteriye neyi daha fazla ertelememesi gerektiğini sessizce söyler.',
-        'note: Yapay zekâ güzel yazdığı için değil, aynı kararı elli kere vermekten kurtardığı için işe yarar.',
-        'note: Oyun oynarken yaptığının sonucunu hemen görürsün. Menüler bunu pek beceremez.',
-        'note: Her gün aynı saatte içilen bir kahve bile insanın kafasını toplar.'
-      ];
+      // Notlarin ve sinyallerin tek kaynagi ana sayfadaki not defteri listesi.
+      const defterden = tur => [...document.querySelectorAll(`#not-havuz [data-not="${tur}"]`)].map(li => `${tur}: ${li.textContent.trim()}`);
+      const quickSignals = defterden('signal');
+      const fieldNoteLines = defterden('note');
 
       const ritualLines = [
         'ritual: Bir projeni aç, 90 saniye bak, düzelteceğin tek bir şey yaz.',
@@ -2176,7 +2166,7 @@
       };
 
       const tourCommand = () => {
-        const ids = ['origin', 'index', 'lab', 'trace', 'archive', 'notes', 'hidden'];
+        const ids = ['origin', 'index', 'lab', 'archive', 'notes', 'hidden'];
         ids.forEach((id, index) => {
           window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), index * 950);
         });

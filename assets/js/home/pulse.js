@@ -235,7 +235,7 @@
       const cv = sarmal.querySelector('.pulse-strip-canvas');
       const etiket = sarmal.querySelector('.pulse-strip-label');
 
-      temizle.push(oynat(cv, 0.075, 26000, (g, W, H, p) => {
+      temizle.push(oynat(cv, 0.03, 26000, (g, W, H, p) => {
         let idx = 0, run = 0;
         for (let i = 0; i < toplam; i += 1) {
           while (idx < eras.length - 1 && i >= run + eras[idx].n) { run += eras[idx].n; idx += 1; }

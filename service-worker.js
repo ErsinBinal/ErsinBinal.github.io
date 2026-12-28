@@ -3,7 +3,7 @@
  * Offline destek ve cache yonetimi
  */
 
-const CACHE_NAME = 'convivium-v324';
+const CACHE_NAME = 'convivium-v325';
 const OFFLINE_URL = '/offline.html';
 
 // Cache'lenecek dosyalar
@@ -55,19 +55,19 @@ const PRECACHE_ASSETS = [
   '/assets/css/articles.css?v=8',
   '/assets/css/dart-skorbord.css?v=6',
   '/assets/css/arcade-kit.css?v=36',
-  '/assets/css/neon-sheep.css?v=30',
+  '/assets/css/neon-sheep.css?v=31',
   '/assets/css/bugy-v4.css?v=7',
   '/assets/css/bugy-cinema.css?v=3',
   '/assets/css/bugy-pet.css?v=8',
   '/assets/css/deb-companion.css?v=2',
-  '/assets/css/home.css?v=56',
+  '/assets/css/home.css?v=57',
   '/assets/css/bugy-studio.css?v=3',
   '/assets/css/demir-at.css?v=2',
   '/assets/js/lazy-load.js',
   '/assets/js/theme.js',
   '/assets/js/utils.js',
   '/assets/js/arcade-kit.js?v=32',
-  '/assets/js/neon-sheep.js?v=29',
+  '/assets/js/neon-sheep.js?v=30',
   '/assets/js/bugy-v2.js?v=3',
   '/assets/js/bugy-v3-loader.js?v=8',
   '/assets/js/bugy-v4.js?v=14',
@@ -83,13 +83,15 @@ const PRECACHE_ASSETS = [
   '/assets/js/home/tortu.js?v=6',
   '/assets/js/home/sigil.js?v=1',
   '/assets/js/home/lambda.js?v=2',
-  '/assets/js/home/lab-terminal.js?v=1',
+  '/assets/js/home/lab-terminal.js?v=2',
+  '/assets/js/home/not-defteri.js?v=1',
+  '/assets/js/home/bugy-harf.js?v=1',
   '/assets/js/home/iz.js?v=2',
   '/assets/js/home/arsiv.js?v=2',
   '/assets/js/home/okkam.js?v=4',
   '/assets/js/home/glossary.js?v=2',
   '/assets/js/home/viz.js?v=4',
-  '/assets/js/home/pulse.js?v=3',
+  '/assets/js/home/pulse.js?v=4',
   // ux.js precache'te OLMAK ZORUNDA: command-shell HTML'de `inert` basliyor
   // ve o niteligi kaldiran tek sey bu modul. Cevrimdisi yuklenemezse
   // terminal hic acilmaz — yazilamaz, komut kosmaz, gate dugmeleri de islemez.
@@ -108,7 +110,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/home/outrun-86.js?v=2',
   '/assets/js/home/screen-saver.js?v=4',
   '/assets/js/canli-sayac.js?v=1',
-  '/assets/js/home/presence.js?v=4',
+  '/assets/js/home/presence.js?v=5',
   '/assets/js/home/coop-gate.js?v=2',
   '/assets/js/home/night-mode.js?v=1',
   '/assets/js/home/radio.js?v=2',
@@ -116,7 +118,7 @@ const PRECACHE_ASSETS = [
   '/assets/js/home/chat-symbols.js?v=2',
   '/assets/js/home/chat-deck.js?v=9',
   '/assets/js/sfx.js?v=22',
-  '/assets/js/home-protocol.js?v=115',
+  '/assets/js/home-protocol.js?v=116',
   '/assets/js/bugy-studio.js?v=7',
   '/assets/js/service-worker-register.js?v=5',
   '/assets/js/origin-beacon.js?v=1',

@@ -7,8 +7,16 @@
     <description>Ersin Binal'in yazıları, kitap ve film notları, karalamaları.</description>
     <language>tr</language>
     <copyright>Copyright (c) 2026 Ersin Binal. All rights reserved.</copyright>
-    <lastBuildDate>Mon, 21 Sep 2026 12:02:50 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://ersinbinal.github.io/y/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Bu site neden var?</title>
+      <link>https://ersinbinal.github.io/y/bu-site-neden-var.html</link>
+      <guid isPermaLink="true">https://ersinbinal.github.io/y/bu-site-neden-var.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Makale</category>
+      <description>Tek sayfalık bir özgeçmiş olarak başladı. Eski ekran görüntüleriyle sitenin kısa geçmişi.</description>
+    </item>
     <item>
       <title>Neksus</title>
       <link>https://ersinbinal.github.io/y/neksus.html</link>

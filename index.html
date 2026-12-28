@@ -61,14 +61,14 @@
   <!-- Preload Critical Assets -->
   <link rel="preload" href="/assets/css/common.css" as="style">
   <link rel="preload" href="/assets/css/animations.css" as="style">
-  <link rel="preload" href="/assets/css/home.css?v=56" as="style">
+  <link rel="preload" href="/assets/css/home.css?v=57" as="style">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/assets/css/common.css">
   <link rel="stylesheet" href="/assets/css/animations.css">
   <link rel="stylesheet" href="/assets/css/components.css?v=39">
   <link rel="stylesheet" href="/assets/css/arcade-kit.css?v=36">
-  <link rel="stylesheet" href="/assets/css/neon-sheep.css?v=30">
+  <link rel="stylesheet" href="/assets/css/neon-sheep.css?v=31">
   <link rel="stylesheet" href="/assets/css/bugy-v4.css?v=7">
   <link rel="stylesheet" href="/assets/css/bugy-pet.css?v=8">
   <link rel="stylesheet" href="/assets/css/bugy-cinema.css?v=3">
@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
 
   <!-- Page-specific styles -->
-  <link rel="stylesheet" href="/assets/css/home.css?v=56">
+  <link rel="stylesheet" href="/assets/css/home.css?v=57">
   <link rel="stylesheet" href="/assets/css/kenar.css">
 </head>
 <body class="scanline-effect">
@@ -188,10 +188,9 @@
           <a class="rail-link is-active" href="#origin" data-signal-node="origin" data-step="0" aria-label="00 Origin — başlangıç"><span>00</span><em>Origin</em></a>
           <a class="rail-link" href="#index" data-signal-node="index" data-step="1" aria-label="01 Index — nereden başlamalı"><span>01</span><em>Index</em></a>
           <a class="rail-link" href="#lab" data-signal-node="lab" data-step="2" aria-label="02 Lab — oyunlar ve araçlar"><span>02</span><em>Lab</em></a>
-          <a class="rail-link" href="#trace" data-signal-node="trace" data-step="3" aria-label="03 Trace — bu site neden var"><span>03</span><em>Trace</em></a>
-          <a class="rail-link" href="#archive" data-signal-node="archive" data-step="5" aria-label="04 Archive — bütün sayfalar klasörlerde"><span>04</span><em>Archive</em></a>
-          <a class="rail-link" href="#notes" data-signal-node="notes" data-step="6" aria-label="05 Notes — kısa notlar"><span>05</span><em>Notes</em></a>
-          <a class="rail-link is-sealed" href="#hidden" data-signal-node="hidden" data-step="7" aria-label="06 Arka oda — kilitli" aria-disabled="true"><span>06</span><em>???</em></a>
+          <a class="rail-link" href="#archive" data-signal-node="archive" data-step="5" aria-label="03 Archive — bütün sayfalar klasörlerde"><span>03</span><em>Archive</em></a>
+          <a class="rail-link" href="#notes" data-signal-node="notes" data-step="6" aria-label="04 Notes — kısa notlar"><span>04</span><em>Notes</em></a>
+          <a class="rail-link is-sealed" href="#hidden" data-signal-node="hidden" data-step="7" aria-label="05 Arka oda — kilitli" aria-disabled="true"><span>05</span><em>???</em></a>
         </nav>
         <div class="rail-status">bu sayfa</div>
       </aside>
@@ -236,12 +235,12 @@
                 <div class="action-secondary-group">
                   <a class="action-link" href="/pages/makaleler.html"><span>Oku</span>Yazılar</a>
                   <a class="action-link" href="#lab"><span>Oyna</span>Oyunlar</a>
-                  <a class="action-link" href="#trace"><span>Keşfet</span>Neden var?</a>
+                  <a class="action-link" href="/y/bu-site-neden-var.html"><span>Keşfet</span>Neden var?</a>
                 </div>
               </nav>
               <div class="os-snapshot" aria-label="Sıradaki öneri">
                 <span>son iz <strong id="last-signal">noise.floor</strong></span>
-                <span>öneri <strong id="recommended-route">Trace -> Oracle -> Dossier</strong></span>
+                <span>öneri <strong id="recommended-route">Lab -> Oracle -> Dossier</strong></span>
                 <span>sırada <button class="inline-command command-trigger" type="button" data-command="ritual">run ritual</button></span>
               </div>
             </div>
@@ -396,43 +395,8 @@
           </aside>
         </article>
 
-        <article class="journey-gate stage trace-panel" id="trace" data-step="3" aria-labelledby="trace-title">
-          <div class="gate-index">03</div>
-          <div class="gate-main">
-            <p class="gate-kicker" lang="en">Trace / why these pieces exist</p>
-            <h2 id="trace-title">Bu site neden var?</h2>
-            <p class="gate-copy">Buradaki yazılar da oyunlar da araçlar da aynı soruyu kurcalıyor: Bir karar verirken kullandığımız sistemler, ekranlar ve alışkanlıklar bizi ne kadar etkiliyor?</p>
-            <div class="hypothesis-grid">
-              <div class="hypothesis">
-                <span>01 / platform</span>
-                <strong>İnsanlar ucuz diye değil, işleri kolaylaştığı için geri gelir.</strong>
-                <p>İş modeli ve abonelik yazılarını bu yüzden yazıyorum. Fiyatın arkasında insanların nasıl davrandığını anlamaya çalışıyorum.</p>
-              </div>
-              <div class="hypothesis">
-                <span>02 / ai</span>
-                <strong>Yapay zekâ cevap verdiği için değil, karar vermeyi hızlandırdığı için değerli.</strong>
-                <p>Oracle ve terminal bunu denediğim yer. Yapay zekâ burada süs olsun diye durmuyor, düşünürken sana eşlik ediyor.</p>
-              </div>
-              <div class="hypothesis">
-                <span>03 / interface</span>
-                <strong>Neye dikkat ettiğimiz en çok oyun oynarken belli olur.</strong>
-                <p>Oyunlar, Barista ve Bartender bu yüzden burada. Her biri, bir ekranın ne hissettiğimizi ve neyi seçtiğimizi nasıl değiştirdiğini görmek için yaptığım küçük bir deneme.</p>
-              </div>
-            </div>
-          </div>
-          <aside class="gate-drawer" aria-label="Trace'teki diğer bağlantılar">
-            <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="trace-drawer">Diğer bağlantıları aç</button>
-            <div class="drawer-menu" id="trace-drawer" aria-hidden="true" inert>
-              <h3>Trace files</h3>
-              <a class="drawer-link" href="/pages/makaleler.html"><span>nt</span>Notes</a>
-              <a class="drawer-link" href="sitemap.xml"><span>sm</span>Sitemap</a>
-              <a class="drawer-link secret-node" href="robots.txt"><span>rb</span>Robots</a>
-            </div>
-          </aside>
-        </article>
-
         <article class="journey-gate stage archive-room" id="archive" data-step="5" aria-labelledby="archive-title">
-          <div class="gate-index">04</div>
+          <div class="gate-index">03</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Archive Room / complete file system</p>
             <h2 id="archive-title">Arşiv odası</h2>
@@ -530,29 +494,42 @@
         </article>
 
         <article class="journey-gate stage field-notes" id="notes" data-step="6" aria-labelledby="notes-title">
-          <div class="gate-index">05</div>
+          <div class="gate-index">04</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Field Notes / low latency thoughts</p>
             <h2 id="notes-title">Kısa notlar</h2>
-            <p class="gate-copy">Henüz yazıya dönüşmemiş kısa fikirler. Daha fazlası için terminale <strong>note</strong>, <strong>signal</strong> ya da <strong>ritual</strong> yaz.</p>
-            <div class="note-grid" aria-label="Kısa notlar">
-              <article class="field-note">
-                <span>pricing</span>
-                <p>Bir fiyat, ürünün ne ettiğini söylediği kadar müşterinin karar verirken ne kadar yorulacağını da belirler.</p>
-              </article>
-              <article class="field-note">
-                <span>ai workflow</span>
-                <p>İyi otomasyon insanı işin dışına atmaz, boş yere yorulmasını önler.</p>
-              </article>
-              <article class="field-note">
-                <span>interface</span>
-                <p>Bir ekran sana önce neye bakman gerektiğini öğretir, hız ondan sonra gelir.</p>
-              </article>
-              <article class="field-note">
-                <span>ritual</span>
-                <p>Kahve yapmak, kokteyl karıştırmak, bir el oyun oynamak. Küçük tekrarlar insanın kafasını toplar.</p>
-              </article>
-            </div>
+            <p class="gate-copy">Aklıma gelen küçük şeyler, her gün başka biri. Terminale <strong>note</strong> ya da <strong>signal</strong> yazarsan oradan da çıkar.</p>
+            <!-- Defterin tek kaynagi bu liste: not-defteri.js ve terminaldeki
+                 `note` / `signal` komutlari buradan okur. Yeni not = yeni satir. -->
+            <ul class="not-havuz" id="not-havuz">
+              <li data-not="note" data-konu="fiyat">Menüdeki en pahalı yemek satılsın diye orada durmuyor. Yanındaki ucuz görünsün diye duruyor.</li>
+              <li data-not="note" data-konu="yapay zekâ">Yapay zekâya uzun uzun yazdırıp sonra “kısalt” diyoruz. Baştan kısa istesek olurdu.</li>
+              <li data-not="note" data-konu="ekran">Asansörde düğmeye iki kere basınca hızlanmıyor. Yine de basıyoruz, iyi geliyor.</li>
+              <li data-not="note" data-konu="kahve">Kahveyi içmek beş dakika, yapmak on. Güzel olan kısmı yapmak.</li>
+              <li data-not="signal" data-konu="karar">Karar veremiyorsan yazı tura at. Para havadayken ne çıksın istediğini anlıyorsun.</li>
+              <li data-not="note" data-konu="fiyat">9,99’a kimse kanmıyor sanıyoruz. Sonra eve gelip “dokuz liraya aldım” diyoruz.</li>
+              <li data-not="signal" data-konu="sistem">“Sistem izin vermiyor” diyorlar ya, o sistemi de biri oturup yaptı.</li>
+              <li data-not="note" data-konu="robot">Robot süpürge alınca ev hakikaten toplanıyor. Çalışsın diye yerleri önce sen topluyorsun çünkü.</li>
+              <li data-not="note" data-konu="ekran">Bazı sitelere hep “şifremi unuttum”dan giriyoruz. Asıl kapı orası olmuş.</li>
+              <li data-not="signal" data-konu="pazartesi">Pazartesi başlarım dediğin şeye şimdi on dakika bak. Belki pazartesiye gerek kalmaz.</li>
+              <li data-not="note" data-konu="oyun">Oyunun kılavuzunu kimse okumuyor. İlk çukura düşünce öğreniyorsun.</li>
+              <li data-not="note" data-konu="ev">Buzdolabının ses çıkardığını ancak susunca fark ediyorsun.</li>
+              <li data-not="signal" data-konu="yol">Kaybolduysan geri dön, ayıp değil. Bu sitede ben de arada kayboluyorum.</li>
+              <li data-not="note" data-konu="yol">Hep aynı yoldan gidiyorsun ya, bir gün yandaki sokağa gir. Fırın varmış orada.</li>
+              <li data-not="note" data-konu="ekran">Otuz sekme açık, hepsi “sonra okurum”. O sonra hiç gelmedi.</li>
+              <li data-not="signal" data-konu="mesaj">Sinirliyken yazdığın mesajı bir yarım saat beklet. Çoğunu göndermiyorsun.</li>
+            </ul>
+            <section class="defter" id="defter" aria-label="Not defteri">
+              <div class="not-ust"><span class="not-tarih">bugünün notu</span><span class="not-no"></span></div>
+              <svg class="not-kart" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path/><path class="okundu"/></svg>
+              <p class="not-metin"><span class="not-yazilan"></span><span class="not-kalan"></span></p>
+              <div class="not-alt">
+                <span class="not-konu"></span>
+                <a class="not-git" href="/pages/makaleler.html" hidden>Devamını oku</a>
+                <button class="not-once" type="button" aria-label="Önceki not">‹</button>
+                <button class="not-sonra" type="button">Başka bir not</button>
+              </div>
+            </section>
           </div>
           <aside class="gate-drawer" aria-label="Not komutları">
             <button class="gate-toggle" type="button" aria-expanded="false" aria-controls="notes-drawer">Not komutlarını aç</button>
@@ -566,7 +543,7 @@
         </article>
 
         <article class="journey-gate stage sealed-gate" id="hidden" data-step="7" data-access="ritual" aria-labelledby="hidden-title">
-          <div class="gate-index">06</div>
+          <div class="gate-index">05</div>
           <div class="gate-main">
             <p class="gate-kicker" lang="en">Hidden / low frequency room</p>
             <h2 id="hidden-title">Arka oda <span class="sealed-label">· kilitli</span></h2>
@@ -622,7 +599,7 @@
   <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/utils.js" defer></script>
   <script src="/assets/js/arcade-kit.js?v=32" defer></script>
-  <script src="/assets/js/neon-sheep.js?v=29" defer></script>
+  <script src="/assets/js/neon-sheep.js?v=30" defer></script>
   <script src="/assets/js/bugy-v2.js?v=3" defer></script>
   <script src="/assets/js/bugy-v3-loader.js?v=8" defer></script>
   <script src="/assets/js/bugy-v4.js?v=14" defer></script>
@@ -635,13 +612,15 @@
   <script src="/assets/js/home/tortu.js?v=6" defer></script>
   <script src="/assets/js/home/sigil.js?v=1" defer></script>
   <script src="/assets/js/home/lambda.js?v=2" defer></script>
-  <script src="/assets/js/home/lab-terminal.js?v=1" defer></script>
+  <script src="/assets/js/home/lab-terminal.js?v=2" defer></script>
+  <script src="/assets/js/home/not-defteri.js?v=1" defer></script>
+  <script src="/assets/js/home/bugy-harf.js?v=1" defer></script>
   <script src="/assets/js/home/iz.js?v=2" defer></script>
   <script src="/assets/js/home/arsiv.js?v=2" defer></script>
   <script src="/assets/js/home/okkam.js?v=4" defer></script>
   <script src="/assets/js/home/glossary.js?v=2" defer></script>
   <script src="/assets/js/home/viz.js?v=4" defer></script>
-  <script src="/assets/js/home/pulse.js?v=3" defer></script>
+  <script src="/assets/js/home/pulse.js?v=4" defer></script>
   <script src="/assets/js/home/filiz.js?v=3" defer></script>
   <script src="/assets/js/home/net.js?v=5" defer></script>
   <script src="/assets/js/home/ritual-pulse.js?v=2" defer></script>
@@ -671,13 +650,13 @@
   </template>
   <script src="/assets/js/home/lazy.js?v=1" defer></script>
   <script src="/assets/js/home/power.js?v=1" defer></script>
-  <script src="/assets/js/home/presence.js?v=4" defer></script>
+  <script src="/assets/js/home/presence.js?v=5" defer></script>
   <script src="/assets/js/home/coop-gate.js?v=2" defer></script>
   <script src="/assets/js/home/night-mode.js?v=1" defer></script>
   <script src="/assets/js/home/chat.js?v=6" defer></script>
   <script src="/assets/js/home/chat-symbols.js?v=2" defer></script>
   <script src="/assets/js/home/chat-deck.js?v=9" defer></script>
-  <script src="/assets/js/home-protocol.js?v=115" defer></script>
+  <script src="/assets/js/home-protocol.js?v=116" defer></script>
 
   <!-- Service Worker Registration -->
   <script src="/assets/js/service-worker-register.js?v=5" defer></script>

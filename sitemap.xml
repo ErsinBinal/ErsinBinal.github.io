@@ -164,6 +164,12 @@
   </url>
   <!-- ICERIK:BASLANGIC (uretilir — scripts/build-icerik.js) -->
   <url>
+    <loc>https://ersinbinal.github.io/y/bu-site-neden-var.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ersinbinal.github.io/y/neksus.html</loc>
     <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>

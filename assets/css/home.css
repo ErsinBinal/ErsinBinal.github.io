@@ -1199,63 +1199,6 @@
       font-family: var(--font-display);
     }
 
-    .hypothesis-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .hypothesis {
-      min-height: 96px;
-      padding: 12px;
-      border: 1px solid rgba(0, 255, 102, 0.18);
-      background: rgba(0, 0, 0, 0.42);
-    }
-
-    .hypothesis span {
-      display: block;
-      color: var(--journey-cyan);
-      font-family: var(--font-display);
-      margin-bottom: 8px;
-    }
-
-    .hypothesis strong {
-      display: block;
-      color: var(--journey-green);
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .hypothesis p {
-      margin: 0;
-      color: var(--journey-text);
-      font-size: 0.9rem;
-      line-height: 1.48;
-    }
-
-    .note-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .field-note {
-      border: 1px solid rgba(0, 255, 102, 0.18);
-      background: rgba(0, 0, 0, 0.48);
-      color: var(--journey-text);
-    }
-
-    .field-note span {
-      color: var(--journey-cyan);
-      font-family: var(--font-display);
-      text-transform: uppercase;
-    }
-
     /* ============================================================
        CHAT GUVERTESI — retro fosfor terminali x cyberpunk HUD, minimal kabuk.
        Tek renk ailesi (yesil fosfor + camgobegi vurgu), hairline cizgiler,
@@ -2033,18 +1976,6 @@
       }
     }
 
-    .field-note {
-      min-height: 118px;
-      padding: 12px;
-    }
-
-    .field-note p {
-      margin: 8px 0 0;
-      color: var(--journey-text);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-
     .status-line {
       display: flex;
       flex-wrap: wrap;
@@ -2124,9 +2055,7 @@
       .hero-shell,
       .journey-gate,
       .command-deck,
-      .route-grid,
-      .hypothesis-grid,
-      .note-grid {
+      .route-grid {
         grid-template-columns: 1fr;
       }
 
@@ -3924,9 +3853,7 @@ body.command-shell-open .bugy-onboard {
   }
 
   .lede,
-  .gate-copy,
-  .hypothesis p,
-  .field-note p {
+  .gate-copy {
     font-size: 0.96rem;
     line-height: 1.65;
   }
@@ -3959,22 +3886,6 @@ body.command-shell-open .bugy-onboard {
 
   .drawer-menu {
     margin-top: 10px;
-  }
-
-  .note-grid {
-    grid-auto-flow: column;
-    grid-auto-columns: min(82vw, 310px);
-    grid-template-columns: none;
-    grid-template-rows: repeat(2, minmax(104px, auto));
-    padding: 2px 2px 12px;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: inline mandatory;
-  }
-
-  .field-note {
-    min-height: 104px;
-    scroll-snap-align: start;
   }
 
   .status-line {
@@ -4344,8 +4255,12 @@ body.command-shell-open .bugy-onboard {
 .pulse-strip:hover, .pulse-strip.is-hover { border-color: rgba(0, 243, 255, 0.4); }
 .pulse-strip:focus-visible { outline: 2px solid #00f3ff; outline-offset: 2px; }
 .pulse-strip-canvas { display: block; width: 100%; height: auto; }
+/* Serit ince; dokunma alani degil. Etiket seridin altina iner, rengi ortmez. */
+.pulse-strip::after { content: ''; position: absolute; inset: -12px 0; }
+.pulse-strip-canvas { position: relative; z-index: 1; }
+.pulse-strip-label:empty { display: none; }
 .pulse-strip-label {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  position: absolute; z-index: 2; right: 0; top: calc(100% + 3px);
   font-family: var(--font-display); font-size: 10.5px;
   color: #00f3ff; background: rgba(4, 10, 8, .82); padding: 2px 6px;
   line-height: 1.4; pointer-events: none; white-space: nowrap;
@@ -4884,3 +4799,47 @@ body.command-shell-open .bugy-onboard {
 .rail-link.is-visited span { color: #00ff66; text-shadow: 0 0 10px #00ff66; }
 @media (min-width: 761px) { .rail-link.is-visited:not(.is-locked) em::after { content: ' ●'; color: #00ff66; font-size: .7em; } }
 .rail-link.has-signal em::after { content: ' ●'; color: var(--journey-pink); font-size: .7em; animation: cvm-imlec 1.6s steps(2) infinite; }
+
+/* --- Not defteri (#notes, assets/js/home/not-defteri.js) -------------------
+   Delikli kart gercekten notu tasir: her sutun bir harf. Kart okundukca
+   delikler yanar, ayni harf asagida yazilir. */
+.not-havuz { display: grid; gap: 6px; padding-left: 18px; }
+.js .not-havuz, .not-havuz:has(+ .defter .not-yazilan:not(:empty)) { display: none; }
+.defter { --okunan: 1; margin: 12px 0 6px; padding: 14px 20px 16px; background: linear-gradient(180deg, #ffb43d12, #0a0703 70%); clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%, 0 26px); font-family: var(--font-display); color: #ffcf86; }
+.defter:not(:has(.not-yazilan:not(:empty))) { display: none; }
+.not-ust, .not-alt { display: flex; align-items: center; gap: 14px; font-size: .88rem; }
+.not-ust { justify-content: space-between; padding-left: 16px; }
+.not-kart { display: block; width: 100%; height: 82px; margin: 12px 0 16px; padding: 8px 0; border-block: 1px solid #ffb43d38; overflow: visible; }
+.not-kart path { fill: #ffb43d; opacity: .17; }
+.not-kart .okundu { opacity: 1; clip-path: inset(0 calc(100% - var(--okunan) * 100%) 0 0); filter: drop-shadow(0 0 5px #ffb43d); }
+.defter:not(.okunuyor) .not-kart .okundu { opacity: .62; transition: opacity 1.2s; }
+.defter .not-metin { min-height: 5.1em; margin: 0; max-width: 34em; color: #fff3dc; font: clamp(1.2rem, 2.3vw, 1.6rem)/1.45 var(--font-mono); text-wrap: pretty; }
+.not-kalan { opacity: 0; }
+.okunuyor .not-yazilan { border-right: .5em solid #ffb43d; }
+.not-konu { margin-right: auto; color: #ffb43d; } .not-konu::before { content: '# '; opacity: .6; }
+.not-alt :is(a, button) { min-width: 46px; min-height: 44px; display: inline-grid; place-items: center; padding: 0 16px; border: 0; background: #ffb43d24; color: #ffcf86; font: 1rem var(--font-display); text-decoration: none; cursor: pointer; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: background .15s, color .15s; }
+.not-alt [hidden] { display: none; }
+.not-alt :is(a, button):hover, .not-alt :is(a, button):focus-visible { background: #ffb43d; color: #1a0d01; outline: 0; }
+
+@media (max-width: 760px) {
+  .defter { margin-inline: -8px; padding: 12px 14px 14px; } .not-kart { height: 64px; } .defter .not-metin { min-height: 7.4em; }
+}
+
+/* --- Harf yiyen Bugy (assets/js/home/bugy-harf.js) -------------------------
+   Ekranin icinde tek renk fosfor olur; yesil/kehribar anahtarina da uyar. */
+.hrf-ad > span { transition: none; }
+.bugy-ici { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.bugy-ici canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bugy-ici-b { position: absolute; left: 0; top: 0; width: 58px; height: 42px; transform-origin: 50% 100%; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 0 6px var(--f)); }
+.bugy-ici-b::before { content: ''; position: absolute; inset: -12px; }
+.bugy-ici-b * { box-shadow: none !important; }
+.bugy-ici-b :is(.neon-sheep__body, .neon-sheep__head, .neon-sheep__ear, .neon-sheep__tail), .bugy-ici-b .neon-sheep__body::before, .bugy-ici-b .neon-sheep__body::after { border-color: var(--f) !important; background: var(--k0) !important; }
+.bugy-ici-b :is(.neon-sheep__leg, .neon-sheep__eye) { background: var(--f) !important; }
+.bugy-ici-b .neon-sheep__leg { animation: sheep-step .18s steps(2, end) infinite; }
+.bugy-ici-b .neon-sheep__head { animation: bugy-cigne .22s steps(2, end) infinite; }
+@keyframes bugy-cigne { 50% { transform: translateY(2px); } }
+.bugy-ici-b.tok :is(.neon-sheep__leg, .neon-sheep__head) { animation: none; }
+.bugy-ici-b.sallan .neon-sheep__body { animation: bugy-salla .09s steps(2, end) infinite; }
+@keyframes bugy-salla { 50% { transform: translateX(3px); } }
+
+@media (prefers-reduced-motion: reduce) { .defter * { animation: none !important; transition: none !important; } }

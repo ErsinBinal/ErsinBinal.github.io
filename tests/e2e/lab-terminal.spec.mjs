@@ -99,7 +99,7 @@ test('ana sayfa: harita soldaki menude, map komutu yaziyla cevap verir', async (
   await page.locator('#command-input').fill('map');
   await page.locator('#command-input').press('Enter');
   await expect(page.locator('#command-output')).toContainText('● 02 Lab');
-  await expect(page.locator('#command-output')).toContainText('06 ???');
+  await expect(page.locator('#command-output')).toContainText('05 ???');
   await page.locator('#command-input').press('Escape');
   await page.locator('#hidden').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
   await expect(page.locator('.rail-link[href="#hidden"]')).toHaveClass(/is-active/);

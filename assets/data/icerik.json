@@ -2,8 +2,8 @@
   "v": 1,
   "kaynak": "supabase",
   "sayim": {
-    "toplam": 13,
-    "makale": 2,
+    "toplam": 14,
+    "makale": 3,
     "kitap": 1,
     "film": 0,
     "not": 0,
@@ -43,6 +43,17 @@
     "fiyatin-o-tesinde-gelir-yo-netiminin-gizli-diliyle-stratejiyi-o-g-ren-hatirla": "fiyatin-otesinde-gelir-yonetiminin-gizli-dili-giris"
   },
   "kayitlar": [
+    {
+      "tur": "makale",
+      "slug": "bu-site-neden-var",
+      "id": "774194a7-c4d5-44f9-b9a0-63593a6388a6",
+      "baslik": "Bu site neden var?",
+      "ozet": "Tek sayfalık bir özgeçmiş olarak başladı. Eski ekran görüntüleriyle sitenin kısa geçmişi.",
+      "tarih": "2026-12-28T09:00:00+00:00",
+      "etiketler": [],
+      "yol": "/y/bu-site-neden-var.html",
+      "sure": 2
+    },
     {
       "tur": "kitap",
       "slug": "neksus",
