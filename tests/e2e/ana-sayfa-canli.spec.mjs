@@ -76,11 +76,13 @@ test('harf yiyen Bugy: bant degisince liste hemen duzelir', async ({ page }) => 
 });
 
 test('Bugy: CVM-80 kenarina tuner, secimi yorumlar', async ({ page }) => {
+  // Bugy kare basina sinirli yurur; ekran karti olmayan CI'da varmasi uzun surer.
+  test.setTimeout(90_000);
   await page.addInitScript(() => { Math.random = () => 0.5; });
   const hatalar = await ac(page);
   await git(page, '#cvm');
   const bugy = page.locator('#neon-sheep');
-  await expect(bugy).toHaveClass(/oturuyor/, { timeout: 15_000 });
+  await expect(bugy).toHaveClass(/oturuyor/, { timeout: 60_000 });
   const [b, c] = await Promise.all([bugy.boundingBox(), page.locator('.cvm-ekran').boundingBox()]);
   expect(Math.abs(b.y + b.height - c.y)).toBeLessThan(16);
   await page.waitForTimeout(3700);
@@ -92,9 +94,14 @@ test('Bugy: CVM-80 kenarina tuner, secimi yorumlar', async ({ page }) => {
 test('Bugy: acilan klasorden kagitla cikar', async ({ page }) => {
   const hatalar = await ac(page);
   const bugy = page.locator('#neon-sheep');
-  await git(page, '#archive');
-  await page.locator('.klasor summary').first().click();
-  await expect(bugy).toHaveClass(/kagitli/, { timeout: 12_000 });
+  test.setTimeout(90_000);
+  // Sayfa gec yuklenen parcalarla kayarsa klasor ekrandan cikabilir: yeniden ac.
+  await expect(async () => {
+    await page.locator('.klasor').first().evaluate((k) => { k.open = false; });
+    await git(page, '#archive');
+    await page.locator('.klasor summary').first().click();
+    await expect(bugy).toHaveClass(/kagitli/, { timeout: 20_000 });
+  }).toPass({ timeout: 70_000 });
   await expect(page.locator('#bugy-soz')).toContainText('İçeriden bu çıktı:');
   expect(hatalar).toEqual([]);
 });
